@@ -1,8 +1,9 @@
 [
   {
     "slug": "wehen-timer",
+    "menuName": "Wehen-Timer",
     "number": "01",
-    "eyebrow": "SCHWANGERSCHAFT",
+    "eyebrow": "Schwangerschaft",
     "title": "Wehen-Timer: Dauer & Abstände festhalten | Lotti Baby",
     "description": "Mit dem Wehen-Timer von Lotti Baby Dauer und Abstände eurer Wehen festhalten. Dazu Geburtsplan und Klinik-Checkliste – in einer App für euren Familienalltag.",
     "heading": "Wehen festhalten. Einen Überblick behalten.",
@@ -21,8 +22,9 @@
   },
   {
     "slug": "stillprotokoll",
+    "menuName": "Stillprotokoll",
     "number": "02",
-    "eyebrow": "STILLEN & MAHLZEITEN",
+    "eyebrow": "Stillen & Mahlzeiten",
     "title": "Stillprotokoll & Still-App für euren Alltag | Lotti Baby",
     "description": "Mit der Still-App von Lotti Baby Stillen, Fläschchen und Abpumpen festhalten. Im Stillprotokoll nachsehen, wann euer Baby zuletzt getrunken hat.",
     "heading": "Wann war die letzte Mahlzeit? Ein Blick genügt.",
@@ -41,8 +43,9 @@
   },
   {
     "slug": "babyschlaf",
+    "menuName": "Babyschlaf-Tracker",
     "number": "03",
-    "eyebrow": "BABYSCHLAF",
+    "eyebrow": "Babyschlaf",
     "title": "Babyschlaf festhalten: Schlaftagebuch fürs Baby | Lotti Baby",
     "description": "Babyschlaf mit einem Tippen starten und beenden. Im Schlaftagebuch von Lotti Baby nachsehen, wann und wie lange euer Baby geschlafen hat.",
     "heading": "Weniger merken. Schlafzeiten nachschauen.",
