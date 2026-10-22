@@ -6,6 +6,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { useLocale } from '@/contexts/LocaleContext';
 import { useDataConsents } from '@/contexts/DataConsentContext';
 import { DATA_CONSENTS_ENABLED } from '@/lib/dataConsentRuntime';
+import { hasPersonalDataConsent, isDataConsentBlockedByFamily } from '@/lib/dataConsentTypes';
 import { hasFinishedOnboardingBefore } from '@/lib/onboarding';
 import { activeDataConsentCopy } from '@/lib/dataConsentCopy';
 import { NavigationProvider } from '@/contexts/NavigationContext';
@@ -73,11 +74,21 @@ export function AiConsentGate({ children }: { children: React.ReactNode }) {
   const c = useConsentColors();
   const { locale } = useLocale(); const router = useRouter(); const copy = activeDataConsentCopy[locale];
   if (consent.aiAllowed) return <>{children}</>;
+  const familyBlocked = !consent.pending && isDataConsentBlockedByFamily(consent.snapshot, 'ai');
+  const waiting = consent.mode === 'checking' || consent.busy;
+  const needsDecision = consent.mode === 'active' && !consent.pending && !consent.cleanupFailed
+    && (!hasPersonalDataConsent(consent.snapshot, 'health') || !hasPersonalDataConsent(consent.snapshot, 'ai'));
+  const message = waiting ? copy.loading : consent.pending ? copy.pending : consent.cleanupFailed ? copy.cleanupError
+    : consent.mode === 'unavailable' ? copy.unavailable : familyBlocked ? copy.familyAiRequired : copy.aiRequired;
   const leave = () => router.canGoBack() ? router.back() : router.replace('/');
   return <ConsentPage title={copy.aiTitle} onBack={leave} backLabel={copy.cancel}><ConsentCard>
-    <View style={s.headerRow}><ConsentScopeIcon scope="ai" /><Text accessibilityRole="header" style={[s.cardTitle, { flex: 1, color: c.text }]}>{copy.aiTitle}</Text></View>
-    <Text style={[s.body, { color: c.text }]}>{copy.aiRequired}</Text>
-    <Pressable accessibilityRole="button" style={s.button} onPress={() => router.push({ pathname: '/data-consents', params: { scope: 'ai' } })}><Text style={s.buttonText}>{copy.viewConsent}</Text></Pressable>
+    <View style={s.headerRow}><ConsentScopeIcon scope="ai" /><Text accessibilityRole="header" style={[s.cardTitle, { flex: 1, color: c.text }]}>{familyBlocked ? copy.familyTitle : copy.aiTitle}</Text></View>
+    <Text accessibilityLiveRegion="polite" style={[s.body, { color: c.text }]}>{message}</Text>
+    {waiting ? <ActivityIndicator /> : needsDecision ?
+      <Pressable accessibilityRole="button" style={s.button} onPress={() => router.push({ pathname: '/data-consents', params: { scope: 'ai' } })}><Text style={s.buttonText}>{copy.viewConsent}</Text></Pressable> : <>
+        <Pressable accessibilityRole="button" style={s.button} onPress={() => void consent.refresh()}><Text style={s.buttonText}>{familyBlocked ? copy.checkFamily : copy.retry}</Text></Pressable>
+        <Pressable accessibilityRole="button" style={s.link} onPress={() => router.push('/data-consents')}><Text style={[s.linkText, { color: c.accent }]}>{copy.manage}</Text></Pressable>
+      </>}
     <Pressable accessibilityRole="button" style={s.link} onPress={leave}><Text style={[s.linkText, { color: c.accent }]}>{copy.cancel}</Text></Pressable>
   </ConsentCard></ConsentPage>;
 }

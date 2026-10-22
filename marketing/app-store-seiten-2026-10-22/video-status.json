@@ -1,0 +1,175 @@
+{
+  "appId": "6745569710",
+  "videos": [
+    {
+      "pageId": "1346058a-9012-413e-b77d-df32c2964ca1",
+      "name": "T4 Kräftig 2026-10-22",
+      "url": "https://apps.apple.com/us/app/lotti-baby-schlaf-stillen/id6745569710?ppid=1346058a-9012-413e-b77d-df32c2964ca1",
+      "versionId": "72d10d0b-72c7-4d6c-9069-fd3d142b5341",
+      "localizationId": "c8e28e5d-0e73-4254-828b-13a1358ae3d2",
+      "previewSetId": "15b4ea59-acc7-4aba-a16d-33ee4d1b9af1",
+      "previewId": "02400019-2113-89ae-813d-df62cffda92f",
+      "fileName": "lotti-baby-store-schnell-de.mp4",
+      "bytes": 20463579,
+      "expectedMd5": "fb6c5457f70a323b32fc7ac0862565eb",
+      "sha256": "3c14c7ccd8f886466d3093b8933f996ee64922654bc2e9f26f28cd82397bbd1a",
+      "assetDeliveryState": {
+        "errors": [],
+        "warnings": null,
+        "state": "COMPLETE"
+      },
+      "checksumMatches": true,
+      "serverChecksum": "fb6c5457f70a323b32fc7ac0862565eb",
+      "locales": [
+        {
+          "locale": "de-DE",
+          "previews": [
+            {
+              "file": "lotti-baby-store-schnell-de.mp4",
+              "id": "02400019-2113-89ae-813d-df62cffda92f",
+              "state": "COMPLETE"
+            }
+          ]
+        },
+        {
+          "locale": "en-US",
+          "previews": []
+        },
+        {
+          "locale": "es-ES",
+          "previews": []
+        }
+      ],
+      "pageState": "WAITING_FOR_REVIEW"
+    },
+    {
+      "pageId": "4dc6a094-913a-40ee-8050-cfa766453889",
+      "name": "T6 Emotion 2026-10-22",
+      "url": "https://apps.apple.com/us/app/lotti-baby-schlaf-stillen/id6745569710?ppid=4dc6a094-913a-40ee-8050-cfa766453889",
+      "versionId": "c6182d34-9385-4a1d-9f76-b0e74b5dad84",
+      "localizationId": "c3d468d4-b687-4817-9a7c-094d5073f895",
+      "previewSetId": "ef60fe2e-9ea0-418c-a6cd-df7a73475a09",
+      "previewId": "273b79bd-7104-46d1-a692-1046dde3a000",
+      "fileName": "lotti-baby-vorschau-motion-de.mp4",
+      "bytes": 36745337,
+      "expectedMd5": "794fed95537bf9b45123db5bb4b8c2c0",
+      "sha256": "78b02ab6de64b2e4ea22ff9f6165d17256ffffa18a66108f8389558ef3353116",
+      "assetDeliveryState": {
+        "errors": [],
+        "warnings": null,
+        "state": "COMPLETE"
+      },
+      "checksumMatches": true,
+      "serverChecksum": "794fed95537bf9b45123db5bb4b8c2c0",
+      "locales": [
+        {
+          "locale": "de-DE",
+          "previews": [
+            {
+              "file": "lotti-baby-vorschau-motion-de.mp4",
+              "id": "273b79bd-7104-46d1-a692-1046dde3a000",
+              "state": "COMPLETE"
+            }
+          ]
+        },
+        {
+          "locale": "en-US",
+          "previews": []
+        },
+        {
+          "locale": "es-ES",
+          "previews": []
+        }
+      ],
+      "pageState": "WAITING_FOR_REVIEW"
+    },
+    {
+      "pageId": "ccd7505d-eee8-4330-bbf0-1a7a087ce143",
+      "name": "Stillen 2026-10-22",
+      "url": "https://apps.apple.com/us/app/lotti-baby-schlaf-stillen/id6745569710?ppid=ccd7505d-eee8-4330-bbf0-1a7a087ce143",
+      "versionId": "1f3787e0-c310-4ee9-9f0d-67548f860ecb",
+      "localizationId": "a89bf439-78d6-4854-bf3d-7178ca936ead",
+      "previewSetId": "7a94969c-a854-4edc-a53a-ea2cb6ed6d69",
+      "previewId": "be000019-2113-89ae-811c-f1f213faa209",
+      "fileName": "lotti-baby-store-schnell-de.mp4",
+      "bytes": 20463579,
+      "expectedMd5": "fb6c5457f70a323b32fc7ac0862565eb",
+      "sha256": "3c14c7ccd8f886466d3093b8933f996ee64922654bc2e9f26f28cd82397bbd1a",
+      "assetDeliveryState": {
+        "errors": [],
+        "warnings": null,
+        "state": "COMPLETE"
+      },
+      "checksumMatches": true,
+      "serverChecksum": "fb6c5457f70a323b32fc7ac0862565eb",
+      "locales": [
+        {
+          "locale": "de-DE",
+          "previews": [
+            {
+              "file": "lotti-baby-store-schnell-de.mp4",
+              "id": "be000019-2113-89ae-811c-f1f213faa209",
+              "state": "COMPLETE"
+            }
+          ]
+        },
+        {
+          "locale": "en-US",
+          "previews": []
+        },
+        {
+          "locale": "es-ES",
+          "previews": []
+        }
+      ],
+      "pageState": "WAITING_FOR_REVIEW"
+    },
+    {
+      "pageId": "0085163d-7c11-4e2e-9443-bc59211d8b47",
+      "name": "Schlaf 2026-10-22",
+      "url": "https://apps.apple.com/us/app/lotti-baby-schlaf-stillen/id6745569710?ppid=0085163d-7c11-4e2e-9443-bc59211d8b47",
+      "versionId": "30bf1205-7cd8-411b-80f7-9fcd496e05ad",
+      "localizationId": "7ab3073f-06d1-4d87-8699-21b13bedea4b",
+      "previewSetId": "4b600a53-2336-4c30-90ab-8351ebd0df2f",
+      "previewId": "a2400019-2113-89ae-8135-7019df6e9e53",
+      "fileName": "lotti-baby-store-schlaf-de.mp4",
+      "bytes": 20059930,
+      "expectedMd5": "ec1b337e97ec956fd66be8d27ef193a9",
+      "sha256": "89a689be4311c229448322e8a0073425bb2d8a30e770c6ff6226fcb305cecfc2",
+      "assetDeliveryState": {
+        "errors": [],
+        "warnings": null,
+        "state": "COMPLETE"
+      },
+      "checksumMatches": true,
+      "serverChecksum": "ec1b337e97ec956fd66be8d27ef193a9",
+      "locales": [
+        {
+          "locale": "de-DE",
+          "previews": [
+            {
+              "file": "lotti-baby-store-schlaf-de.mp4",
+              "id": "a2400019-2113-89ae-8135-7019df6e9e53",
+              "state": "COMPLETE"
+            }
+          ]
+        },
+        {
+          "locale": "en-US",
+          "previews": []
+        },
+        {
+          "locale": "es-ES",
+          "previews": []
+        }
+      ],
+      "pageState": "WAITING_FOR_REVIEW"
+    }
+  ],
+  "checkedAt": "2026-10-22T09:53:03.623Z",
+  "verification": {
+    "checkedAt": "2026-10-22T09:53:56.212Z",
+    "passed": true,
+    "count": 4
+  }
+}

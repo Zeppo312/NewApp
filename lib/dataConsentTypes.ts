@@ -16,8 +16,17 @@ export type DataConsentSnapshot = {
   healthAllowed: boolean;
   aiAllowed: boolean;
 };
-export function hasDataConsent(snapshot: DataConsentSnapshot | null, scope: DataConsentScope): boolean {
+/** The account's own decision, independent of permission to use shared data. */
+export function hasPersonalDataConsent(snapshot: DataConsentSnapshot | null, scope: DataConsentScope): boolean {
   if (!snapshot || snapshot.documentVersion !== DATA_CONSENT_VERSION) return false;
-  const current = (key: DataConsentScope) => snapshot[key]?.decision === "granted" && snapshot[key]?.documentVersion === DATA_CONSENT_VERSION;
-  return current("health") && snapshot.healthAllowed && (scope === "health" || (current("ai") && snapshot.aiAllowed));
+  return snapshot[scope]?.decision === "granted" && snapshot[scope]?.documentVersion === DATA_CONSENT_VERSION;
+}
+/** Personal consent exists, but the server still denies shared processing. */
+export function isDataConsentBlockedByFamily(snapshot: DataConsentSnapshot | null, scope: DataConsentScope): boolean {
+  return !!snapshot?.enabled && hasPersonalDataConsent(snapshot, 'health') && hasPersonalDataConsent(snapshot, scope)
+    && (snapshot.healthAllowed === false || (scope === 'ai' && snapshot.aiAllowed === false));
+}
+export function hasDataConsent(snapshot: DataConsentSnapshot | null, scope: DataConsentScope): boolean {
+  return !!snapshot && hasPersonalDataConsent(snapshot, 'health') && snapshot.healthAllowed
+    && (scope === 'health' || (hasPersonalDataConsent(snapshot, 'ai') && snapshot.aiAllowed));
 }

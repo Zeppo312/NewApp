@@ -76,3 +76,12 @@ it('preserves the confirmed status on background while cancelling in-flight work
  expect(runtime.getRuntimeDataConsents().snapshot).toEqual(makeSnapshot());expect(runtime.runtimeConsentAllowed('health')).toBe(true);
  finish(new Response('{}'));await expect(request).rejects.toThrow('ai_consent_required');
 });
+it('keeps shared AI transport blocked despite personal consent and distinguishes a pending withdrawal',async()=>{
+ load();runtime.setRuntimeDataConsents({...makeSnapshot(),aiAllowed:false});
+ const fetchMock=jest.spyOn(global,'fetch').mockResolvedValue(new Response('{}'));
+ await expect(runtime.consentAwareFetch('https://test.supabase.co/functions/v1/ask-lotti')).rejects.toMatchObject({reason:'family'});
+ await expect(runtime.consentAwareFetch('https://test.supabase.co/functions/v1/voice-log-parse')).rejects.toMatchObject({reason:'family'});
+ expect(fetchMock).not.toHaveBeenCalled();expect(runtime.runtimeConsentAllowed('health')).toBe(true);
+ runtime.setPendingConsentWithdrawal(['ai']);
+ expect(new runtime.DataConsentRequiredError('ai').reason).toBe('personal');
+});

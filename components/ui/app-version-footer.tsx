@@ -6,7 +6,7 @@ import { ThemedText } from '@/components/ThemedText';
 import { useLocale } from '@/contexts/LocaleContext';
 
 // This identifies the JavaScript source even in local or embedded launches.
-const SOURCE_REVISION = '2026.10.15.1';
+const SOURCE_REVISION = '2026.10.20.1';
 const application = requireOptionalNativeModule<{
   nativeApplicationVersion: string | null;
   nativeBuildVersion: string | null;

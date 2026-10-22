@@ -1,7 +1,7 @@
 {
   "cli": {
     "version": ">= 16.19.0",
-    "appVersionSource": "remote"
+    "appVersionSource": "local"
   },
   "build": {
     "development": {
@@ -32,14 +32,14 @@
       "distribution": "store",
       "channel": "preview",
       "environment": "preview",
-      "autoIncrement": true,
+      "autoIncrement": false,
       "env": {
         "SENTRY_ALLOW_FAILURE": "true",
         "EXPO_PUBLIC_DATA_CONSENTS_ENABLED": "true"
       }
     },
     "production": {
-      "autoIncrement": true,
+      "autoIncrement": false,
       "channel": "production",
       "environment": "production",
       "android": {
@@ -111,7 +111,7 @@
     "family-qa-play": {
       "extends": "family-qa-android",
       "distribution": "store",
-      "autoIncrement": true,
+      "autoIncrement": false,
       "android": {
         "buildType": "app-bundle"
       },

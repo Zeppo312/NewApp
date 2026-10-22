@@ -1,4 +1,5 @@
 import type { DataConsentSnapshot } from '../dataConsentTypes';
+import { hasPersonalDataConsent, isDataConsentBlockedByFamily } from '../dataConsentTypes';
 const mockRpc=jest.fn();
 const mockSignals: AbortSignal[] = [];
 const mockStorage=new Map<string,string>();
@@ -105,4 +106,22 @@ it('ends a stalled initial check and ignores its eventual late response',async()
  await jest.advanceTimersByTimeAsync(10_000);await rejected;
  expect(mockSignals[0].aborted).toBe(true);finish({data:s(),error:null});await Promise.resolve();
  expect(runtime.getRuntimeDataConsents().snapshot).toBeNull();expect(mockStorage.has('data_consent_snapshot_v1:test.supabase.co:a')).toBe(false);
+});
+it('persists a personal grant through a family block and restart, then applies partner permission at the same revision',async()=>{
+ const granted={...s(10),aiAllowed:false};
+ mockRpc.mockResolvedValue({data:granted,error:null});
+ await service.recordDataConsent('ai','granted','de');
+ expect(runtime.runtimeConsentAllowed('ai')).toBe(false);
+ expect(hasPersonalDataConsent(runtime.getRuntimeDataConsents().snapshot,'ai')).toBe(true);
+ runtime.setConsentIdentity(null);runtime.setConsentIdentity('a');mockRpc.mockClear();
+ await service.hydrateDataConsents('a');
+ expect(runtime.getRuntimeDataConsents().snapshot).toEqual(granted);
+ expect(isDataConsentBlockedByFamily(runtime.getRuntimeDataConsents().snapshot,'ai')).toBe(true);
+ await expect(service.requireDataConsent('ai')).rejects.toMatchObject({scope:'ai',reason:'family'});
+ expect(mockRpc).not.toHaveBeenCalled();
+ mockRpc.mockResolvedValue({data:{...granted,aiAllowed:true},error:null});
+ await service.fetchDataConsents('a');
+ expect(mockRpc).toHaveBeenCalledTimes(1);expect(mockRpc).toHaveBeenCalledWith('get_data_consents',undefined);
+ expect(runtime.runtimeConsentAllowed('ai')).toBe(true);
+ expect(runtime.getRuntimeDataConsents().snapshot?.ai).toEqual(granted.ai);
 });

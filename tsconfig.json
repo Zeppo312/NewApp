@@ -35,7 +35,6 @@
   "exclude": [
     "**/__tests__/**",
     "backup",
-    "debug_help.ts",
     "dist*",
     "node_modules",
     "output",

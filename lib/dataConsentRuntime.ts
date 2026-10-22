@@ -1,5 +1,5 @@
 import { notifyServerContact } from './serverContact';
-import { DATA_CONSENT_VERSION, hasDataConsent, type DataConsentSnapshot, type DataConsentScope } from './dataConsentTypes';
+import { DATA_CONSENT_VERSION, hasDataConsent, isDataConsentBlockedByFamily, type DataConsentSnapshot, type DataConsentScope } from './dataConsentTypes';
 
 // New app versions include the effective flow by default. Only an explicit
 // local preview/test opt-out preserves the old inert screen.
@@ -48,7 +48,11 @@ export function trackConsentRequest(controller: AbortController, scope: DataCons
   return () => { requests.delete(controller); };
 }
 export class DataConsentRequiredError extends Error {
-  constructor(public scope: DataConsentScope) { super(`${scope}_consent_required`); }
+  readonly reason: 'personal' | 'family';
+  constructor(public scope: DataConsentScope) {
+    super(`${scope}_consent_required`);
+    this.reason = !pending.has('health') && !(scope === 'ai' && pending.has('ai')) && isDataConsentBlockedByFamily(snapshot, scope) ? 'family' : 'personal';
+  }
 }
 
 // These routes use a separate purpose and stay available during withdrawal.

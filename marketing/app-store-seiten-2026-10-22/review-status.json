@@ -1,0 +1,47 @@
+{
+  "appId": "6745569710",
+  "id": "a1642781-c6d0-424b-8e8a-815058dbfd0e",
+  "checkedAt": "2026-10-22T09:56:11.458Z",
+  "targets": [
+    {
+      "relationship": "appStoreVersionExperimentV2",
+      "type": "appStoreVersionExperiments",
+      "id": "2594e8d0-3b4e-4616-bfc4-09117120895a"
+    },
+    {
+      "relationship": "appCustomProductPageVersion",
+      "type": "appCustomProductPageVersions",
+      "id": "a4e0bce6-574e-43b7-b505-752e45d3e452"
+    },
+    {
+      "relationship": "appCustomProductPageVersion",
+      "type": "appCustomProductPageVersions",
+      "id": "72d10d0b-72c7-4d6c-9069-fd3d142b5341"
+    },
+    {
+      "relationship": "appCustomProductPageVersion",
+      "type": "appCustomProductPageVersions",
+      "id": "c6182d34-9385-4a1d-9f76-b0e74b5dad84"
+    },
+    {
+      "relationship": "appCustomProductPageVersion",
+      "type": "appCustomProductPageVersions",
+      "id": "30bf1205-7cd8-411b-80f7-9fcd496e05ad"
+    },
+    {
+      "relationship": "appCustomProductPageVersion",
+      "type": "appCustomProductPageVersions",
+      "id": "1f3787e0-c310-4ee9-9f0d-67548f860ecb"
+    }
+  ],
+  "itemIds": [
+    "YTE2NDI3ODEtYzZkMC00MjRiLThlOGEtODE1MDU4ZGJmZDBlfDR8MjU5NGU4ZDAtM2I0ZS00NjE2LWJmYzQtMDkxMTcxMjA4OTVh",
+    "YTE2NDI3ODEtYzZkMC00MjRiLThlOGEtODE1MDU4ZGJmZDBlfDV8YTRlMGJjZTYtNTc0ZS00M2I3LWI1MDUtNzUyZTQ1ZDNlNDUy",
+    "YTE2NDI3ODEtYzZkMC00MjRiLThlOGEtODE1MDU4ZGJmZDBlfDV8NzJkMTBkMGItNzJjNy00ZDZjLTkwNjktZmQzZDE0MmI1MzQx",
+    "YTE2NDI3ODEtYzZkMC00MjRiLThlOGEtODE1MDU4ZGJmZDBlfDV8YzYxODJkMzQtOTM4NS00YTFkLTlmNzYtYjBlNzRiNWRhZDg0",
+    "YTE2NDI3ODEtYzZkMC00MjRiLThlOGEtODE1MDU4ZGJmZDBlfDV8MzBiZjEyMDUtN2NkOC00MTFiLTgwZjctOWZjZDQ5NmUwNWFk",
+    "YTE2NDI3ODEtYzZkMC00MjRiLThlOGEtODE1MDU4ZGJmZDBlfDV8MWYzNzg3ZTAtYzMxMC00ZWU5LTlmMGQtNjc1NDhmODYwZWNi"
+  ],
+  "state": "WAITING_FOR_REVIEW",
+  "submittedDate": "2026-10-22T09:56:10.635Z"
+}

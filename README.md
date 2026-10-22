@@ -222,7 +222,7 @@ store/                Store-Materialien
 
 Die Detaildokumente stammen aus unterschiedlichen Entwicklungsständen. Bei Abweichungen sind der aktuelle Code, die Konfigurationsdateien und die Migrationen maßgeblich.
 
-- [Supabase-Einrichtung](SUPABASE_SETUP.md) und [Tabellenübersicht](docs/supabase_tables.md).
+- [Supabase-Einrichtung](docs/SUPABASE_SETUP.md) und [Tabellenübersicht](docs/supabase_tables.md).
 - [Authentifizierung](docs/AUTHENTICATION_SETUP.md) und [OTP-Einrichtung](docs/OTP_SETUP_GUIDE.md).
 - [Frag Lotti](docs/FRAG_LOTTI_SUPABASE_SETUP.md) und [Lottis Fürsorge](docs/ANLEITUNG_SUPABASE_FUERSORGE.md).
 - [Termine und Planer](docs/termine.md) und [Schlaf-Synchronisierung](docs/sleep_tracking_sync_implementation.md).
@@ -230,4 +230,4 @@ Die Detaildokumente stammen aus unterschiedlichen Entwicklungsständen. Bei Abwe
 - [Abo-Feature-Policy](docs/subscription-feature-policy-rollout.md).
 - [Design-Richtlinien](docs/DesignGuidelines.md).
 
-Die Dokumente `CONVEX_IMPLEMENTATION.md`, `CONVEX_DEPLOYMENT_STEPS.md` sowie die älteren Expo-SDK-Update-Guides dienen als historische Referenz.
+Die Convex-Dokumente und die älteren Expo-SDK-Update-Guides liegen als historische Referenz in [docs/archive](docs/archive/).

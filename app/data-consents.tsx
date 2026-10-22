@@ -11,7 +11,7 @@ import {
   useConsentColors,
 } from "@/components/privacy/DataConsentPanel";
 import { activeDataConsentCopy, dataConsentCopy } from "@/lib/dataConsentCopy";
-import type { DataConsentScope } from "@/lib/dataConsentTypes";
+import { hasPersonalDataConsent, isDataConsentBlockedByFamily, type DataConsentScope } from "@/lib/dataConsentTypes";
 import { useDataConsents } from "@/contexts/DataConsentContext";
 import { useAuth } from "@/contexts/AuthContext";
 import { useConsentGate } from "@/components/privacy/DataConsentBoundary";
@@ -114,6 +114,10 @@ function EffectiveConsents() {
   const [error, setError] = useState(false);
   const reviewedRequests = useRef(new Set<DataConsentScope>());
   const requestedAllowed = requestedScope === 'health' ? consent.healthAllowed : requestedScope === 'ai' ? consent.aiAllowed : false;
+  const healthGranted = hasPersonalDataConsent(consent.snapshot, 'health');
+  const familyHealthBlocked = isDataConsentBlockedByFamily(consent.snapshot, 'health');
+  const familyAiBlocked = isDataConsentBlockedByFamily(consent.snapshot, 'ai');
+  const familyBlocked = familyHealthBlocked || familyAiBlocked;
   const decided = (scope: DataConsentScope) => {
     const record = consent.snapshot?.[scope];
     return !!record && record.documentVersion === consent.snapshot?.documentVersion;
@@ -121,12 +125,13 @@ function EffectiveConsents() {
   const ready = consent.mode === 'active' && !consent.busy && !consent.pending;
   useEffect(() => {
     if (!requestedScope || requestedAllowed || !ready) return;
-    // A function hint opens the relevant unchecked dialog once. If health is
-    // missing, ask for that prerequisite first. Closing/refusing never nags.
-    const scope = requestedScope === 'ai' && !consent.healthAllowed ? 'health' : requestedScope;
+    // Shared-data permission can be missing despite a saved personal grant.
+    // Only ask for a decision that this person has not already granted.
+    const scope = requestedScope === 'ai' && !healthGranted ? 'health' : requestedScope;
+    if (hasPersonalDataConsent(consent.snapshot, scope)) return;
     if (reviewedRequests.current.has(scope)) return;
     reviewedRequests.current.add(scope); setError(false); setReview(scope);
-  }, [requestedScope, requestedAllowed, ready, consent.healthAllowed]);
+  }, [requestedScope, requestedAllowed, ready, healthGranted, consent.snapshot]);
   useEffect(() => {
     // First run: lead straight into the open health decision, once.
     if (!gate.gated || requestedScope || !ready || decided('health') || reviewedRequests.current.has('health')) return;
@@ -170,15 +175,16 @@ function EffectiveConsents() {
     {consent.mode === 'unavailable' && alert(consent.snapshot?.enabled === false ? copy.releasePending : copy.unavailable)}
     {consent.pending && alert(copy.pending)}
     {consent.cleanupFailed && alert(copy.cleanupError)}
-    {(consent.mode === 'unavailable' || consent.pending || consent.cleanupFailed) && <View style={s.header}><Pressable accessibilityRole="button" disabled={consent.busy} onPress={() => void consent.refresh()} style={secondary}><Text style={[s.secondaryText, { color: c.accent }]}>{copy.retry}</Text></Pressable></View>}
+    {(consent.mode === 'unavailable' || consent.pending || consent.cleanupFailed || familyBlocked) && <View style={s.header}><Pressable accessibilityRole="button" disabled={consent.busy} onPress={() => void consent.refresh()} style={secondary}><Text style={[s.secondaryText, { color: c.accent }]}>{familyBlocked && !consent.pending && !consent.cleanupFailed ? copy.checkFamily : copy.retry}</Text></Pressable></View>}
     {review && consent.mode === 'active' ? <DataConsentPanel key={`${review}:${locale}`} active scope={review} locale={locale} busy={consent.busy} error={error}
       onDecide={granted => void decide(review, granted ? 'granted' : consent.snapshot?.[review]?.decision === 'granted' ? 'revoked' : 'declined')} onCancel={() => { setReview(null); setError(false); }} /> :
       consent.mode === 'active' && <>
-        {!consent.healthAllowed && <ConsentCard><View style={[s.notice, { backgroundColor: c.tint, borderColor: c.tintBorder }]}><IconSymbol name="info.circle.fill" size={18} color={c.accent} /><Text style={[s.noticeText, { color: c.text }]}>{copy.healthConsequence}</Text></View></ConsentCard>}
+        {!consent.healthAllowed && !healthGranted && <ConsentCard><View style={[s.notice, { backgroundColor: c.tint, borderColor: c.tintBorder }]}><IconSymbol name="info.circle.fill" size={18} color={c.accent} /><Text style={[s.noticeText, { color: c.text }]}>{copy.healthConsequence}</Text></View></ConsentCard>}
         {(gate.gated ? ['health'] as const : ['health', 'ai'] as const).map(scope => {
           const record = consent.snapshot?.[scope];
           const state = status(scope);
-          const locked = scope === 'ai' && !consent.healthAllowed;
+          const locked = scope === 'ai' && !healthGranted;
+          const blockedByFamily = scope === 'health' ? familyHealthBlocked : familyAiBlocked;
           const disabled = consent.busy || consent.pending || locked;
           // Only the open health decision is the main action; AI stays optional.
           const primary = scope === 'health' && !record;
@@ -187,6 +193,10 @@ function EffectiveConsents() {
               <ConsentScopeIcon scope={scope} />
               <Text style={[s.cardTitle, { flex: 1, color: c.text }]}>{scope === 'health' ? copy.healthLabel : copy.aiLabel}</Text>
             </View>
+            {blockedByFamily && !consent.pending && <View style={[s.notice, { backgroundColor: c.tint, borderColor: c.tintBorder }]}>
+              <IconSymbol name="info.circle.fill" size={18} color={c.accent} />
+              <Text accessibilityLiveRegion="polite" style={[s.noticeText, { color: c.text }]}>{scope === 'health' ? copy.familyHealthRequired : copy.familyAiRequired}</Text>
+            </View>}
             <View style={s.statusRow}>
               <View style={[s.status, { backgroundColor: state.bg }]}><IconSymbol name={state.icon} size={16} color={state.color} /><Text style={[s.statusText, { color: state.color }]}>{state.label}</Text></View>
               <View style={[s.badge, { backgroundColor: scope === 'health' ? c.tint : c.neutral }]}><Text style={[s.badgeText, { color: scope === 'health' ? c.accent : c.secondary }]}>{scope === 'health' ? copy.healthBadge : copy.aiBadge}</Text></View>

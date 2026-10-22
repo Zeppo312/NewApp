@@ -76,3 +76,7 @@ __pycache__/
 **/supabase/.temp/
 # Also exclude the local build-directory symlink.
 /android/app/build
+
+# Lokale Python-Umgebung und Web-Validierungsexporte
+/venv/
+/dist-web-validate/

@@ -346,7 +346,13 @@ const VoiceLogModal: React.FC<Props> = ({
     } catch (error) {
       if (error instanceof DataConsentRequiredError) {
         const copy = activeDataConsentCopy[locale];
-        Alert.alert(copy.aiTitle, copy.aiRequired, [{ text: copy.cancel }, { text: copy.viewConsent, onPress: () => { closeModal(); consentRouter.push({ pathname: '/data-consents', params: { scope: 'ai' } }); } }]);
+        const familyBlocked = error.reason === 'family';
+        Alert.alert(familyBlocked ? copy.familyTitle : copy.aiTitle, familyBlocked ? copy.familyAiRequired : copy.aiRequired,
+          [{ text: copy.cancel }, { text: familyBlocked ? copy.manage : copy.viewConsent, onPress: () => {
+            closeModal();
+            if (familyBlocked) consentRouter.push('/data-consents');
+            else consentRouter.push({ pathname: '/data-consents', params: { scope: 'ai' } });
+          } }]);
         return;
       }
       console.error('Failed to start voice log recording:', error);

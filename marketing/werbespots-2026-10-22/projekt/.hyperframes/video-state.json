@@ -1,0 +1,505 @@
+{
+  "version": 1,
+  "historyId": "ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c",
+  "currentRevision": "25f5a030-c274-4b69-907e-5a277d38e019",
+  "pendingChanges": false,
+  "files": {
+    "assets/brand/app-icon.png": {
+      "hash": "4398f481086c729fd84ec83312bc8ff80d15567ab1422028752354546bf72d8a",
+      "content": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/43/4398f481086c729fd84ec83312bc8ff80d15567ab1422028752354546bf72d8a"
+    },
+    "assets/clips/v-partner.mp4": {
+      "hash": "1176cfb0fddc8c49002c3cf032c5877d145a53368158984ee6c0b53de50d0451",
+      "content": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/11/1176cfb0fddc8c49002c3cf032c5877d145a53368158984ee6c0b53de50d0451"
+    },
+    "assets/clips/v-schlaffenster.mp4": {
+      "hash": "f816bbd42e2c871c952c5fe2a9634c6e74a4a0254880a570b8a02c6a2b5ce586",
+      "content": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/f8/f816bbd42e2c871c952c5fe2a9634c6e74a4a0254880a570b8a02c6a2b5ce586"
+    },
+    "assets/clips/v-start.mp4": {
+      "hash": "7b9e24d74d62922a60a96f2589fc010223d15851f414e6e1eac9bad57b43fac4",
+      "content": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/7b/7b9e24d74d62922a60a96f2589fc010223d15851f414e6e1eac9bad57b43fac4"
+    },
+    "assets/fonts/OFL-Inter.txt": {
+      "hash": "3b0a5fca3d17942cde889069889dedbbbd075e9b599968c82a95f4d944e9b345",
+      "content": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/3b/3b0a5fca3d17942cde889069889dedbbbd075e9b599968c82a95f4d944e9b345"
+    },
+    "assets/fonts/inter-latin-ext-wght-normal.woff2": {
+      "hash": "34b9c504cab7a73e37b746343a449132e56cf7b5481af2cb81dc74dcff25c956",
+      "content": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/34/34b9c504cab7a73e37b746343a449132e56cf7b5481af2cb81dc74dcff25c956"
+    },
+    "assets/fonts/inter-latin-wght-normal.woff2": {
+      "hash": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62",
+      "content": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/31/3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62"
+    },
+    "assets/shots/de-DE/01-mahlzeiten.png": {
+      "hash": "e6961b9657212ad67a952343cda78e6526837da030d3441b26b93af405aaa872",
+      "content": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/e6/e6961b9657212ad67a952343cda78e6526837da030d3441b26b93af405aaa872"
+    },
+    "assets/shots/de-DE/02-gemeinsam.png": {
+      "hash": "f68b500d2c823d6c2f02160e712def811bef633fe62d017416b99634e8347044",
+      "content": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/f6/f68b500d2c823d6c2f02160e712def811bef633fe62d017416b99634e8347044"
+    },
+    "assets/shots/de-DE/03-schlaf.png": {
+      "hash": "b62c3f960c48a088d06818c22fa1cf0f078ba0a30bc5743d3b52b58f7af4c4c0",
+      "content": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/b6/b62c3f960c48a088d06818c22fa1cf0f078ba0a30bc5743d3b52b58f7af4c4c0"
+    },
+    "assets/shots/de-DE/04-schwangerschaft.png": {
+      "hash": "837c7b7687fe9e36173d8d518e06fc594671d32ed7c144598c5c43b8b8c93a66",
+      "content": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/83/837c7b7687fe9e36173d8d518e06fc594671d32ed7c144598c5c43b8b8c93a66"
+    },
+    "assets/shots/de-DE/05-erinnerungen.png": {
+      "hash": "ddf03ff62fb7fbb16a03c06c70113c3142613e882d19167992a6d5d24a871983",
+      "content": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/dd/ddf03ff62fb7fbb16a03c06c70113c3142613e882d19167992a6d5d24a871983"
+    },
+    "assets/shots/de-DE/06-familienalltag.png": {
+      "hash": "3a74d5d616d667f0c424c703a513618327cb30757f88e64060554fe2cb944509",
+      "content": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/3a/3a74d5d616d667f0c424c703a513618327cb30757f88e64060554fe2cb944509"
+    },
+    "assets/shots/de-DE/07-babywetter.png": {
+      "hash": "19456993b8f681a6558079add2cd6286e5985d9dafbd761e4bbc86a53e39770f",
+      "content": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/19/19456993b8f681a6558079add2cd6286e5985d9dafbd761e4bbc86a53e39770f"
+    },
+    "assets/shots/en-US/01-mahlzeiten.png": {
+      "hash": "38389d46ce96a83fc27739ab1d78d7dcfca64648fa22c77dd35df7bce53bc809",
+      "content": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/38/38389d46ce96a83fc27739ab1d78d7dcfca64648fa22c77dd35df7bce53bc809"
+    },
+    "assets/shots/en-US/02-gemeinsam.png": {
+      "hash": "25846465db005cf9497e2f1ef8fee516090a20d75c7e98dba996cd4339650b0a",
+      "content": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/25/25846465db005cf9497e2f1ef8fee516090a20d75c7e98dba996cd4339650b0a"
+    },
+    "assets/shots/en-US/03-schlaf.png": {
+      "hash": "e851cc885550c9fbbe4e2d95d1952145a4c7755da2373e24357edfa37b7167d6",
+      "content": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/e8/e851cc885550c9fbbe4e2d95d1952145a4c7755da2373e24357edfa37b7167d6"
+    },
+    "assets/shots/en-US/04-schwangerschaft.png": {
+      "hash": "1451f4a8e84bfbf9745455dfb9d5e5abe29a8d11d00212c81c01504790b76c91",
+      "content": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/14/1451f4a8e84bfbf9745455dfb9d5e5abe29a8d11d00212c81c01504790b76c91"
+    },
+    "assets/shots/en-US/05-erinnerungen.png": {
+      "hash": "19d709e83a91215fb916547c8662da466501348ad1a29ddcd4d9bcd3e811e3cb",
+      "content": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/19/19d709e83a91215fb916547c8662da466501348ad1a29ddcd4d9bcd3e811e3cb"
+    },
+    "assets/shots/en-US/06-familienalltag.png": {
+      "hash": "3cd6a2e717d8ac94da9bde0671babeab3d319a37629b12ad2f5b5ee7a4a9874b",
+      "content": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/3c/3cd6a2e717d8ac94da9bde0671babeab3d319a37629b12ad2f5b5ee7a4a9874b"
+    },
+    "assets/shots/en-US/07-babywetter.png": {
+      "hash": "106635ac56886a4f10ee1cbf265adcd84d9b30d74d663393addbe9e42940da78",
+      "content": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/10/106635ac56886a4f10ee1cbf265adcd84d9b30d74d663393addbe9e42940da78"
+    },
+    "assets/shots/es-ES/01-mahlzeiten.png": {
+      "hash": "641eb5a0119e32c202451e83d0bf3217a014045688ae9e0c07d6a699d5d6e467",
+      "content": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/64/641eb5a0119e32c202451e83d0bf3217a014045688ae9e0c07d6a699d5d6e467"
+    },
+    "assets/shots/es-ES/02-gemeinsam.png": {
+      "hash": "f269d4c77a3e7999b07af67879380240338a8b2fac3d938843724a9cbeec5629",
+      "content": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/f2/f269d4c77a3e7999b07af67879380240338a8b2fac3d938843724a9cbeec5629"
+    },
+    "assets/shots/es-ES/03-schlaf.png": {
+      "hash": "4e759999d7ecfb5a3bb7e4091897f1f7e4925726a5f238e458f8c4f8dcbf11fd",
+      "content": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/4e/4e759999d7ecfb5a3bb7e4091897f1f7e4925726a5f238e458f8c4f8dcbf11fd"
+    },
+    "assets/shots/es-ES/04-schwangerschaft.png": {
+      "hash": "20b5b10a11f6ad2421eeae318d8b52d203bd9b2d0acc760f5df91a86f329c0e3",
+      "content": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/20/20b5b10a11f6ad2421eeae318d8b52d203bd9b2d0acc760f5df91a86f329c0e3"
+    },
+    "assets/shots/es-ES/05-erinnerungen.png": {
+      "hash": "b3d137889a66ef2ed0762bf269bc679f3481ec90cb4010c78090467ea2e1fa71",
+      "content": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/b3/b3d137889a66ef2ed0762bf269bc679f3481ec90cb4010c78090467ea2e1fa71"
+    },
+    "assets/shots/es-ES/06-familienalltag.png": {
+      "hash": "9a94e681738dd352ce759e9a603e3e62bbf9887ec4958260f99ca3c2c778387f",
+      "content": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/9a/9a94e681738dd352ce759e9a603e3e62bbf9887ec4958260f99ca3c2c778387f"
+    },
+    "assets/shots/es-ES/07-babywetter.png": {
+      "hash": "801033e230a31d0fc3b0f376a06c396827a9a5961a74ecb3bb34286e56378a4f",
+      "content": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/80/801033e230a31d0fc3b0f376a06c396827a9a5961a74ecb3bb34286e56378a4f"
+    },
+    "assets/vendor/gsap.min.js": {
+      "hash": "c174bfce53a729418d57a8ad8625e7247c793a22fef8e2851e3cfa3de9cd8280",
+      "content": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/c1/c174bfce53a729418d57a8ad8625e7247c793a22fef8e2851e3cfa3de9cd8280"
+    },
+    "hyperframes.json": {
+      "hash": "53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50",
+      "content": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/53/53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50"
+    },
+    "index.html": {
+      "hash": "215bcb0cc0aeba6f0c09e3a04311f27bcc68eb3a72bd0fc62d0ddb3e5c69d453",
+      "content": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/21/215bcb0cc0aeba6f0c09e3a04311f27bcc68eb3a72bd0fc62d0ddb3e5c69d453"
+    },
+    "meta.json": {
+      "hash": "e5f98b3d68b16ac84fe3f91d695c7c521db9f40ccc95344497d3e470b787d4ec",
+      "content": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/e5/e5f98b3d68b16ac84fe3f91d695c7c521db9f40ccc95344497d3e470b787d4ec"
+    },
+    "package.json": {
+      "hash": "52d8c97a8d3e62ddba118e26eb2438b01d8a18b33152aa87c7e916d1d44645c5",
+      "content": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/52/52d8c97a8d3e62ddba118e26eb2438b01d8a18b33152aa87c7e916d1d44645c5"
+    },
+    "assets/audio/spot.wav": {
+      "hash": "1e90af493f676d9c13754ecadaa3e9ca7dded9fbed2d0fda0cd996c4c032a057",
+      "content": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/1e/1e90af493f676d9c13754ecadaa3e9ca7dded9fbed2d0fda0cd996c4c032a057"
+    },
+    "assets/clips/v1-mahlzeiten.mp4": {
+      "hash": "51ebdf2a781543b7ecc2ca0877967f5818e1ba368f53ae8c655490db51d3ab69",
+      "content": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/51/51ebdf2a781543b7ecc2ca0877967f5818e1ba368f53ae8c655490db51d3ab69"
+    },
+    "assets/clips/v2-eintrag.mp4": {
+      "hash": "30c5a8d5385d5346318c53c964eaacf6f968fa0757fe94c4d5c4a26a487521ee",
+      "content": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/30/30c5a8d5385d5346318c53c964eaacf6f968fa0757fe94c4d5c4a26a487521ee"
+    },
+    "assets/clips/v3-gemeinsam.mp4": {
+      "hash": "a5b53faa43658b44eaac06d366ab0a812ec28c5b953e68824ee84e0d5119e5f7",
+      "content": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/a5/a5b53faa43658b44eaac06d366ab0a812ec28c5b953e68824ee84e0d5119e5f7"
+    },
+    "assets/clips/v4-schlaf-raw.mp4": {
+      "hash": "a11397c9c33388fd24bafa2c2cdcd4af9af41cec3b773f998a549905c04ecdf7",
+      "content": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/a1/a11397c9c33388fd24bafa2c2cdcd4af9af41cec3b773f998a549905c04ecdf7"
+    }
+  },
+  "revisions": {
+    "87d63055-2831-45ce-8b6b-84077d525158": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1792659767172,
+      "endedAt": 1792659767172,
+      "files": {
+        "index.html": {
+          "before": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/dd/ddc30650c55b48a73a491810fb13e428eb8eb02c24349937538346097ef4803b",
+          "after": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/28/28bc7a94d252a4fef94054c3b500d932de5a184806df57cf6a8608dbe4d18674"
+        }
+      }
+    },
+    "48c3a64a-7f30-4a4b-8c94-3469ab383c60": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1792659839228,
+      "endedAt": 1792659839234,
+      "files": {
+        "index.html": {
+          "before": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/28/28bc7a94d252a4fef94054c3b500d932de5a184806df57cf6a8608dbe4d18674",
+          "after": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/12/121cd77b91150bfce9648b79b952145474849db633358616409f3fc63dcaf57e"
+        }
+      }
+    },
+    "5ef9ce83-639d-4edd-b5ff-9c7da5958fe5": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1792659926324,
+      "endedAt": 1792659926336,
+      "files": {
+        "assets/audio/spot.wav": {
+          "before": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/4a/4a30c3d6645c6d541ffb8e906978e81b345ed2ed32d01fd6bdf15554656121a4",
+          "after": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/04/0453458fb4c78004284fb596bdcc73b4939e4130f7bfd97456c2dc172d57380a"
+        },
+        "index.html": {
+          "before": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/12/121cd77b91150bfce9648b79b952145474849db633358616409f3fc63dcaf57e",
+          "after": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/20/20bc62f1c1a18f7aa140865d48c5658f5786f0f9e2de3519c31a3611f277f241"
+        }
+      }
+    },
+    "09616896-3231-40bd-99f8-7e988dfece79": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1792659945455,
+      "endedAt": 1792659945468,
+      "files": {
+        "assets/audio/spot.wav": {
+          "before": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/04/0453458fb4c78004284fb596bdcc73b4939e4130f7bfd97456c2dc172d57380a",
+          "after": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/5f/5fb510980647201f1cfeb9f9466329c58c7e467add7fa17c2d2edc185c7a29cb"
+        },
+        "index.html": {
+          "before": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/20/20bc62f1c1a18f7aa140865d48c5658f5786f0f9e2de3519c31a3611f277f241",
+          "after": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/1f/1f6b9cb60857fbb4eeae7c0f8905bf2a5a96226c0903233c1d7359f8b4f6de0f"
+        }
+      }
+    },
+    "3285adeb-6fa2-431b-84e9-ccb5d1ca0b19": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1792659967721,
+      "endedAt": 1792659967728,
+      "files": {
+        "index.html": {
+          "before": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/1f/1f6b9cb60857fbb4eeae7c0f8905bf2a5a96226c0903233c1d7359f8b4f6de0f",
+          "after": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/2f/2fea40754bd2a397dd293d29ed324455298791d6293ee5a8664a5417f2eed814"
+        }
+      }
+    },
+    "721bf313-f44c-428f-8be7-5cf50ec5eeb9": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1792659988927,
+      "endedAt": 1792659988937,
+      "files": {
+        "index.html": {
+          "before": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/2f/2fea40754bd2a397dd293d29ed324455298791d6293ee5a8664a5417f2eed814",
+          "after": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/09/09d01ab0be3d3a934449f433be8ea4e7c25be2ba78e72cbc392a66b91dbd5daf"
+        }
+      }
+    },
+    "97c86d2e-81b3-48db-a74c-216c7b96e1fb": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1792660010707,
+      "endedAt": 1792660010721,
+      "files": {
+        "assets/audio/spot.wav": {
+          "before": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/5f/5fb510980647201f1cfeb9f9466329c58c7e467add7fa17c2d2edc185c7a29cb",
+          "after": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/7a/7a00381cfd16ca157616bc9d66642e3092f4289d5c3bc1488080a875258b9e1a"
+        },
+        "index.html": {
+          "before": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/09/09d01ab0be3d3a934449f433be8ea4e7c25be2ba78e72cbc392a66b91dbd5daf",
+          "after": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/38/38f3625d846fef3e7f03fa9b17185d105a01bf7889cfced2fb8f5c28f3333773"
+        }
+      }
+    },
+    "a0c716d5-d95e-43c4-96b4-27008ec7b72f": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1792660025116,
+      "endedAt": 1792660025122,
+      "files": {
+        "index.html": {
+          "before": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/38/38f3625d846fef3e7f03fa9b17185d105a01bf7889cfced2fb8f5c28f3333773",
+          "after": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/f0/f0567e3ee6f40f13f421a0b1027bd60731d430c7445d15bdc510bce5cb1b6ebf"
+        }
+      }
+    },
+    "1d7bd0e6-c116-477e-b9ce-c060a18d3711": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1792660040531,
+      "endedAt": 1792660040538,
+      "files": {
+        "index.html": {
+          "before": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/f0/f0567e3ee6f40f13f421a0b1027bd60731d430c7445d15bdc510bce5cb1b6ebf",
+          "after": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/fc/fc8b2abab4f87487ed2a60f253c6ecd28b9c75baadf8e89d306c4ea99a883bd8"
+        }
+      }
+    },
+    "184498df-20fe-4ca9-84aa-4271d05336de": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1792660055678,
+      "endedAt": 1792660055687,
+      "files": {
+        "assets/audio/spot.wav": {
+          "before": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/7a/7a00381cfd16ca157616bc9d66642e3092f4289d5c3bc1488080a875258b9e1a",
+          "after": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/84/8468fb964f7a1bc6fd0dcedbf950cbfe3223e983625bdcb0bc97188b41142bfa"
+        },
+        "index.html": {
+          "before": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/fc/fc8b2abab4f87487ed2a60f253c6ecd28b9c75baadf8e89d306c4ea99a883bd8",
+          "after": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/a9/a9f54e0f2eb67553504812d2a6deddd5d0a1029574b32a52090c79560de198a9"
+        }
+      }
+    },
+    "d552101c-8305-482c-a6c1-143143df4b9d": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1792660070583,
+      "endedAt": 1792660070600,
+      "files": {
+        "assets/audio/spot.wav": {
+          "before": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/84/8468fb964f7a1bc6fd0dcedbf950cbfe3223e983625bdcb0bc97188b41142bfa",
+          "after": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/e5/e5e3619a93a0589d1841b0da1e05f64cc90779b66e1f6ac3df8d66be254d2f45"
+        },
+        "index.html": {
+          "before": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/a9/a9f54e0f2eb67553504812d2a6deddd5d0a1029574b32a52090c79560de198a9",
+          "after": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/10/10a058bc31e64bc44bdd984ebafa635baaca4d2aae517cf5a9587851c0d8c576"
+        }
+      }
+    },
+    "0bd9d4d9-2ca4-4234-968d-bcd63f4da786": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1792660187060,
+      "endedAt": 1792660187070,
+      "files": {
+        "assets/audio/spot.wav": {
+          "before": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/e5/e5e3619a93a0589d1841b0da1e05f64cc90779b66e1f6ac3df8d66be254d2f45",
+          "after": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/4a/4a30c3d6645c6d541ffb8e906978e81b345ed2ed32d01fd6bdf15554656121a4"
+        },
+        "index.html": {
+          "before": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/10/10a058bc31e64bc44bdd984ebafa635baaca4d2aae517cf5a9587851c0d8c576",
+          "after": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/22/2275a9ccef4d8fb72bc29217057c2ebe48ff7ba0d859da30bebed1eb85833473"
+        }
+      }
+    },
+    "5753afce-1d1b-4ba8-926a-c67cfe894ed4": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1792660203607,
+      "endedAt": 1792660203618,
+      "files": {
+        "assets/audio/spot.wav": {
+          "before": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/4a/4a30c3d6645c6d541ffb8e906978e81b345ed2ed32d01fd6bdf15554656121a4",
+          "after": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/5f/5fb510980647201f1cfeb9f9466329c58c7e467add7fa17c2d2edc185c7a29cb"
+        },
+        "index.html": {
+          "before": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/22/2275a9ccef4d8fb72bc29217057c2ebe48ff7ba0d859da30bebed1eb85833473",
+          "after": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/e4/e4ef7342470a1bdd99f020e60575c3f1ba8f988b34bae8370952d668b5c3d075"
+        }
+      }
+    },
+    "0e30fe2c-41fc-4c00-806b-3cee05a35331": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1792660392884,
+      "endedAt": 1792660392902,
+      "files": {
+        "assets/audio/spot.wav": {
+          "before": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/5f/5fb510980647201f1cfeb9f9466329c58c7e467add7fa17c2d2edc185c7a29cb",
+          "after": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/1e/1e90af493f676d9c13754ecadaa3e9ca7dded9fbed2d0fda0cd996c4c032a057"
+        },
+        "index.html": {
+          "before": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/e4/e4ef7342470a1bdd99f020e60575c3f1ba8f988b34bae8370952d668b5c3d075",
+          "after": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/30/30f11e6bfb0699302e08fb98caba6c4318774eec2d813b512eb02a3adaf5248f"
+        }
+      }
+    },
+    "25f5a030-c274-4b69-907e-5a277d38e019": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1792660449512,
+      "endedAt": 1792660449520,
+      "files": {
+        "index.html": {
+          "before": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/30/30f11e6bfb0699302e08fb98caba6c4318774eec2d813b512eb02a3adaf5248f",
+          "after": "/Users/janzeppenfeld/.cache/hyperframes/history/ca0036c1-bb3a-4776-ad17-70d7f5d8cd4c/blobs/21/215bcb0cc0aeba6f0c09e3a04311f27bcc68eb3a72bd0fc62d0ddb3e5c69d453"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": {
+      "revision": null,
+      "id": "883a5e77-c904-4546-9ec8-a1d52284dcdf"
+    },
+    "revisions": {
+      "87d63055-2831-45ce-8b6b-84077d525158": [
+        {
+          "id": "fa9b2001-1f08-4c03-a2a7-1602a52c6101",
+          "scope": "project",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 3000,
+              "contrast": true,
+              "strict": false,
+              "snapshots": false,
+              "browserGpuMode": "auto"
+            }
+          },
+          "createdAt": 1792659773869,
+          "contentHash": "7378b688dd15ad998bd43d31d13ee564226a5501cbfe2ce18c7542ccfc543586",
+          "revision": "87d63055-2831-45ce-8b6b-84077d525158",
+          "inputFingerprint": "d2cf4fc52c556afafef1b74e6b7a3b3356ff33be0f88e0ef28c0197044185052",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "78693fc3-653d-4679-855a-fc41c39d62a4"
+        }
+      ]
+    },
+    "unversioned": [
+      {
+        "id": "883a5e77-c904-4546-9ec8-a1d52284dcdf",
+        "scope": "project",
+        "report": "/Users/janzeppenfeld/Developer/LottiBaby/marketing/werbespots-2026-10-22/projekt/.hyperframes/artifacts/checks/883a5e77-c904-4546-9ec8-a1d52284dcdf.json",
+        "metadata": {
+          "ok": true,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 3000,
+            "contrast": true,
+            "strict": false,
+            "snapshots": false,
+            "browserGpuMode": "auto"
+          }
+        },
+        "createdAt": 1792659754919,
+        "contentHash": "f32b3c1f958a93b0a12aa66dbbf90303a4c3bed444661fc6d1746167582e2f5c",
+        "revision": null,
+        "inputFingerprint": "38f73a3ec45c536dda462117085a0b218016dd5af282b0da6c352a2b15c90dbc",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "a3d4af57-a370-4247-ac8e-30db0f957d3d",
+      "completedAt": 1792660466668,
+      "output": "/Users/janzeppenfeld/Developer/LottiBaby/marketing/werbespots-2026-10-22/export/arbeit/store-schlaf-de-master.mp4",
+      "status": "completed",
+      "revision": "25f5a030-c274-4b69-907e-5a277d38e019"
+    },
+    "retainedRevisions": [
+      "25f5a030-c274-4b69-907e-5a277d38e019",
+      "0e30fe2c-41fc-4c00-806b-3cee05a35331"
+    ]
+  },
+  "pendingArtifactCleanup": []
+}

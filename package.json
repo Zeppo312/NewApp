@@ -1,13 +1,13 @@
 {
   "name": "lottibaby",
   "main": "expo-router/entry",
-  "version": "1.0.24",
+  "version": "1.0.27",
   "engines": {
     "node": ">=20.19.4"
   },
   "scripts": {
     "postinstall": "patch-package",
-    "eas-build-post-install": "node scripts/check-android-build-env.js && node scripts/check-image-assets.js && node scripts/check-family-qa-build.mjs",
+    "eas-build-post-install": "node scripts/check-app-versions.js && node scripts/check-android-build-env.js && node scripts/check-image-assets.js && node scripts/check-family-qa-build.mjs",
     "start": "expo start",
     "start:localhost": "cross-env EXPO_PACKAGER_PROXY_URL=http://localhost:8081 expo start --localhost",
     "start:dev-client:localhost": "cross-env EXPO_PACKAGER_PROXY_URL=http://localhost:8081 expo start --dev-client --localhost",
@@ -19,6 +19,7 @@
     "test": "jest --ci",
     "test:scripts": "node --test scripts/tests/*.test.js",
     "test:watch": "jest --watchAll",
+    "version:check": "node scripts/check-app-versions.js",
     "typecheck": "tsc --noEmit && tsc -p tsconfig.tests.json --noEmit",
     "lint": "expo lint",
     "baby-names:translate": "node scripts/translate-baby-names.mjs",

@@ -1,0 +1,68 @@
+{
+  "appId": "6745569710",
+  "id": "7f4e2e1e-af95-4100-a468-79f757331347",
+  "state": "COMPLETE",
+  "checkedAt": "2026-10-22T08:18:04.664Z",
+  "items": [
+    {
+      "id": "N2Y0ZTJlMWUtYWY5NS00MTAwLWE0NjgtNzlmNzU3MzMxMzQ3fDR8MjU5NGU4ZDAtM2I0ZS00NjE2LWJmYzQtMDkxMTcxMjA4OTVh",
+      "attributes": {
+        "state": "READY_FOR_REVIEW"
+      },
+      "relationships": {
+        "appStoreVersionExperimentV2": {
+          "data": {
+            "type": "appStoreVersionExperiments",
+            "id": "2594e8d0-3b4e-4616-bfc4-09117120895a"
+          }
+        },
+        "appCustomProductPageVersion": {
+          "data": null
+        }
+      }
+    },
+    {
+      "id": "N2Y0ZTJlMWUtYWY5NS00MTAwLWE0NjgtNzlmNzU3MzMxMzQ3fDV8YTRlMGJjZTYtNTc0ZS00M2I3LWI1MDUtNzUyZTQ1ZDNlNDUy",
+      "attributes": {
+        "state": "READY_FOR_REVIEW"
+      },
+      "relationships": {
+        "appStoreVersionExperimentV2": {
+          "data": null
+        },
+        "appCustomProductPageVersion": {
+          "data": {
+            "type": "appCustomProductPageVersions",
+            "id": "a4e0bce6-574e-43b7-b505-752e45d3e452"
+          }
+        }
+      }
+    },
+    {
+      "id": "N2Y0ZTJlMWUtYWY5NS00MTAwLWE0NjgtNzlmNzU3MzMxMzQ3fDV8NzJkMTBkMGItNzJjNy00ZDZjLTkwNjktZmQzZDE0MmI1MzQx",
+      "attributes": {
+        "state": "READY_FOR_REVIEW"
+      },
+      "relationships": {
+        "appStoreVersionExperimentV2": {
+          "data": null
+        },
+        "appCustomProductPageVersion": {
+          "data": {
+            "type": "appCustomProductPageVersions",
+            "id": "72d10d0b-72c7-4d6c-9069-fd3d142b5341"
+          }
+        }
+      }
+    },
+    {
+      "id": "N2Y0ZTJlMWUtYWY5NS00MTAwLWE0NjgtNzlmNzU3MzMxMzQ3fDV8YzYxODJkMzQtOTM4NS00YTFkLTlmNzYtYjBlNzRiNWRhZDg0",
+      "attributes": {
+        "state": "READY_FOR_REVIEW"
+      }
+    }
+  ],
+  "submittedDate": "2026-10-22T08:18:03.738Z",
+  "withdrawnForVideoChanges": true,
+  "supersededBy": "a1642781-c6d0-424b-8e8a-815058dbfd0e"
+}
