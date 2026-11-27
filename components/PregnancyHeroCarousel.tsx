@@ -17,6 +17,7 @@ import * as Sharing from 'expo-sharing';
 import { ThemedText } from '@/components/ThemedText';
 import { IconSymbol } from '@/components/ui/IconSymbol';
 import CountdownTimer from '@/components/CountdownTimer';
+import { useScreenActive } from '@/hooks/useScreenActive';
 import { LiquidGlassCard, GLASS_BORDER, GLASS_BORDER_DARK } from '@/constants/DesignGuide';
 import { babySizeData } from '@/lib/baby-size-data';
 import {
@@ -97,6 +98,7 @@ export default function PregnancyHeroCarousel({
   cardStyle,
   disabled,
 }: Props) {
+  const screenActive = useScreenActive();
   const t = (key: CountdownTranslationKey, params?: Record<string, string | number>) =>
     translateCountdownText(locale, key, params);
   const localeTag = getCountdownLocaleTag(locale);
@@ -114,14 +116,14 @@ export default function PregnancyHeroCarousel({
 
   // Rondell dreht alle 3,5 s weiter, bis der Nutzer selbst eingreift.
   useEffect(() => {
-    if (!autoRotate || !pageWidth || sharing) return;
+    if (!screenActive || !autoRotate || !pageWidth || sharing) return;
     const interval = setInterval(() => {
       const next = (pageRef.current + 1) % PAGE_COUNT;
       pagerRef.current?.scrollTo({ x: next * pageWidth, animated: true });
       setPage(next);
     }, AUTO_ROTATE_MS);
     return () => clearInterval(interval);
-  }, [autoRotate, pageWidth, sharing]);
+  }, [screenActive, autoRotate, pageWidth, sharing]);
 
   const stopAutoRotate = () => {
     if (autoRotate) setAutoRotate(false);

@@ -1,5 +1,6 @@
 import { DialogActions } from '@/components/ui/dialog-actions';
 import { GlassSheetSurface } from '@/components/ui/glass-sheet-surface';
+import { GlassModalBoundary } from '@/components/ui/blur-target-context';
 import { ActionColors, FormColors } from '@/constants/Colors';
 import { FORM_LAYOUT } from '@/constants/Forms';
 import { TYPOGRAPHY } from '@/constants/Typography';
@@ -140,6 +141,7 @@ export function FormSheet({
       onRequestClose={close}
     >
       {visible && (
+        <GlassModalBoundary>
         <KeyboardAvoidingView
           behavior={Platform.OS === 'ios' ? 'padding' : undefined}
           style={styles.overlay}
@@ -209,6 +211,7 @@ export function FormSheet({
           </View>
           {overlays}
         </KeyboardAvoidingView>
+        </GlassModalBoundary>
       )}
     </Modal>
   );

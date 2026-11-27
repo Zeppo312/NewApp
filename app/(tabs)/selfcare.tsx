@@ -7,7 +7,7 @@ import { StyleSheet, ScrollView, View, TouchableOpacity, TextInput, Alert, Statu
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Stack } from 'expo-router';
 import { ThemedText } from '@/components/ThemedText';
-import { ThemedBackground } from '@/components/ThemedBackground';
+import { HomeBackground } from '@/components/ui/home-glass';
 import { Colors } from '@/constants/Colors';
 import { useAdaptiveColors } from '@/hooks/useAdaptiveColors';
 import { useAuth } from '@/contexts/AuthContext';
@@ -982,7 +982,7 @@ export default function SelfcareScreen() {
   ];
 
   return (
-    <ThemedBackground style={styles.container}>
+    <HomeBackground style={styles.container}>
       <SafeAreaView style={{ flex: 1 }}>
         <Stack.Screen options={{ headerShown: false }} />
         <StatusBar hidden={true} />
@@ -1410,7 +1410,7 @@ export default function SelfcareScreen() {
           </View>
         )}
       </SafeAreaView>
-    </ThemedBackground>
+    </HomeBackground>
   );
 }
 

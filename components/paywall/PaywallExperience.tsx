@@ -11,7 +11,7 @@ import {
   useWindowDimensions,
   View,
 } from 'react-native';
-import { BlurView } from 'expo-blur';
+import { HomeGlassSurface } from '@/components/ui/home-glass';
 import { LinearGradient } from 'expo-linear-gradient';
 
 import {
@@ -478,7 +478,7 @@ export function PaywallExperience({
 
             <View style={styles.hero}>
               {step === 0 ? (
-                <BlurView intensity={32} tint="light" style={styles.heroCard}>
+                <HomeGlassSurface intensity={32} tint="light" style={styles.heroCard}>
                   <LinearGradient
                     colors={['rgba(255,255,255,0.96)', 'rgba(249,239,230,0.88)']}
                     start={{ x: 0, y: 0 }}
@@ -586,7 +586,7 @@ export function PaywallExperience({
                       </View>
                     ))}
                   </View>
-                </BlurView>
+                </HomeGlassSurface>
               ) : step === 1 ? (
                 <View style={styles.timelineCard}>
                   <View style={styles.timelineLine} />
@@ -637,7 +637,7 @@ export function PaywallExperience({
                     styles.socialProof,
                     { multiline: true, tone: 'dark', textAlign: 'center' },
                   )}
-                  <BlurView intensity={20} tint="light" style={styles.featureCard}>
+                  <HomeGlassSurface intensity={20} tint="light" style={styles.featureCard}>
                     {renderText(
                       'pricing.featureTitle',
                       content.pricing.featureTitle,
@@ -665,7 +665,7 @@ export function PaywallExperience({
                         )}
                       </View>
                     ))}
-                  </BlurView>
+                  </HomeGlassSurface>
                 </View>
               )}
             </View>

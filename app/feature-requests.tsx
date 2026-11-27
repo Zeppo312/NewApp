@@ -15,7 +15,7 @@ import {
 import { Stack, useRouter } from 'expo-router';
 
 import Header from '@/components/Header';
-import { ThemedBackground } from '@/components/ThemedBackground';
+import { HomeBackground } from '@/components/ui/home-glass';
 import { ThemedText } from '@/components/ThemedText';
 import { IconSymbol } from '@/components/ui/IconSymbol';
 import { Colors } from '@/constants/Colors';
@@ -154,7 +154,7 @@ export default function FeatureRequestsScreen() {
   return (
     <>
       <Stack.Screen options={{ headerShown: false }} />
-      <ThemedBackground style={styles.background}>
+      <HomeBackground style={styles.background}>
         <SafeAreaView style={styles.safeArea}>
           <StatusBar hidden={true} />
 
@@ -325,7 +325,7 @@ export default function FeatureRequestsScreen() {
             </LiquidGlassCard>
           </ScrollView>
         </SafeAreaView>
-      </ThemedBackground>
+      </HomeBackground>
     </>
   );
 }

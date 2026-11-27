@@ -45,7 +45,9 @@ export function PeriodNavigationButtonFallback({
   );
 }
 
-const size = ACTION_BUTTON_LAYOUT.compactMinHeight;
+const size = Platform.OS === 'android'
+  ? ACTION_BUTTON_LAYOUT.androidCompactMinHeight
+  : ACTION_BUTTON_LAYOUT.compactMinHeight;
 const styles = StyleSheet.create({
   button: { width: size, height: size, borderRadius: size / 2, flexShrink: 0,
     borderWidth: StyleSheet.hairlineWidth, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },

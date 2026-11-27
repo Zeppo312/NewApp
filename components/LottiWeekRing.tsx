@@ -10,11 +10,13 @@
  * Bewusst keine Streak/XP/Level-Mechanik.
  */
 
-import React, { useEffect, useMemo, useState } from 'react';
-import { Animated, Easing, StyleSheet, View, ViewStyle } from 'react-native';
+import React, { useEffect, useMemo } from 'react';
+import { StyleSheet, View, ViewStyle } from 'react-native';
+import Animated, { cancelAnimation, Easing, useAnimatedProps, useAnimatedStyle, useReducedMotion, useSharedValue, withDelay, withRepeat, withTiming } from 'react-native-reanimated';
 import Svg, { Circle, Path } from 'react-native-svg';
 import { useAdaptiveColors } from '@/hooks/useAdaptiveColors';
 import { useLottiWeek } from '@/hooks/useLottiWeek';
+import { useScreenActive } from '@/hooks/useScreenActive';
 
 const ACCENT_PURPLE = '#5E3DB3';
 
@@ -44,6 +46,20 @@ const arcPath = (
 const AnimatedPath = Animated.createAnimatedComponent(Path);
 const AnimatedCircle = Animated.createAnimatedComponent(Circle);
 
+function WeekSegment({ d, on, index, strokeWidth, reducedMotion }: { d: string; on: boolean; index: number; strokeWidth: number; reducedMotion: boolean }) {
+  const opacity = useSharedValue(0);
+  useEffect(() => {
+    const target = on ? 1 : 0;
+    opacity.set(reducedMotion ? target : withDelay(on ? 60 * index : 0, withTiming(target, {
+      duration: 320,
+      easing: Easing.bezier(0.23, 1, 0.32, 1),
+    })));
+    return () => cancelAnimation(opacity);
+  }, [on, index, opacity, reducedMotion]);
+  const animatedProps = useAnimatedProps(() => ({ opacity: opacity.get() }));
+  return <AnimatedPath d={d} stroke={ACCENT_PURPLE} strokeWidth={strokeWidth} strokeLinecap="round" fill="none" animatedProps={animatedProps} />;
+}
+
 type Props = {
   /** Inhalt — typischerweise das Babyfoto / der BabySwitcherButton */
   children: React.ReactNode;
@@ -69,6 +85,8 @@ export function LottiWeekRing({
 }: Props) {
   const adaptiveColors = useAdaptiveColors();
   const { days, activeDays, todayIndex } = useLottiWeek();
+  const reducedMotion = useReducedMotion();
+  const screenActive = useScreenActive();
 
   const isDark =
     adaptiveColors.effectiveScheme === 'dark' || adaptiveColors.isDarkBackground;
@@ -99,57 +117,31 @@ export function LottiWeekRing({
     });
   }, [center, ringRadius]);
 
-  const [segOpacity] = useState(
-    () => Array.from({ length: DAY_COUNT }, () => new Animated.Value(0)),
-  );
-  const haloOpacity = React.useState(() => new Animated.Value(0))[0];
-  const haloScale = React.useState(() => new Animated.Value(1))[0];
+  const haloOpacity = useSharedValue(0);
+  const haloScale = useSharedValue(1);
 
   useEffect(() => {
-    days.forEach((isOn, idx) => {
-      Animated.timing(segOpacity[idx], {
-        toValue: isOn ? 1 : 0,
-        duration: 320,
-        delay: isOn ? 60 * idx : 0,
-        easing: Easing.out(Easing.cubic),
-        useNativeDriver: false,
-      }).start();
-    });
-  }, [days, segOpacity]);
-
-  useEffect(() => {
-    Animated.timing(haloOpacity, {
-      toValue: isWeekComplete ? 1 : 0,
+    const target = isWeekComplete ? 1 : 0;
+    haloOpacity.set(reducedMotion ? target : withTiming(target, {
       duration: 500,
-      easing: Easing.out(Easing.cubic),
-      useNativeDriver: false,
-    }).start();
+      easing: Easing.bezier(0.23, 1, 0.32, 1),
+    }));
+    return () => cancelAnimation(haloOpacity);
+  }, [haloOpacity, isWeekComplete, reducedMotion]);
 
-    if (!isWeekComplete || !pulseWhenComplete) {
-      haloScale.stopAnimation();
-      haloScale.setValue(1);
+  useEffect(() => {
+    if (!isWeekComplete || !pulseWhenComplete || reducedMotion || !screenActive) {
+      haloScale.set(1);
       return;
     }
-
-    const breathe = Animated.loop(
-      Animated.sequence([
-        Animated.timing(haloScale, {
-          toValue: 1.04,
-          duration: 1700,
-          easing: Easing.inOut(Easing.quad),
-          useNativeDriver: true,
-        }),
-        Animated.timing(haloScale, {
-          toValue: 1,
-          duration: 1700,
-          easing: Easing.inOut(Easing.quad),
-          useNativeDriver: true,
-        }),
-      ]),
-    );
-    breathe.start();
-    return () => breathe.stop();
-  }, [isWeekComplete, pulseWhenComplete, haloOpacity, haloScale]);
+    haloScale.set(withRepeat(withTiming(1.04, {
+      duration: 1700,
+      easing: Easing.bezier(0.77, 0, 0.175, 1),
+    }), -1, true));
+    return () => cancelAnimation(haloScale);
+  }, [isWeekComplete, pulseWhenComplete, reducedMotion, screenActive, haloScale]);
+  const haloProps = useAnimatedProps(() => ({ opacity: haloOpacity.get() }));
+  const haloStyle = useAnimatedStyle(() => ({ transform: [{ scale: haloScale.get() }] }));
 
   return (
     <Animated.View
@@ -158,8 +150,8 @@ export function LottiWeekRing({
         {
           width: canvasSize,
           height: canvasSize,
-          transform: [{ scale: haloScale }],
         },
+        haloStyle,
         style,
       ]}
     >
@@ -175,7 +167,7 @@ export function LottiWeekRing({
           stroke={haloColor}
           strokeWidth={ringStroke + 6}
           fill="none"
-          opacity={haloOpacity}
+          animatedProps={haloProps}
         />
         {segmentPaths.map((seg) => (
           <Path
@@ -188,14 +180,13 @@ export function LottiWeekRing({
           />
         ))}
         {segmentPaths.map((seg) => (
-          <AnimatedPath
+          <WeekSegment
             key={`fill-${seg.i}`}
             d={seg.d}
-            stroke={ACCENT_PURPLE}
+            on={days[seg.i]}
+            index={seg.i}
             strokeWidth={ringStroke}
-            strokeLinecap="round"
-            fill="none"
-            opacity={segOpacity[seg.i]}
+            reducedMotion={reducedMotion}
           />
         ))}
       </Svg>

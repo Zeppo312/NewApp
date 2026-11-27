@@ -22,10 +22,10 @@ import {
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { Image } from "expo-image";
 import * as ImagePicker from "expo-image-picker";
-import { BlurView, type BlurViewProps } from "expo-blur";
+import { type BlurViewProps } from "expo-blur";
 import { Stack, useRouter } from "expo-router";
 
-import { ThemedBackground } from "@/components/ThemedBackground";
+import { GlassModalBoundary, HomeBackground, HomeGlassSurface } from "@/components/ui/home-glass";
 import Header from "@/components/Header";
 import { RecipeVideoCourse } from "@/components/RecipeVideoCourse";
 import { LockedFeatureScreen } from "@/components/LockedFeatureScreen";
@@ -122,7 +122,7 @@ function RecipeCatalogCard({
     <CardComponent style={style} onPress={onPress} activeOpacity={activeOpacity}>
       {/* Clip every surface together; keep padding inside and the shadow outside. */}
       <View style={{ borderRadius: CARD_RADIUS, overflow: "hidden" }}>
-        <BlurView
+        <HomeGlassSurface
           pointerEvents="none"
           intensity={intensity}
           tint={tint}
@@ -693,7 +693,7 @@ const RecipeGeneratorContent = () => {
   return (
     <>
       <Stack.Screen options={{ headerShown: false }} />
-      <ThemedBackground style={styles.background}>
+      <HomeBackground style={styles.background}>
         <SafeAreaView style={styles.safeArea} edges={["top", "left", "right"]}>
           <StatusBar barStyle={isDark ? "light-content" : "dark-content"} />
           <View style={styles.overlayContainer}>
@@ -736,7 +736,7 @@ const RecipeGeneratorContent = () => {
                   }}
                   activeOpacity={0.85}
                 >
-                  <BlurView
+                  <HomeGlassSurface
                     intensity={24}
                     tint={quickActionBlurTint}
                     style={StyleSheet.absoluteFill}
@@ -759,7 +759,7 @@ const RecipeGeneratorContent = () => {
                   onPress={() => setShowAgeModal(true)}
                   activeOpacity={0.85}
                 >
-                  <BlurView
+                  <HomeGlassSurface
                     intensity={24}
                     tint={quickActionBlurTint}
                     style={StyleSheet.absoluteFill}
@@ -794,7 +794,7 @@ const RecipeGeneratorContent = () => {
                   onPress={() => setShowAllergyModal(true)}
                   activeOpacity={0.85}
                 >
-                  <BlurView
+                  <HomeGlassSurface
                     intensity={24}
                     tint={quickActionBlurTint}
                     style={StyleSheet.absoluteFill}
@@ -1203,7 +1203,7 @@ const RecipeGeneratorContent = () => {
             </View>
           </ScrollView>
         </SafeAreaView>
-      </ThemedBackground>
+      </HomeBackground>
 
       {/* Recipe Detail Modal */}
       {selectedRecipe && (
@@ -1215,280 +1215,282 @@ const RecipeGeneratorContent = () => {
           animationType="slide"
           onRequestClose={() => setSelectedRecipe(null)}
         >
-          <View
-            style={[
-              styles.recipeModalOverlay,
-              {
-                paddingTop: insets.top,
-                paddingLeft: insets.left,
-                paddingRight: insets.right,
-              },
-            ]}
-          >
-            <TouchableOpacity
-              style={StyleSheet.absoluteFill}
-              onPress={() => setSelectedRecipe(null)}
-              activeOpacity={1}
-            />
-            <GlassSheetSurface
+          <GlassModalBoundary>
+            <View
               style={[
-                styles.recipeModalCard,
+                styles.recipeModalOverlay,
                 {
-                  maxWidth: "100%",
-                  borderBottomLeftRadius: 0,
-                  borderBottomRightRadius: 0,
-                  borderBottomWidth: 0,
-                  paddingBottom: 0,
+                  paddingTop: insets.top,
+                  paddingLeft: insets.left,
+                  paddingRight: insets.right,
                 },
               ]}
-              isDark={isDark}
             >
-              <View style={styles.recipeModalHandle} />
-              <View style={styles.recipeModalHeaderRow}>
-                <TouchableOpacity
-                  style={styles.recipeModalHeaderButton}
-                  onPress={() => setSelectedRecipe(null)}
-                  activeOpacity={0.85}
-                >
-                  <IconSymbol name="xmark" size={18} color={textSecondary} />
-                </TouchableOpacity>
-                <View style={styles.recipeModalHeaderCenter}>
-                  <ThemedText style={styles.recipeModalHeaderTitle}>
-                    {t("recipe.view")}
-                  </ThemedText>
-                  <ThemedText style={styles.recipeModalHeaderSubtitle}>
-                    {translateRecipePlural(
-                      ACTIVE_RECIPE_LOCALE,
-                      "age.fromLong",
-                      selectedRecipe.min_months,
-                    )}
-                  </ThemedText>
-                </View>
-                {favoriteButton(selectedRecipe)}
-              </View>
-              <ScrollView
-                contentInsetAdjustmentBehavior="never"
-                contentContainerStyle={{ paddingBottom: 80 + insets.bottom }}
-                showsVerticalScrollIndicator={false}
+              <TouchableOpacity
+                style={StyleSheet.absoluteFill}
+                onPress={() => setSelectedRecipe(null)}
+                activeOpacity={1}
+              />
+              <GlassSheetSurface
+                style={[
+                  styles.recipeModalCard,
+                  {
+                    maxWidth: "100%",
+                    borderBottomLeftRadius: 0,
+                    borderBottomRightRadius: 0,
+                    borderBottomWidth: 0,
+                    paddingBottom: 0,
+                  },
+                ]}
+                isDark={isDark}
               >
-                <View style={styles.recipeHeroCard}>
-                  {selectedRecipeImageUrl ? (
-                    <>
-                      <Image
-                        source={{ uri: selectedRecipeImageUrl }}
-                        style={StyleSheet.absoluteFill}
-                        contentFit="cover"
-                        cachePolicy="disk"
-                        transition={300}
-                      />
-                      <View style={styles.recipeHeroTint} />
-                    </>
-                  ) : (
-                    <View
-                      style={[StyleSheet.absoluteFill, styles.recipeHeroSolid]}
-                    />
-                  )}
-                  <View style={styles.recipeHeroContent}>
-                    <ThemedText
-                      style={styles.recipeHeroTitle}
-                      numberOfLines={2}
-                    >
-                      {selectedRecipe.title}
+                <View style={styles.recipeModalHandle} />
+                <View style={styles.recipeModalHeaderRow}>
+                  <TouchableOpacity
+                    style={styles.recipeModalHeaderButton}
+                    onPress={() => setSelectedRecipe(null)}
+                    activeOpacity={0.85}
+                  >
+                    <IconSymbol name="xmark" size={18} color={textSecondary} />
+                  </TouchableOpacity>
+                  <View style={styles.recipeModalHeaderCenter}>
+                    <ThemedText style={styles.recipeModalHeaderTitle}>
+                      {t("recipe.view")}
                     </ThemedText>
-                    <View style={styles.recipeHeroChipRow}>
-                      <View style={styles.recipeHeroChip}>
-                        <IconSymbol name="clock" size={14} color="#FFFFFF" />
-                        <ThemedText style={styles.recipeHeroChipText}>
-                          {t("age.fromShort", {
-                            count: selectedRecipe.min_months,
-                          })}
-                        </ThemedText>
-                      </View>
-                      {selectedRecipe.allergens.length > 0 && (
-                        <View
-                          style={[
-                            styles.recipeHeroChip,
-                            styles.recipeHeroChipWarn,
-                          ]}
-                        >
-                          <IconSymbol
-                            name="exclamationmark.triangle.fill"
-                            size={14}
-                            color="#FFFFFF"
-                          />
-                          <ThemedText style={styles.recipeHeroChipText}>
-                            {formatAllergens(selectedRecipe.allergens)}
-                          </ThemedText>
-                        </View>
-                      )}
-                    </View>
-                  </View>
-                </View>
-
-                {selectedRecipe.description ? (
-                  <ThemedText style={styles.recipeModalDescription}>
-                    {selectedRecipe.description}
-                  </ThemedText>
-                ) : null}
-
-                {selectedRecipe.video_url && selectedRecipeVideoId ? (
-                  <View style={styles.recipeSectionCard}>
-                    <ThemedText style={styles.recipeSectionTitle}>
-                      {t("recipe.video")}
-                    </ThemedText>
-                    <RecipeVideoCourse
-                      accentColor={accentColor}
-                      textColor={textPrimary}
-                      secondaryTextColor={textSecondary}
-                      videoUrl={selectedRecipe.video_url}
-                      locale={ACTIVE_RECIPE_LOCALE}
-                    />
-                  </View>
-                ) : null}
-
-                <View style={styles.recipeInfoChipsRow}>
-                  <View style={styles.recipeInfoChip}>
-                    <IconSymbol
-                      name="checklist"
-                      size={16}
-                      color={accentColor}
-                    />
-                    <ThemedText style={styles.recipeInfoChipText}>
+                    <ThemedText style={styles.recipeModalHeaderSubtitle}>
                       {translateRecipePlural(
                         ACTIVE_RECIPE_LOCALE,
-                        "recipe.ingredients",
-                        selectedRecipe.ingredients.length,
+                        "age.fromLong",
+                        selectedRecipe.min_months,
                       )}
                     </ThemedText>
                   </View>
-                  <View
-                    style={[
-                      styles.recipeInfoChip,
-                      selectedRecipe.allergens.length === 0 &&
-                        styles.recipeInfoChipSafe,
-                    ]}
-                  >
-                    <IconSymbol
-                      name={
-                        selectedRecipe.allergens.length > 0
-                          ? "exclamationmark.triangle.fill"
-                          : "sparkles"
-                      }
-                      size={16}
-                      color={
-                        selectedRecipe.allergens.length > 0
-                          ? "#FFFFFF"
-                          : accentColor
-                      }
-                    />
-                    <ThemedText
-                      style={[
-                        styles.recipeInfoChipText,
-                        selectedRecipe.allergens.length === 0 &&
-                          styles.recipeInfoChipTextSafe,
-                      ]}
-                    >
-                      {selectedRecipe.allergens.length > 0
-                        ? formatAllergens(selectedRecipe.allergens)
-                        : t("recipe.allergyFriendly")}
-                    </ThemedText>
-                  </View>
+                  {favoriteButton(selectedRecipe)}
                 </View>
-
-                <View style={styles.recipeSectionCard}>
-                  <ThemedText style={styles.recipeSectionTitle}>
-                    {t("recipe.ingredientsTitle")}
-                  </ThemedText>
-                  {selectedRecipe.ingredients.map((ingredient) => (
-                    <View key={ingredient} style={styles.recipeIngredientRow}>
-                      <View style={styles.recipeIngredientDot} />
-                      <ThemedText style={styles.recipeIngredientText}>
-                        {ingredient}
-                      </ThemedText>
-                    </View>
-                  ))}
-                  <TouchableOpacity
-                    style={styles.ingredientsToListButton}
-                    onPress={() =>
-                      handleAddIngredientsToShoppingList(selectedRecipe)
-                    }
-                    disabled={isAddingToShoppingList}
-                  >
-                    {isAddingToShoppingList ? (
-                      <ActivityIndicator size="small" color="#FFFFFF" />
-                    ) : (
-                      <IconSymbol name="cart" size={16} color="#FFFFFF" />
-                    )}
-                    <ThemedText style={styles.ingredientsToListButtonText}>
-                      {t("recipe.addToShopping")}
-                    </ThemedText>
-                  </TouchableOpacity>
-                </View>
-
-                {selectedRecipe.instructions ? (
-                  <View style={styles.recipeSectionCard}>
-                    <ThemedText style={styles.recipeSectionTitle}>
-                      {t("recipe.instructions")}
-                    </ThemedText>
-                    {instructionParts ? (
+                <ScrollView
+                  contentInsetAdjustmentBehavior="never"
+                  contentContainerStyle={{ paddingBottom: 80 + insets.bottom }}
+                  showsVerticalScrollIndicator={false}
+                >
+                  <View style={styles.recipeHeroCard}>
+                    {selectedRecipeImageUrl ? (
                       <>
-                        {instructionParts.intro ? (
-                          <ThemedText
-                            style={[
-                              styles.recipeInstructions,
-                              styles.recipeInstructionsIntro,
-                            ]}
-                          >
-                            {instructionParts.intro}
-                          </ThemedText>
-                        ) : null}
-                        <View style={styles.recipeSteps}>
-                          {instructionParts.steps.map((step, index) => (
-                            <View
-                              key={`step-${step.number}-${index}`}
-                              style={styles.recipeStepRow}
-                            >
-                              <View style={styles.recipeStepBadge}>
-                                <ThemedText style={styles.recipeStepBadgeText}>
-                                  {step.number}
-                                </ThemedText>
-                              </View>
-                              <ThemedText style={styles.recipeStepText}>
-                                {step.text}
-                              </ThemedText>
-                            </View>
-                          ))}
-                        </View>
+                        <Image
+                          source={{ uri: selectedRecipeImageUrl }}
+                          style={StyleSheet.absoluteFill}
+                          contentFit="cover"
+                          cachePolicy="disk"
+                          transition={300}
+                        />
+                        <View style={styles.recipeHeroTint} />
                       </>
                     ) : (
-                      <ThemedText style={styles.recipeInstructions}>
-                        {selectedRecipe.instructions}
-                      </ThemedText>
+                      <View
+                        style={[StyleSheet.absoluteFill, styles.recipeHeroSolid]}
+                      />
                     )}
+                    <View style={styles.recipeHeroContent}>
+                      <ThemedText
+                        style={styles.recipeHeroTitle}
+                        numberOfLines={2}
+                      >
+                        {selectedRecipe.title}
+                      </ThemedText>
+                      <View style={styles.recipeHeroChipRow}>
+                        <View style={styles.recipeHeroChip}>
+                          <IconSymbol name="clock" size={14} color="#FFFFFF" />
+                          <ThemedText style={styles.recipeHeroChipText}>
+                            {t("age.fromShort", {
+                              count: selectedRecipe.min_months,
+                            })}
+                          </ThemedText>
+                        </View>
+                        {selectedRecipe.allergens.length > 0 && (
+                          <View
+                            style={[
+                              styles.recipeHeroChip,
+                              styles.recipeHeroChipWarn,
+                            ]}
+                          >
+                            <IconSymbol
+                              name="exclamationmark.triangle.fill"
+                              size={14}
+                              color="#FFFFFF"
+                            />
+                            <ThemedText style={styles.recipeHeroChipText}>
+                              {formatAllergens(selectedRecipe.allergens)}
+                            </ThemedText>
+                          </View>
+                        )}
+                      </View>
+                    </View>
                   </View>
-                ) : null}
 
-                {selectedRecipe.tip ? (
-                  <View
-                    style={[styles.recipeSectionCard, styles.recipeTipCard]}
-                  >
-                    <IconSymbol
-                      name="lightbulb.fill"
-                      size={18}
-                      color={accentColor}
-                    />
-                    <ThemedText style={styles.recipeTipText}>
-                      {selectedRecipe.tip}
+                  {selectedRecipe.description ? (
+                    <ThemedText style={styles.recipeModalDescription}>
+                      {selectedRecipe.description}
                     </ThemedText>
-                  </View>
-                ) : null}
+                  ) : null}
 
-                <ThemedText style={styles.recipeDisclaimer}>
-                  {t("recipe.disclaimer")}
-                </ThemedText>
-              </ScrollView>
-            </GlassSheetSurface>
-          </View>
+                  {selectedRecipe.video_url && selectedRecipeVideoId ? (
+                    <View style={styles.recipeSectionCard}>
+                      <ThemedText style={styles.recipeSectionTitle}>
+                        {t("recipe.video")}
+                      </ThemedText>
+                      <RecipeVideoCourse
+                        accentColor={accentColor}
+                        textColor={textPrimary}
+                        secondaryTextColor={textSecondary}
+                        videoUrl={selectedRecipe.video_url}
+                        locale={ACTIVE_RECIPE_LOCALE}
+                      />
+                    </View>
+                  ) : null}
+
+                  <View style={styles.recipeInfoChipsRow}>
+                    <View style={styles.recipeInfoChip}>
+                      <IconSymbol
+                        name="checklist"
+                        size={16}
+                        color={accentColor}
+                      />
+                      <ThemedText style={styles.recipeInfoChipText}>
+                        {translateRecipePlural(
+                          ACTIVE_RECIPE_LOCALE,
+                          "recipe.ingredients",
+                          selectedRecipe.ingredients.length,
+                        )}
+                      </ThemedText>
+                    </View>
+                    <View
+                      style={[
+                        styles.recipeInfoChip,
+                        selectedRecipe.allergens.length === 0 &&
+                          styles.recipeInfoChipSafe,
+                      ]}
+                    >
+                      <IconSymbol
+                        name={
+                          selectedRecipe.allergens.length > 0
+                            ? "exclamationmark.triangle.fill"
+                            : "sparkles"
+                        }
+                        size={16}
+                        color={
+                          selectedRecipe.allergens.length > 0
+                            ? "#FFFFFF"
+                            : accentColor
+                        }
+                      />
+                      <ThemedText
+                        style={[
+                          styles.recipeInfoChipText,
+                          selectedRecipe.allergens.length === 0 &&
+                            styles.recipeInfoChipTextSafe,
+                        ]}
+                      >
+                        {selectedRecipe.allergens.length > 0
+                          ? formatAllergens(selectedRecipe.allergens)
+                          : t("recipe.allergyFriendly")}
+                      </ThemedText>
+                    </View>
+                  </View>
+
+                  <View style={styles.recipeSectionCard}>
+                    <ThemedText style={styles.recipeSectionTitle}>
+                      {t("recipe.ingredientsTitle")}
+                    </ThemedText>
+                    {selectedRecipe.ingredients.map((ingredient) => (
+                      <View key={ingredient} style={styles.recipeIngredientRow}>
+                        <View style={styles.recipeIngredientDot} />
+                        <ThemedText style={styles.recipeIngredientText}>
+                          {ingredient}
+                        </ThemedText>
+                      </View>
+                    ))}
+                    <TouchableOpacity
+                      style={styles.ingredientsToListButton}
+                      onPress={() =>
+                        handleAddIngredientsToShoppingList(selectedRecipe)
+                      }
+                      disabled={isAddingToShoppingList}
+                    >
+                      {isAddingToShoppingList ? (
+                        <ActivityIndicator size="small" color="#FFFFFF" />
+                      ) : (
+                        <IconSymbol name="cart" size={16} color="#FFFFFF" />
+                      )}
+                      <ThemedText style={styles.ingredientsToListButtonText}>
+                        {t("recipe.addToShopping")}
+                      </ThemedText>
+                    </TouchableOpacity>
+                  </View>
+
+                  {selectedRecipe.instructions ? (
+                    <View style={styles.recipeSectionCard}>
+                      <ThemedText style={styles.recipeSectionTitle}>
+                        {t("recipe.instructions")}
+                      </ThemedText>
+                      {instructionParts ? (
+                        <>
+                          {instructionParts.intro ? (
+                            <ThemedText
+                              style={[
+                                styles.recipeInstructions,
+                                styles.recipeInstructionsIntro,
+                              ]}
+                            >
+                              {instructionParts.intro}
+                            </ThemedText>
+                          ) : null}
+                          <View style={styles.recipeSteps}>
+                            {instructionParts.steps.map((step, index) => (
+                              <View
+                                key={`step-${step.number}-${index}`}
+                                style={styles.recipeStepRow}
+                              >
+                                <View style={styles.recipeStepBadge}>
+                                  <ThemedText style={styles.recipeStepBadgeText}>
+                                    {step.number}
+                                  </ThemedText>
+                                </View>
+                                <ThemedText style={styles.recipeStepText}>
+                                  {step.text}
+                                </ThemedText>
+                              </View>
+                            ))}
+                          </View>
+                        </>
+                      ) : (
+                        <ThemedText style={styles.recipeInstructions}>
+                          {selectedRecipe.instructions}
+                        </ThemedText>
+                      )}
+                    </View>
+                  ) : null}
+
+                  {selectedRecipe.tip ? (
+                    <View
+                      style={[styles.recipeSectionCard, styles.recipeTipCard]}
+                    >
+                      <IconSymbol
+                        name="lightbulb.fill"
+                        size={18}
+                        color={accentColor}
+                      />
+                      <ThemedText style={styles.recipeTipText}>
+                        {selectedRecipe.tip}
+                      </ThemedText>
+                    </View>
+                  ) : null}
+
+                  <ThemedText style={styles.recipeDisclaimer}>
+                    {t("recipe.disclaimer")}
+                  </ThemedText>
+                </ScrollView>
+              </GlassSheetSurface>
+            </View>
+          </GlassModalBoundary>
         </Modal>
       )}
 
@@ -1499,75 +1501,77 @@ const RecipeGeneratorContent = () => {
         animationType="slide"
         onRequestClose={() => setShowAgeModal(false)}
       >
-        <View style={styles.recipeModalOverlay}>
-          <TouchableOpacity
-            style={StyleSheet.absoluteFill}
-            onPress={() => setShowAgeModal(false)}
-            activeOpacity={1}
-          />
-          <BlurView
-            style={[styles.recipeModalCard, styles.filterModalCard]}
-            intensity={90}
-            tint={blurTint}
-          >
-            <View style={styles.recipeModalHandle} />
-            <View style={styles.recipeModalHeaderRow}>
-              <TouchableOpacity
-                style={styles.recipeModalHeaderButton}
-                onPress={() => setShowAgeModal(false)}
-                activeOpacity={0.85}
-              >
-                <IconSymbol name="xmark" size={18} color={textSecondary} />
-              </TouchableOpacity>
-              <View style={styles.recipeModalHeaderCenter}>
-                <ThemedText style={styles.recipeModalHeaderTitle}>
-                  {t("action.age")}
-                </ThemedText>
-                <ThemedText style={styles.recipeModalHeaderSubtitle}>
-                  {t("age.filter", { count: ageMonths })}
-                </ThemedText>
-              </View>
-              <View style={styles.recipeModalHeaderSpacer} />
-            </View>
-            <View style={styles.filterModalContent}>
-              <View style={styles.sectionHeader}>
-                <IconSymbol name="calendar" size={22} color={accentColor} />
-                <ThemedText style={styles.sectionTitle}>
-                  {t("action.age")}
-                </ThemedText>
-              </View>
-              <ThemedText style={styles.sectionHint}>
-                {t("age.filterHint", { count: ageMonths })}
-              </ThemedText>
-              <View style={styles.ageControlRow}>
+        <GlassModalBoundary>
+          <View style={styles.recipeModalOverlay}>
+            <TouchableOpacity
+              style={StyleSheet.absoluteFill}
+              onPress={() => setShowAgeModal(false)}
+              activeOpacity={1}
+            />
+            <HomeGlassSurface
+              style={[styles.recipeModalCard, styles.filterModalCard]}
+              intensity={90}
+              tint={blurTint}
+            >
+              <View style={styles.recipeModalHandle} />
+              <View style={styles.recipeModalHeaderRow}>
                 <TouchableOpacity
-                  style={styles.ageButton}
-                  onPress={() => handleAgeChange(-1)}
-                  activeOpacity={0.8}
-                  accessibilityRole="button"
-                  accessibilityLabel={t("age.decrease")}
+                  style={styles.recipeModalHeaderButton}
+                  onPress={() => setShowAgeModal(false)}
+                  activeOpacity={0.85}
                 >
-                  <ThemedText style={styles.ageButtonText}>-</ThemedText>
+                  <IconSymbol name="xmark" size={18} color={textSecondary} />
                 </TouchableOpacity>
-                <View style={styles.ageBadge}>
-                  <ThemedText style={styles.ageValue}>{ageMonths}</ThemedText>
-                  <ThemedText style={styles.ageLabel}>
-                    {t(ageMonths === 1 ? "age.unit.one" : "age.unit.other")}
+                <View style={styles.recipeModalHeaderCenter}>
+                  <ThemedText style={styles.recipeModalHeaderTitle}>
+                    {t("action.age")}
+                  </ThemedText>
+                  <ThemedText style={styles.recipeModalHeaderSubtitle}>
+                    {t("age.filter", { count: ageMonths })}
                   </ThemedText>
                 </View>
-                <TouchableOpacity
-                  style={styles.ageButton}
-                  onPress={() => handleAgeChange(1)}
-                  activeOpacity={0.8}
-                  accessibilityRole="button"
-                  accessibilityLabel={t("age.increase")}
-                >
-                  <ThemedText style={styles.ageButtonText}>+</ThemedText>
-                </TouchableOpacity>
+                <View style={styles.recipeModalHeaderSpacer} />
               </View>
-            </View>
-          </BlurView>
-        </View>
+              <View style={styles.filterModalContent}>
+                <View style={styles.sectionHeader}>
+                  <IconSymbol name="calendar" size={22} color={accentColor} />
+                  <ThemedText style={styles.sectionTitle}>
+                    {t("action.age")}
+                  </ThemedText>
+                </View>
+                <ThemedText style={styles.sectionHint}>
+                  {t("age.filterHint", { count: ageMonths })}
+                </ThemedText>
+                <View style={styles.ageControlRow}>
+                  <TouchableOpacity
+                    style={styles.ageButton}
+                    onPress={() => handleAgeChange(-1)}
+                    activeOpacity={0.8}
+                    accessibilityRole="button"
+                    accessibilityLabel={t("age.decrease")}
+                  >
+                    <ThemedText style={styles.ageButtonText}>-</ThemedText>
+                  </TouchableOpacity>
+                  <View style={styles.ageBadge}>
+                    <ThemedText style={styles.ageValue}>{ageMonths}</ThemedText>
+                    <ThemedText style={styles.ageLabel}>
+                      {t(ageMonths === 1 ? "age.unit.one" : "age.unit.other")}
+                    </ThemedText>
+                  </View>
+                  <TouchableOpacity
+                    style={styles.ageButton}
+                    onPress={() => handleAgeChange(1)}
+                    activeOpacity={0.8}
+                    accessibilityRole="button"
+                    accessibilityLabel={t("age.increase")}
+                  >
+                    <ThemedText style={styles.ageButtonText}>+</ThemedText>
+                  </TouchableOpacity>
+                </View>
+              </View>
+            </HomeGlassSurface>
+          </View>
+        </GlassModalBoundary>
       </Modal>
 
       {/* Allergy Filter Modal */}
@@ -1577,113 +1581,115 @@ const RecipeGeneratorContent = () => {
         animationType="slide"
         onRequestClose={() => setShowAllergyModal(false)}
       >
-        <View style={styles.recipeModalOverlay}>
-          <TouchableOpacity
-            style={StyleSheet.absoluteFill}
-            onPress={() => setShowAllergyModal(false)}
-            activeOpacity={1}
-          />
-          <BlurView
-            style={[styles.recipeModalCard, styles.filterModalCard]}
-            intensity={90}
-            tint={blurTint}
-          >
-            <View style={styles.recipeModalHandle} />
-            <View style={styles.recipeModalHeaderRow}>
-              <TouchableOpacity
-                style={styles.recipeModalHeaderButton}
-                onPress={() => setShowAllergyModal(false)}
-                activeOpacity={0.85}
-              >
-                <IconSymbol name="xmark" size={18} color={textSecondary} />
-              </TouchableOpacity>
-              <View style={styles.recipeModalHeaderCenter}>
-                <ThemedText style={styles.recipeModalHeaderTitle}>
-                  {t("allergy.title")}
-                </ThemedText>
-                <ThemedText style={styles.recipeModalHeaderSubtitle}>
-                  {t("allergy.subtitle")}
-                </ThemedText>
-              </View>
-              <View style={styles.recipeModalHeaderSpacer} />
-            </View>
-            <ScrollView
-              contentInsetAdjustmentBehavior="automatic"
-              contentContainerStyle={styles.filterModalScroll}
-              showsVerticalScrollIndicator={false}
+        <GlassModalBoundary>
+          <View style={styles.recipeModalOverlay}>
+            <TouchableOpacity
+              style={StyleSheet.absoluteFill}
+              onPress={() => setShowAllergyModal(false)}
+              activeOpacity={1}
+            />
+            <HomeGlassSurface
+              style={[styles.recipeModalCard, styles.filterModalCard]}
+              intensity={90}
+              tint={blurTint}
             >
-              <View style={styles.sectionHeader}>
-                <IconSymbol
-                  name="info.circle.fill"
-                  size={22}
-                  color={accentColor}
-                />
-                <ThemedText style={styles.sectionTitle}>
-                  {t("allergy.title")}
-                </ThemedText>
+              <View style={styles.recipeModalHandle} />
+              <View style={styles.recipeModalHeaderRow}>
+                <TouchableOpacity
+                  style={styles.recipeModalHeaderButton}
+                  onPress={() => setShowAllergyModal(false)}
+                  activeOpacity={0.85}
+                >
+                  <IconSymbol name="xmark" size={18} color={textSecondary} />
+                </TouchableOpacity>
+                <View style={styles.recipeModalHeaderCenter}>
+                  <ThemedText style={styles.recipeModalHeaderTitle}>
+                    {t("allergy.title")}
+                  </ThemedText>
+                  <ThemedText style={styles.recipeModalHeaderSubtitle}>
+                    {t("allergy.subtitle")}
+                  </ThemedText>
+                </View>
+                <View style={styles.recipeModalHeaderSpacer} />
               </View>
-              <ThemedText style={styles.sectionHint}>
-                {t("allergy.hint")}
-              </ThemedText>
-              <View style={styles.chipGrid}>
-                {allergenRows.map((row, rowIndex, rows) => (
-                  <View
-                    key={`allergen-row-${rowIndex}`}
-                    style={[
-                      styles.gridRow,
-                      rowIndex === rows.length - 1 && styles.gridRowLast,
-                    ]}
-                  >
-                    {row.map((option, colIndex) => {
-                      if (!option) {
+              <ScrollView
+                contentInsetAdjustmentBehavior="automatic"
+                contentContainerStyle={styles.filterModalScroll}
+                showsVerticalScrollIndicator={false}
+              >
+                <View style={styles.sectionHeader}>
+                  <IconSymbol
+                    name="info.circle.fill"
+                    size={22}
+                    color={accentColor}
+                  />
+                  <ThemedText style={styles.sectionTitle}>
+                    {t("allergy.title")}
+                  </ThemedText>
+                </View>
+                <ThemedText style={styles.sectionHint}>
+                  {t("allergy.hint")}
+                </ThemedText>
+                <View style={styles.chipGrid}>
+                  {allergenRows.map((row, rowIndex, rows) => (
+                    <View
+                      key={`allergen-row-${rowIndex}`}
+                      style={[
+                        styles.gridRow,
+                        rowIndex === rows.length - 1 && styles.gridRowLast,
+                      ]}
+                    >
+                      {row.map((option, colIndex) => {
+                        if (!option) {
+                          return (
+                            <View
+                              key={`allergen-placeholder-${rowIndex}-${colIndex}`}
+                              style={[
+                                styles.gridItem,
+                                colIndex === 0 && styles.gridItemLeft,
+                              ]}
+                            />
+                          );
+                        }
+                        const isSelected = selectedAllergies.includes(option.id);
                         return (
                           <View
-                            key={`allergen-placeholder-${rowIndex}-${colIndex}`}
+                            key={option.id}
                             style={[
                               styles.gridItem,
                               colIndex === 0 && styles.gridItemLeft,
                             ]}
-                          />
-                        );
-                      }
-                      const isSelected = selectedAllergies.includes(option.id);
-                      return (
-                        <View
-                          key={option.id}
-                          style={[
-                            styles.gridItem,
-                            colIndex === 0 && styles.gridItemLeft,
-                          ]}
-                        >
-                          <TouchableOpacity
-                            style={[
-                              styles.chip,
-                              isSelected && styles.chipSelected,
-                            ]}
-                            onPress={() => toggleAllergy(option.id)}
-                            activeOpacity={0.85}
                           >
-                            <ThemedText
+                            <TouchableOpacity
                               style={[
-                                styles.chipLabel,
-                                isSelected && styles.chipLabelSelected,
+                                styles.chip,
+                                isSelected && styles.chipSelected,
                               ]}
+                              onPress={() => toggleAllergy(option.id)}
+                              activeOpacity={0.85}
                             >
-                              {t(option.labelKey)}
-                            </ThemedText>
-                            <ThemedText style={styles.chipHint}>
-                              {t(option.hintKey)}
-                            </ThemedText>
-                          </TouchableOpacity>
-                        </View>
-                      );
-                    })}
-                  </View>
-                ))}
-              </View>
-            </ScrollView>
-          </BlurView>
-        </View>
+                              <ThemedText
+                                style={[
+                                  styles.chipLabel,
+                                  isSelected && styles.chipLabelSelected,
+                                ]}
+                              >
+                                {t(option.labelKey)}
+                              </ThemedText>
+                              <ThemedText style={styles.chipHint}>
+                                {t(option.hintKey)}
+                              </ThemedText>
+                            </TouchableOpacity>
+                          </View>
+                        );
+                      })}
+                    </View>
+                  ))}
+                </View>
+              </ScrollView>
+            </HomeGlassSurface>
+          </View>
+        </GlassModalBoundary>
       </Modal>
 
       {/* Create Recipe Modal */}
@@ -1693,286 +1699,288 @@ const RecipeGeneratorContent = () => {
         transparent
         onRequestClose={() => setShowCreateModal(false)}
       >
-        <KeyboardAvoidingView
-          behavior={Platform.OS === "ios" ? "padding" : undefined}
-          style={styles.recipeModalOverlay}
-        >
-          <TouchableOpacity
-            style={StyleSheet.absoluteFill}
-            onPress={() => setShowCreateModal(false)}
-            activeOpacity={1}
-          />
-          <BlurView
-            style={[styles.recipeModalCard, styles.createModalCard]}
-            intensity={90}
-            tint={blurTint}
+        <GlassModalBoundary>
+          <KeyboardAvoidingView
+            behavior={Platform.OS === "ios" ? "padding" : undefined}
+            style={styles.recipeModalOverlay}
           >
-            <View style={styles.recipeModalHandle} />
-            <View style={styles.recipeModalHeaderRow}>
-              <TouchableOpacity
-                style={styles.recipeModalHeaderButton}
-                onPress={() => {
-                  resetCreateForm();
-                  setShowCreateModal(false);
-                }}
-                activeOpacity={0.85}
-              >
-                <IconSymbol name="xmark" size={18} color={textSecondary} />
-              </TouchableOpacity>
-              <View style={styles.recipeModalHeaderCenter}>
-                <ThemedText style={styles.recipeModalHeaderTitle}>
-                  {t("form.title")}
-                </ThemedText>
-                <ThemedText style={styles.recipeModalHeaderSubtitle}>
-                  {t("form.subtitle")}
-                </ThemedText>
-              </View>
-              <View style={styles.recipeModalHeaderSpacer} />
-            </View>
-            <ScrollView
-              contentInsetAdjustmentBehavior="automatic"
-              contentContainerStyle={styles.formContent}
-              showsVerticalScrollIndicator={false}
+            <TouchableOpacity
+              style={StyleSheet.absoluteFill}
+              onPress={() => setShowCreateModal(false)}
+              activeOpacity={1}
+            />
+            <HomeGlassSurface
+              style={[styles.recipeModalCard, styles.createModalCard]}
+              intensity={90}
+              tint={blurTint}
             >
-              <ThemedText style={styles.formHint}>{t("form.hint")}</ThemedText>
-              <View style={styles.formGroup}>
-                <ThemedText style={styles.formLabel}>
-                  {t("form.name")}
-                </ThemedText>
-                <TextInput
-                  style={styles.formInput}
-                  placeholder={t("form.namePlaceholder")}
-                  value={newTitle}
-                  onChangeText={setNewTitle}
-                  placeholderTextColor={placeholderTextColor}
-                />
-              </View>
-              <View style={styles.formGroup}>
-                <ThemedText style={styles.formLabel}>
-                  {t("form.description")}
-                </ThemedText>
-                <TextInput
-                  style={[styles.formInput, styles.formMultiline]}
-                  placeholder={t("form.descriptionPlaceholder")}
-                  value={newDescription}
-                  onChangeText={setNewDescription}
-                  multiline
-                  numberOfLines={3}
-                  placeholderTextColor={placeholderTextColor}
-                />
-              </View>
-              <View style={styles.formRow}>
-                <View style={styles.formRowItem}>
-                  <ThemedText style={styles.formLabel}>
-                    {t("form.age")}
-                  </ThemedText>
-                  <TextInput
-                    style={styles.formInput}
-                    placeholder={`${RECIPE_AGE_LIMITS.min}-${RECIPE_AGE_LIMITS.max}`}
-                    value={newMinMonths}
-                    onChangeText={(text) =>
-                      setNewMinMonths(text.replace(/[^0-9]/g, ""))
-                    }
-                    keyboardType="number-pad"
-                    maxLength={2}
-                    placeholderTextColor={placeholderTextColor}
-                  />
-                </View>
-                <View style={styles.formRowItem}>
-                  <ThemedText style={styles.formLabel}>
-                    {t("form.tip")}
-                  </ThemedText>
-                  <TextInput
-                    style={styles.formInput}
-                    placeholder={t("form.tipPlaceholder")}
-                    value={newTip}
-                    onChangeText={setNewTip}
-                    placeholderTextColor={placeholderTextColor}
-                  />
-                </View>
-              </View>
-              <View style={styles.formGroup}>
-                <ThemedText style={styles.formLabel}>
-                  {t("form.ingredients")}
-                </ThemedText>
-                <View style={styles.formRow}>
-                  <TextInput
-                    style={[styles.formInput, styles.formRowInput]}
-                    placeholder={t("form.ingredientPlaceholder")}
-                    value={newIngredientInput}
-                    onChangeText={setNewIngredientInput}
-                    onSubmitEditing={addIngredientToForm}
-                    placeholderTextColor={placeholderTextColor}
-                  />
-                  <TouchableOpacity
-                    style={styles.formAddButton}
-                    onPress={addIngredientToForm}
-                    activeOpacity={0.85}
-                  >
-                    <IconSymbol name="plus" size={18} color="#FFFFFF" />
-                  </TouchableOpacity>
-                </View>
-                <View style={styles.formChipRow}>
-                  {newIngredients.length === 0 ? (
-                    <ThemedText style={styles.formChipHint}>
-                      {t("form.noIngredients")}
-                    </ThemedText>
-                  ) : (
-                    newIngredients.map((ingredient) => (
-                      <TouchableOpacity
-                        key={ingredient}
-                        style={styles.formChip}
-                        onPress={() => removeIngredientFromForm(ingredient)}
-                        activeOpacity={0.8}
-                      >
-                        <ThemedText style={styles.formChipText}>
-                          {ingredient}
-                        </ThemedText>
-                        <IconSymbol
-                          name="xmark.circle.fill"
-                          size={16}
-                          color="#FFFFFF"
-                        />
-                      </TouchableOpacity>
-                    ))
-                  )}
-                </View>
-              </View>
-              <View style={styles.formGroup}>
-                <ThemedText style={styles.formLabel}>
-                  {t("form.allergens")}
-                </ThemedText>
-                <View style={styles.formChipRow}>
-                  {ALLERGEN_OPTIONS.map((option) => {
-                    const isSelected = newAllergens.includes(option.id);
-                    return (
-                      <TouchableOpacity
-                        key={option.id}
-                        style={[
-                          styles.formAllergenChip,
-                          isSelected && styles.formAllergenSelected,
-                        ]}
-                        onPress={() => toggleNewAllergen(option.id)}
-                        activeOpacity={0.85}
-                      >
-                        <ThemedText
-                          style={[
-                            styles.formAllergenLabel,
-                            isSelected && styles.formAllergenLabelSelected,
-                          ]}
-                        >
-                          {t(option.labelKey)}
-                        </ThemedText>
-                      </TouchableOpacity>
-                    );
-                  })}
-                </View>
-              </View>
-              <View style={styles.formGroup}>
-                <ThemedText style={styles.formLabel}>
-                  {t("form.instructions")}
-                </ThemedText>
-                <TextInput
-                  style={[
-                    styles.formInput,
-                    styles.formMultiline,
-                    styles.formInstructions,
-                  ]}
-                  placeholder={t("form.instructionsPlaceholder")}
-                  value={newInstructions}
-                  onChangeText={setNewInstructions}
-                  multiline
-                  numberOfLines={5}
-                  placeholderTextColor={placeholderTextColor}
-                />
-              </View>
-              <View style={styles.formGroup}>
-                <ThemedText style={styles.formLabel}>
-                  {t("form.video")}
-                </ThemedText>
-                <TextInput
-                  style={styles.formInput}
-                  placeholder={t("form.videoPlaceholder")}
-                  value={newVideoUrl}
-                  onChangeText={setNewVideoUrl}
-                  autoCapitalize="none"
-                  autoCorrect={false}
-                  keyboardType="url"
-                  placeholderTextColor={placeholderTextColor}
-                />
-                <ThemedText style={styles.formChipHint}>
-                  {t("form.videoHint")}
-                </ThemedText>
-              </View>
-              <View style={styles.formGroup}>
-                <ThemedText style={styles.formLabel}>
-                  {t("form.image")}
-                </ThemedText>
-                {newImage ? (
-                  <View style={styles.formImagePreviewWrapper}>
-                    <Image
-                      source={{ uri: newImage }}
-                      style={styles.formImagePreview}
-                      contentFit="cover"
-                      cachePolicy="memory"
-                      transition={200}
-                    />
-                    <TouchableOpacity
-                      style={styles.formImageRemove}
-                      onPress={() => setNewImage(null)}
-                      activeOpacity={0.85}
-                    >
-                      <IconSymbol name="trash" size={18} color="#FFFFFF" />
-                      <ThemedText style={styles.formImageRemoveText}>
-                        {t("common.remove")}
-                      </ThemedText>
-                    </TouchableOpacity>
-                  </View>
-                ) : (
-                  <TouchableOpacity
-                    style={styles.formImagePicker}
-                    onPress={pickRecipeImage}
-                    activeOpacity={0.85}
-                  >
-                    <IconSymbol name="camera" size={22} color={accentColor} />
-                    <ThemedText style={styles.formImagePickerText}>
-                      {t("form.imagePicker")}
-                    </ThemedText>
-                  </TouchableOpacity>
-                )}
-              </View>
-              <View style={styles.formActions}>
+              <View style={styles.recipeModalHandle} />
+              <View style={styles.recipeModalHeaderRow}>
                 <TouchableOpacity
-                  style={[styles.formActionButton, styles.formCancelButton]}
+                  style={styles.recipeModalHeaderButton}
                   onPress={() => {
                     resetCreateForm();
                     setShowCreateModal(false);
                   }}
                   activeOpacity={0.85}
-                  disabled={isSubmitting}
                 >
-                  <ThemedText style={styles.formCancelText}>
-                    {t("common.cancel")}
+                  <IconSymbol name="xmark" size={18} color={textSecondary} />
+                </TouchableOpacity>
+                <View style={styles.recipeModalHeaderCenter}>
+                  <ThemedText style={styles.recipeModalHeaderTitle}>
+                    {t("form.title")}
                   </ThemedText>
-                </TouchableOpacity>
-                <TouchableOpacity
-                  style={[styles.formActionButton, styles.formSubmitButton]}
-                  onPress={handleCreateRecipe}
-                  activeOpacity={0.85}
-                  disabled={isSubmitting}
-                >
-                  {isSubmitting ? (
-                    <ActivityIndicator color="#FFFFFF" />
-                  ) : (
-                    <ThemedText style={styles.formSubmitText}>
-                      {t("common.save")}
-                    </ThemedText>
-                  )}
-                </TouchableOpacity>
+                  <ThemedText style={styles.recipeModalHeaderSubtitle}>
+                    {t("form.subtitle")}
+                  </ThemedText>
+                </View>
+                <View style={styles.recipeModalHeaderSpacer} />
               </View>
-            </ScrollView>
-          </BlurView>
-        </KeyboardAvoidingView>
+              <ScrollView
+                contentInsetAdjustmentBehavior="automatic"
+                contentContainerStyle={styles.formContent}
+                showsVerticalScrollIndicator={false}
+              >
+                <ThemedText style={styles.formHint}>{t("form.hint")}</ThemedText>
+                <View style={styles.formGroup}>
+                  <ThemedText style={styles.formLabel}>
+                    {t("form.name")}
+                  </ThemedText>
+                  <TextInput
+                    style={styles.formInput}
+                    placeholder={t("form.namePlaceholder")}
+                    value={newTitle}
+                    onChangeText={setNewTitle}
+                    placeholderTextColor={placeholderTextColor}
+                  />
+                </View>
+                <View style={styles.formGroup}>
+                  <ThemedText style={styles.formLabel}>
+                    {t("form.description")}
+                  </ThemedText>
+                  <TextInput
+                    style={[styles.formInput, styles.formMultiline]}
+                    placeholder={t("form.descriptionPlaceholder")}
+                    value={newDescription}
+                    onChangeText={setNewDescription}
+                    multiline
+                    numberOfLines={3}
+                    placeholderTextColor={placeholderTextColor}
+                  />
+                </View>
+                <View style={styles.formRow}>
+                  <View style={styles.formRowItem}>
+                    <ThemedText style={styles.formLabel}>
+                      {t("form.age")}
+                    </ThemedText>
+                    <TextInput
+                      style={styles.formInput}
+                      placeholder={`${RECIPE_AGE_LIMITS.min}-${RECIPE_AGE_LIMITS.max}`}
+                      value={newMinMonths}
+                      onChangeText={(text) =>
+                        setNewMinMonths(text.replace(/[^0-9]/g, ""))
+                      }
+                      keyboardType="number-pad"
+                      maxLength={2}
+                      placeholderTextColor={placeholderTextColor}
+                    />
+                  </View>
+                  <View style={styles.formRowItem}>
+                    <ThemedText style={styles.formLabel}>
+                      {t("form.tip")}
+                    </ThemedText>
+                    <TextInput
+                      style={styles.formInput}
+                      placeholder={t("form.tipPlaceholder")}
+                      value={newTip}
+                      onChangeText={setNewTip}
+                      placeholderTextColor={placeholderTextColor}
+                    />
+                  </View>
+                </View>
+                <View style={styles.formGroup}>
+                  <ThemedText style={styles.formLabel}>
+                    {t("form.ingredients")}
+                  </ThemedText>
+                  <View style={styles.formRow}>
+                    <TextInput
+                      style={[styles.formInput, styles.formRowInput]}
+                      placeholder={t("form.ingredientPlaceholder")}
+                      value={newIngredientInput}
+                      onChangeText={setNewIngredientInput}
+                      onSubmitEditing={addIngredientToForm}
+                      placeholderTextColor={placeholderTextColor}
+                    />
+                    <TouchableOpacity
+                      style={styles.formAddButton}
+                      onPress={addIngredientToForm}
+                      activeOpacity={0.85}
+                    >
+                      <IconSymbol name="plus" size={18} color="#FFFFFF" />
+                    </TouchableOpacity>
+                  </View>
+                  <View style={styles.formChipRow}>
+                    {newIngredients.length === 0 ? (
+                      <ThemedText style={styles.formChipHint}>
+                        {t("form.noIngredients")}
+                      </ThemedText>
+                    ) : (
+                      newIngredients.map((ingredient) => (
+                        <TouchableOpacity
+                          key={ingredient}
+                          style={styles.formChip}
+                          onPress={() => removeIngredientFromForm(ingredient)}
+                          activeOpacity={0.8}
+                        >
+                          <ThemedText style={styles.formChipText}>
+                            {ingredient}
+                          </ThemedText>
+                          <IconSymbol
+                            name="xmark.circle.fill"
+                            size={16}
+                            color="#FFFFFF"
+                          />
+                        </TouchableOpacity>
+                      ))
+                    )}
+                  </View>
+                </View>
+                <View style={styles.formGroup}>
+                  <ThemedText style={styles.formLabel}>
+                    {t("form.allergens")}
+                  </ThemedText>
+                  <View style={styles.formChipRow}>
+                    {ALLERGEN_OPTIONS.map((option) => {
+                      const isSelected = newAllergens.includes(option.id);
+                      return (
+                        <TouchableOpacity
+                          key={option.id}
+                          style={[
+                            styles.formAllergenChip,
+                            isSelected && styles.formAllergenSelected,
+                          ]}
+                          onPress={() => toggleNewAllergen(option.id)}
+                          activeOpacity={0.85}
+                        >
+                          <ThemedText
+                            style={[
+                              styles.formAllergenLabel,
+                              isSelected && styles.formAllergenLabelSelected,
+                            ]}
+                          >
+                            {t(option.labelKey)}
+                          </ThemedText>
+                        </TouchableOpacity>
+                      );
+                    })}
+                  </View>
+                </View>
+                <View style={styles.formGroup}>
+                  <ThemedText style={styles.formLabel}>
+                    {t("form.instructions")}
+                  </ThemedText>
+                  <TextInput
+                    style={[
+                      styles.formInput,
+                      styles.formMultiline,
+                      styles.formInstructions,
+                    ]}
+                    placeholder={t("form.instructionsPlaceholder")}
+                    value={newInstructions}
+                    onChangeText={setNewInstructions}
+                    multiline
+                    numberOfLines={5}
+                    placeholderTextColor={placeholderTextColor}
+                  />
+                </View>
+                <View style={styles.formGroup}>
+                  <ThemedText style={styles.formLabel}>
+                    {t("form.video")}
+                  </ThemedText>
+                  <TextInput
+                    style={styles.formInput}
+                    placeholder={t("form.videoPlaceholder")}
+                    value={newVideoUrl}
+                    onChangeText={setNewVideoUrl}
+                    autoCapitalize="none"
+                    autoCorrect={false}
+                    keyboardType="url"
+                    placeholderTextColor={placeholderTextColor}
+                  />
+                  <ThemedText style={styles.formChipHint}>
+                    {t("form.videoHint")}
+                  </ThemedText>
+                </View>
+                <View style={styles.formGroup}>
+                  <ThemedText style={styles.formLabel}>
+                    {t("form.image")}
+                  </ThemedText>
+                  {newImage ? (
+                    <View style={styles.formImagePreviewWrapper}>
+                      <Image
+                        source={{ uri: newImage }}
+                        style={styles.formImagePreview}
+                        contentFit="cover"
+                        cachePolicy="memory"
+                        transition={200}
+                      />
+                      <TouchableOpacity
+                        style={styles.formImageRemove}
+                        onPress={() => setNewImage(null)}
+                        activeOpacity={0.85}
+                      >
+                        <IconSymbol name="trash" size={18} color="#FFFFFF" />
+                        <ThemedText style={styles.formImageRemoveText}>
+                          {t("common.remove")}
+                        </ThemedText>
+                      </TouchableOpacity>
+                    </View>
+                  ) : (
+                    <TouchableOpacity
+                      style={styles.formImagePicker}
+                      onPress={pickRecipeImage}
+                      activeOpacity={0.85}
+                    >
+                      <IconSymbol name="camera" size={22} color={accentColor} />
+                      <ThemedText style={styles.formImagePickerText}>
+                        {t("form.imagePicker")}
+                      </ThemedText>
+                    </TouchableOpacity>
+                  )}
+                </View>
+                <View style={styles.formActions}>
+                  <TouchableOpacity
+                    style={[styles.formActionButton, styles.formCancelButton]}
+                    onPress={() => {
+                      resetCreateForm();
+                      setShowCreateModal(false);
+                    }}
+                    activeOpacity={0.85}
+                    disabled={isSubmitting}
+                  >
+                    <ThemedText style={styles.formCancelText}>
+                      {t("common.cancel")}
+                    </ThemedText>
+                  </TouchableOpacity>
+                  <TouchableOpacity
+                    style={[styles.formActionButton, styles.formSubmitButton]}
+                    onPress={handleCreateRecipe}
+                    activeOpacity={0.85}
+                    disabled={isSubmitting}
+                  >
+                    {isSubmitting ? (
+                      <ActivityIndicator color="#FFFFFF" />
+                    ) : (
+                      <ThemedText style={styles.formSubmitText}>
+                        {t("common.save")}
+                      </ThemedText>
+                    )}
+                  </TouchableOpacity>
+                </View>
+              </ScrollView>
+            </HomeGlassSurface>
+          </KeyboardAvoidingView>
+        </GlassModalBoundary>
       </Modal>
     </>
   );

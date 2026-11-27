@@ -26,9 +26,10 @@ import {
   View,
 } from 'react-native';
 import { BlurView } from 'expo-blur';
+import { ContentCard } from '@/components/ui/content-card';
 import * as Haptics from 'expo-haptics';
 import { ThemedText } from '@/components/ThemedText';
-import { ThemedBackground } from '@/components/ThemedBackground';
+import { HomeBackground, GlassModalBoundary } from '@/components/ui/home-glass';
 import Header from '@/components/Header';
 import { Colors } from '@/constants/Colors';
 import { useAdaptiveColors } from '@/hooks/useAdaptiveColors';
@@ -140,7 +141,6 @@ function WochenmomentScreenContent() {
   const textSecondary = isDark ? Colors.dark.textSecondary : '#7D5A50';
   const textTertiary = isDark ? Colors.dark.textTertiary : '#9C8178';
 
-  const cardBlurBg = isDark ? 'rgba(0, 0, 0, 0.18)' : 'rgba(255, 255, 255, 0.40)';
   const cardContainerBg = isDark
     ? 'rgba(255, 255, 255, 0.04)'
     : 'rgba(255, 255, 255, 0.22)';
@@ -165,7 +165,7 @@ function WochenmomentScreenContent() {
   };
 
   return (
-    <ThemedBackground style={styles.background}>
+    <HomeBackground style={styles.background}>
       <StatusBar hidden />
       <SafeAreaView style={styles.safeArea}>
         <Header
@@ -234,7 +234,6 @@ function WochenmomentScreenContent() {
             isDark={isDark}
             cardBg={cardContainerBg}
             cardBorder={cardBorder}
-            cardBlurBg={cardBlurBg}
             textPrimary={textPrimary}
             textSecondary={textSecondary}
             textTertiary={textTertiary}
@@ -363,7 +362,7 @@ function WochenmomentScreenContent() {
           textTertiary={textTertiary}
         />
       </SafeAreaView>
-    </ThemedBackground>
+    </HomeBackground>
   );
 }
 
@@ -382,7 +381,6 @@ type EureWocheProps = {
   isDark: boolean;
   cardBg: string;
   cardBorder: string;
-  cardBlurBg: string;
   textPrimary: string;
   textSecondary: string;
   textTertiary: string;
@@ -398,7 +396,6 @@ function EureWocheCard({
   isDark,
   cardBg,
   cardBorder,
-  cardBlurBg,
   textPrimary,
   textSecondary,
   textTertiary,
@@ -453,14 +450,7 @@ function EureWocheCard({
   };
 
   return (
-    <BlurView
-      {...(Platform.OS === 'android'
-        ? { blurMethod: 'none' as const }
-        : {})}
-      intensity={22}
-      tint={isDark ? 'dark' : 'light'}
-      style={[styles.weekBlur, { backgroundColor: cardBlurBg }]}
-    >
+    <ContentCard style={styles.weekBlur}>
       <View
         style={[
           styles.weekCard,
@@ -593,7 +583,7 @@ function EureWocheCard({
 
         {burst ? <HeartBurst burstKey={burst.key} /> : null}
       </View>
-    </BlurView>
+    </ContentCard>
   );
 }
 
@@ -716,7 +706,9 @@ function DayDetailSheet({
   if (dayIndex === null || !buckets || !points) {
     return (
       <Modal visible={false} transparent animationType="slide">
-        <View />
+        <GlassModalBoundary>
+          <View />
+        </GlassModalBoundary>
       </Modal>
     );
   }
@@ -759,121 +751,123 @@ function DayDetailSheet({
 
   return (
     <Modal visible transparent animationType="slide" onRequestClose={onClose}>
-      <Pressable style={styles.sheetBackdrop} onPress={onClose}>
-        <Pressable
-          onPress={(event) => event.stopPropagation()}
-          style={styles.sheetWrapper}
-        >
-          <BlurView
-            {...(Platform.OS === 'android'
-              ? { blurMethod: 'none' as const }
-              : {})}
-            intensity={30}
-            tint={isDark ? 'dark' : 'light'}
-            style={styles.sheetBlur}
+      <GlassModalBoundary>
+        <Pressable style={styles.sheetBackdrop} onPress={onClose}>
+          <Pressable
+            onPress={(event) => event.stopPropagation()}
+            style={styles.sheetWrapper}
           >
-            <View
-              style={[
-                styles.sheetCard,
-                {
-                  backgroundColor: isDark
-                    ? 'rgba(24,20,30,0.88)'
-                    : 'rgba(255,255,255,0.94)',
-                  borderColor: isDark
-                    ? 'rgba(255,255,255,0.16)'
-                    : 'rgba(255,255,255,0.82)',
-                },
-              ]}
+            <BlurView
+              {...(Platform.OS === 'android'
+                ? { blurMethod: 'none' as const }
+                : {})}
+              intensity={30}
+              tint={isDark ? 'dark' : 'light'}
+              style={styles.sheetBlur}
             >
-              <View style={styles.sheetHandle} />
-              <View style={styles.sheetHeaderRow}>
-                <View style={styles.sheetHeaderText}>
-                  <ThemedText adaptive={false} style={styles.sheetKicker}>
-                    {isToday ? t('day.today') : dayNames[dayIndex]}
-                  </ThemedText>
-                  <ThemedText
-                    adaptive={false}
-                    style={[styles.sheetTitle, { color: textPrimary }]}
-                  >
-                    {dateLabel}
-                  </ThemedText>
-                </View>
-                {totalMoments > 0 ? (
-                  <View style={styles.sheetPointsBadge}>
+              <View
+                style={[
+                  styles.sheetCard,
+                  {
+                    backgroundColor: isDark
+                      ? 'rgba(24,20,30,0.88)'
+                      : 'rgba(255,255,255,0.94)',
+                    borderColor: isDark
+                      ? 'rgba(255,255,255,0.16)'
+                      : 'rgba(255,255,255,0.82)',
+                  },
+                ]}
+              >
+                <View style={styles.sheetHandle} />
+                <View style={styles.sheetHeaderRow}>
+                  <View style={styles.sheetHeaderText}>
+                    <ThemedText adaptive={false} style={styles.sheetKicker}>
+                      {isToday ? t('day.today') : dayNames[dayIndex]}
+                    </ThemedText>
                     <ThemedText
                       adaptive={false}
-                      style={styles.sheetPointsBadgeText}
+                      style={[styles.sheetTitle, { color: textPrimary }]}
                     >
-                      +{points.total} {t('points.hearts')}
+                      {dateLabel}
                     </ThemedText>
                   </View>
-                ) : null}
-              </View>
-
-              {totalMoments === 0 ? (
-                <ThemedText
-                  adaptive={false}
-                  style={[styles.sheetEmpty, { color: textSecondary }]}
-                >
-                  {emptyMessage}
-                </ThemedText>
-              ) : (
-                <View style={styles.sheetRows}>
-                  {rows.map((row) => (
-                    <View key={row.label} style={styles.sheetRow}>
-                      <ThemedText adaptive={false} style={styles.sheetRowEmoji}>
-                        {row.emoji}
-                      </ThemedText>
+                  {totalMoments > 0 ? (
+                    <View style={styles.sheetPointsBadge}>
                       <ThemedText
                         adaptive={false}
-                        style={[styles.sheetRowLabel, { color: textPrimary }]}
+                        style={styles.sheetPointsBadgeText}
                       >
-                        {row.count} {row.label}
-                      </ThemedText>
-                      <ThemedText
-                        adaptive={false}
-                        style={[styles.sheetRowPoints, { color: ACCENT_PURPLE }]}
-                      >
-                        +{row.pts}
-                      </ThemedText>
-                    </View>
-                  ))}
-                  {points.bonus > 0 ? (
-                    <View style={styles.sheetRow}>
-                      <ThemedText adaptive={false} style={styles.sheetRowEmoji}>
-                        ✨
-                      </ThemedText>
-                      <ThemedText
-                        adaptive={false}
-                        style={[styles.sheetRowLabel, { color: textPrimary }]}
-                      >
-                        {t('day.bonus')}
-                        {buckets.feedingCount > 0 &&
-                        buckets.careCount > 0 &&
-                        buckets.sleepCount > 0
-                          ? t('day.allAreasBonus')
-                          : ''}
-                      </ThemedText>
-                      <ThemedText
-                        adaptive={false}
-                        style={[styles.sheetRowPoints, { color: ACCENT_PURPLE }]}
-                      >
-                        +{points.bonus}
+                        +{points.total} {t('points.hearts')}
                       </ThemedText>
                     </View>
                   ) : null}
                 </View>
-              )}
 
-              <Pressable onPress={onClose} style={styles.sheetCloseButton}>
-                <ThemedText adaptive={false} style={styles.sheetCloseText}>
-                  {t('journey.close')}
-                </ThemedText>
-              </Pressable>
-            </View>
-          </BlurView>
+                {totalMoments === 0 ? (
+                  <ThemedText
+                    adaptive={false}
+                    style={[styles.sheetEmpty, { color: textSecondary }]}
+                  >
+                    {emptyMessage}
+                  </ThemedText>
+                ) : (
+                  <View style={styles.sheetRows}>
+                    {rows.map((row) => (
+                      <View key={row.label} style={styles.sheetRow}>
+                        <ThemedText adaptive={false} style={styles.sheetRowEmoji}>
+                          {row.emoji}
+                        </ThemedText>
+                        <ThemedText
+                          adaptive={false}
+                          style={[styles.sheetRowLabel, { color: textPrimary }]}
+                        >
+                          {row.count} {row.label}
+                        </ThemedText>
+                        <ThemedText
+                          adaptive={false}
+                          style={[styles.sheetRowPoints, { color: ACCENT_PURPLE }]}
+                        >
+                          +{row.pts}
+                        </ThemedText>
+                      </View>
+                    ))}
+                    {points.bonus > 0 ? (
+                      <View style={styles.sheetRow}>
+                        <ThemedText adaptive={false} style={styles.sheetRowEmoji}>
+                          ✨
+                        </ThemedText>
+                        <ThemedText
+                          adaptive={false}
+                          style={[styles.sheetRowLabel, { color: textPrimary }]}
+                        >
+                          {t('day.bonus')}
+                          {buckets.feedingCount > 0 &&
+                          buckets.careCount > 0 &&
+                          buckets.sleepCount > 0
+                            ? t('day.allAreasBonus')
+                            : ''}
+                        </ThemedText>
+                        <ThemedText
+                          adaptive={false}
+                          style={[styles.sheetRowPoints, { color: ACCENT_PURPLE }]}
+                        >
+                          +{points.bonus}
+                        </ThemedText>
+                      </View>
+                    ) : null}
+                  </View>
+                )}
+
+                <Pressable onPress={onClose} style={styles.sheetCloseButton}>
+                  <ThemedText adaptive={false} style={styles.sheetCloseText}>
+                    {t('journey.close')}
+                  </ThemedText>
+                </Pressable>
+              </View>
+            </BlurView>
+          </Pressable>
         </Pressable>
-      </Pressable>
+      </GlassModalBoundary>
     </Modal>
   );
 }

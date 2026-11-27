@@ -9,9 +9,12 @@
  * keine eigene lotti_moments-Tabelle.
  */
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useFocusEffect } from '@/lib/navigation/useFocusEffect';
-import { supabase, getCachedUser } from '@/lib/supabase';
+import { supabase, supabaseUrl } from '@/lib/supabase';
+import { useAuth } from '@/contexts/AuthContext';
+import { coalesceLottiProgressRead } from '@/lib/lottiProgressReads';
+import { localHealthGeneration } from '@/lib/localHealthStorage';
 import { useActiveBaby } from '@/contexts/ActiveBabyContext';
 import {
   computeDayPoints,
@@ -112,6 +115,8 @@ const emptyData = (weekStart: Date, weekEnd: Date): LottiWeekData => ({
 
 export function useLottiWeek() {
   const { activeBabyId, isReady } = useActiveBaby();
+  const userId = useAuth().user?.id ?? null;
+  const requestId = useRef(0);
   const [data, setData] = useState<LottiWeekData>(() => {
     const ws = getWeekStartMonday();
     return emptyData(ws, getWeekEndSunday(ws));
@@ -119,14 +124,16 @@ export function useLottiWeek() {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const load = useCallback(async () => {
+  const load = useCallback(async (force = false) => {
+    if (!isReady) return;
+    const request = ++requestId.current;
+    const generation = localHealthGeneration();
+    const current = () => request === requestId.current && generation === localHealthGeneration();
     const weekStart = getWeekStartMonday();
     const weekEnd = getWeekEndSunday(weekStart);
 
     setError(null);
 
-    const { data: userData } = await getCachedUser();
-    const userId = userData?.user?.id;
     if (!userId) {
       setData(emptyData(weekStart, weekEnd));
       setIsLoading(false);
@@ -137,35 +144,42 @@ export function useLottiWeek() {
       const startISO = weekStart.toISOString();
       const endISO = weekEnd.toISOString();
 
-      let careQuery = supabase
-        .from('baby_care_entries')
-        .select('feeding_type, diaper_type, start_time')
-        .gte('start_time', startISO)
-        .lte('start_time', endISO);
+      const key = JSON.stringify(['week', supabaseUrl, userId, activeBabyId, startISO, endISO, generation]);
+      const [careRes, sleepRes] = await coalesceLottiProgressRead(key, async (signal) => {
+        let careQuery = supabase
+          .from('baby_care_entries')
+          .select('feeding_type, diaper_type, start_time')
+          .gte('start_time', startISO)
+          .lte('start_time', endISO);
 
-      if (activeBabyId) {
-        careQuery = careQuery.eq('baby_id', activeBabyId);
-      } else {
-        careQuery = careQuery.eq('user_id', userId);
-      }
+        if (activeBabyId) {
+          careQuery = careQuery.eq('baby_id', activeBabyId);
+        } else {
+          careQuery = careQuery.eq('user_id', userId);
+        }
 
-      let sleepQuery = supabase
-        .from('sleep_entries')
-        .select('start_time, duration_minutes')
-        .or(
-          `user_id.eq.${userId},partner_id.eq.${userId},shared_with_user_id.eq.${userId}`,
-        )
-        .gte('start_time', startISO)
-        .lte('start_time', endISO);
+        let sleepQuery = supabase
+          .from('sleep_entries')
+          .select('start_time, duration_minutes')
+          .or(
+            `user_id.eq.${userId},partner_id.eq.${userId},shared_with_user_id.eq.${userId}`,
+          )
+          .gte('start_time', startISO)
+          .lte('start_time', endISO);
 
-      if (activeBabyId) {
-        sleepQuery = sleepQuery.eq('baby_id', activeBabyId);
-      }
+        if (activeBabyId) {
+          sleepQuery = sleepQuery.eq('baby_id', activeBabyId);
+        }
 
-      const [careRes, sleepRes] = await Promise.all([careQuery, sleepQuery]);
+        const results = await Promise.all([careQuery.abortSignal(signal), sleepQuery.abortSignal(signal)]);
+        const [careRes, sleepRes] = results;
 
-      if (careRes.error) throw careRes.error;
-      if (sleepRes.error) throw sleepRes.error;
+        if (careRes.error) throw careRes.error;
+        if (sleepRes.error) throw sleepRes.error;
+
+        return results;
+      }, force);
+      if (!current()) return;
 
       let feedingCount = 0;
       let careCount = 0;
@@ -244,19 +258,24 @@ export function useLottiWeek() {
         weekPoints,
       });
     } catch (err) {
+      if (!current()) return;
       const message = err instanceof Error ? err.message : 'Unbekannter Fehler';
       setError(message);
-      setData(emptyData(weekStart, weekEnd));
+      // Bestätigte Werte nur innerhalb derselben Woche behalten.
+      setData((prev) => (prev.weekStart.getTime() === weekStart.getTime() ? prev : emptyData(weekStart, weekEnd)));
     } finally {
-      setIsLoading(false);
+      if (current()) setIsLoading(false);
     }
-  }, [activeBabyId]);
+  }, [activeBabyId, isReady, userId]);
 
   useEffect(() => {
-    if (!isReady) return;
+    const weekStart = getWeekStartMonday();
+    setData(emptyData(weekStart, getWeekEndSunday(weekStart)));
+    setError(null);
     setIsLoading(true);
-    load();
-  }, [isReady, load]);
+    void load();
+    return () => { requestId.current += 1; };
+  }, [load]);
 
   useFocusEffect(
     useCallback(() => {
@@ -265,10 +284,12 @@ export function useLottiWeek() {
     }, [isReady, load]),
   );
 
+  const refresh = useCallback(() => load(true), [load]);
+
   return {
     ...data,
     isLoading,
     error,
-    refresh: load,
+    refresh,
   };
 }

@@ -17,7 +17,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useFocusEffect } from '@/lib/navigation/useFocusEffect';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { supabase, getCachedUser } from '@/lib/supabase';
+import { supabase, supabaseUrl } from '@/lib/supabase';
+import { useAuth } from '@/contexts/AuthContext';
+import { coalesceLottiProgressRead } from '@/lib/lottiProgressReads';
+import { localHealthGeneration } from '@/lib/localHealthStorage';
 import { useActiveBaby } from '@/contexts/ActiveBabyContext';
 import {
   aggregateEntriesByDay,
@@ -47,6 +50,8 @@ const initialLevel: LottiLevelInfo = computeLevelInfo(0);
 
 export function useLottiLevel(): LottiLevelData {
   const { activeBabyId, isReady } = useActiveBaby();
+  const userId = useAuth().user?.id ?? null;
+  const requestId = useRef(0);
   const [totalPoints, setTotalPoints] = useState(0);
   const [level, setLevel] = useState<LottiLevelInfo>(initialLevel);
   const [isLoading, setIsLoading] = useState(true);
@@ -73,10 +78,11 @@ export function useLottiLevel(): LottiLevelData {
   // (persistiert in AsyncStorage). Beim ersten Mal wird nur gespeichert,
   // ohne Animation auszulösen.
   const checkLevelUp = useCallback(
-    async (newLevel: number, babyKey: string | null) => {
+    async (newLevel: number, babyKey: string | null, current: () => boolean) => {
       try {
         const key = LAST_SEEN_LEVEL_KEY(babyKey);
         const stored = await AsyncStorage.getItem(key);
+        if (!current()) return;
 
         if (stored === null) {
           await AsyncStorage.setItem(key, String(newLevel));
@@ -104,11 +110,13 @@ export function useLottiLevel(): LottiLevelData {
     [],
   );
 
-  const load = useCallback(async () => {
+  const load = useCallback(async (force = false) => {
+    if (!isReady) return;
+    const request = ++requestId.current;
+    const generation = localHealthGeneration();
+    const current = () => request === requestId.current && generation === localHealthGeneration();
     setError(null);
 
-    const { data: userData } = await getCachedUser();
-    const userId = userData?.user?.id;
     if (!userId) {
       setTotalPoints(0);
       setLevel(initialLevel);
@@ -117,32 +125,39 @@ export function useLottiLevel(): LottiLevelData {
     }
 
     try {
-      let careQuery = supabase
-        .from('baby_care_entries')
-        .select('feeding_type, diaper_type, start_time')
-        .limit(FETCH_LIMIT);
+      const key = JSON.stringify(['level', supabaseUrl, userId, activeBabyId, generation]);
+      const [careRes, sleepRes] = await coalesceLottiProgressRead(key, async (signal) => {
+        let careQuery = supabase
+          .from('baby_care_entries')
+          .select('feeding_type, diaper_type, start_time')
+          .limit(FETCH_LIMIT);
 
-      if (activeBabyId) {
-        careQuery = careQuery.eq('baby_id', activeBabyId);
-      } else {
-        careQuery = careQuery.eq('user_id', userId);
-      }
+        if (activeBabyId) {
+          careQuery = careQuery.eq('baby_id', activeBabyId);
+        } else {
+          careQuery = careQuery.eq('user_id', userId);
+        }
 
-      let sleepQuery = supabase
-        .from('sleep_entries')
-        .select('start_time')
-        .or(
-          `user_id.eq.${userId},partner_id.eq.${userId},shared_with_user_id.eq.${userId}`,
-        )
-        .limit(FETCH_LIMIT);
+        let sleepQuery = supabase
+          .from('sleep_entries')
+          .select('start_time')
+          .or(
+            `user_id.eq.${userId},partner_id.eq.${userId},shared_with_user_id.eq.${userId}`,
+          )
+          .limit(FETCH_LIMIT);
 
-      if (activeBabyId) {
-        sleepQuery = sleepQuery.eq('baby_id', activeBabyId);
-      }
+        if (activeBabyId) {
+          sleepQuery = sleepQuery.eq('baby_id', activeBabyId);
+        }
 
-      const [careRes, sleepRes] = await Promise.all([careQuery, sleepQuery]);
-      if (careRes.error) throw careRes.error;
-      if (sleepRes.error) throw sleepRes.error;
+        const results = await Promise.all([careQuery.abortSignal(signal), sleepQuery.abortSignal(signal)]);
+        const [careRes, sleepRes] = results;
+        if (careRes.error) throw careRes.error;
+        if (sleepRes.error) throw sleepRes.error;
+
+        return results;
+      }, force);
+      if (!current()) return;
 
       const rows = [
         ...((careRes.data ?? []).map((r) => ({
@@ -162,22 +177,25 @@ export function useLottiLevel(): LottiLevelData {
 
       setTotalPoints(total);
       setLevel(nextLevel);
-      void checkLevelUp(nextLevel.level, activeBabyId ?? null);
+      void checkLevelUp(nextLevel.level, activeBabyId ?? null, current);
     } catch (err) {
+      if (!current()) return;
       const message = err instanceof Error ? err.message : 'Unbekannter Fehler';
       setError(message);
-      setTotalPoints(0);
-      setLevel(initialLevel);
     } finally {
-      setIsLoading(false);
+      if (current()) setIsLoading(false);
     }
-  }, [activeBabyId, checkLevelUp]);
+  }, [activeBabyId, checkLevelUp, isReady, userId]);
 
   useEffect(() => {
-    if (!isReady) return;
+    acknowledgeLevelUp();
+    setTotalPoints(0);
+    setLevel(initialLevel);
+    setError(null);
     setIsLoading(true);
-    load();
-  }, [isReady, load]);
+    void load();
+    return () => { requestId.current += 1; };
+  }, [acknowledgeLevelUp, load]);
 
   useFocusEffect(
     useCallback(() => {
@@ -186,6 +204,8 @@ export function useLottiLevel(): LottiLevelData {
     }, [isReady, load]),
   );
 
+  const refresh = useCallback(() => load(true), [load]);
+
   return {
     totalPoints,
     level,
@@ -193,6 +213,6 @@ export function useLottiLevel(): LottiLevelData {
     acknowledgeLevelUp,
     isLoading,
     error,
-    refresh: load,
+    refresh,
   };
 }

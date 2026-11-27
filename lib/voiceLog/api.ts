@@ -251,8 +251,27 @@ export const parseLottiEntries = (
 ): Promise<VoiceLogParseResult> =>
   invokeEntryParser({ text }, babyName, babyId, locale, mode);
 
+/**
+ * Eine eigene Chat-Nachricht ("120 ml Fläschchen um 14 Uhr", "Termin Freitag
+ * 10 Uhr Kinderarzt") wie eine Sprachnotiz auswerten — alle Eintragstypen.
+ * Speichert nichts; die Vorschläge gehen in die Bestätigungsansicht.
+ */
+export const parseTypedEntries = async (
+  text: string,
+  babyName: string | null,
+  babyId: string | null,
+  locale: DailyLocale,
+  mode: VoiceLogMode,
+): Promise<VoiceLogParseResult> => {
+  const recentMilkPreference = mode === 'baby' ? await fetchRecentMilkPreference(babyId) : null;
+  return invokeEntryParser({ text, source: 'typed', recentMilkPreference }, babyName, babyId, locale, mode);
+};
+
 const invokeEntryParser = async (
-  input: { text: string } | { audioBase64: string; mimeType: string; recentMilkPreference: 'BREAST' | 'BOTTLE' | null },
+  input:
+    | { text: string }
+    | { text: string; source: 'typed'; recentMilkPreference: 'BREAST' | 'BOTTLE' | null }
+    | { audioBase64: string; mimeType: string; recentMilkPreference: 'BREAST' | 'BOTTLE' | null },
   babyName: string | null | undefined,
   babyId: string | null | undefined,
   locale: DailyLocale,

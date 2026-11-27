@@ -22,7 +22,7 @@ import { useAdaptiveColors } from '@/hooks/useAdaptiveColors';
 import { useLocale } from '@/contexts/LocaleContext';
 import Header from '@/components/Header';
 import { LockedFeatureScreen } from '@/components/LockedFeatureScreen';
-import { ThemedBackground } from '@/components/ThemedBackground';
+import { HomeBackground, GlassModalBoundary } from '@/components/ui/home-glass';
 import { ThemedText } from '@/components/ThemedText';
 import { IconSymbol } from '@/components/ui/IconSymbol';
 import { LiquidGlassCard, PRIMARY, RADIUS } from '@/constants/DesignGuide';
@@ -282,7 +282,7 @@ function LoyaltyCardsContent() {
   );
 
   return (
-    <ThemedBackground style={styles.container}>
+    <HomeBackground style={styles.container}>
       <SafeAreaView edges={['top', 'bottom']} style={styles.safeArea}>
         <Stack.Screen options={{ headerShown: false }} />
         <Header
@@ -396,138 +396,140 @@ function LoyaltyCardsContent() {
           transparent
           visible={isAddVisible}
         >
-          <KeyboardAvoidingView
-            behavior={process.env.EXPO_OS === 'ios' ? 'padding' : undefined}
-            style={styles.modalBackdrop}
-          >
-            <View
-              style={[
-                styles.formSheet,
-                { paddingBottom: Math.max(insets.bottom, 20), backgroundColor: c.sheetBackground },
-              ]}
+          <GlassModalBoundary>
+            <KeyboardAvoidingView
+              behavior={process.env.EXPO_OS === 'ios' ? 'padding' : undefined}
+              style={styles.modalBackdrop}
             >
-              <View style={[styles.sheetHandle, { backgroundColor: c.sheetHandle }]} />
-              <View style={styles.sheetHeader}>
-                <View style={styles.sheetHeaderText}>
-                  <ThemedText style={styles.sheetTitle}>{t('addCard')}</ThemedText>
-                  <ThemedText style={styles.helperText}>{t('addSubtitle')}</ThemedText>
-                </View>
-                <TouchableOpacity
-                  accessibilityLabel={t('close')}
-                  onPress={() => setIsAddVisible(false)}
-                  style={[styles.closeButton, { backgroundColor: c.subtleButton }]}
-                >
-                  <IconSymbol name="xmark" size={18} color={c.iconMuted} />
-                </TouchableOpacity>
-              </View>
-
-              <ScrollView
-                contentContainerStyle={styles.sheetScrollContent}
-                keyboardShouldPersistTaps="handled"
-                showsVerticalScrollIndicator={false}
+              <View
+                style={[
+                  styles.formSheet,
+                  { paddingBottom: Math.max(insets.bottom, 20), backgroundColor: c.sheetBackground },
+                ]}
               >
-                <ThemedText style={styles.inputLabel}>{t('provider')}</ThemedText>
-                <View style={styles.presetGrid}>
-                  {CARD_PRESETS.map((preset) => {
-                    const isSelected = cardName === preset.name && cardColor === preset.color;
-                    return (
-                      <TouchableOpacity
-                        key={preset.name}
-                        accessibilityState={{ selected: isSelected }}
-                        onPress={() => selectPreset(preset)}
-                        style={[
-                          styles.presetChip,
-                          { backgroundColor: c.chipBackground, borderColor: c.chipBorder },
-                          isSelected && [
-                            styles.presetChipSelected,
-                            { backgroundColor: c.chipSelectedBackground },
-                          ],
-                        ]}
-                      >
-                        <View style={[styles.presetDot, { backgroundColor: preset.color }]} />
-                        <ThemedText numberOfLines={1} style={styles.presetText}>
-                          {preset.name === 'Andere Karte' ? t('otherCard') : preset.name}
-                        </ThemedText>
-                      </TouchableOpacity>
-                    );
-                  })}
+                <View style={[styles.sheetHandle, { backgroundColor: c.sheetHandle }]} />
+                <View style={styles.sheetHeader}>
+                  <View style={styles.sheetHeaderText}>
+                    <ThemedText style={styles.sheetTitle}>{t('addCard')}</ThemedText>
+                    <ThemedText style={styles.helperText}>{t('addSubtitle')}</ThemedText>
+                  </View>
+                  <TouchableOpacity
+                    accessibilityLabel={t('close')}
+                    onPress={() => setIsAddVisible(false)}
+                    style={[styles.closeButton, { backgroundColor: c.subtleButton }]}
+                  >
+                    <IconSymbol name="xmark" size={18} color={c.iconMuted} />
+                  </TouchableOpacity>
                 </View>
 
-                <ThemedText style={styles.inputLabel}>{t('cardName')}</ThemedText>
-                <TextInput
-                  onChangeText={setCardName}
-                  placeholder={t('cardNamePlaceholder')}
-                  placeholderTextColor={c.placeholder}
-                  style={[
-                    styles.input,
-                    { backgroundColor: c.inputBackground, borderColor: c.inputBorder, color: c.inputText },
-                  ]}
-                  value={cardName}
-                />
-
-                <ThemedText style={styles.inputLabel}>{t('barcode')}</ThemedText>
-                <TouchableOpacity
-                  onPress={openScanner}
-                  style={[
-                    styles.scanButton,
-                    { backgroundColor: c.scanButtonBackground, borderColor: c.scanButtonBorder },
-                  ]}
+                <ScrollView
+                  contentContainerStyle={styles.sheetScrollContent}
+                  keyboardShouldPersistTaps="handled"
+                  showsVerticalScrollIndicator={false}
                 >
-                  <View style={[styles.scanButtonIcon, { backgroundColor: c.scanButtonIconBackground }]}>
-                    <IconSymbol name="barcode.viewfinder" size={24} color={c.scanIconColor} />
+                  <ThemedText style={styles.inputLabel}>{t('provider')}</ThemedText>
+                  <View style={styles.presetGrid}>
+                    {CARD_PRESETS.map((preset) => {
+                      const isSelected = cardName === preset.name && cardColor === preset.color;
+                      return (
+                        <TouchableOpacity
+                          key={preset.name}
+                          accessibilityState={{ selected: isSelected }}
+                          onPress={() => selectPreset(preset)}
+                          style={[
+                            styles.presetChip,
+                            { backgroundColor: c.chipBackground, borderColor: c.chipBorder },
+                            isSelected && [
+                              styles.presetChipSelected,
+                              { backgroundColor: c.chipSelectedBackground },
+                            ],
+                          ]}
+                        >
+                          <View style={[styles.presetDot, { backgroundColor: preset.color }]} />
+                          <ThemedText numberOfLines={1} style={styles.presetText}>
+                            {preset.name === 'Andere Karte' ? t('otherCard') : preset.name}
+                          </ThemedText>
+                        </TouchableOpacity>
+                      );
+                    })}
                   </View>
-                  <View style={styles.scanButtonText}>
-                    <ThemedText style={styles.scanButtonTitle}>{t('scan')}</ThemedText>
-                    <ThemedText style={styles.helperText}>{t('scanHint')}</ThemedText>
+
+                  <ThemedText style={styles.inputLabel}>{t('cardName')}</ThemedText>
+                  <TextInput
+                    onChangeText={setCardName}
+                    placeholder={t('cardNamePlaceholder')}
+                    placeholderTextColor={c.placeholder}
+                    style={[
+                      styles.input,
+                      { backgroundColor: c.inputBackground, borderColor: c.inputBorder, color: c.inputText },
+                    ]}
+                    value={cardName}
+                  />
+
+                  <ThemedText style={styles.inputLabel}>{t('barcode')}</ThemedText>
+                  <TouchableOpacity
+                    onPress={openScanner}
+                    style={[
+                      styles.scanButton,
+                      { backgroundColor: c.scanButtonBackground, borderColor: c.scanButtonBorder },
+                    ]}
+                  >
+                    <View style={[styles.scanButtonIcon, { backgroundColor: c.scanButtonIconBackground }]}>
+                      <IconSymbol name="barcode.viewfinder" size={24} color={c.scanIconColor} />
+                    </View>
+                    <View style={styles.scanButtonText}>
+                      <ThemedText style={styles.scanButtonTitle}>{t('scan')}</ThemedText>
+                      <ThemedText style={styles.helperText}>{t('scanHint')}</ThemedText>
+                    </View>
+                    <IconSymbol name="chevron.right" size={20} color={c.chevron} />
+                  </TouchableOpacity>
+
+                  <View style={styles.dividerRow}>
+                    <View style={[styles.divider, { backgroundColor: c.divider }]} />
+                    <ThemedText style={styles.dividerText}>{t('manualDivider')}</ThemedText>
+                    <View style={[styles.divider, { backgroundColor: c.divider }]} />
                   </View>
-                  <IconSymbol name="chevron.right" size={20} color={c.chevron} />
-                </TouchableOpacity>
 
-                <View style={styles.dividerRow}>
-                  <View style={[styles.divider, { backgroundColor: c.divider }]} />
-                  <ThemedText style={styles.dividerText}>{t('manualDivider')}</ThemedText>
-                  <View style={[styles.divider, { backgroundColor: c.divider }]} />
-                </View>
+                  <TextInput
+                    autoCapitalize="characters"
+                    autoCorrect={false}
+                    onChangeText={(value) => {
+                      setBarcode(value);
+                      setScannedType('manual');
+                    }}
+                    placeholder={t('numberPlaceholder')}
+                    placeholderTextColor={c.placeholder}
+                    style={[
+                      styles.input,
+                      styles.barcodeInput,
+                      { backgroundColor: c.inputBackground, borderColor: c.inputBorder, color: c.inputText },
+                    ]}
+                    value={barcode}
+                  />
+                  {barcode ? (
+                    <ThemedText selectable style={[styles.scanResult, { color: c.scanResult }]}>
+                      {scannedType === 'manual' ? t('entered') : t('scanned', { type: readableBarcodeType(scannedType) })}: {maskedBarcode}
+                    </ThemedText>
+                  ) : null}
 
-                <TextInput
-                  autoCapitalize="characters"
-                  autoCorrect={false}
-                  onChangeText={(value) => {
-                    setBarcode(value);
-                    setScannedType('manual');
-                  }}
-                  placeholder={t('numberPlaceholder')}
-                  placeholderTextColor={c.placeholder}
-                  style={[
-                    styles.input,
-                    styles.barcodeInput,
-                    { backgroundColor: c.inputBackground, borderColor: c.inputBorder, color: c.inputText },
-                  ]}
-                  value={barcode}
-                />
-                {barcode ? (
-                  <ThemedText selectable style={[styles.scanResult, { color: c.scanResult }]}>
-                    {scannedType === 'manual' ? t('entered') : t('scanned', { type: readableBarcodeType(scannedType) })}: {maskedBarcode}
-                  </ThemedText>
-                ) : null}
-
-                <TouchableOpacity
-                  disabled={isSaving}
-                  style={[styles.primaryButton, isSaving && styles.buttonDisabled]}
-                  onPress={saveCard}
-                >
-                  {isSaving ? (
-                    <ActivityIndicator color="#FFFFFF" size="small" />
-                  ) : (
-                    <IconSymbol name="checkmark" size={18} color="#FFFFFF" />
-                  )}
-                  <ThemedText style={styles.primaryButtonText}>
-                    {isSaving ? t('saving') : t('saveCard')}
-                  </ThemedText>
-                </TouchableOpacity>
-              </ScrollView>
-            </View>
-          </KeyboardAvoidingView>
+                  <TouchableOpacity
+                    disabled={isSaving}
+                    style={[styles.primaryButton, isSaving && styles.buttonDisabled]}
+                    onPress={saveCard}
+                  >
+                    {isSaving ? (
+                      <ActivityIndicator color="#FFFFFF" size="small" />
+                    ) : (
+                      <IconSymbol name="checkmark" size={18} color="#FFFFFF" />
+                    )}
+                    <ThemedText style={styles.primaryButtonText}>
+                      {isSaving ? t('saving') : t('saveCard')}
+                    </ThemedText>
+                  </TouchableOpacity>
+                </ScrollView>
+              </View>
+            </KeyboardAvoidingView>
+          </GlassModalBoundary>
         </Modal>
 
         <Modal
@@ -538,80 +540,82 @@ function LoyaltyCardsContent() {
           }}
           visible={isScannerVisible}
         >
-          <View style={styles.scannerContainer}>
-            <CameraView
-              autofocus="on"
-              barcodeScannerSettings={{
-                barcodeTypes: ['code128', 'code39', 'codabar', 'ean13', 'ean8', 'itf14', 'upc_a', 'upc_e'],
-              }}
-              enableTorch={torchEnabled}
-              facing="back"
-              onAvailableLensesChanged={({ lenses }) => setAvailableLenses(lenses)}
-              onBarcodeScanned={handleBarcodeScanned}
-              selectedLens={Platform.OS === 'ios' ? activeZoomStep.lens : undefined}
-              style={StyleSheet.absoluteFill}
-              zoom={activeZoomStep.zoom}
-            />
-            <SafeAreaView edges={['top', 'bottom']} style={styles.scannerOverlay}>
-              <View style={styles.scannerHeader}>
-                <TouchableOpacity
-                  accessibilityLabel={t('closeScanner')}
-                  onPress={() => {
-                    setIsScannerVisible(false);
-                    setIsAddVisible(true);
-                  }}
-                  style={styles.scannerClose}
-                >
-                  <IconSymbol name="xmark" size={20} color="#FFFFFF" />
-                </TouchableOpacity>
-                <ThemedText style={styles.scannerTitle}>{t('scannerTitle')}</ThemedText>
-                <View style={styles.scannerHeaderSpacer} />
-              </View>
-              <View style={styles.zoomRow}>
-                {zoomSteps.map((step) => (
+          <GlassModalBoundary>
+            <View style={styles.scannerContainer}>
+              <CameraView
+                autofocus="on"
+                barcodeScannerSettings={{
+                  barcodeTypes: ['code128', 'code39', 'codabar', 'ean13', 'ean8', 'itf14', 'upc_a', 'upc_e'],
+                }}
+                enableTorch={torchEnabled}
+                facing="back"
+                onAvailableLensesChanged={({ lenses }) => setAvailableLenses(lenses)}
+                onBarcodeScanned={handleBarcodeScanned}
+                selectedLens={Platform.OS === 'ios' ? activeZoomStep.lens : undefined}
+                style={StyleSheet.absoluteFill}
+                zoom={activeZoomStep.zoom}
+              />
+              <SafeAreaView edges={['top', 'bottom']} style={styles.scannerOverlay}>
+                <View style={styles.scannerHeader}>
                   <TouchableOpacity
-                    key={step.label}
-                    accessibilityRole="button"
-                    accessibilityLabel={t('zoom', { zoom: step.label })}
-                    accessibilityState={{ selected: activeZoomStep.label === step.label }}
-                    onPress={() => setZoomSelection(step.label)}
-                    style={[
-                      styles.zoomChip,
-                      activeZoomStep.label === step.label && styles.zoomChipActive,
-                    ]}
+                    accessibilityLabel={t('closeScanner')}
+                    onPress={() => {
+                      setIsScannerVisible(false);
+                      setIsAddVisible(true);
+                    }}
+                    style={styles.scannerClose}
                   >
-                    <ThemedText
+                    <IconSymbol name="xmark" size={20} color="#FFFFFF" />
+                  </TouchableOpacity>
+                  <ThemedText style={styles.scannerTitle}>{t('scannerTitle')}</ThemedText>
+                  <View style={styles.scannerHeaderSpacer} />
+                </View>
+                <View style={styles.zoomRow}>
+                  {zoomSteps.map((step) => (
+                    <TouchableOpacity
+                      key={step.label}
+                      accessibilityRole="button"
+                      accessibilityLabel={t('zoom', { zoom: step.label })}
+                      accessibilityState={{ selected: activeZoomStep.label === step.label }}
+                      onPress={() => setZoomSelection(step.label)}
                       style={[
-                        styles.zoomChipText,
-                        activeZoomStep.label === step.label && styles.zoomChipTextActive,
+                        styles.zoomChip,
+                        activeZoomStep.label === step.label && styles.zoomChipActive,
                       ]}
                     >
-                      {step.label}
-                    </ThemedText>
+                      <ThemedText
+                        style={[
+                          styles.zoomChipText,
+                          activeZoomStep.label === step.label && styles.zoomChipTextActive,
+                        ]}
+                      >
+                        {step.label}
+                      </ThemedText>
+                    </TouchableOpacity>
+                  ))}
+                </View>
+                <View style={styles.scannerFocusArea}>
+                  <View style={styles.scannerFrame} />
+                  <ThemedText style={styles.scannerHint}>
+                    {t('scannerHint')}
+                  </ThemedText>
+                  <TouchableOpacity
+                    accessibilityLabel={t('flashlight')}
+                    accessibilityRole="switch"
+                    accessibilityState={{ checked: torchEnabled }}
+                    onPress={() => setTorchEnabled((enabled) => !enabled)}
+                    style={[styles.torchButton, torchEnabled && styles.torchButtonActive]}
+                  >
+                    <IconSymbol
+                      name={torchEnabled ? 'flashlight.on.fill' : 'flashlight.off.fill'}
+                      size={22}
+                      color={torchEnabled ? '#3A2E20' : '#FFFFFF'}
+                    />
                   </TouchableOpacity>
-                ))}
-              </View>
-              <View style={styles.scannerFocusArea}>
-                <View style={styles.scannerFrame} />
-                <ThemedText style={styles.scannerHint}>
-                  {t('scannerHint')}
-                </ThemedText>
-                <TouchableOpacity
-                  accessibilityLabel={t('flashlight')}
-                  accessibilityRole="switch"
-                  accessibilityState={{ checked: torchEnabled }}
-                  onPress={() => setTorchEnabled((enabled) => !enabled)}
-                  style={[styles.torchButton, torchEnabled && styles.torchButtonActive]}
-                >
-                  <IconSymbol
-                    name={torchEnabled ? 'flashlight.on.fill' : 'flashlight.off.fill'}
-                    size={22}
-                    color={torchEnabled ? '#3A2E20' : '#FFFFFF'}
-                  />
-                </TouchableOpacity>
-              </View>
-            </SafeAreaView>
-          </View>
+                </View>
+              </SafeAreaView>
+            </View>
+          </GlassModalBoundary>
         </Modal>
 
         <Modal
@@ -620,67 +624,69 @@ function LoyaltyCardsContent() {
           presentationStyle="fullScreen"
           visible={selectedCard !== null}
         >
-          {selectedCard ? (
-            <SafeAreaView
-              edges={['top', 'bottom']}
-              style={[styles.cardDetail, { backgroundColor: c.detailBackground }]}
-            >
-              <View style={styles.detailHeader}>
-                <TouchableOpacity
-                  accessibilityLabel={t('closeCard')}
-                  onPress={() => setSelectedCard(null)}
-                  style={[styles.detailHeaderButton, { backgroundColor: c.subtleButton }]}
-                >
-                  <IconSymbol name="xmark" size={21} color={c.detailTitle} />
-                </TouchableOpacity>
-                <ThemedText style={[styles.detailHeaderTitle, { color: c.detailTitle }]}>
-                  {t('detailTitle')}
-                </ThemedText>
-                <TouchableOpacity
-                  accessibilityLabel={t('deleteCard')}
-                  onPress={() => deleteCard(selectedCard)}
-                  style={[styles.detailHeaderButton, { backgroundColor: c.subtleButton }]}
-                >
-                  <IconSymbol name="trash" size={20} color={isDark ? '#FF8A8A' : '#B94B4B'} />
-                </TouchableOpacity>
-              </View>
-
-              <ScrollView
-                contentContainerStyle={styles.detailContent}
-                contentInsetAdjustmentBehavior="automatic"
+          <GlassModalBoundary>
+            {selectedCard ? (
+              <SafeAreaView
+                edges={['top', 'bottom']}
+                style={[styles.cardDetail, { backgroundColor: c.detailBackground }]}
               >
-                <View style={[styles.detailBrandCard, { backgroundColor: selectedCard.color }]}>
-                  <IconSymbol name="creditcard.fill" size={28} color="#FFFFFF" />
-                  <ThemedText style={styles.detailBrandName}>{selectedCard.name}</ThemedText>
+                <View style={styles.detailHeader}>
+                  <TouchableOpacity
+                    accessibilityLabel={t('closeCard')}
+                    onPress={() => setSelectedCard(null)}
+                    style={[styles.detailHeaderButton, { backgroundColor: c.subtleButton }]}
+                  >
+                    <IconSymbol name="xmark" size={21} color={c.detailTitle} />
+                  </TouchableOpacity>
+                  <ThemedText style={[styles.detailHeaderTitle, { color: c.detailTitle }]}>
+                    {t('detailTitle')}
+                  </ThemedText>
+                  <TouchableOpacity
+                    accessibilityLabel={t('deleteCard')}
+                    onPress={() => deleteCard(selectedCard)}
+                    style={[styles.detailHeaderButton, { backgroundColor: c.subtleButton }]}
+                  >
+                    <IconSymbol name="trash" size={20} color={isDark ? '#FF8A8A' : '#B94B4B'} />
+                  </TouchableOpacity>
                 </View>
 
-                <View style={styles.barcodeCard}>
-                  <ThemedText style={styles.barcodeInstruction}>
-                    {t('checkoutHint')}
-                  </ThemedText>
-                  <Code128Barcode
-                    height={width < 390 ? 110 : 132}
-                    style={styles.barcode}
-                    value={selectedCard.barcode}
-                  />
-                  <ThemedText selectable style={styles.barcodeNumber}>
-                    {selectedCard.barcode}
-                  </ThemedText>
-                  <ThemedText style={styles.barcodeFormat}>Code 128</ThemedText>
-                </View>
+                <ScrollView
+                  contentContainerStyle={styles.detailContent}
+                  contentInsetAdjustmentBehavior="automatic"
+                >
+                  <View style={[styles.detailBrandCard, { backgroundColor: selectedCard.color }]}>
+                    <IconSymbol name="creditcard.fill" size={28} color="#FFFFFF" />
+                    <ThemedText style={styles.detailBrandName}>{selectedCard.name}</ThemedText>
+                  </View>
 
-                <View style={[styles.brightnessHint, { backgroundColor: c.brightnessBackground }]}>
-                  <IconSymbol name="sun.max.fill" size={20} color={c.brightnessIcon} />
-                  <ThemedText style={[styles.brightnessHintText, { color: c.brightnessText }]}>
-                    {t('brightnessHint')}
-                  </ThemedText>
-                </View>
-              </ScrollView>
-            </SafeAreaView>
-          ) : null}
+                  <View style={styles.barcodeCard}>
+                    <ThemedText style={styles.barcodeInstruction}>
+                      {t('checkoutHint')}
+                    </ThemedText>
+                    <Code128Barcode
+                      height={width < 390 ? 110 : 132}
+                      style={styles.barcode}
+                      value={selectedCard.barcode}
+                    />
+                    <ThemedText selectable style={styles.barcodeNumber}>
+                      {selectedCard.barcode}
+                    </ThemedText>
+                    <ThemedText style={styles.barcodeFormat}>Code 128</ThemedText>
+                  </View>
+
+                  <View style={[styles.brightnessHint, { backgroundColor: c.brightnessBackground }]}>
+                    <IconSymbol name="sun.max.fill" size={20} color={c.brightnessIcon} />
+                    <ThemedText style={[styles.brightnessHintText, { color: c.brightnessText }]}>
+                      {t('brightnessHint')}
+                    </ThemedText>
+                  </View>
+                </ScrollView>
+              </SafeAreaView>
+            ) : null}
+          </GlassModalBoundary>
         </Modal>
       </SafeAreaView>
-    </ThemedBackground>
+    </HomeBackground>
   );
 }
 

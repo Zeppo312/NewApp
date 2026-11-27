@@ -1,5 +1,5 @@
 import Header from '@/components/Header';
-import { ThemedBackground } from '@/components/ThemedBackground';
+import { HomeBackground } from '@/components/ui/home-glass';
 import { ThemedText } from '@/components/ThemedText';
 import TextInputOverlay from '@/components/modals/TextInputOverlay';
 import { IconSymbol } from '@/components/ui/IconSymbol';
@@ -1148,7 +1148,7 @@ export default function BabyNamesScreen() {
   return (
     <>
       <Stack.Screen options={{ headerShown: false }} />
-      <ThemedBackground style={styles.backgroundImage}>
+      <HomeBackground style={styles.backgroundImage}>
         <SafeAreaView style={styles.container}>
           <StatusBar barStyle={isDark ? 'light-content' : 'dark-content'} />
           <Header 
@@ -1499,7 +1499,7 @@ export default function BabyNamesScreen() {
             onSubmit={(next) => saveFocusEditor(next)}
           />
         </SafeAreaView>
-      </ThemedBackground>
+      </HomeBackground>
     </>
   );
 }

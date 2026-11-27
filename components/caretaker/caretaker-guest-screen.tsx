@@ -4,7 +4,7 @@ import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useFocusEffect } from '@/lib/navigation/useFocusEffect';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Header from '@/components/Header';
-import { ThemedBackground } from '@/components/ThemedBackground';
+import { HomeBackground } from '@/components/ui/home-glass';
 import { ThemedText } from '@/components/ThemedText';
 import { AccountLinkingQrModal } from '@/components/account-linking-qr-modal';
 import { IconSymbol } from '@/components/ui/IconSymbol';
@@ -75,7 +75,7 @@ function GuestFlow({ initialCode }: { initialCode: string }) {
     } },
   ]);
 
-  return <ThemedBackground style={{ flex: 1 }}>
+  return <HomeBackground style={{ flex: 1 }}>
     <Stack.Screen options={{ headerShown: false, gestureEnabled: step !== 'session' }} />
     <SafeAreaView style={{ flex: 1 }}>
       <Header topSafeAreaHandled title={step === 'session' ? (trackingTab === 'sleep' ? translateSleepTrackerText(s.locale, 'screen.title') : translateDailyText(s.locale, 'screen.title')) : step === 'scan' ? t.scanCode : t.guestEntry} subtitle={step === 'session' ? t.subtitle : t.guestHint}
@@ -111,5 +111,5 @@ function GuestFlow({ initialCode }: { initialCode: string }) {
         </ScrollView>
       )}
     </SafeAreaView>
-  </ThemedBackground>;
+  </HomeBackground>;
 }

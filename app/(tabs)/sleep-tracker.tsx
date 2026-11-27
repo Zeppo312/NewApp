@@ -70,6 +70,9 @@ import { useNotifications } from '@/hooks/useNotifications';
 import { usePartnerNotifications } from '@/hooks/usePartnerNotifications';
 import { useSleepEntriesService } from '@/hooks/useSleepEntriesService';
 import { useSleepEntriesSync } from '@/hooks/useSleepEntriesSync';
+import { useVisibleNow } from '@/hooks/useVisibleNow';
+import { useScreenActive } from '@/hooks/useScreenActive';
+import { SLEEP_PREDICTION_INTERVAL_MS, subscribeSleepPredictionTick } from '@/lib/sleepPredictionTicker';
 import { getBabyInfo } from '@/lib/baby';
 import { cancelBabyReminderNotification } from '@/lib/babyReminderNotifications';
 import { normalizeBedtimeAnchor } from '@/lib/bedtime';
@@ -649,7 +652,7 @@ function CentralTimerComponent({
   startHint,
   startDisabled,
 }: CentralTimerProps) {
-  const [currentTimeMs, setCurrentTimeMs] = useState(() => Date.now());
+  const currentTimeMs = useVisibleNow(activeSleepEntry ? 1000 : 60_000);
   const currentTime = new Date(currentTimeMs);
   const { width, fontScale } = useWindowDimensions();
   const circleSize = fontScale >= 1.3
@@ -661,13 +664,6 @@ function CentralTimerComponent({
   const elapsedTime = Number.isFinite(activeStartMs)
     ? Math.max(0, Math.floor((currentTimeMs - activeStartMs) / 1000))
     : 0;
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentTimeMs(Date.now());
-    }, 1000);
-    return () => clearInterval(interval);
-  }, []);
 
   const progress = activeSleepEntry ? (elapsedTime / (8 * 60 * 60)) * 100 : 0;
 
@@ -731,6 +727,7 @@ const StatusMetricsBar = ({
   statsPage,
   onPageChange,
 }: StatusMetricsBarProps) => {
+  const screenActive = useScreenActive();
   const { fontScale } = useWindowDimensions();
   // Adaptive Farben für Dark Mode
   const adaptiveColors = useAdaptiveColors();
@@ -742,13 +739,8 @@ const StatusMetricsBar = ({
   const statsPageCount = 3;
   const statsScrollRef = useRef<ScrollView>(null);
   const [autoScrollEnabled, setAutoScrollEnabled] = useState(true);
-  const [currentTimeMs, setCurrentTimeMs] = useState(() => Date.now());
+  const currentTimeMs = useVisibleNow(60_000);
   const currentTime = new Date(currentTimeMs);
-
-  useEffect(() => {
-    const intervalId = setInterval(() => setCurrentTimeMs(Date.now()), 60 * 1000);
-    return () => clearInterval(intervalId);
-  }, []);
 
   const getConfidenceLevel = (): 'high' | 'medium' | 'low' => {
     if (!sleepPrediction || !sleepPrediction.debug) return 'low';
@@ -912,14 +904,14 @@ const StatusMetricsBar = ({
   };
 
   useEffect(() => {
-    if (!autoScrollEnabled) return;
+    if (!screenActive || !autoScrollEnabled) return;
     const timer = setInterval(() => {
       const nextPage = (statsPage + 1) % statsPageCount;
       statsScrollRef.current?.scrollTo({ x: nextPage * screenWidth, animated: true });
       onPageChange(nextPage);
     }, 8000);
     return () => clearInterval(timer);
-  }, [autoScrollEnabled, onPageChange, statsPage, statsPageCount]);
+  }, [screenActive, autoScrollEnabled, onPageChange, statsPage, statsPageCount]);
 
   const tirednessLevel = getTirednessLevel();
   const reasoningText = getReasoningText();
@@ -951,11 +943,15 @@ const StatusMetricsBar = ({
         pagingEnabled
         showsHorizontalScrollIndicator={false}
         onScrollBeginDrag={() => setAutoScrollEnabled(false)}
-        onScroll={(e) => {
+        onScrollEndDrag={(e) => {
+          // Ohne Restschwung folgt kein onMomentumScrollEnd.
+          if (e.nativeEvent.velocity?.x) return;
+          onPageChange(Math.round(e.nativeEvent.contentOffset.x / screenWidth));
+        }}
+        onMomentumScrollEnd={(e) => {
           const page = Math.round(e.nativeEvent.contentOffset.x / screenWidth);
           onPageChange(page);
         }}
-        scrollEventThrottle={16}
         style={styles.statsScroll}
       >
         <View style={[styles.statsPage, { width: screenWidth }]}>
@@ -1268,6 +1264,7 @@ const convertSleepToDailyEntry = (
 // LiquidGlassCard imported from DesignGuide
 
 export default function SleepTrackerScreen() {
+  const screenActive = useScreenActive();
   ACTIVE_SLEEP_TRACKER_LOCALE = useLocale().locale;
   SLEEP_TRACKER_LOCALE_TAG = getSleepTrackerLocaleTag(ACTIVE_SLEEP_TRACKER_LOCALE);
   const weekdayLabels = getLocalizedWeekdayLabels(SLEEP_TRACKER_LOCALE_TAG);
@@ -1773,7 +1770,7 @@ export default function SleepTrackerScreen() {
 
   // Timer animation for active sleep
   useEffect(() => {
-    if (!activeSleepEntry) {
+    if (!screenActive || !activeSleepEntry) {
       pulseAnim.setValue(1);
       return;
     }
@@ -1797,8 +1794,9 @@ export default function SleepTrackerScreen() {
     return () => {
       pulseAnimation.stop();
     };
-  }, [activeSleepEntry, pulseAnim]);
+  }, [screenActive, activeSleepEntry, pulseAnim]);
 
+  const predictionComputedAtRef = useRef(Date.now());
   const updateSleepPrediction = useCallback(
     async (entries: ClassifiedSleepEntry[]) => {
       if (!userId) {
@@ -1808,6 +1806,7 @@ export default function SleepTrackerScreen() {
         return;
       }
 
+      predictionComputedAtRef.current = Date.now();
       setPredictionLoading(true);
       try {
         const prediction = await predictNextSleepWindow({
@@ -1839,14 +1838,15 @@ export default function SleepTrackerScreen() {
     return () => clearTimeout(timeoutId);
   }, [sleepEntries, updateSleepPrediction]);
 
-  // Keep prediction in sync with notification engine (which refreshes every 5 minutes in _layout)
+  // Gemeinsamer Takt mit der Benachrichtigungs-Engine in _layout, nur solange der
+  // Tracker sichtbar ist. Nach längerer Abwesenheit sofort neu berechnen.
   useEffect(() => {
-    const interval = setInterval(() => {
-      updateSleepPrediction(sleepEntries);
-    }, 5 * 60 * 1000);
-
-    return () => clearInterval(interval);
-  }, [sleepEntries, updateSleepPrediction]);
+    if (!screenActive) return;
+    if (Date.now() - predictionComputedAtRef.current >= SLEEP_PREDICTION_INTERVAL_MS) {
+      void updateSleepPrediction(sleepEntries);
+    }
+    return subscribeSleepPredictionTick(() => { void updateSleepPrediction(sleepEntries); });
+  }, [screenActive, sleepEntries, updateSleepPrediction]);
 
   // Home-Screen-Widget nachziehen, sobald sich Einträge oder Vorhersage ändern.
   // Ohne das hinge das Widget bis zum nächsten 5-Minuten-Lauf in app/_layout.tsx

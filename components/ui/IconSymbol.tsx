@@ -22,6 +22,18 @@ const WEATHER_MAPPING: Record<string, MaterialCommunityIconName> = {
   'cloud.fog.fill': 'weather-fog',
 };
 
+// Symbols without a fitting MaterialIcons glyph.
+const COMMUNITY_MAPPING: Record<string, MaterialCommunityIconName> = {
+  'mouth.fill': 'tooth',
+  'drop.circle.fill': 'water-circle',
+  'tshirt': 'tshirt-crew-outline',
+  'tshirt.fill': 'tshirt-crew',
+  'person.crop.square.filled.and.at.rectangle.fill': 'tshirt-v',
+  'crown.fill': 'crown',
+  'shoeprints.fill': 'shoe-print',
+  'thermometer.snowflake': 'snowflake-thermometer',
+};
+
 // Add your SFSymbol to MaterialIcons mappings here.
 const MAPPING: Record<string, MaterialIconName> = {
   // See MaterialIcons here: https://icons.expo.fyi
@@ -113,8 +125,8 @@ const MAPPING: Record<string, MaterialIconName> = {
   'exclamationmark.triangle': 'warning-amber',
   'ellipsis.circle.fill': 'more-horiz',
   'ellipsis': 'more-horiz',
-  'hand.raised.fill': 'block',
-  'hand.raised': 'block',
+  'hand.raised.fill': 'front-hand',
+  'hand.raised': 'front-hand',
   'flag': 'flag',
   'shield.lefthalf.filled': 'shield',
   'calendar.badge.exclamationmark': 'event-busy',
@@ -155,7 +167,6 @@ const MAPPING: Record<string, MaterialIconName> = {
   'line.3.horizontal.decrease': 'filter-list',
   'link': 'link',
   'moon.fill': 'dark-mode',
-  'mouth.fill': 'sentiment-satisfied',
   'number': 'tag',
   'pause.fill': 'pause',
   'pencil': 'edit',
@@ -180,6 +191,35 @@ const MAPPING: Record<string, MaterialIconName> = {
   'wrench.fill': 'build',
   'xmark': 'close',
   'zzz': 'snooze',
+  'eye.slash': 'visibility-off',
+  'line.3.horizontal': 'drag-handle',
+  'arrow.uturn.left': 'undo',
+  'person.crop.circle.fill': 'account-circle',
+  'bell.badge': 'notifications-active',
+  'gearshape': 'settings',
+  'globe': 'language',
+  'character.book.closed': 'menu-book',
+  'lightbulb': 'lightbulb-outline',
+  'chart.bar': 'bar-chart',
+  'arrow.up.circle': 'arrow-circle-up',
+  'arrow.up.right.square': 'open-in-new',
+  'bed.double': 'bed',
+  'checkmark.square.fill': 'check-box',
+  'square': 'check-box-outline-blank',
+  'doc.text.image.fill': 'article',
+  'eurosign.circle': 'euro',
+  'figure.and.child.holdinghands': 'family-restroom',
+  'figure.boy': 'boy',
+  'figure.girl': 'girl',
+  'figure.stand': 'accessibility',
+  'gobackward.10': 'replay-10',
+  'goforward.10': 'forward-10',
+  'ladybug': 'bug-report',
+  'person.fill.checkmark': 'how-to-reg',
+  'play.rectangle.fill': 'smart-display',
+  'shield.fill': 'shield',
+  'snowflake': 'ac-unit',
+  'thermometer.medium': 'thermostat',
 };
 
 export type IconSymbolName = string;
@@ -202,7 +242,7 @@ export function IconSymbol({
   style?: StyleProp<TextStyle>;
   weight?: SymbolWeight;
 }) {
-  const weatherIcon = WEATHER_MAPPING[name];
+  const weatherIcon = WEATHER_MAPPING[name] ?? COMMUNITY_MAPPING[name];
   if (weatherIcon) {
     return <MaterialCommunityIcons color={color} size={size} name={weatherIcon} style={style} />;
   }

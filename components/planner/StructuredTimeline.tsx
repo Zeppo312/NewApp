@@ -6,7 +6,7 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
-import { BlurView } from "expo-blur";
+import { HomeGlassSurface } from "@/components/ui/home-glass";
 
 import { PlannerAssignee, PlannerEvent, PlannerTodo } from "@/services/planner";
 import {
@@ -414,7 +414,7 @@ export const StructuredTimeline: React.FC<Props> = ({
                   accessibilityLabel={`${c.allDayEvent} ${event.title}${event.isRecurring ? `, ${c.recurring}` : ""}`}
                   style={styles.allDayEventCard}
                 >
-                  <BlurView
+                  <HomeGlassSurface
                     intensity={22}
                     tint={blurTint}
                     style={StyleSheet.absoluteFill}
@@ -573,7 +573,7 @@ export const StructuredTimeline: React.FC<Props> = ({
                             compact && { paddingHorizontal: 10 },
                           ]}
                         >
-                          <BlurView
+                          <HomeGlassSurface
                             intensity={20}
                             tint={blurTint}
                             style={StyleSheet.absoluteFill}
@@ -697,7 +697,7 @@ export const StructuredTimeline: React.FC<Props> = ({
                   return (
                     <View key={item.id} style={styles.itemWrap}>
                       <View style={styles.todoCard}>
-                        <BlurView
+                        <HomeGlassSurface
                           intensity={18}
                           tint={blurTint}
                           style={StyleSheet.absoluteFill}
@@ -785,7 +785,7 @@ export const StructuredTimeline: React.FC<Props> = ({
         </View>
         {rows.length === 0 && (
           <View style={styles.emptyState}>
-            <BlurView
+            <HomeGlassSurface
               intensity={18}
               tint={blurTint}
               style={StyleSheet.absoluteFill}

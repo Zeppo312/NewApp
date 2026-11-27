@@ -5,7 +5,7 @@ import React, { useCallback, useState } from 'react';
 import { StyleSheet, ScrollView, View, TouchableOpacity, Alert, SafeAreaView, StatusBar, type GestureResponderEvent } from 'react-native';
 import { openWithZoom } from '@/lib/navigation/zoomTransition';
 import { ThemedText } from '@/components/ThemedText';
-import { ThemedBackground } from '@/components/ThemedBackground';
+import { HomeBackground } from '@/components/ui/home-glass';
 import { Colors } from '@/constants/Colors';
 import { useColorScheme } from '@/hooks/useColorScheme';
 import { IconSymbol } from '@/components/ui/IconSymbol';
@@ -135,7 +135,7 @@ export default function MoreScreen() {
   };
 
   return (
-    <ThemedBackground style={styles.backgroundImage}>
+    <HomeBackground style={styles.backgroundImage}>
       <SafeAreaView style={styles.container}>
        <StatusBar barStyle={colorScheme === 'dark' ? 'light-content' : 'dark-content'} />
         
@@ -352,7 +352,7 @@ export default function MoreScreen() {
           </View>
         </ScrollView>
       </SafeAreaView>
-    </ThemedBackground>
+    </HomeBackground>
   );
 }
 

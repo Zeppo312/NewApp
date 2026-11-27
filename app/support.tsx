@@ -17,7 +17,7 @@ import { Stack, useRouter } from 'expo-router';
 import Constants from 'expo-constants';
 
 import Header from '@/components/Header';
-import { ThemedBackground } from '@/components/ThemedBackground';
+import { HomeBackground } from '@/components/ui/home-glass';
 import { ThemedText } from '@/components/ThemedText';
 import { IconSymbol } from '@/components/ui/IconSymbol';
 import { LiquidGlassCard, LAYOUT_PAD } from '@/constants/DesignGuide';
@@ -100,7 +100,7 @@ export default function SupportScreen() {
   return (
     <>
       <Stack.Screen options={{ headerShown: false }} />
-      <ThemedBackground style={styles.background}>
+      <HomeBackground style={styles.background}>
         <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right']}>
           <StatusBar hidden />
           <Header
@@ -237,7 +237,7 @@ export default function SupportScreen() {
             </ScrollView>
           </KeyboardAvoidingView>
         </SafeAreaView>
-      </ThemedBackground>
+      </HomeBackground>
     </>
   );
 }

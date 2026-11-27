@@ -1,13 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
-import { useIsFocused } from 'expo-router/react-navigation';
+import { useScreenActive } from '@/hooks/useScreenActive';
 import { HomeCarouselDots } from '@/components/ui/home-overview';
 import { useLocale } from '@/contexts/LocaleContext';
 import { translatePregnancyHomeText } from '@/lib/pregnancyHomeTranslations';
 import { useOverviewColors } from './overview-card';
 
 export default function PregnancyOverviewCarousel({ height, children }: { height: number; children: React.ReactNode }) {
-  const { locale } = useLocale(); const c = useOverviewColors(); const focused = useIsFocused();
+  const { locale } = useLocale(); const c = useOverviewColors(); const focused = useScreenActive();
   const slides = React.Children.toArray(children); const count = slides.length;
   const scroll = useRef<ScrollView>(null);
   const [width, setWidth] = useState(0); const [index, setIndex] = useState(0);

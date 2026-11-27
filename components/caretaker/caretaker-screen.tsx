@@ -19,7 +19,7 @@ import { useActiveBaby } from '@/contexts/ActiveBabyContext';
 import { useLocale } from '@/contexts/LocaleContext';
 import { useAdaptiveColors } from '@/hooks/useAdaptiveColors';
 import { ThemedText } from '@/components/ThemedText';
-import { ThemedBackground } from '@/components/ThemedBackground';
+import { HomeBackground } from '@/components/ui/home-glass';
 import { caretakerCopy } from '@/lib/caretaker-copy';
 import {
   caretakerGrantState, caretakerRequest, caretakerSnapshotLease, validateCaretakerPeriod,
@@ -55,7 +55,7 @@ export default function CaretakerScreen() {
   useFocusEffect(useCallback(() => () => setQrGrant(null), []));
   if (loading) return <ActivityIndicator color={s.accent} />;
   if (params.code || !user) return <Redirect href={{ pathname: '/caregiver-join', params: { code: params.code ?? '' } }} />;
-  return <ThemedBackground style={{ flex: 1 }}>
+  return <HomeBackground style={{ flex: 1 }}>
     <Stack.Screen options={{ headerShown: false }} />
     <SafeAreaView style={{ flex: 1 }}>
       <Header topSafeAreaHandled title={qrGrant ? s.t.showCode : s.t.title} subtitle={qrGrant ? qrGrant.label : s.t.subtitle}
@@ -67,7 +67,7 @@ export default function CaretakerScreen() {
         locale={s.locale} isDark={s.dark} showHint={s.t.qrShowHint} codeHint={s.t.qrCodeHint}
         onClose={() => setQrGrant(null)} onScanned={() => {}} /> : <CareOverview key={user.id} {...s} onShowCode={setQrGrant} />}
     </SafeAreaView>
-  </ThemedBackground>;
+  </HomeBackground>;
 }
 
 type Shared = {

@@ -54,6 +54,7 @@ import { useFeedingReminderNotifications } from '@/hooks/useFeedingReminderNotif
 import { useNotificationPreferences } from '@/hooks/useNotificationPreferences';
 import { useVitaminDReminderNotifications } from '@/hooks/useVitaminDReminderNotifications';
 import { initializePersonalization, predictNextSleepWindow, type SleepWindowPrediction } from '@/lib/sleep-window';
+import { subscribeSleepPredictionTick } from '@/lib/sleepPredictionTicker';
 import { predictNextFeedingTime, type FeedingPrediction } from '@/lib/feeding-interval';
 import { getBabyInfo } from '@/lib/baby';
 import { supabase, getAppSettings } from '@/lib/supabase';
@@ -574,9 +575,8 @@ function RootLayoutNav() {
 
     loadSleepPrediction();
 
-    // Alle 5 Minuten aktualisieren
-    const interval = setInterval(loadSleepPrediction, 5 * 60 * 1000);
-    return () => clearInterval(interval);
+    // Gemeinsamer 5-Minuten-Takt mit dem Sleep Tracker, nur im Vordergrund.
+    return subscribeSleepPredictionTick(() => { void loadSleepPrediction(); });
   }, [userId, activeBabyId, locale, sleepEntriesService]);
 
   // Feeding Prediction für Benachrichtigungen berechnen

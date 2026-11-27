@@ -58,7 +58,8 @@ const ActivityCard: React.FC<ActivityCardProps> = ({
       toValue: expanded ? 1 : 0,
       duration: 220,
       easing: Easing.out(Easing.ease),
-      useNativeDriver: false,
+      useNativeDriver: true,
+      isInteraction: false,
     }).start();
   }, [expanded]);
 

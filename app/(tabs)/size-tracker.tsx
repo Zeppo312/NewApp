@@ -3,7 +3,7 @@ import Header from '@/components/Header';
 import IOSBottomDatePicker from '@/components/modals/IOSBottomDatePicker';
 import TextInputOverlay from '@/components/modals/TextInputOverlay';
 import FloatingAddButton from '@/components/planner/FloatingAddButton';
-import { ThemedBackground } from '@/components/ThemedBackground';
+import { HomeBackground, GlassModalBoundary } from '@/components/ui/home-glass';
 import { ThemedText } from '@/components/ThemedText';
 import DateTimePicker from '@/components/ui/DateTimePicker';
 import { FormField,FormSection,FormSheet } from '@/components/ui/form-sheet';
@@ -752,14 +752,16 @@ export default function SizeTrackerScreen() {
         visible={isSaving}
         animationType="fade"
       >
-        <View style={styles.saveViewContainer}>
-          <LiquidGlassCard style={styles.saveView} intensity={26} overlayColor={glassOverlay}>
-            <ActivityIndicator size="large" color={isDark ? adaptiveColors.accent : theme.accent} />
-            <ThemedText style={[styles.saveViewText, { color: textPrimary }]}>
-              {t('state.saving')}
-            </ThemedText>
-          </LiquidGlassCard>
-        </View>
+        <GlassModalBoundary>
+          <View style={styles.saveViewContainer}>
+            <LiquidGlassCard style={styles.saveView} intensity={26} overlayColor={glassOverlay}>
+              <ActivityIndicator size="large" color={isDark ? adaptiveColors.accent : theme.accent} />
+              <ThemedText style={[styles.saveViewText, { color: textPrimary }]}>
+                {t('state.saving')}
+              </ThemedText>
+            </LiquidGlassCard>
+          </View>
+        </GlassModalBoundary>
       </Modal>
     );
   };
@@ -775,7 +777,7 @@ export default function SizeTrackerScreen() {
   return (
     <>
       <Stack.Screen options={{ headerShown: false }} />
-      <ThemedBackground
+      <HomeBackground
         style={styles.backgroundImage}
         resizeMode="repeat"
       >
@@ -819,7 +821,7 @@ export default function SizeTrackerScreen() {
             rightInset={18}
           />
         </SafeAreaView>
-      </ThemedBackground>
+      </HomeBackground>
     </>
   );
 }

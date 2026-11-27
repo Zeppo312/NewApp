@@ -6,11 +6,12 @@ import { useLocale } from '@/contexts/LocaleContext';
 import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { StyleSheet, View, SafeAreaView, StatusBar, TouchableOpacity, ScrollView, ActivityIndicator, Alert, RefreshControl, Platform, ToastAndroid, Animated, Easing, Text, Image, StyleProp, ViewStyle, useWindowDimensions, type GestureResponderEvent } from 'react-native';
 import { openWithZoom } from '@/lib/navigation/zoomTransition';
-import { Colors, ContentColors } from '@/constants/Colors';
+import { Colors } from '@/constants/Colors';
 import { CONTENT_LAYOUT, TYPOGRAPHY } from '@/constants/DesignGuide';
 import { useAdaptiveColors } from '@/hooks/useAdaptiveColors';
 import { ThemedText } from '@/components/ThemedText';
 import { ThemedView } from '@/components/ThemedView';
+import { ContentCard } from '@/components/ui/content-card';
 import { HomeBackground, HomeGlassSurface, androidHomeShadow } from '@/components/ui/home-glass';
 import BabySwitcherButton from '@/components/BabySwitcherButton';
 import { PregnancyProgressRing } from '@/components/PregnancyProgressRing';
@@ -47,6 +48,7 @@ import {
   translatePregnancyHomeText,
 } from '@/lib/pregnancyHomeTranslations';
 import { useFontScale, useLineLimit, useTileGridMetrics } from '@/lib/fontScaling';
+import { tileTintForScheme } from '@/lib/tileTint';
 import PregnancyOverviewCarousel from '@/components/pregnancy-guide/overview-carousel';
 import { DEFAULT_OVERVIEW_HEIGHT, PregnancyNumbersSlide } from '@/components/pregnancy-guide/overview-card';
 import { usePregnancyAge } from '@/hooks/use-pregnancy-age';
@@ -326,7 +328,6 @@ export default function PregnancyHomeScreen() {
   const textPrimary = isDark ? Colors.dark.textPrimary : '#6B4C3B';
   const textSecondary = isDark ? Colors.dark.textSecondary : '#7D5A50';
   const glassCardBg = isDark ? 'rgba(0, 0, 0, 0.22)' : 'rgba(255, 255, 255, 0.04)';
-  const glassBlurBg = ContentColors[isDark ? 'dark' : 'light'].surface;
   const pathname = usePathname();
   const router = useRouter();
   const { user } = useAuth();
@@ -864,11 +865,7 @@ export default function PregnancyHomeScreen() {
 
     return (
       <View style={[styles.liquidGlassWrapper, wrapperStyle, cardHeightStyle]}>
-        <HomeGlassSurface
-          intensity={22}
-          tint={colorScheme === 'dark' ? 'dark' : 'light'}
-          style={[styles.liquidGlassBackground, cardHeightStyle, { backgroundColor: glassBlurBg }]}
-        >
+        <ContentCard style={[styles.liquidGlassBackground, cardHeightStyle]}>
           <ThemedView
             style={[styles.liquidGlassContainer, styles.recommendationContainer, cardHeightStyle, { backgroundColor: glassCardBg }]}
             lightColor="rgba(255, 255, 255, 0.04)"
@@ -943,7 +940,7 @@ export default function PregnancyHomeScreen() {
               </View>
             )}
           </ThemedView>
-        </HomeGlassSurface>
+        </ContentCard>
       </View>
     );
   };
@@ -986,9 +983,7 @@ export default function PregnancyHomeScreen() {
           options?.isActive ? styles.quickAccessEditorCardWrapperActive : null,
         ]}
       >
-        <HomeGlassSurface
-          intensity={24}
-          tint={colorScheme === 'dark' ? 'dark' : 'light'}
+        <ContentCard overlayColor={tileTintForScheme(item.cardBackgroundColor, isDark)}
           style={styles.liquidGlassCardBackground}
         >
           <View
@@ -997,8 +992,9 @@ export default function PregnancyHomeScreen() {
               styles.liquidGlassCard,
               scaledCardSizing,
               {
-                backgroundColor: item.cardBackgroundColor,
-                borderColor: 'rgba(255, 255, 255, 0.35)',
+                backgroundColor: 'transparent',
+                borderWidth: 0,
+                boxShadow: 'none',
               },
               isEditing ? styles.quickAccessEditorCard : null,
             ]}
@@ -1007,6 +1003,7 @@ export default function PregnancyHomeScreen() {
               <TouchableOpacity
                 style={styles.quickAccessHideBadge}
                 onPress={() => handleHideQuickAccessCard(item.id)}
+                hitSlop={10}
                 activeOpacity={0.85}
                 accessibilityRole="button"
                 accessibilityLabel={t('quick.hideAccessibility', { title: item.title })}
@@ -1040,14 +1037,14 @@ export default function PregnancyHomeScreen() {
             >
               <IconSymbol name={item.iconName} size={28} color="#FFFFFF" />
             </View>
-            <ThemedText adaptive={false} style={[styles.cardTitle, styles.liquidGlassCardTitle, { color: textSecondary, fontWeight: '700' }]}>
+            <ThemedText adaptive={false} numberOfLines={twoLineLimit} style={[styles.cardTitle, styles.liquidGlassCardTitle, { color: textSecondary, fontWeight: '700' }]}>
               {item.title}
             </ThemedText>
-            <ThemedText adaptive={false} style={[styles.cardDescription, styles.liquidGlassCardDescription, { color: textSecondary, fontWeight: '500' }]}>
+            <ThemedText adaptive={false} numberOfLines={twoLineLimit} style={[styles.cardDescription, styles.liquidGlassCardDescription, { color: textSecondary, fontWeight: '500' }]}>
               {item.description}
             </ThemedText>
           </View>
-        </HomeGlassSurface>
+        </ContentCard>
       </View>
     );
   };
@@ -1097,9 +1094,7 @@ export default function PregnancyHomeScreen() {
               activeOpacity={0.86}
               onPress={() => handleRestoreQuickAccessCard(card.id)}
             >
-              <HomeGlassSurface
-                intensity={24}
-                tint={colorScheme === 'dark' ? 'dark' : 'light'}
+              <ContentCard overlayColor={tileTintForScheme(card.cardBackgroundColor, isDark)}
                 style={styles.liquidGlassCardBackground}
               >
                 <View
@@ -1108,8 +1103,9 @@ export default function PregnancyHomeScreen() {
                     styles.quickAccessHiddenTileCard,
                     scaledHiddenTileSizing,
                     {
-                      backgroundColor: card.cardBackgroundColor,
-                      borderColor: 'rgba(255, 255, 255, 0.28)',
+                      backgroundColor: 'transparent',
+                      borderWidth: 0,
+                      boxShadow: 'none',
                     },
                   ]}
                 >
@@ -1137,14 +1133,14 @@ export default function PregnancyHomeScreen() {
                   >
                     <IconSymbol name={card.iconName} size={24} color="#FFFFFF" />
                   </View>
-                  <ThemedText adaptive={false} style={[styles.cardTitle, styles.liquidGlassCardTitle, { color: textSecondary, fontWeight: '700' }]}>
+                  <ThemedText adaptive={false} numberOfLines={twoLineLimit} style={[styles.cardTitle, styles.liquidGlassCardTitle, { color: textSecondary, fontWeight: '700' }]}>
                     {card.title}
                   </ThemedText>
-                  <ThemedText adaptive={false} style={[styles.cardDescription, styles.liquidGlassCardDescription, { color: textSecondary, fontWeight: '500' }]}>
+                  <ThemedText adaptive={false} numberOfLines={twoLineLimit} style={[styles.cardDescription, styles.liquidGlassCardDescription, { color: textSecondary, fontWeight: '500' }]}>
                     {t('quick.restore')}
                   </ThemedText>
                 </View>
-              </HomeGlassSurface>
+              </ContentCard>
             </TouchableOpacity>
           ))}
         </View>
@@ -1307,11 +1303,7 @@ export default function PregnancyHomeScreen() {
         >
           {/* Begrüßung - Liquid Glass Design */}
           <View style={[styles.liquidGlassWrapper, styles.greetingCardWrapper]}>
-            <HomeGlassSurface
-              intensity={22}
-              tint={colorScheme === 'dark' ? 'dark' : 'light'}
-              style={[styles.liquidGlassBackground, styles.greetingGlassBackground, { backgroundColor: glassBlurBg }]}
-            >
+            <ContentCard style={[styles.liquidGlassBackground, styles.greetingGlassBackground]}>
               <ThemedView
                 style={[styles.greetingContainer, styles.liquidGlassContainer, styles.greetingGlassContainer, isCompactAndroid && styles.greetingContainerCompact, { backgroundColor: glassCardBg }]}
                 lightColor="rgba(255, 255, 255, 0.04)"
@@ -1389,7 +1381,7 @@ export default function PregnancyHomeScreen() {
                   </TouchableOpacity>
                 ) : null}
               </ThemedView>
-            </HomeGlassSurface>
+            </ContentCard>
           </View>
 
           {renderOverviewSection()}
@@ -1599,7 +1591,6 @@ const styles = StyleSheet.create({
   liquidGlassBackground: {
     borderRadius: 22,
     overflow: 'hidden',
-    backgroundColor: 'rgba(255, 255, 255, 0.35)', // stärkerer Frostglas-Effekt
   },
   liquidGlassContainer: {
     borderRadius: 22,
@@ -1898,16 +1889,15 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginBottom: 10,
   },
+  // Gleiche Textrollen wie die Baby-Home-Kacheln.
   cardTitle: {
-    fontSize: 16,
-    fontWeight: '800',
+    ...TYPOGRAPHY.headline,
     marginBottom: 4,
     textAlign: 'center',
   },
   cardDescription: {
-    fontSize: 11,
+    ...TYPOGRAPHY.bodySmall,
     textAlign: 'center',
-    lineHeight: 14,
   },
   title: {
     fontSize: 24,

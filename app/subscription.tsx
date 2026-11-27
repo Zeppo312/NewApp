@@ -19,7 +19,7 @@ import { useFocusEffect } from '@/lib/navigation/useFocusEffect';
 
 import Header from '@/components/Header';
 import { SubscriptionCancellationFeedbackModal } from '@/components/SubscriptionCancellationFeedbackModal';
-import { ThemedBackground } from '@/components/ThemedBackground';
+import { HomeBackground } from '@/components/ui/home-glass';
 import { ThemedText } from '@/components/ThemedText';
 import { IconSymbol } from '@/components/ui/IconSymbol';
 import { Colors } from '@/constants/Colors';
@@ -390,7 +390,7 @@ export default function SubscriptionScreen() {
   return (
     <>
       <Stack.Screen options={{ headerShown: false }} />
-      <ThemedBackground style={styles.background}>
+      <HomeBackground style={styles.background}>
         <SafeAreaView style={styles.container} edges={['top', 'left', 'right']}>
           <StatusBar
             barStyle={isDark ? 'light-content' : 'dark-content'}
@@ -799,7 +799,7 @@ export default function SubscriptionScreen() {
             void handleSubmitCancellationFeedback(feedback)
           }
         />
-      </ThemedBackground>
+      </HomeBackground>
     </>
   );
 }

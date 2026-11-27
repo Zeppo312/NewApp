@@ -25,7 +25,7 @@ import {
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import Header from "@/components/Header";
-import { ThemedBackground } from "@/components/ThemedBackground";
+import { HomeBackground } from "@/components/ui/home-glass";
 import { ThemedText } from "@/components/ThemedText";
 import { IconSymbol } from "@/components/ui/IconSymbol";
 import { ActionButton } from "@/components/ui/action-button";
@@ -1379,7 +1379,7 @@ function PlannerScreenContent() {
     : null;
 
   return (
-    <ThemedBackground style={{ flex: 1, backgroundColor: backgroundFallback }}>
+    <HomeBackground style={{ flex: 1, backgroundColor: backgroundFallback }}>
       <SafeAreaView style={{ flex: 1 }}>
         <Header title={headerTitle} subtitle={navTitle} showBackButton />
 
@@ -2343,7 +2343,7 @@ function PlannerScreenContent() {
         onSave={handleCaptureSave}
         onDelete={handleDeleteItem}
       />
-    </ThemedBackground>
+    </HomeBackground>
   );
 }
 

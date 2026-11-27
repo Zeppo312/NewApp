@@ -19,7 +19,7 @@ import * as ImagePicker from 'expo-image-picker';
 import { BlurView } from 'expo-blur';
 import { Stack, useRouter } from 'expo-router';
 
-import { ThemedBackground } from '@/components/ThemedBackground';
+import { HomeBackground, GlassModalBoundary } from '@/components/ui/home-glass';
 import Header from '@/components/Header';
 import { LockedFeatureScreen } from '@/components/LockedFeatureScreen';
 import { ThemedText } from '@/components/ThemedText';
@@ -307,7 +307,7 @@ const MyRecipesContent = () => {
   return (
     <>
       <Stack.Screen options={{ headerShown: false }} />
-      <ThemedBackground style={styles.background}>
+      <HomeBackground style={styles.background}>
         <SafeAreaView style={styles.safeArea}>
           <StatusBar barStyle={colorScheme === 'dark' ? 'light-content' : 'dark-content'} />
           <Header
@@ -436,7 +436,7 @@ const MyRecipesContent = () => {
             </View>
           </ScrollView>
         </SafeAreaView>
-      </ThemedBackground>
+      </HomeBackground>
 
       {/* Edit Recipe Modal */}
       <Modal
@@ -445,237 +445,239 @@ const MyRecipesContent = () => {
         transparent
         onRequestClose={closeEditModal}
       >
-        <KeyboardAvoidingView
-          behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-          style={styles.recipeModalOverlay}
-        >
-          <TouchableOpacity
-            style={StyleSheet.absoluteFill}
-            onPress={closeEditModal}
-            activeOpacity={1}
-          />
-          <BlurView
-            style={[styles.recipeModalCard, styles.createModalCard]}
-            intensity={90}
-            tint={colorScheme === 'dark' ? 'dark' : 'extraLight'}
+        <GlassModalBoundary>
+          <KeyboardAvoidingView
+            behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+            style={styles.recipeModalOverlay}
           >
-            <View style={styles.recipeModalHandle} />
-            <View style={styles.recipeModalHeaderRow}>
-              <TouchableOpacity
-                style={styles.recipeModalHeaderButton}
-                onPress={closeEditModal}
-                activeOpacity={0.85}
-              >
-                <IconSymbol name='xmark' size={18} color='#7D5A50' />
-              </TouchableOpacity>
-              <View style={styles.recipeModalHeaderCenter}>
-                <ThemedText style={styles.recipeModalHeaderTitle}>{t('my.editTitle')}</ThemedText>
-                <ThemedText style={styles.recipeModalHeaderSubtitle}>
-                  {t('my.editSubtitle')}
-                </ThemedText>
-              </View>
-              <View style={styles.recipeModalHeaderSpacer} />
-            </View>
-            <ScrollView
-              contentContainerStyle={styles.formContent}
-              showsVerticalScrollIndicator={false}
+            <TouchableOpacity
+              style={StyleSheet.absoluteFill}
+              onPress={closeEditModal}
+              activeOpacity={1}
+            />
+            <BlurView
+              style={[styles.recipeModalCard, styles.createModalCard]}
+              intensity={90}
+              tint={colorScheme === 'dark' ? 'dark' : 'extraLight'}
             >
-              <View style={styles.formGroup}>
-                <ThemedText style={styles.formLabel}>{t('form.name')}</ThemedText>
-                <TextInput
-                  style={styles.formInput}
-                  placeholder={t('form.namePlaceholder')}
-                  value={editTitle}
-                  onChangeText={setEditTitle}
-                  placeholderTextColor='rgba(0,0,0,0.35)'
-                />
-              </View>
-              <View style={styles.formGroup}>
-                <ThemedText style={styles.formLabel}>{t('form.description')}</ThemedText>
-                <TextInput
-                  style={[styles.formInput, styles.formMultiline]}
-                  placeholder={t('form.descriptionPlaceholder')}
-                  value={editDescription}
-                  onChangeText={setEditDescription}
-                  multiline
-                  numberOfLines={3}
-                  placeholderTextColor='rgba(0,0,0,0.35)'
-                />
-              </View>
-              <View style={styles.formRow}>
-                <View style={styles.formRowItem}>
-                  <ThemedText style={styles.formLabel}>{t('form.age')}</ThemedText>
-                  <TextInput
-                    style={styles.formInput}
-                    placeholder={`${AGE_LIMITS.min}-${AGE_LIMITS.max}`}
-                    value={editMinMonths}
-                    onChangeText={(text) => setEditMinMonths(text.replace(/[^0-9]/g, ''))}
-                    keyboardType='number-pad'
-                    maxLength={2}
-                    placeholderTextColor='rgba(0,0,0,0.35)'
-                  />
-                </View>
-                <View style={styles.formRowItem}>
-                  <ThemedText style={styles.formLabel}>{t('form.tip')}</ThemedText>
-                  <TextInput
-                    style={styles.formInput}
-                    placeholder={t('form.tipPlaceholder')}
-                    value={editTip}
-                    onChangeText={setEditTip}
-                    placeholderTextColor='rgba(0,0,0,0.35)'
-                  />
-                </View>
-              </View>
-              <View style={styles.formGroup}>
-                <ThemedText style={styles.formLabel}>{t('form.ingredients')}</ThemedText>
-                <View style={styles.formRow}>
-                  <TextInput
-                    style={[styles.formInput, styles.formRowInput]}
-                    placeholder={t('form.ingredientPlaceholder')}
-                    value={editIngredientInput}
-                    onChangeText={setEditIngredientInput}
-                    onSubmitEditing={addIngredientToForm}
-                    placeholderTextColor='rgba(0,0,0,0.35)'
-                  />
-                  <TouchableOpacity
-                    style={styles.formAddButton}
-                    onPress={addIngredientToForm}
-                    activeOpacity={0.85}
-                  >
-                    <IconSymbol name='plus' size={18} color='#FFFFFF' />
-                  </TouchableOpacity>
-                </View>
-                <View style={styles.formChipRow}>
-                  {editIngredients.length === 0 ? (
-                    <ThemedText style={styles.formChipHint}>
-                      {t('form.noIngredients')}
-                    </ThemedText>
-                  ) : (
-                    editIngredients.map((ingredient) => (
-                      <TouchableOpacity
-                        key={ingredient}
-                        style={styles.formChip}
-                        onPress={() => removeIngredientFromForm(ingredient)}
-                        activeOpacity={0.8}
-                      >
-                        <ThemedText style={styles.formChipText}>{ingredient}</ThemedText>
-                        <IconSymbol name='xmark.circle.fill' size={16} color='#FFFFFF' />
-                      </TouchableOpacity>
-                    ))
-                  )}
-                </View>
-              </View>
-              <View style={styles.formGroup}>
-                <ThemedText style={styles.formLabel}>{t('form.allergens')}</ThemedText>
-                <View style={styles.formChipRow}>
-                  {ALLERGEN_OPTIONS.map((option) => {
-                    const isSelected = editAllergens.includes(option.id);
-                    return (
-                      <TouchableOpacity
-                        key={option.id}
-                        style={[
-                          styles.formAllergenChip,
-                          isSelected && styles.formAllergenSelected,
-                        ]}
-                        onPress={() => toggleEditAllergen(option.id)}
-                        activeOpacity={0.85}
-                      >
-                        <ThemedText
-                          style={[
-                            styles.formAllergenLabel,
-                            isSelected && styles.formAllergenLabelSelected,
-                          ]}
-                        >
-                          {getRecipeAllergenLabel(locale, option.id)}
-                        </ThemedText>
-                      </TouchableOpacity>
-                    );
-                  })}
-                </View>
-              </View>
-              <View style={styles.formGroup}>
-                <ThemedText style={styles.formLabel}>{t('form.instructions')}</ThemedText>
-                <TextInput
-                  style={[styles.formInput, styles.formMultiline, styles.formInstructions]}
-                  placeholder={t('form.instructionsPlaceholder')}
-                  value={editInstructions}
-                  onChangeText={setEditInstructions}
-                  multiline
-                  numberOfLines={5}
-                  placeholderTextColor='rgba(0,0,0,0.35)'
-                />
-              </View>
-              <View style={styles.formGroup}>
-                <ThemedText style={styles.formLabel}>{t('form.video')}</ThemedText>
-                <TextInput
-                  style={styles.formInput}
-                  placeholder={t('form.videoPlaceholder')}
-                  value={editVideoUrl}
-                  onChangeText={setEditVideoUrl}
-                  autoCapitalize='none'
-                  autoCorrect={false}
-                  keyboardType='url'
-                  placeholderTextColor='rgba(0,0,0,0.35)'
-                />
-                <ThemedText style={styles.formChipHint}>
-                  {t('form.videoHint')}
-                </ThemedText>
-              </View>
-              <View style={styles.formGroup}>
-                <ThemedText style={styles.formLabel}>{t('form.image')}</ThemedText>
-                {editImage ? (
-                  <View style={styles.formImagePreviewWrapper}>
-                    <Image source={{ uri: editImage }} style={styles.formImagePreview} />
-                    <TouchableOpacity
-                      style={styles.formImageRemove}
-                      onPress={() => {
-                        setEditImage(null);
-                        setImageChanged(true);
-                      }}
-                      activeOpacity={0.85}
-                    >
-                      <IconSymbol name='trash' size={18} color='#FFFFFF' />
-                      <ThemedText style={styles.formImageRemoveText}>{t('common.remove')}</ThemedText>
-                    </TouchableOpacity>
-                  </View>
-                ) : (
-                  <TouchableOpacity
-                    style={styles.formImagePicker}
-                    onPress={pickEditImage}
-                    activeOpacity={0.85}
-                  >
-                    <IconSymbol name='camera' size={22} color={PRIMARY} />
-                    <ThemedText style={styles.formImagePickerText}>
-                      {t('form.imagePicker')}
-                    </ThemedText>
-                  </TouchableOpacity>
-                )}
-              </View>
-              <View style={styles.formActions}>
+              <View style={styles.recipeModalHandle} />
+              <View style={styles.recipeModalHeaderRow}>
                 <TouchableOpacity
-                  style={[styles.formActionButton, styles.formCancelButton]}
+                  style={styles.recipeModalHeaderButton}
                   onPress={closeEditModal}
                   activeOpacity={0.85}
-                  disabled={isSubmitting}
                 >
-                  <ThemedText style={styles.formCancelText}>{t('common.cancel')}</ThemedText>
+                  <IconSymbol name='xmark' size={18} color='#7D5A50' />
                 </TouchableOpacity>
-                <TouchableOpacity
-                  style={[styles.formActionButton, styles.formSubmitButton]}
-                  onPress={handleUpdateRecipe}
-                  activeOpacity={0.85}
-                  disabled={isSubmitting}
-                >
-                  {isSubmitting ? (
-                    <ActivityIndicator color='#FFFFFF' />
-                  ) : (
-                    <ThemedText style={styles.formSubmitText}>{t('common.save')}</ThemedText>
-                  )}
-                </TouchableOpacity>
+                <View style={styles.recipeModalHeaderCenter}>
+                  <ThemedText style={styles.recipeModalHeaderTitle}>{t('my.editTitle')}</ThemedText>
+                  <ThemedText style={styles.recipeModalHeaderSubtitle}>
+                    {t('my.editSubtitle')}
+                  </ThemedText>
+                </View>
+                <View style={styles.recipeModalHeaderSpacer} />
               </View>
-            </ScrollView>
-          </BlurView>
-        </KeyboardAvoidingView>
+              <ScrollView
+                contentContainerStyle={styles.formContent}
+                showsVerticalScrollIndicator={false}
+              >
+                <View style={styles.formGroup}>
+                  <ThemedText style={styles.formLabel}>{t('form.name')}</ThemedText>
+                  <TextInput
+                    style={styles.formInput}
+                    placeholder={t('form.namePlaceholder')}
+                    value={editTitle}
+                    onChangeText={setEditTitle}
+                    placeholderTextColor='rgba(0,0,0,0.35)'
+                  />
+                </View>
+                <View style={styles.formGroup}>
+                  <ThemedText style={styles.formLabel}>{t('form.description')}</ThemedText>
+                  <TextInput
+                    style={[styles.formInput, styles.formMultiline]}
+                    placeholder={t('form.descriptionPlaceholder')}
+                    value={editDescription}
+                    onChangeText={setEditDescription}
+                    multiline
+                    numberOfLines={3}
+                    placeholderTextColor='rgba(0,0,0,0.35)'
+                  />
+                </View>
+                <View style={styles.formRow}>
+                  <View style={styles.formRowItem}>
+                    <ThemedText style={styles.formLabel}>{t('form.age')}</ThemedText>
+                    <TextInput
+                      style={styles.formInput}
+                      placeholder={`${AGE_LIMITS.min}-${AGE_LIMITS.max}`}
+                      value={editMinMonths}
+                      onChangeText={(text) => setEditMinMonths(text.replace(/[^0-9]/g, ''))}
+                      keyboardType='number-pad'
+                      maxLength={2}
+                      placeholderTextColor='rgba(0,0,0,0.35)'
+                    />
+                  </View>
+                  <View style={styles.formRowItem}>
+                    <ThemedText style={styles.formLabel}>{t('form.tip')}</ThemedText>
+                    <TextInput
+                      style={styles.formInput}
+                      placeholder={t('form.tipPlaceholder')}
+                      value={editTip}
+                      onChangeText={setEditTip}
+                      placeholderTextColor='rgba(0,0,0,0.35)'
+                    />
+                  </View>
+                </View>
+                <View style={styles.formGroup}>
+                  <ThemedText style={styles.formLabel}>{t('form.ingredients')}</ThemedText>
+                  <View style={styles.formRow}>
+                    <TextInput
+                      style={[styles.formInput, styles.formRowInput]}
+                      placeholder={t('form.ingredientPlaceholder')}
+                      value={editIngredientInput}
+                      onChangeText={setEditIngredientInput}
+                      onSubmitEditing={addIngredientToForm}
+                      placeholderTextColor='rgba(0,0,0,0.35)'
+                    />
+                    <TouchableOpacity
+                      style={styles.formAddButton}
+                      onPress={addIngredientToForm}
+                      activeOpacity={0.85}
+                    >
+                      <IconSymbol name='plus' size={18} color='#FFFFFF' />
+                    </TouchableOpacity>
+                  </View>
+                  <View style={styles.formChipRow}>
+                    {editIngredients.length === 0 ? (
+                      <ThemedText style={styles.formChipHint}>
+                        {t('form.noIngredients')}
+                      </ThemedText>
+                    ) : (
+                      editIngredients.map((ingredient) => (
+                        <TouchableOpacity
+                          key={ingredient}
+                          style={styles.formChip}
+                          onPress={() => removeIngredientFromForm(ingredient)}
+                          activeOpacity={0.8}
+                        >
+                          <ThemedText style={styles.formChipText}>{ingredient}</ThemedText>
+                          <IconSymbol name='xmark.circle.fill' size={16} color='#FFFFFF' />
+                        </TouchableOpacity>
+                      ))
+                    )}
+                  </View>
+                </View>
+                <View style={styles.formGroup}>
+                  <ThemedText style={styles.formLabel}>{t('form.allergens')}</ThemedText>
+                  <View style={styles.formChipRow}>
+                    {ALLERGEN_OPTIONS.map((option) => {
+                      const isSelected = editAllergens.includes(option.id);
+                      return (
+                        <TouchableOpacity
+                          key={option.id}
+                          style={[
+                            styles.formAllergenChip,
+                            isSelected && styles.formAllergenSelected,
+                          ]}
+                          onPress={() => toggleEditAllergen(option.id)}
+                          activeOpacity={0.85}
+                        >
+                          <ThemedText
+                            style={[
+                              styles.formAllergenLabel,
+                              isSelected && styles.formAllergenLabelSelected,
+                            ]}
+                          >
+                            {getRecipeAllergenLabel(locale, option.id)}
+                          </ThemedText>
+                        </TouchableOpacity>
+                      );
+                    })}
+                  </View>
+                </View>
+                <View style={styles.formGroup}>
+                  <ThemedText style={styles.formLabel}>{t('form.instructions')}</ThemedText>
+                  <TextInput
+                    style={[styles.formInput, styles.formMultiline, styles.formInstructions]}
+                    placeholder={t('form.instructionsPlaceholder')}
+                    value={editInstructions}
+                    onChangeText={setEditInstructions}
+                    multiline
+                    numberOfLines={5}
+                    placeholderTextColor='rgba(0,0,0,0.35)'
+                  />
+                </View>
+                <View style={styles.formGroup}>
+                  <ThemedText style={styles.formLabel}>{t('form.video')}</ThemedText>
+                  <TextInput
+                    style={styles.formInput}
+                    placeholder={t('form.videoPlaceholder')}
+                    value={editVideoUrl}
+                    onChangeText={setEditVideoUrl}
+                    autoCapitalize='none'
+                    autoCorrect={false}
+                    keyboardType='url'
+                    placeholderTextColor='rgba(0,0,0,0.35)'
+                  />
+                  <ThemedText style={styles.formChipHint}>
+                    {t('form.videoHint')}
+                  </ThemedText>
+                </View>
+                <View style={styles.formGroup}>
+                  <ThemedText style={styles.formLabel}>{t('form.image')}</ThemedText>
+                  {editImage ? (
+                    <View style={styles.formImagePreviewWrapper}>
+                      <Image source={{ uri: editImage }} style={styles.formImagePreview} />
+                      <TouchableOpacity
+                        style={styles.formImageRemove}
+                        onPress={() => {
+                          setEditImage(null);
+                          setImageChanged(true);
+                        }}
+                        activeOpacity={0.85}
+                      >
+                        <IconSymbol name='trash' size={18} color='#FFFFFF' />
+                        <ThemedText style={styles.formImageRemoveText}>{t('common.remove')}</ThemedText>
+                      </TouchableOpacity>
+                    </View>
+                  ) : (
+                    <TouchableOpacity
+                      style={styles.formImagePicker}
+                      onPress={pickEditImage}
+                      activeOpacity={0.85}
+                    >
+                      <IconSymbol name='camera' size={22} color={PRIMARY} />
+                      <ThemedText style={styles.formImagePickerText}>
+                        {t('form.imagePicker')}
+                      </ThemedText>
+                    </TouchableOpacity>
+                  )}
+                </View>
+                <View style={styles.formActions}>
+                  <TouchableOpacity
+                    style={[styles.formActionButton, styles.formCancelButton]}
+                    onPress={closeEditModal}
+                    activeOpacity={0.85}
+                    disabled={isSubmitting}
+                  >
+                    <ThemedText style={styles.formCancelText}>{t('common.cancel')}</ThemedText>
+                  </TouchableOpacity>
+                  <TouchableOpacity
+                    style={[styles.formActionButton, styles.formSubmitButton]}
+                    onPress={handleUpdateRecipe}
+                    activeOpacity={0.85}
+                    disabled={isSubmitting}
+                  >
+                    {isSubmitting ? (
+                      <ActivityIndicator color='#FFFFFF' />
+                    ) : (
+                      <ThemedText style={styles.formSubmitText}>{t('common.save')}</ThemedText>
+                    )}
+                  </TouchableOpacity>
+                </View>
+              </ScrollView>
+            </BlurView>
+          </KeyboardAvoidingView>
+        </GlassModalBoundary>
       </Modal>
     </>
   );

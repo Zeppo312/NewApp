@@ -26,7 +26,7 @@ import { Swipeable } from 'react-native-gesture-handler';
 
 import Header from '@/components/Header';
 import { FloatingAddButton } from '@/components/planner/FloatingAddButton';
-import { ThemedBackground } from '@/components/ThemedBackground';
+import { HomeBackground, GlassModalBoundary } from '@/components/ui/home-glass';
 import { ThemedText } from '@/components/ThemedText';
 import { IconSymbol } from '@/components/ui/IconSymbol';
 import { useBottomTabOverflow } from '@/components/ui/TabBarBackground';
@@ -71,7 +71,9 @@ import {
   upsertInventoryItem,
   upsertShoppingItem,
 } from '@/lib/shopping';
+import { splitShoppingText } from '@/lib/shoppingListText';
 import { drainShoppingWidgetToggles, syncShoppingWidget } from '@/lib/shoppingWidget';
+import { supabase } from '@/lib/supabase';
 import { getShoppingSuggestions } from '@/lib/shoppingSuggestions';
 import { LockedFeatureScreen } from '@/components/LockedFeatureScreen';
 import { useFeatureAccess } from '@/lib/entitlements';
@@ -439,20 +441,45 @@ function ShoppingListScreenContent() {
     return () => clearTimeout(timeoutId);
   }, [loadState]);
 
-  // Im Widget abgehakte Posten übernehmen, sobald der Screen wieder sichtbar ist.
+  // Im Widget abgehakte Posten übernehmen und danach den gemeinsamen Stand neu
+  // laden, damit Änderungen des Partners beim Wiederöffnen sichtbar werden.
   useFocusEffect(
     useCallback(() => {
       let cancelled = false;
       void drainShoppingWidgetToggles({
         locale: ACTIVE_SHOPPING_LOCALE,
-      }).then(({ items }) => {
-        if (!cancelled && items) setShoppingItems(items);
+      }).then(() => {
+        if (!cancelled) void loadState();
       });
       return () => {
         cancelled = true;
       };
-    }, [])
+    }, [loadState])
   );
+
+  // Änderungen des verknüpften Partners live übernehmen. RLS filtert die
+  // Realtime-Events bereits auf die gemeinsam sichtbaren Zeilen.
+  useEffect(() => {
+    let reloadTimer: ReturnType<typeof setTimeout> | null = null;
+    const scheduleReload = () => {
+      if (reloadTimer) clearTimeout(reloadTimer);
+      reloadTimer = setTimeout(() => {
+        reloadTimer = null;
+        void loadState();
+      }, 300);
+    };
+
+    const channel = supabase
+      .channel(`shopping-list-sync-${Date.now()}`)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'shopping_list_items' }, scheduleReload)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'inventory_items' }, scheduleReload)
+      .subscribe();
+
+    return () => {
+      if (reloadTimer) clearTimeout(reloadTimer);
+      void supabase.removeChannel(channel);
+    };
+  }, [loadState]);
 
   // Home-Screen-Widget bei jeder Änderung der Liste nachziehen.
   useEffect(() => {
@@ -539,8 +566,42 @@ function ShoppingListScreenContent() {
   const handleAddShoppingItem = useCallback(async (title = newItemTitle) => {
     if (isAddingItem || title.trim().length === 0) return;
     setIsAddingItem(true);
+
+    // Eingefügter Einkaufszettel (eine Zeile pro Produkt) → mehrere Posten.
+    const lines = title.split(/\r?\n/).filter((line) => line.trim().length > 0);
+    if (lines.length > 1) {
+      const parsed = splitShoppingText(title);
+      const added: ShoppingListItem[] = [];
+      const failed: string[] = [];
+      for (const item of parsed) {
+        const { data, error } = await upsertShoppingItem({
+          title: item.title,
+          category: item.category !== 'other' ? item.category : newItemCategory,
+          quantity_value: item.quantityValue,
+          quantity_unit: item.quantityUnit,
+        });
+        if (error || !data) failed.push(item.title);
+        else added.push(data);
+      }
+      setIsAddingItem(false);
+      if (added.length > 0) {
+        LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
+        setShoppingItems((items) => [...added.reverse(), ...items]);
+      }
+      if (failed.length > 0) {
+        // Nur die fehlgeschlagenen Zeilen im Feld lassen, damit nichts doppelt landet.
+        setNewItemTitle(failed.join('\n'));
+        Alert.alert(t('common.error'), t('shopping.addFailed'));
+        return;
+      }
+      setNewItemTitle('');
+      Keyboard.dismiss();
+      setIsAddShoppingVisible(false);
+      return;
+    }
+
     const { data, error } = await upsertShoppingItem({
-      title,
+      title: title.trim(),
       category: newItemCategory,
     });
     setIsAddingItem(false);
@@ -1796,7 +1857,7 @@ function ShoppingListScreenContent() {
   };
 
   return (
-    <ThemedBackground style={styles.container}>
+    <HomeBackground style={styles.container}>
       <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right']}>
         <Header
           topSafeAreaHandled
@@ -2026,37 +2087,39 @@ function ShoppingListScreenContent() {
           busy={isAddingItem}
           overlays={
             <Modal visible={purchaseScanVisible} animationType="slide" onRequestClose={() => setPurchaseScanVisible(false)}>
-              <View style={styles.purchaseScanContainer}>
-                <CameraView
-                  style={styles.camera}
-                  facing="back"
-                  autofocus="on"
-                  enableTorch={torchEnabled}
-                  zoom={activeZoomStep.zoom}
-                  selectedLens={Platform.OS === 'ios' ? activeZoomStep.lens : undefined}
-                  onAvailableLensesChanged={({ lenses }) => setAvailableLenses(lenses)}
-                  barcodeScannerSettings={{
-                    barcodeTypes: ['ean13', 'ean8', 'upc_a', 'upc_e', 'itf14', 'code128'],
-                  }}
-                  onBarcodeScanned={handlePurchaseScan}
-                />
-                <View style={styles.scannerOverlay} pointerEvents="box-none">
-                  {/* Vollbild-Modal ohne SafeArea: unter Dynamic Island/Notch rücken. */}
-                  {renderZoomRow(insets.top + 12)}
-                  <View style={styles.scannerFrame} pointerEvents="none" />
-                  <ThemedText style={styles.scannerHint}>
-                    {isResolvingScan
-                      ? t('scan.searchingItem')
-                      : t('scan.purchaseHint')}
-                  </ThemedText>
-                  <TouchableOpacity
-                    style={[styles.purchaseScanClose, { bottom: insets.bottom + 28 }]}
-                    onPress={() => setPurchaseScanVisible(false)}
-                  >
-                    <ThemedText style={styles.purchaseScanCloseText}>{t('common.done')}</ThemedText>
-                  </TouchableOpacity>
+              <GlassModalBoundary>
+                <View style={styles.purchaseScanContainer}>
+                  <CameraView
+                    style={styles.camera}
+                    facing="back"
+                    autofocus="on"
+                    enableTorch={torchEnabled}
+                    zoom={activeZoomStep.zoom}
+                    selectedLens={Platform.OS === 'ios' ? activeZoomStep.lens : undefined}
+                    onAvailableLensesChanged={({ lenses }) => setAvailableLenses(lenses)}
+                    barcodeScannerSettings={{
+                      barcodeTypes: ['ean13', 'ean8', 'upc_a', 'upc_e', 'itf14', 'code128'],
+                    }}
+                    onBarcodeScanned={handlePurchaseScan}
+                  />
+                  <View style={styles.scannerOverlay} pointerEvents="box-none">
+                    {/* Vollbild-Modal ohne SafeArea: unter Dynamic Island/Notch rücken. */}
+                    {renderZoomRow(insets.top + 12)}
+                    <View style={styles.scannerFrame} pointerEvents="none" />
+                    <ThemedText style={styles.scannerHint}>
+                      {isResolvingScan
+                        ? t('scan.searchingItem')
+                        : t('scan.purchaseHint')}
+                    </ThemedText>
+                    <TouchableOpacity
+                      style={[styles.purchaseScanClose, { bottom: insets.bottom + 28 }]}
+                      onPress={() => setPurchaseScanVisible(false)}
+                    >
+                      <ThemedText style={styles.purchaseScanCloseText}>{t('common.done')}</ThemedText>
+                    </TouchableOpacity>
+                  </View>
                 </View>
-              </View>
+              </GlassModalBoundary>
             </Modal>
           }
         >
@@ -2071,6 +2134,10 @@ function ShoppingListScreenContent() {
               onSubmitEditing={() => handleAddShoppingItem()}
               editable={!isAddingItem}
               returnKeyType="done"
+              // Mehrzeilig, damit eingefügte Einkaufszettel ihre Zeilen behalten;
+              // die Return-Taste speichert trotzdem direkt.
+              multiline
+              submitBehavior="submit"
               autoFocus
             />
           </FormSection>
@@ -2147,163 +2214,60 @@ function ShoppingListScreenContent() {
 
         {/* Scan-Ergebnis-Sheet */}
         <Modal visible={scanSheet !== null} transparent animationType="slide">
-          <KeyboardAvoidingView
-            behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-            style={styles.modalBackdrop}
-          >
-            <View style={styles.modalSheet}>
-              {scanSheet?.mode === 'known' ? (
-                <>
-                  <ThemedText style={styles.modalTitle}>{scanSheet.product.name}</ThemedText>
-                  {scanSheet.product.brand ? (
-                    <ThemedText style={styles.helperText}>{scanSheet.product.brand}</ThemedText>
-                  ) : null}
-                  <ThemedText style={styles.modalDetail}>
-                    {t('scan.package', {
-                      value: scanSheet.product.packageQuantity
-                        ? formatQuantity(
-                            scanSheet.product.packageQuantity,
-                            scanSheet.product.unit ?? DEFAULT_PIECE_UNIT
-                          )
-                        : t('scan.unknownPackage'),
-                    })}
-                  </ThemedText>
-                  <TouchableOpacity style={styles.primaryButton} onPress={handleRefillFromScan}>
-                    <ThemedText style={styles.primaryButtonText}>{t('scan.refill')}</ThemedText>
-                  </TouchableOpacity>
-                </>
-              ) : scanSheet?.mode === 'unknown' ? (
-                <>
-                  <ThemedText style={styles.modalTitle}>{t('scan.unknownProduct')}</ThemedText>
-                  <ThemedText style={styles.helperText}>
-                    {t('scan.unknownBody', { barcode: scanSheet.barcode })}
-                  </ThemedText>
-                  <TextInput
-                    ref={unknownNameInputRef}
-                    style={styles.modalInput}
-                    placeholder={t('scan.productName')}
-                    placeholderTextColor="rgba(125,90,80,0.5)"
-                    value={unknownName}
-                    onChangeText={setUnknownName}
-                  />
-                  <View style={styles.categoryRow}>
-                    {CATEGORY_IDS.map((categoryId) => (
-                      <TouchableOpacity
-                        key={categoryId}
-                        style={[
-                          styles.categoryChip,
-                          unknownCategory === categoryId && styles.categoryChipActive,
-                        ]}
-                        onPress={() => setUnknownCategory(categoryId)}
-                      >
-                        <ThemedText
-                          style={[
-                            styles.categoryChipText,
-                            unknownCategory === categoryId && styles.categoryChipTextActive,
-                          ]}
-                        >
-                          {categoryLabel(categoryId)}
-                        </ThemedText>
-                      </TouchableOpacity>
-                    ))}
-                  </View>
-                  <TouchableOpacity style={styles.primaryButton} onPress={handleConfirmUnknownProduct}>
-                    <ThemedText style={styles.primaryButtonText}>{t('scan.saveAndRefill')}</ThemedText>
-                  </TouchableOpacity>
-                </>
-              ) : null}
-              <TouchableOpacity style={styles.secondaryButton} onPress={() => setScanSheet(null)}>
-                <ThemedText style={styles.secondaryButtonText}>{t('common.cancel')}</ThemedText>
-              </TouchableOpacity>
-            </View>
-          </KeyboardAvoidingView>
-        </Modal>
-
-        {/* Vorrat anlegen/bearbeiten */}
-        <Modal visible={editingInventory !== null} transparent animationType="slide">
-          <KeyboardAvoidingView
-            behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-            style={styles.modalBackdrop}
-          >
-            <View style={styles.modalSheet}>
-              <View style={styles.formHeaderRow}>
-                <View style={styles.formHeaderText}>
-                  <ThemedText style={styles.modalTitle}>
-                    {editingInventory?.id ? t('form.editTitle') : t('form.createTitle')}
-                  </ThemedText>
-                  <ThemedText style={styles.formHeaderSubtitle}>
-                    {editingInventory?.id
-                      ? editingInventory?.name || t('form.editSubtitle')
-                      : t('form.createSubtitle')}
-                  </ThemedText>
-                </View>
-                <TouchableOpacity
-                  style={styles.formCloseButton}
-                  onPress={() => setEditingInventory(null)}
-                  accessibilityLabel={t('common.close')}
-                >
-                  <IconSymbol name="xmark" size={15} color={PRIMARY} />
-                </TouchableOpacity>
-              </View>
-              <ScrollView
-                style={styles.formScroll}
-                contentContainerStyle={styles.formScrollContent}
-                keyboardShouldPersistTaps="handled"
-                showsVerticalScrollIndicator={false}
-              >
-                <View style={styles.formSection}>
-                  <ThemedText style={styles.formSectionTitle}>{t('form.product')}</ThemedText>
-                  <View style={styles.fieldBlock}>
-                    <ThemedText style={styles.fieldLabel}>{t('common.name')}</ThemedText>
-                    <TextInput
-                      ref={inventoryNameInputRef}
-                      style={styles.modalInput}
-                      placeholder={t('form.namePlaceholder')}
-                      placeholderTextColor="rgba(125,90,80,0.5)"
-                      value={editingInventory?.name ?? ''}
-                      onChangeText={(name) => setEditingInventory((prev) => ({ ...prev, name }))}
-                    />
-                  </View>
-                  <View style={styles.barcodeFormRow}>
-                    <View style={styles.barcodeTextBlock}>
-                      <ThemedText style={styles.barcodeLabel}>{t('form.barcode')}</ThemedText>
-                      <ThemedText style={styles.barcodeValue}>
-                        {editingInventory?.barcode ?? t('form.noBarcode')}
-                      </ThemedText>
-                    </View>
-                    <TouchableOpacity
-                      style={styles.barcodeScanButton}
-                      onPress={async () => {
-                        if (!cameraPermission?.granted) {
-                          const response = await requestCameraPermission();
-                          if (!response.granted) return;
-                        }
-                        setInventoryBarcodeScanVisible(true);
-                      }}
-                      accessibilityLabel={t('form.scanBarcode')}
-                    >
-                      <IconSymbol name="barcode.viewfinder" size={18} color="#FFFFFF" />
+          <GlassModalBoundary>
+            <KeyboardAvoidingView
+              behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+              style={styles.modalBackdrop}
+            >
+              <View style={styles.modalSheet}>
+                {scanSheet?.mode === 'known' ? (
+                  <>
+                    <ThemedText style={styles.modalTitle}>{scanSheet.product.name}</ThemedText>
+                    {scanSheet.product.brand ? (
+                      <ThemedText style={styles.helperText}>{scanSheet.product.brand}</ThemedText>
+                    ) : null}
+                    <ThemedText style={styles.modalDetail}>
+                      {t('scan.package', {
+                        value: scanSheet.product.packageQuantity
+                          ? formatQuantity(
+                              scanSheet.product.packageQuantity,
+                              scanSheet.product.unit ?? DEFAULT_PIECE_UNIT
+                            )
+                          : t('scan.unknownPackage'),
+                      })}
+                    </ThemedText>
+                    <TouchableOpacity style={styles.primaryButton} onPress={handleRefillFromScan}>
+                      <ThemedText style={styles.primaryButtonText}>{t('scan.refill')}</ThemedText>
                     </TouchableOpacity>
-                  </View>
-                  <View style={styles.fieldBlock}>
-                    <ThemedText style={styles.fieldLabel}>{t('category.label')}</ThemedText>
+                  </>
+                ) : scanSheet?.mode === 'unknown' ? (
+                  <>
+                    <ThemedText style={styles.modalTitle}>{t('scan.unknownProduct')}</ThemedText>
+                    <ThemedText style={styles.helperText}>
+                      {t('scan.unknownBody', { barcode: scanSheet.barcode })}
+                    </ThemedText>
+                    <TextInput
+                      ref={unknownNameInputRef}
+                      style={styles.modalInput}
+                      placeholder={t('scan.productName')}
+                      placeholderTextColor="rgba(125,90,80,0.5)"
+                      value={unknownName}
+                      onChangeText={setUnknownName}
+                    />
                     <View style={styles.categoryRow}>
                       {CATEGORY_IDS.map((categoryId) => (
                         <TouchableOpacity
                           key={categoryId}
                           style={[
                             styles.categoryChip,
-                            editingInventory?.category === categoryId && styles.categoryChipActive,
+                            unknownCategory === categoryId && styles.categoryChipActive,
                           ]}
-                          onPress={() =>
-                            setEditingInventory((prev) => ({ ...prev, category: categoryId }))
-                          }
+                          onPress={() => setUnknownCategory(categoryId)}
                         >
                           <ThemedText
                             style={[
                               styles.categoryChipText,
-                              editingInventory?.category === categoryId &&
-                                styles.categoryChipTextActive,
+                              unknownCategory === categoryId && styles.categoryChipTextActive,
                             ]}
                           >
                             {categoryLabel(categoryId)}
@@ -2311,77 +2275,184 @@ function ShoppingListScreenContent() {
                         </TouchableOpacity>
                       ))}
                     </View>
-                  </View>
-                </View>
+                    <TouchableOpacity style={styles.primaryButton} onPress={handleConfirmUnknownProduct}>
+                      <ThemedText style={styles.primaryButtonText}>{t('scan.saveAndRefill')}</ThemedText>
+                    </TouchableOpacity>
+                  </>
+                ) : null}
+                <TouchableOpacity style={styles.secondaryButton} onPress={() => setScanSheet(null)}>
+                  <ThemedText style={styles.secondaryButtonText}>{t('common.cancel')}</ThemedText>
+                </TouchableOpacity>
+              </View>
+            </KeyboardAvoidingView>
+          </GlassModalBoundary>
+        </Modal>
 
-                <View style={styles.formSection}>
-                  <ThemedText style={styles.formSectionTitle}>{t('form.stock')}</ThemedText>
-                  <View style={styles.fieldBlock}>
-                    <ThemedText style={styles.fieldLabel}>{t('form.count')}</ThemedText>
-                    <View style={[styles.quantityStepper, styles.formStepper, isDark && styles.quantityStepperDark]}>
-                      <TouchableOpacity
-                        style={styles.stepperButton}
-                        onPress={() =>
-                          setEditingInventory((prev) => ({
-                            ...prev,
-                            current_quantity: Math.max(0, Math.round(prev?.current_quantity ?? 0) - 1),
-                          }))
-                        }
-                        accessibilityLabel={t('form.countDecrease')}
-                      >
-                        <IconSymbol name="minus" size={18} color={isDark ? '#C496F0' : PRIMARY} />
-                      </TouchableOpacity>
+        {/* Vorrat anlegen/bearbeiten */}
+        <Modal visible={editingInventory !== null} transparent animationType="slide">
+          <GlassModalBoundary>
+            <KeyboardAvoidingView
+              behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+              style={styles.modalBackdrop}
+            >
+              <View style={styles.modalSheet}>
+                <View style={styles.formHeaderRow}>
+                  <View style={styles.formHeaderText}>
+                    <ThemedText style={styles.modalTitle}>
+                      {editingInventory?.id ? t('form.editTitle') : t('form.createTitle')}
+                    </ThemedText>
+                    <ThemedText style={styles.formHeaderSubtitle}>
+                      {editingInventory?.id
+                        ? editingInventory?.name || t('form.editSubtitle')
+                        : t('form.createSubtitle')}
+                    </ThemedText>
+                  </View>
+                  <TouchableOpacity
+                    style={styles.formCloseButton}
+                    onPress={() => setEditingInventory(null)}
+                    accessibilityLabel={t('common.close')}
+                  >
+                    <IconSymbol name="xmark" size={15} color={PRIMARY} />
+                  </TouchableOpacity>
+                </View>
+                <ScrollView
+                  style={styles.formScroll}
+                  contentContainerStyle={styles.formScrollContent}
+                  keyboardShouldPersistTaps="handled"
+                  showsVerticalScrollIndicator={false}
+                >
+                  <View style={styles.formSection}>
+                    <ThemedText style={styles.formSectionTitle}>{t('form.product')}</ThemedText>
+                    <View style={styles.fieldBlock}>
+                      <ThemedText style={styles.fieldLabel}>{t('common.name')}</ThemedText>
                       <TextInput
-                        ref={inventoryQuantityInputRef}
-                        style={[styles.modalInput, styles.formStepperInput]}
-                        keyboardType="number-pad"
-                        value={String(Math.max(0, Math.round(editingInventory?.current_quantity ?? 0)))}
-                        onChangeText={(value) =>
-                          setEditingInventory((prev) => ({
-                            ...prev,
-                            current_quantity: Math.max(0, parseInt(value.replace(/[^0-9]/g, ''), 10) || 0),
-                          }))
-                        }
-                        selectTextOnFocus
+                        ref={inventoryNameInputRef}
+                        style={styles.modalInput}
+                        placeholder={t('form.namePlaceholder')}
+                        placeholderTextColor="rgba(125,90,80,0.5)"
+                        value={editingInventory?.name ?? ''}
+                        onChangeText={(name) => setEditingInventory((prev) => ({ ...prev, name }))}
                       />
+                    </View>
+                    <View style={styles.barcodeFormRow}>
+                      <View style={styles.barcodeTextBlock}>
+                        <ThemedText style={styles.barcodeLabel}>{t('form.barcode')}</ThemedText>
+                        <ThemedText style={styles.barcodeValue}>
+                          {editingInventory?.barcode ?? t('form.noBarcode')}
+                        </ThemedText>
+                      </View>
                       <TouchableOpacity
-                        style={styles.stepperButton}
-                        onPress={() =>
-                          setEditingInventory((prev) => ({
-                            ...prev,
-                            current_quantity: Math.round(prev?.current_quantity ?? 0) + 1,
-                          }))
-                        }
-                        accessibilityLabel={t('form.countIncrease')}
+                        style={styles.barcodeScanButton}
+                        onPress={async () => {
+                          if (!cameraPermission?.granted) {
+                            const response = await requestCameraPermission();
+                            if (!response.granted) return;
+                          }
+                          setInventoryBarcodeScanVisible(true);
+                        }}
+                        accessibilityLabel={t('form.scanBarcode')}
                       >
-                        <IconSymbol name="plus" size={18} color={isDark ? '#C496F0' : PRIMARY} />
+                        <IconSymbol name="barcode.viewfinder" size={18} color="#FFFFFF" />
                       </TouchableOpacity>
                     </View>
+                    <View style={styles.fieldBlock}>
+                      <ThemedText style={styles.fieldLabel}>{t('category.label')}</ThemedText>
+                      <View style={styles.categoryRow}>
+                        {CATEGORY_IDS.map((categoryId) => (
+                          <TouchableOpacity
+                            key={categoryId}
+                            style={[
+                              styles.categoryChip,
+                              editingInventory?.category === categoryId && styles.categoryChipActive,
+                            ]}
+                            onPress={() =>
+                              setEditingInventory((prev) => ({ ...prev, category: categoryId }))
+                            }
+                          >
+                            <ThemedText
+                              style={[
+                                styles.categoryChipText,
+                                editingInventory?.category === categoryId &&
+                                  styles.categoryChipTextActive,
+                              ]}
+                            >
+                              {categoryLabel(categoryId)}
+                            </ThemedText>
+                          </TouchableOpacity>
+                        ))}
+                      </View>
+                    </View>
                   </View>
-                  <ThemedText style={styles.fieldFootnote}>{t('form.countFootnote')}</ThemedText>
-                </View>
-              </ScrollView>
-              <View style={styles.formFooter}>
-                <TouchableOpacity style={styles.primaryButton} onPress={handleSaveInventoryForm}>
-                  <ThemedText style={styles.primaryButtonText}>{t('common.save')}</ThemedText>
-                </TouchableOpacity>
-                {editingInventory?.id ? (
-                  <TouchableOpacity
-                    style={styles.secondaryButton}
-                    onPress={() => {
-                      const current = inventoryItems.find((it) => it.id === editingInventory.id);
-                      setEditingInventory(null);
-                      if (current) handleDeleteInventory(current);
-                    }}
-                  >
-                    <ThemedText style={[styles.secondaryButtonText, styles.destructiveText]}>
-                      {t('common.delete')}
-                    </ThemedText>
+
+                  <View style={styles.formSection}>
+                    <ThemedText style={styles.formSectionTitle}>{t('form.stock')}</ThemedText>
+                    <View style={styles.fieldBlock}>
+                      <ThemedText style={styles.fieldLabel}>{t('form.count')}</ThemedText>
+                      <View style={[styles.quantityStepper, styles.formStepper, isDark && styles.quantityStepperDark]}>
+                        <TouchableOpacity
+                          style={styles.stepperButton}
+                          onPress={() =>
+                            setEditingInventory((prev) => ({
+                              ...prev,
+                              current_quantity: Math.max(0, Math.round(prev?.current_quantity ?? 0) - 1),
+                            }))
+                          }
+                          accessibilityLabel={t('form.countDecrease')}
+                        >
+                          <IconSymbol name="minus" size={18} color={isDark ? '#C496F0' : PRIMARY} />
+                        </TouchableOpacity>
+                        <TextInput
+                          ref={inventoryQuantityInputRef}
+                          style={[styles.modalInput, styles.formStepperInput]}
+                          keyboardType="number-pad"
+                          value={String(Math.max(0, Math.round(editingInventory?.current_quantity ?? 0)))}
+                          onChangeText={(value) =>
+                            setEditingInventory((prev) => ({
+                              ...prev,
+                              current_quantity: Math.max(0, parseInt(value.replace(/[^0-9]/g, ''), 10) || 0),
+                            }))
+                          }
+                          selectTextOnFocus
+                        />
+                        <TouchableOpacity
+                          style={styles.stepperButton}
+                          onPress={() =>
+                            setEditingInventory((prev) => ({
+                              ...prev,
+                              current_quantity: Math.round(prev?.current_quantity ?? 0) + 1,
+                            }))
+                          }
+                          accessibilityLabel={t('form.countIncrease')}
+                        >
+                          <IconSymbol name="plus" size={18} color={isDark ? '#C496F0' : PRIMARY} />
+                        </TouchableOpacity>
+                      </View>
+                    </View>
+                    <ThemedText style={styles.fieldFootnote}>{t('form.countFootnote')}</ThemedText>
+                  </View>
+                </ScrollView>
+                <View style={styles.formFooter}>
+                  <TouchableOpacity style={styles.primaryButton} onPress={handleSaveInventoryForm}>
+                    <ThemedText style={styles.primaryButtonText}>{t('common.save')}</ThemedText>
                   </TouchableOpacity>
-                ) : null}
+                  {editingInventory?.id ? (
+                    <TouchableOpacity
+                      style={styles.secondaryButton}
+                      onPress={() => {
+                        const current = inventoryItems.find((it) => it.id === editingInventory.id);
+                        setEditingInventory(null);
+                        if (current) handleDeleteInventory(current);
+                      }}
+                    >
+                      <ThemedText style={[styles.secondaryButtonText, styles.destructiveText]}>
+                        {t('common.delete')}
+                      </ThemedText>
+                    </TouchableOpacity>
+                  ) : null}
+                </View>
               </View>
-            </View>
-          </KeyboardAvoidingView>
+            </KeyboardAvoidingView>
+          </GlassModalBoundary>
         </Modal>
 
         {/* Produkt-Info */}
@@ -2391,42 +2462,44 @@ function ShoppingListScreenContent() {
           animationType="slide"
           onRequestClose={() => setProductInfo(null)}
         >
-          <View style={styles.modalBackdrop}>
-            <View style={styles.modalSheet}>
-              <View style={styles.formHeaderRow}>
-                <View style={styles.formHeaderText}>
-                  <ThemedText style={styles.modalTitle}>
-                    {productInfo?.details?.name ?? productInfo?.item.name ?? ''}
-                  </ThemedText>
-                  <ThemedText style={styles.formHeaderSubtitle}>
-                    {productInfo?.details?.brand ??
-                      (productInfo?.item ? categoryLabel(productInfo.item.category) : '')}
-                  </ThemedText>
-                </View>
-                <TouchableOpacity
-                  style={styles.formCloseButton}
-                  onPress={() => setProductInfo(null)}
-                  accessibilityLabel={t('common.close')}
-                >
-                  <IconSymbol name="xmark" size={15} color={PRIMARY} />
-                </TouchableOpacity>
-              </View>
-              <ScrollView
-                style={styles.formScroll}
-                contentContainerStyle={styles.formScrollContent}
-                showsVerticalScrollIndicator={false}
-              >
-                {productInfo?.loading ? (
-                  <View style={styles.infoLoading}>
-                    <ActivityIndicator color={PRIMARY} />
-                    <ThemedText style={styles.helperText}>{t('info.loading')}</ThemedText>
+          <GlassModalBoundary>
+            <View style={styles.modalBackdrop}>
+              <View style={styles.modalSheet}>
+                <View style={styles.formHeaderRow}>
+                  <View style={styles.formHeaderText}>
+                    <ThemedText style={styles.modalTitle}>
+                      {productInfo?.details?.name ?? productInfo?.item.name ?? ''}
+                    </ThemedText>
+                    <ThemedText style={styles.formHeaderSubtitle}>
+                      {productInfo?.details?.brand ??
+                        (productInfo?.item ? categoryLabel(productInfo.item.category) : '')}
+                    </ThemedText>
                   </View>
-                ) : productInfo ? (
-                  renderProductInfo(productInfo)
-                ) : null}
-              </ScrollView>
+                  <TouchableOpacity
+                    style={styles.formCloseButton}
+                    onPress={() => setProductInfo(null)}
+                    accessibilityLabel={t('common.close')}
+                  >
+                    <IconSymbol name="xmark" size={15} color={PRIMARY} />
+                  </TouchableOpacity>
+                </View>
+                <ScrollView
+                  style={styles.formScroll}
+                  contentContainerStyle={styles.formScrollContent}
+                  showsVerticalScrollIndicator={false}
+                >
+                  {productInfo?.loading ? (
+                    <View style={styles.infoLoading}>
+                      <ActivityIndicator color={PRIMARY} />
+                      <ThemedText style={styles.helperText}>{t('info.loading')}</ThemedText>
+                    </View>
+                  ) : productInfo ? (
+                    renderProductInfo(productInfo)
+                  ) : null}
+                </ScrollView>
+              </View>
             </View>
-          </View>
+          </GlassModalBoundary>
         </Modal>
 
         {/* Barcode für bestehenden Vorrat hinterlegen */}
@@ -2435,37 +2508,39 @@ function ShoppingListScreenContent() {
           animationType="slide"
           onRequestClose={() => setInventoryBarcodeScanVisible(false)}
         >
-          <View style={styles.purchaseScanContainer}>
-            <CameraView
-              style={styles.camera}
-              facing="back"
-              autofocus="on"
-              enableTorch={torchEnabled}
-              zoom={activeZoomStep.zoom}
-              selectedLens={Platform.OS === 'ios' ? activeZoomStep.lens : undefined}
-              onAvailableLensesChanged={({ lenses }) => setAvailableLenses(lenses)}
-              barcodeScannerSettings={{
-                barcodeTypes: ['ean13', 'ean8', 'upc_a', 'upc_e', 'itf14', 'code128'],
-              }}
-              onBarcodeScanned={handleInventoryBarcodeScan}
-            />
-            <View style={styles.scannerOverlay} pointerEvents="box-none">
-              {renderZoomRow(insets.top + 12)}
-              <View style={styles.scannerFrame} pointerEvents="none" />
-              <ThemedText style={styles.scannerHint}>
-                {t('scan.inventoryHint')}
-              </ThemedText>
-              <TouchableOpacity
-                style={[styles.purchaseScanClose, { bottom: insets.bottom + 28 }]}
-                onPress={() => setInventoryBarcodeScanVisible(false)}
-              >
-                <ThemedText style={styles.purchaseScanCloseText}>{t('common.cancel')}</ThemedText>
-              </TouchableOpacity>
+          <GlassModalBoundary>
+            <View style={styles.purchaseScanContainer}>
+              <CameraView
+                style={styles.camera}
+                facing="back"
+                autofocus="on"
+                enableTorch={torchEnabled}
+                zoom={activeZoomStep.zoom}
+                selectedLens={Platform.OS === 'ios' ? activeZoomStep.lens : undefined}
+                onAvailableLensesChanged={({ lenses }) => setAvailableLenses(lenses)}
+                barcodeScannerSettings={{
+                  barcodeTypes: ['ean13', 'ean8', 'upc_a', 'upc_e', 'itf14', 'code128'],
+                }}
+                onBarcodeScanned={handleInventoryBarcodeScan}
+              />
+              <View style={styles.scannerOverlay} pointerEvents="box-none">
+                {renderZoomRow(insets.top + 12)}
+                <View style={styles.scannerFrame} pointerEvents="none" />
+                <ThemedText style={styles.scannerHint}>
+                  {t('scan.inventoryHint')}
+                </ThemedText>
+                <TouchableOpacity
+                  style={[styles.purchaseScanClose, { bottom: insets.bottom + 28 }]}
+                  onPress={() => setInventoryBarcodeScanVisible(false)}
+                >
+                  <ThemedText style={styles.purchaseScanCloseText}>{t('common.cancel')}</ThemedText>
+                </TouchableOpacity>
+              </View>
             </View>
-          </View>
+          </GlassModalBoundary>
         </Modal>
       </SafeAreaView>
-    </ThemedBackground>
+    </HomeBackground>
   );
 }
 

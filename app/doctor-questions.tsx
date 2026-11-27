@@ -14,7 +14,7 @@ import {
 import { Colors } from '@/constants/Colors';
 import { useColorScheme } from '@/hooks/useColorScheme';
 import { ThemedText } from '@/components/ThemedText';
-import { ThemedBackground } from '@/components/ThemedBackground';
+import { HomeBackground } from '@/components/ui/home-glass';
 import { IconSymbol } from '@/components/ui/IconSymbol';
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { useAuth } from '@/contexts/AuthContext';
@@ -536,7 +536,7 @@ export default function DoctorQuestionsScreen() {
   return (
     <>
       <Stack.Screen options={{ headerShown: false }} />
-      <ThemedBackground style={styles.backgroundImage}>
+      <HomeBackground style={styles.backgroundImage}>
         <SafeAreaView style={styles.safeArea}>
           <StatusBar barStyle={isDark ? 'light-content' : 'dark-content'} />
           <Header
@@ -765,7 +765,7 @@ export default function DoctorQuestionsScreen() {
             )}
           </ScrollView>
         </SafeAreaView>
-      </ThemedBackground>
+      </HomeBackground>
     </>
   );
 }

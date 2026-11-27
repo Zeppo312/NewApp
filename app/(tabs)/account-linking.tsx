@@ -29,7 +29,7 @@ import { buildInvitationLink, createInvitationLink, getUserInvitations, getLinke
 import { redeemInvitationCodeFixed } from '@/lib/redeemInvitationCodeFixed';
 import Header from '@/components/Header';
 import { ThemedText } from '@/components/ThemedText';
-import { ThemedBackground } from '@/components/ThemedBackground';
+import { HomeBackground } from '@/components/ui/home-glass';
 import { LinkedBabySelectionModal } from '@/components/LinkedBabySelectionModal';
 import { AccountLinkingQrModal } from '@/components/account-linking-qr-modal';
 import { LiquidGlassCard, GLASS_OVERLAY, GLASS_OVERLAY_DARK, LAYOUT_PAD } from '@/constants/DesignGuide';
@@ -366,7 +366,7 @@ function AccountLinkingScreenContent() {
   );
 
   return (
-    <ThemedBackground style={[styles.background, isDark && styles.backgroundDark]}>
+    <HomeBackground style={[styles.background, isDark && styles.backgroundDark]}>
       <SafeAreaView style={styles.safeArea}>
         <StatusBar style={isDark ? 'light' : 'dark'} />
         <Header
@@ -728,7 +728,7 @@ function AccountLinkingScreenContent() {
           }}
         />
       </SafeAreaView>
-    </ThemedBackground>
+    </HomeBackground>
   );
 }
 

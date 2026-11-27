@@ -65,6 +65,10 @@ import {
   translateHomeText,
 } from '@/lib/homeTranslations';
 import { useFontScale, useLineLimit, useTileGridMetrics } from '@/lib/fontScaling';
+import { tileTintForScheme } from '@/lib/tileTint';
+import { useVisibleNow } from '@/hooks/useVisibleNow';
+import { useScreenActive } from '@/hooks/useScreenActive';
+import { useReducedMotion } from 'react-native-reanimated';
 
 let ACTIVE_HOME_LOCALE = DEFAULT_HOME_LOCALE;
 let HOME_LOCALE_TAG = getHomeLocaleTag(ACTIVE_HOME_LOCALE);
@@ -471,7 +475,6 @@ function hexToRgba(hex: string, alpha: number) {
 
 type ActiveTimerCardProps = {
   timer: HomeActiveTimer;
-  elapsedSeconds: number;
   sinceLabel: string;
   isDark: boolean;
   textPrimary: string;
@@ -481,16 +484,20 @@ type ActiveTimerCardProps = {
 
 function ActiveTimerCard({
   timer,
-  elapsedSeconds,
   sinceLabel,
   isDark,
   textPrimary,
   textSecondary,
   onPress,
 }: ActiveTimerCardProps) {
+  const now = useVisibleNow(1000);
+  const elapsedSeconds = Math.max(0, Math.floor((now - timer.start) / 1000));
+  const screenActive = useScreenActive();
+  const reducedMotion = useReducedMotion();
   const pulse = useState(() => new Animated.Value(0))[0];
 
   useEffect(() => {
+    if (!screenActive || reducedMotion) { pulse.setValue(0); return; }
     const loop = Animated.loop(
       Animated.sequence([
         Animated.timing(pulse, {
@@ -510,7 +517,7 @@ function ActiveTimerCard({
 
     loop.start();
     return () => loop.stop();
-  }, [pulse]);
+  }, [pulse, screenActive, reducedMotion]);
 
   const accent = timer.accentColor;
   const formatted = formatDurationSeconds(elapsedSeconds);
@@ -637,20 +644,21 @@ const SLEEP_CARD_STARS: { left: number; top: number; size: number; delay: number
   { left: 0.88, top: 0.86, size: 3.5, delay: 2800 },
 ];
 
-function TwinkleStar({ left, top, size, delay, color }: { left: number; top: number; size: number; delay: number; color: string }) {
+function TwinkleStar({ left, top, size, delay, color, animate }: { left: number; top: number; size: number; delay: number; color: string; animate: boolean }) {
   const twinkle = useState(() => new Animated.Value(0))[0];
 
   useEffect(() => {
+    if (!animate) { twinkle.setValue(0); return; }
     const loop = Animated.loop(
       Animated.sequence([
-        Animated.delay(delay),
+        Animated.timing(twinkle, { toValue: 0, duration: delay, useNativeDriver: true, isInteraction: false }),
         Animated.timing(twinkle, { toValue: 1, duration: 1800, easing: Easing.inOut(Easing.sin), useNativeDriver: true }),
         Animated.timing(twinkle, { toValue: 0, duration: 2200, easing: Easing.inOut(Easing.sin), useNativeDriver: true }),
       ])
     );
     loop.start();
     return () => loop.stop();
-  }, [twinkle, delay]);
+  }, [twinkle, delay, animate]);
 
   return (
     <Animated.View
@@ -671,7 +679,7 @@ function TwinkleStar({ left, top, size, delay, color }: { left: number; top: num
 }
 
 type SleepTimerCardProps = {
-  elapsedSeconds: number;
+  start: number;
   sinceLabel: string;
   babyName: string | null;
   todayMinutes: number;
@@ -680,10 +688,15 @@ type SleepTimerCardProps = {
   onPress: () => void;
 };
 
-function SleepTimerCard({ elapsedSeconds, sinceLabel, babyName, todayMinutes, targetMinutes, isDark, onPress }: SleepTimerCardProps) {
+function SleepTimerCard({ start, sinceLabel, babyName, todayMinutes, targetMinutes, isDark, onPress }: SleepTimerCardProps) {
+  const now = useVisibleNow(1000);
+  const elapsedSeconds = Math.max(0, Math.floor((now - start) / 1000));
+  const screenActive = useScreenActive();
+  const reducedMotion = useReducedMotion();
   const breath = useState(() => new Animated.Value(0))[0];
 
   useEffect(() => {
+    if (!screenActive || reducedMotion) { breath.setValue(0); return; }
     const loop = Animated.loop(
       Animated.sequence([
         Animated.timing(breath, { toValue: 1, duration: 3800, easing: Easing.inOut(Easing.sin), useNativeDriver: true }),
@@ -692,7 +705,7 @@ function SleepTimerCard({ elapsedSeconds, sinceLabel, babyName, todayMinutes, ta
     );
     loop.start();
     return () => loop.stop();
-  }, [breath]);
+  }, [breath, screenActive, reducedMotion]);
 
   const formatted = formatDurationSeconds(elapsedSeconds);
   const lastColon = formatted.lastIndexOf(':');
@@ -742,7 +755,7 @@ function SleepTimerCard({ elapsedSeconds, sinceLabel, babyName, todayMinutes, ta
         style={styles.activeTimerGradient}
       />
       {SLEEP_CARD_STARS.map((star, index) => (
-        <TwinkleStar key={index} {...star} color={starColor} />
+        <TwinkleStar key={index} {...star} color={starColor} animate={screenActive && !reducedMotion} />
       ))}
 
       <View style={styles.sleepCardBody}>
@@ -801,6 +814,7 @@ function SleepTimerCard({ elapsedSeconds, sinceLabel, babyName, todayMinutes, ta
 }
 
 export default function HomeScreen() {
+  const screenActive = useScreenActive();
   const { locale } = useLocale();
   ACTIVE_HOME_LOCALE = locale;
   HOME_LOCALE_TAG = getHomeLocaleTag(ACTIVE_HOME_LOCALE);
@@ -842,7 +856,7 @@ export default function HomeScreen() {
   const [confirmedTodaySleepMinutes, setTodaySleepMinutes] = useState(0);
   const [homeSleepRows, setHomeSleepRows] = useState<{scope:string;entries:SleepEntry[]} | null>(null);
   const [activeHomeTimer, setActiveHomeTimer] = useState<HomeActiveTimer | null>(null);
-  const [activeHomeTimerNow, setActiveHomeTimerNow] = useState(() => Date.now());
+  const activeHomeTimerNow = useVisibleNow(60_000);
   const [showSleepModal, setShowSleepModal] = useState(false);
   const [sleepModalStart, setSleepModalStart] = useState(new Date());
   const [overviewCarouselWidth, setOverviewCarouselWidth] = useState(0);
@@ -1123,7 +1137,7 @@ export default function HomeScreen() {
   }, []);
 
   const startOverviewRotation = useCallback(() => {
-    if (!overviewCarouselWidth) return;
+    if (!screenActive || !overviewCarouselWidth) return;
     stopOverviewRotation();
 
     const slideCount = 2;
@@ -1139,7 +1153,7 @@ export default function HomeScreen() {
         animated: true,
       });
     }, OVERVIEW_ROTATION_INTERVAL_MS);
-  }, [overviewCarouselWidth, OVERVIEW_ROTATION_INTERVAL_MS, stopOverviewRotation]);
+  }, [screenActive, overviewCarouselWidth, OVERVIEW_ROTATION_INTERVAL_MS, stopOverviewRotation]);
 
   const scheduleOverviewRotationResume = useCallback(() => {
     if (overviewRotationPauseTimeoutRef.current) {
@@ -1174,12 +1188,6 @@ export default function HomeScreen() {
     scheduleOverviewRotationResume();
   };
 
-  useEffect(() => {
-    const syncNow = () => setActiveHomeTimerNow(Date.now());
-    const interval = setInterval(syncNow, 1000);
-    return () => clearInterval(interval);
-  }, []);
-
   // Funktion für Pull-to-Refresh
   const onRefresh = async () => {
     setRefreshing(true);
@@ -1198,8 +1206,11 @@ export default function HomeScreen() {
 
   const homeDateKey = localDateKey(new Date(activeHomeTimerNow));
   const homeScopeKey = `${user?.id}:${activeBabyId}:${homeDateKey}`;
-  const todaySleepMinutes = homeSleepRows?.scope === homeScopeKey
-    ? homeSleepMinutes(pendingSleepOverlay(homeSleepRows.entries, sleepOffline.actions),new Date(activeHomeTimerNow),new Date(activeHomeTimerNow)) : confirmedTodaySleepMinutes;
+  const todaySleepMinutes = useMemo(() => homeSleepRows?.scope === homeScopeKey
+    ? homeSleepMinutes(pendingSleepOverlay(homeSleepRows.entries, sleepOffline.actions), new Date(activeHomeTimerNow), new Date(activeHomeTimerNow))
+    : confirmedTodaySleepMinutes,
+  [homeSleepRows, homeScopeKey, sleepOffline.actions, activeHomeTimerNow, confirmedTodaySleepMinutes]);
+  const feedingOverview = useMemo(() => buildFeedingOverview(dailyEntries), [dailyEntries]);
   const homeScopeRef = useRef(homeScopeKey);
   homeScopeRef.current = homeScopeKey;
   const homeFlight = useRef<{ key: string; promise: Promise<void> } | null>(null);
@@ -1278,18 +1289,15 @@ export default function HomeScreen() {
 
   useFocusEffect(
     useCallback(() => {
-      if (!user || !isActiveBabyReady) {
+      if (!userId || !isActiveBabyReady) {
         return;
       }
 
-      void loadData();
-    }, [user, activeBabyId, isActiveBabyReady, homeDateKey])
+      if (AppState.currentState === 'active' || AppState.currentState === null) void loadData();
+      const listener = AppState.addEventListener('change', state => { if (state === 'active') void loadData(); });
+      return () => listener.remove();
+    }, [userId, activeBabyId, isActiveBabyReady, homeDateKey])
   );
-
-  useEffect(() => {
-    const listener = AppState.addEventListener('change', state => { if (state === 'active') void loadData(); });
-    return () => listener.remove();
-  }, [homeScopeKey]);
 
   // Formatiere das aktuelle Datum
   const formatDate = () => {
@@ -1583,10 +1591,6 @@ export default function HomeScreen() {
     const metadataFullName =
       typeof user?.user_metadata?.full_name === 'string' ? user.user_metadata.full_name : '';
     const displayName = userName || metadataFirstName || metadataFullName || t('greeting.fallbackName');
-    const activeTimerElapsedSeconds = activeHomeTimer
-      ? Math.max(0, Math.floor((activeHomeTimerNow - activeHomeTimer.start) / 1000))
-      : 0;
-
     return (
       <View style={[styles.liquidGlassWrapper, styles.greetingCardWrapper]}>
         <ContentCard
@@ -1625,7 +1629,7 @@ export default function HomeScreen() {
 
             {activeHomeTimer?.source === 'sleep' ? (
               <SleepTimerCard
-                elapsedSeconds={activeTimerElapsedSeconds}
+                start={activeHomeTimer.start}
                 sinceLabel={t('timer.since', {
                   time: new Date(activeHomeTimer.start).toLocaleTimeString(HOME_LOCALE_TAG, {
                     hour: '2-digit',
@@ -1641,7 +1645,6 @@ export default function HomeScreen() {
             ) : activeHomeTimer ? (
               <ActiveTimerCard
                 timer={activeHomeTimer}
-                elapsedSeconds={activeTimerElapsedSeconds}
                 sinceLabel={t('timer.since', {
                   time: new Date(activeHomeTimer.start).toLocaleTimeString(HOME_LOCALE_TAG, {
                     hour: '2-digit',
@@ -1667,7 +1670,6 @@ export default function HomeScreen() {
   const renderDailySummary = (wrapperStyle?: StyleProp<ViewStyle>) => {
     const summaryTextColor = isDark ? Colors.dark.textPrimary : textSecondary;
     const summaryValueColor = isDark ? Colors.dark.textPrimary : '#5E3DB3';
-    const feedingOverview = buildFeedingOverview(dailyEntries);
     const hasBottleFeedings = feedingOverview.bottleCount > 0;
     const hasBreastFeedings = feedingOverview.breastCount > 0;
     const hasSolidFeedings = feedingOverview.solidsCount > 0;
@@ -2062,7 +2064,7 @@ export default function HomeScreen() {
           options?.isActive ? styles.quickAccessEditorCardWrapperActive : null,
         ]}
       >
-        <ContentCard overlayColor={item.cardBackgroundColor}
+        <ContentCard overlayColor={tileTintForScheme(item.cardBackgroundColor, isDark)}
           style={styles.liquidGlassCardBackground}
         >
           <View
@@ -2082,6 +2084,7 @@ export default function HomeScreen() {
               <TouchableOpacity
                 style={styles.quickAccessHideBadge}
                 onPress={() => handleHideQuickAccessCard(item.id)}
+                hitSlop={10}
                 activeOpacity={0.85}
                 accessibilityRole="button"
                 accessibilityLabel={t('quick.hideAccessibility', { title: item.title })}
@@ -2115,10 +2118,10 @@ export default function HomeScreen() {
             >
               <IconSymbol name={item.iconName} size={28} color="#FFFFFF" />
             </View>
-            <ThemedText adaptive={false} style={[styles.cardTitle, styles.liquidGlassCardTitle, { color: textSecondary, fontWeight: '700' }]}>
+            <ThemedText adaptive={false} numberOfLines={twoLineLimit} style={[styles.cardTitle, styles.liquidGlassCardTitle, { color: textSecondary, fontWeight: '700' }]}>
               {item.title}
             </ThemedText>
-            <ThemedText adaptive={false} style={[styles.cardDescription, styles.liquidGlassCardDescription, { color: textSecondary, fontWeight: '400' }]}>
+            <ThemedText adaptive={false} numberOfLines={twoLineLimit} style={[styles.cardDescription, styles.liquidGlassCardDescription, { color: textSecondary, fontWeight: '400' }]}>
               {item.description}
             </ThemedText>
           </View>
@@ -2172,7 +2175,7 @@ export default function HomeScreen() {
               activeOpacity={0.86}
               onPress={() => handleRestoreQuickAccessCard(card.id)}
             >
-              <ContentCard overlayColor={card.cardBackgroundColor}
+              <ContentCard overlayColor={tileTintForScheme(card.cardBackgroundColor, isDark)}
                 style={styles.liquidGlassCardBackground}
               >
                 <View
@@ -2211,10 +2214,10 @@ export default function HomeScreen() {
                   >
                     <IconSymbol name={card.iconName} size={24} color="#FFFFFF" />
                   </View>
-                  <ThemedText adaptive={false} style={[styles.cardTitle, styles.liquidGlassCardTitle, { color: textSecondary, fontWeight: '700' }]}>
+                  <ThemedText adaptive={false} numberOfLines={twoLineLimit} style={[styles.cardTitle, styles.liquidGlassCardTitle, { color: textSecondary, fontWeight: '700' }]}>
                     {card.title}
                   </ThemedText>
-                  <ThemedText adaptive={false} style={[styles.cardDescription, styles.liquidGlassCardDescription, { color: textSecondary, fontWeight: '400' }]}>
+                  <ThemedText adaptive={false} numberOfLines={twoLineLimit} style={[styles.cardDescription, styles.liquidGlassCardDescription, { color: textSecondary, fontWeight: '400' }]}>
                     {t('quick.restore')}
                   </ThemedText>
                 </View>

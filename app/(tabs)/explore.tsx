@@ -4,7 +4,7 @@ import { useFocusEffect } from '@/lib/navigation/useFocusEffect';
 
 import Header from '@/components/Header';
 import { ThemedText } from '@/components/ThemedText';
-import { ThemedBackground } from '@/components/ThemedBackground';
+import { HomeBackground } from '@/components/ui/home-glass';
 import { IconSymbol } from '@/components/ui/IconSymbol';
 import { ChecklistCategory } from '@/components/ChecklistCategory';
 import { AddChecklistItem } from '@/components/AddChecklistItem';
@@ -269,7 +269,7 @@ export default function TabTwoScreen() {
   }, [totalProgress, locale]);
 
   return (
-    <ThemedBackground>
+    <HomeBackground>
       <SafeAreaView style={styles.safeArea}>
         <StatusBar barStyle={isDark ? 'light-content' : 'dark-content'} />
         <Header
@@ -374,7 +374,7 @@ export default function TabTwoScreen() {
           </LiquidGlassCard>
         </ScrollView>
       </SafeAreaView>
-    </ThemedBackground>
+    </HomeBackground>
   );
 }
 

@@ -156,7 +156,8 @@ function BabyGlassCard(props: Pick<React.ComponentProps<typeof LiquidGlassCard>,
   if (Platform.OS !== 'android') return <LiquidGlassCard {...props} />;
 
   const radius = StyleSheet.flatten(props.style)?.borderRadius ?? 22;
-  const useDarkMode = adaptiveColors.hasCustomBackground && adaptiveColors.isDarkBackground;
+  // Dieselbe Modusentscheidung wie die Seite und ContentGlassMaterial.
+  const useDarkMode = adaptiveColors.effectiveScheme === 'dark' || adaptiveColors.isDarkBackground;
 
   return (
     <View style={[
@@ -176,7 +177,7 @@ function BabyGlassCard(props: Pick<React.ComponentProps<typeof LiquidGlassCard>,
         />
         <View style={[
           StyleSheet.absoluteFill,
-          { borderRadius: radius, backgroundColor: props.overlayColor ?? GLASS_OVERLAY },
+          { borderRadius: radius, backgroundColor: props.overlayColor ?? (useDarkMode ? GLASS_OVERLAY_DARK : GLASS_OVERLAY) },
         ]} />
       </View>
       {props.children}

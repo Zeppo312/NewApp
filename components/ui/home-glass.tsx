@@ -1,9 +1,11 @@
-import React, { createContext, use, useRef, type ComponentProps, type RefObject } from 'react';
+import React, { use, useRef, type ComponentProps } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
 import { BlurTargetView, BlurView, type BlurViewProps } from 'expo-blur';
 import { ThemedBackground } from '@/components/ThemedBackground';
 
-const HomeBlurTarget = createContext<RefObject<View | null> | undefined>(undefined);
+import { GlassModalBoundary, HomeBlurTarget } from './blur-target-context';
+
+export { GlassModalBoundary };
 
 /** Other Android screens can retain a readable frost without sampling content. */
 export function useHomeBlurAvailable() {

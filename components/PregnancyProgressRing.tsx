@@ -6,8 +6,9 @@
  * ein einzelner Bogen, der mit der Schwangerschaft wächst.
  */
 
-import React, { useEffect, useMemo, useState } from 'react';
-import { Animated, Easing, StyleSheet, View, ViewStyle } from 'react-native';
+import React, { useEffect, useMemo } from 'react';
+import { StyleSheet, View, ViewStyle } from 'react-native';
+import Animated, { cancelAnimation, Easing, useAnimatedProps, useReducedMotion, useSharedValue, withTiming } from 'react-native-reanimated';
 import Svg, { Circle } from 'react-native-svg';
 import { useAdaptiveColors } from '@/hooks/useAdaptiveColors';
 
@@ -48,21 +49,20 @@ export function PregnancyProgressRing({
   const circumference = useMemo(() => 2 * Math.PI * ringRadius, [ringRadius]);
 
   const clamped = Math.min(100, Math.max(0, Number.isFinite(percent) ? percent : 0));
-  const [progress] = useState(() => new Animated.Value(0));
+  const progress = useSharedValue(0);
+  const reducedMotion = useReducedMotion();
 
   useEffect(() => {
-    Animated.timing(progress, {
-      toValue: clamped / 100,
+    progress.set(reducedMotion ? clamped / 100 : withTiming(clamped / 100, {
       duration: 700,
-      easing: Easing.out(Easing.cubic),
-      useNativeDriver: false,
-    }).start();
-  }, [clamped, progress]);
+      easing: Easing.bezier(0.23, 1, 0.32, 1),
+    }));
+    return () => cancelAnimation(progress);
+  }, [clamped, progress, reducedMotion]);
 
-  const dashOffset = progress.interpolate({
-    inputRange: [0, 1],
-    outputRange: [circumference, 0],
-  });
+  const progressProps = useAnimatedProps(() => ({
+    strokeDashoffset: circumference * (1 - progress.get()),
+  }));
 
   return (
     <View style={[styles.wrapper, { width: canvasSize, height: canvasSize }, style]}>
@@ -84,7 +84,7 @@ export function PregnancyProgressRing({
           strokeLinecap="round"
           fill="none"
           strokeDasharray={`${circumference} ${circumference}`}
-          strokeDashoffset={dashOffset}
+          animatedProps={progressProps}
           rotation={-90}
           origin={`${center}, ${center}`}
         />

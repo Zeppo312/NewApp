@@ -33,6 +33,7 @@
     "preset": "jest-expo",
     "testPathIgnorePatterns": [
       "/node_modules/",
+      "/output/",
       "/fixtures/",
       "/scripts/tests/",
       "/\\.family-qa/",

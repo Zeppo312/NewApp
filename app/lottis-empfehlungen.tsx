@@ -22,7 +22,7 @@ import DraggableFlatList, {
   ScaleDecorator,
 } from 'react-native-draggable-flatlist';
 import { ThemedText } from '@/components/ThemedText';
-import { ThemedBackground } from '@/components/ThemedBackground';
+import { HomeBackground, GlassModalBoundary, HomeGlassSurface } from '@/components/ui/home-glass';
 import { Colors } from '@/constants/Colors';
 import { useColorScheme } from '@/hooks/useColorScheme';
 import { IconSymbol } from '@/components/ui/IconSymbol';
@@ -30,7 +30,6 @@ import { useLocalSearchParams } from 'expo-router';
 import Header from '@/components/Header';
 import { LiquidGlassCard, GLASS_OVERLAY, LAYOUT_PAD } from '@/constants/DesignGuide';
 import { LinearGradient } from 'expo-linear-gradient';
-import { BlurView } from 'expo-blur';
 import SlideInView from '@/components/animations/SlideInView';
 import AnimatedButton from '@/components/animations/AnimatedButton';
 import * as ImagePicker from 'expo-image-picker';
@@ -358,7 +357,7 @@ export default function LottisEmpfehlungenScreen() {
               </View>
             </View>
           )}
-          <BlurView intensity={40} tint="light" style={styles.cardBlur}>
+          <HomeGlassSurface intensity={40} tint="light" style={styles.cardBlur}>
             <LinearGradient
               colors={['rgba(245,238,224,0.3)', 'rgba(232,219,247,0.4)']}
               start={{ x: 0, y: 0 }}
@@ -446,7 +445,7 @@ export default function LottisEmpfehlungenScreen() {
                 </View>
               </View>
             </LinearGradient>
-          </BlurView>
+          </HomeGlassSurface>
         </View>
       </SlideInView>
     );
@@ -550,7 +549,7 @@ export default function LottisEmpfehlungenScreen() {
   };
 
   return (
-    <ThemedBackground style={styles.backgroundImage}>
+    <HomeBackground style={styles.backgroundImage}>
       <SafeAreaView style={styles.container}>
         <StatusBar barStyle={colorScheme === 'dark' ? 'light-content' : 'dark-content'} />
 
@@ -601,198 +600,200 @@ export default function LottisEmpfehlungenScreen() {
           transparent={true}
           onRequestClose={() => setModalVisible(false)}
         >
-          <View style={styles.modalOverlay}>
-            <BlurView intensity={80} tint={colorScheme} style={styles.modalBlur}>
-              <View style={[styles.modalContent, { backgroundColor: theme.background }]}>
-                <View style={styles.modalHeader}>
-                  <ThemedText style={styles.modalTitle}>
-                    {editingItem ? t('editTitle') : t('add')}
-                  </ThemedText>
-                  <TouchableOpacity onPress={() => setModalVisible(false)}>
-                    <IconSymbol name="xmark.circle.fill" size={30} color={theme.tabIconDefault} />
-                  </TouchableOpacity>
-                </View>
-
-                <ScrollView style={styles.modalScroll} showsVerticalScrollIndicator={false}>
-                  <View style={styles.formGroup}>
-                    <ThemedText style={styles.label}>{t('fieldTitle')}</ThemedText>
-                    <TextInput
-                      style={[styles.input, { color: theme.text, borderColor: theme.tabIconDefault }]}
-                      value={formTitle}
-                      onChangeText={setFormTitle}
-                      placeholder={t('titlePlaceholder')}
-                      placeholderTextColor={theme.tabIconDefault}
-                    />
-                  </View>
-
-                  <View style={styles.formGroup}>
-                    <ThemedText style={styles.label}>{t('fieldDescription')}</ThemedText>
-                    <TextInput
-                      style={[
-                        styles.input,
-                        styles.textArea,
-                        { color: theme.text, borderColor: theme.tabIconDefault },
-                      ]}
-                      value={formDescription}
-                      onChangeText={setFormDescription}
-                      placeholder={t('descriptionPlaceholder')}
-                      placeholderTextColor={theme.tabIconDefault}
-                      multiline
-                      numberOfLines={4}
-                    />
-                  </View>
-
-                  <View style={styles.formGroup}>
-                    <ThemedText style={styles.label}>{t('fieldImage')}</ThemedText>
-                    
-                    {/* Image Picker Button */}
-                    <TouchableOpacity 
-                      style={styles.imagePickerButton}
-                      onPress={handlePickImage}
-                      disabled={isUploadingImage}
-                    >
-                      <BlurView intensity={15} tint={colorScheme} style={styles.imagePickerBlur}>
-                        <LinearGradient
-                          colors={['rgba(142,78,198,0.2)', 'rgba(123,63,181,0.15)']}
-                          start={{ x: 0, y: 0 }}
-                          end={{ x: 1, y: 1 }}
-                          style={styles.imagePickerGradient}
-                        >
-                          {formImageUri || (formImageUrl && !formImageUri) ? (
-                            <View style={styles.imagePreviewContainer}>
-                              <Image
-                                source={{ uri: formImageUri || formImageUrl }}
-                                style={styles.imagePreview}
-                                resizeMode="cover"
-                              />
-                              <View style={styles.imageChangeOverlay}>
-                                <IconSymbol name="photo" size={24} color="#FFFFFF" />
-                                <ThemedText style={styles.imageChangeText}>{t('changeImage')}</ThemedText>
-                              </View>
-                            </View>
-                          ) : (
-                            <>
-                              <IconSymbol name="photo" size={32} color={theme.accent} />
-                              <ThemedText style={styles.imagePickerText}>{t('chooseImage')}</ThemedText>
-                            </>
-                          )}
-                        </LinearGradient>
-                      </BlurView>
+          <GlassModalBoundary>
+            <View style={styles.modalOverlay}>
+              <HomeGlassSurface intensity={80} tint={colorScheme} style={styles.modalBlur}>
+                <View style={[styles.modalContent, { backgroundColor: theme.background }]}>
+                  <View style={styles.modalHeader}>
+                    <ThemedText style={styles.modalTitle}>
+                      {editingItem ? t('editTitle') : t('add')}
+                    </ThemedText>
+                    <TouchableOpacity onPress={() => setModalVisible(false)}>
+                      <IconSymbol name="xmark.circle.fill" size={30} color={theme.tabIconDefault} />
                     </TouchableOpacity>
-
-                    {/* Optional: URL Input */}
-                    <View style={styles.orDivider}>
-                      <View style={styles.orLine} />
-                      <ThemedText style={styles.orText}>{t('or')}</ThemedText>
-                      <View style={styles.orLine} />
-                    </View>
-                    
-                    <TextInput
-                      style={[styles.input, { color: theme.text, borderColor: theme.tabIconDefault }]}
-                      value={formImageUrl}
-                      onChangeText={(text) => {
-                        setFormImageUrl(text);
-                        setFormImageUri(null); // Clear picked image if URL is entered
-                      }}
-                      placeholder={t('imageUrlPlaceholder')}
-                      placeholderTextColor={theme.tabIconDefault}
-                      autoCapitalize="none"
-                      keyboardType="url"
-                      editable={!formImageUri}
-                    />
                   </View>
 
-                  <View style={styles.formGroup}>
-                    <ThemedText style={styles.label}>{t('fieldLink')}</ThemedText>
-                    <TextInput
-                      style={[styles.input, { color: theme.text, borderColor: theme.tabIconDefault }]}
-                      value={formProductLink}
-                      onChangeText={setFormProductLink}
-                      placeholder="https://..."
-                      placeholderTextColor={theme.tabIconDefault}
-                      autoCapitalize="none"
-                      keyboardType="url"
-                    />
-                  </View>
-
-                  <View style={styles.formGroup}>
-                    <View style={styles.switchRow}>
-                      <ThemedText style={[styles.label, styles.switchLabel]}>{t('favorite')}</ThemedText>
-                      <Switch
-                        value={formIsFavorite}
-                        onValueChange={setFormIsFavorite}
-                        trackColor={{ false: 'rgba(0,0,0,0.15)', true: '#C9A188' }}
-                        thumbColor={formIsFavorite ? '#FFF4E9' : '#F1ECE6'}
-                        ios_backgroundColor="rgba(0,0,0,0.15)"
+                  <ScrollView style={styles.modalScroll} showsVerticalScrollIndicator={false}>
+                    <View style={styles.formGroup}>
+                      <ThemedText style={styles.label}>{t('fieldTitle')}</ThemedText>
+                      <TextInput
+                        style={[styles.input, { color: theme.text, borderColor: theme.tabIconDefault }]}
+                        value={formTitle}
+                        onChangeText={setFormTitle}
+                        placeholder={t('titlePlaceholder')}
+                        placeholderTextColor={theme.tabIconDefault}
                       />
                     </View>
-                    <ThemedText style={styles.fieldHint}>
-                      {t('favoriteHint')}
-                    </ThemedText>
-                  </View>
 
-                  <View style={styles.formGroup}>
-                    <ThemedText style={styles.label}>{t('fieldButton')}</ThemedText>
-                    <TextInput
-                      style={[styles.input, { color: theme.text, borderColor: theme.tabIconDefault }]}
-                      value={formButtonText}
-                      onChangeText={setFormButtonText}
-                      placeholder={t('product')}
-                      placeholderTextColor={theme.tabIconDefault}
-                    />
-                    <ThemedText style={styles.fieldHint}>
-                      {t('buttonHint')}
-                    </ThemedText>
-                  </View>
+                    <View style={styles.formGroup}>
+                      <ThemedText style={styles.label}>{t('fieldDescription')}</ThemedText>
+                      <TextInput
+                        style={[
+                          styles.input,
+                          styles.textArea,
+                          { color: theme.text, borderColor: theme.tabIconDefault },
+                        ]}
+                        value={formDescription}
+                        onChangeText={setFormDescription}
+                        placeholder={t('descriptionPlaceholder')}
+                        placeholderTextColor={theme.tabIconDefault}
+                        multiline
+                        numberOfLines={4}
+                      />
+                    </View>
 
-                  <View style={styles.formGroup}>
-                    <ThemedText style={styles.label}>{t('fieldDiscount')}</ThemedText>
-                    <TextInput
-                      style={[styles.input, { color: theme.text, borderColor: theme.tabIconDefault }]}
-                      value={formDiscountCode}
-                      onChangeText={setFormDiscountCode}
-                      placeholder={t('discountPlaceholder')}
-                      placeholderTextColor={theme.tabIconDefault}
-                      autoCapitalize="characters"
-                    />
-                    <ThemedText style={styles.fieldHint}>
-                      {t('discountHint')}
-                    </ThemedText>
-                  </View>
-                </ScrollView>
+                    <View style={styles.formGroup}>
+                      <ThemedText style={styles.label}>{t('fieldImage')}</ThemedText>
+                    
+                      {/* Image Picker Button */}
+                      <TouchableOpacity 
+                        style={styles.imagePickerButton}
+                        onPress={handlePickImage}
+                        disabled={isUploadingImage}
+                      >
+                        <HomeGlassSurface intensity={15} tint={colorScheme} style={styles.imagePickerBlur}>
+                          <LinearGradient
+                            colors={['rgba(142,78,198,0.2)', 'rgba(123,63,181,0.15)']}
+                            start={{ x: 0, y: 0 }}
+                            end={{ x: 1, y: 1 }}
+                            style={styles.imagePickerGradient}
+                          >
+                            {formImageUri || (formImageUrl && !formImageUri) ? (
+                              <View style={styles.imagePreviewContainer}>
+                                <Image
+                                  source={{ uri: formImageUri || formImageUrl }}
+                                  style={styles.imagePreview}
+                                  resizeMode="cover"
+                                />
+                                <View style={styles.imageChangeOverlay}>
+                                  <IconSymbol name="photo" size={24} color="#FFFFFF" />
+                                  <ThemedText style={styles.imageChangeText}>{t('changeImage')}</ThemedText>
+                                </View>
+                              </View>
+                            ) : (
+                              <>
+                                <IconSymbol name="photo" size={32} color={theme.accent} />
+                                <ThemedText style={styles.imagePickerText}>{t('chooseImage')}</ThemedText>
+                              </>
+                            )}
+                          </LinearGradient>
+                        </HomeGlassSurface>
+                      </TouchableOpacity>
 
-                <View style={styles.modalActions}>
-                  <TouchableOpacity
-                    style={[styles.modalButton, styles.cancelButton]}
-                    onPress={() => setModalVisible(false)}
-                    disabled={isSaving}
-                  >
-                    <ThemedText style={styles.cancelButtonText}>{t('cancel')}</ThemedText>
-                  </TouchableOpacity>
-
-                  <TouchableOpacity
-                    style={[styles.modalButton, styles.saveButton]}
-                    onPress={handleSave}
-                    disabled={isSaving}
-                  >
-                    {isSaving ? (
-                      <View style={styles.savingContainer}>
-                        <ActivityIndicator color="#FFFFFF" size="small" />
-                        <ThemedText style={styles.savingText}>
-                          {isUploadingImage ? t('uploading') : t('saving')}
-                        </ThemedText>
+                      {/* Optional: URL Input */}
+                      <View style={styles.orDivider}>
+                        <View style={styles.orLine} />
+                        <ThemedText style={styles.orText}>{t('or')}</ThemedText>
+                        <View style={styles.orLine} />
                       </View>
-                    ) : (
-                      <ThemedText style={styles.saveButtonText}>{t('save')}</ThemedText>
-                    )}
-                  </TouchableOpacity>
+                    
+                      <TextInput
+                        style={[styles.input, { color: theme.text, borderColor: theme.tabIconDefault }]}
+                        value={formImageUrl}
+                        onChangeText={(text) => {
+                          setFormImageUrl(text);
+                          setFormImageUri(null); // Clear picked image if URL is entered
+                        }}
+                        placeholder={t('imageUrlPlaceholder')}
+                        placeholderTextColor={theme.tabIconDefault}
+                        autoCapitalize="none"
+                        keyboardType="url"
+                        editable={!formImageUri}
+                      />
+                    </View>
+
+                    <View style={styles.formGroup}>
+                      <ThemedText style={styles.label}>{t('fieldLink')}</ThemedText>
+                      <TextInput
+                        style={[styles.input, { color: theme.text, borderColor: theme.tabIconDefault }]}
+                        value={formProductLink}
+                        onChangeText={setFormProductLink}
+                        placeholder="https://..."
+                        placeholderTextColor={theme.tabIconDefault}
+                        autoCapitalize="none"
+                        keyboardType="url"
+                      />
+                    </View>
+
+                    <View style={styles.formGroup}>
+                      <View style={styles.switchRow}>
+                        <ThemedText style={[styles.label, styles.switchLabel]}>{t('favorite')}</ThemedText>
+                        <Switch
+                          value={formIsFavorite}
+                          onValueChange={setFormIsFavorite}
+                          trackColor={{ false: 'rgba(0,0,0,0.15)', true: '#C9A188' }}
+                          thumbColor={formIsFavorite ? '#FFF4E9' : '#F1ECE6'}
+                          ios_backgroundColor="rgba(0,0,0,0.15)"
+                        />
+                      </View>
+                      <ThemedText style={styles.fieldHint}>
+                        {t('favoriteHint')}
+                      </ThemedText>
+                    </View>
+
+                    <View style={styles.formGroup}>
+                      <ThemedText style={styles.label}>{t('fieldButton')}</ThemedText>
+                      <TextInput
+                        style={[styles.input, { color: theme.text, borderColor: theme.tabIconDefault }]}
+                        value={formButtonText}
+                        onChangeText={setFormButtonText}
+                        placeholder={t('product')}
+                        placeholderTextColor={theme.tabIconDefault}
+                      />
+                      <ThemedText style={styles.fieldHint}>
+                        {t('buttonHint')}
+                      </ThemedText>
+                    </View>
+
+                    <View style={styles.formGroup}>
+                      <ThemedText style={styles.label}>{t('fieldDiscount')}</ThemedText>
+                      <TextInput
+                        style={[styles.input, { color: theme.text, borderColor: theme.tabIconDefault }]}
+                        value={formDiscountCode}
+                        onChangeText={setFormDiscountCode}
+                        placeholder={t('discountPlaceholder')}
+                        placeholderTextColor={theme.tabIconDefault}
+                        autoCapitalize="characters"
+                      />
+                      <ThemedText style={styles.fieldHint}>
+                        {t('discountHint')}
+                      </ThemedText>
+                    </View>
+                  </ScrollView>
+
+                  <View style={styles.modalActions}>
+                    <TouchableOpacity
+                      style={[styles.modalButton, styles.cancelButton]}
+                      onPress={() => setModalVisible(false)}
+                      disabled={isSaving}
+                    >
+                      <ThemedText style={styles.cancelButtonText}>{t('cancel')}</ThemedText>
+                    </TouchableOpacity>
+
+                    <TouchableOpacity
+                      style={[styles.modalButton, styles.saveButton]}
+                      onPress={handleSave}
+                      disabled={isSaving}
+                    >
+                      {isSaving ? (
+                        <View style={styles.savingContainer}>
+                          <ActivityIndicator color="#FFFFFF" size="small" />
+                          <ThemedText style={styles.savingText}>
+                            {isUploadingImage ? t('uploading') : t('saving')}
+                          </ThemedText>
+                        </View>
+                      ) : (
+                        <ThemedText style={styles.saveButtonText}>{t('save')}</ThemedText>
+                      )}
+                    </TouchableOpacity>
+                  </View>
                 </View>
-              </View>
-            </BlurView>
-          </View>
+              </HomeGlassSurface>
+            </View>
+          </GlassModalBoundary>
         </Modal>
       </SafeAreaView>
-    </ThemedBackground>
+    </HomeBackground>
   );
 }
 

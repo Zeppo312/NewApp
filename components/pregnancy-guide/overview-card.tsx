@@ -1,6 +1,7 @@
 import React from 'react';
 import { Platform, StyleSheet, Text, TouchableOpacity, View, type LayoutChangeEvent } from 'react-native';
-import { HomeGlassSurface, androidHomeShadow } from '@/components/ui/home-glass';
+import { ContentCard } from '@/components/ui/content-card';
+import { androidHomeShadow } from '@/components/ui/home-glass';
 import { ThemedText } from '@/components/ThemedText';
 import { HomeOverviewHeading } from '@/components/ui/home-overview';
 import { useAdaptiveColors } from '@/hooks/useAdaptiveColors';
@@ -24,10 +25,10 @@ export function OverviewCard({ children, height, compact = false, onPress, onLay
   onLayout?: (event: LayoutChangeEvent) => void; testID?: string;
 }) {
   const c = useOverviewColors();
-  const content = <HomeGlassSurface intensity={22} tint={c.tint}
-    style={[styles.background, { backgroundColor: c.blur }, height !== undefined && { flex: 1 }]}>
+  // Shared material: real blur where available, readable frost otherwise.
+  const content = <ContentCard style={[styles.background, height !== undefined && { flex: 1 }]}>
     <View style={[styles.container, { padding: compact ? 16 : 20, backgroundColor: c.fill }, height !== undefined && { flex: 1 }]}>{children}</View>
-  </HomeGlassSurface>;
+  </ContentCard>;
   const outer = [styles.wrapper, height !== undefined && { height }];
   return onPress ? <TouchableOpacity activeOpacity={0.9} accessibilityRole="button" onPress={onPress} onLayout={onLayout} style={outer} testID={testID}>{content}</TouchableOpacity> :
     <View onLayout={onLayout} style={outer} testID={testID}>{content}</View>;

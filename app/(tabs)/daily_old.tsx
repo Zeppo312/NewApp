@@ -68,6 +68,7 @@ import Header from '@/components/Header';
 import ActivityCard from '@/components/ActivityCard';
 import { DailyQuickAction } from '@/components/tracking/DailyQuickAction';
 import { useScaledSize } from '@/lib/fontScaling';
+import { useVisibleNow } from '@/hooks/useVisibleNow';
 import EmptyState from '@/components/EmptyState';
 import ActivityInputModal from '@/components/ActivityInputModal';
 import CustomActivityDefinitionModal from '@/components/CustomActivityDefinitionModal';
@@ -226,15 +227,9 @@ const TimerBanner: React.FC<{
   const textPrimary = isDark ? Colors.dark.textPrimary : PRIMARY;
   const textSecondary = isDark ? Colors.dark.textSecondary : '#7D5A50';
 
-  const [elapsed, setElapsed] = useState(0);
-  useEffect(() => {
-    if (!timer) return;
-    const syncElapsed = () => setElapsed(Math.floor((Date.now() - timer.start) / 1000));
-    syncElapsed();
-    const interval = setInterval(syncElapsed, 1000);
-    return () => clearInterval(interval);
-  }, [timer]);
+  const now = useVisibleNow(timer ? 1000 : null);
   if (!timer) return null;
+  const elapsed = Math.max(0, Math.floor((now - timer.start) / 1000));
 
   const timerLabel =
     timer.type === 'CUSTOM'
@@ -892,7 +887,7 @@ export default function DailyScreen() {
   const [storedEntries, setEntries] = useState<DailyEntry[]>([]);
   const [weekEntries, setWeekEntries] = useState<DailyEntry[]>([]);
   const [monthEntries, setMonthEntries] = useState<DailyEntry[]>([]);
-  const [currentDeviceTimeMs, setCurrentDeviceTimeMs] = useState(() => Date.now());
+  const currentDeviceTimeMs = useVisibleNow(60_000);
   const [latestBottleEntryId, setLatestBottleEntryId] = useState<string | null>(null);
   const [latestBottleTimestamp, setLatestBottleTimestamp] = useState<number | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -1041,14 +1036,6 @@ export default function DailyScreen() {
   useEffect(() => {
     requestPermissions();
   }, [requestPermissions]);
-
-  useEffect(() => {
-    const intervalId = setInterval(() => {
-      setCurrentDeviceTimeMs(Date.now());
-    }, 60 * 1000);
-
-    return () => clearInterval(intervalId);
-  }, []);
 
   const loadLatestBottleInfo = useCallback(async () => {
     if (!activeBabyId) {

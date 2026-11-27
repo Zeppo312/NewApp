@@ -36,10 +36,11 @@ jest.mock('@/components/Header', () => ({ rightContent }: { rightContent: React.
 jest.mock('@/components/ThemedBackground', () => ({ ThemedBackground: require('react-native').View }));
 jest.mock('@/components/LockedFeatureScreen', () => ({ LockedFeatureScreen: () => null }));
 jest.mock('@/components/ui/IconSymbol', () => ({ IconSymbol: () => null }));
-jest.mock('@/components/VoiceLogModal', () => () => null);
+const mockVoiceLogModal = jest.fn((_props: Record<string, unknown>) => null);
+jest.mock('@/components/VoiceLogModal', () => (props: Record<string, unknown>) => mockVoiceLogModal(props));
 jest.mock('@/components/askLotti/ReportAnswerButton', () => ({ ReportAnswerButton: () => null }));
-jest.mock('../voiceLog/api', () => ({ parseLottiEntries: jest.fn() }));
-jest.mock('expo-haptics', () => ({ impactAsync: jest.fn(), ImpactFeedbackStyle: { Light: 'light' } }));
+jest.mock('../voiceLog/api', () => ({ parseLottiEntries: jest.fn(), parseTypedEntries: jest.fn() }));
+jest.mock('expo-haptics', () => ({ impactAsync: jest.fn(), selectionAsync: jest.fn(), ImpactFeedbackStyle: { Light: 'light' } }));
 jest.mock('expo-blur', () => ({ BlurView: require('react-native').View }));
 jest.mock('react-native-safe-area-context', () => ({
   SafeAreaView: require('react-native').View,
@@ -323,5 +324,17 @@ describe('Frag Lotti request ownership (real screen and persistence)', () => {
     const expected = [t(born ? 'intro' : 'introPregnancy'), 'Hallo', t(born ? 'greeting' : 'greetingPregnancy'), 'Danke', t('thanks')];
     expect(messages()).toEqual(expected);
     unmount(); await mount(); expect(messages()).toEqual(expected);
+  });
+
+  it('opens a pasted shopping list for review without asking the AI', async () => {
+    mockVoiceLogModal.mockClear();
+    await mount();
+    act(() => input().props.onChangeText('Nudeln\nKäse\nKakao'));
+    act(() => input().props.onSubmitEditing());
+    expect(ask).not.toHaveBeenCalled();
+    expect(messages()).toContain(t('entryShoppingFound', { count: 3 }));
+    const props = mockVoiceLogModal.mock.calls.at(-1)![0] as { allowAllEntryTypes: boolean; initialResult: { entries: Array<{ shopping_title: string }> } };
+    expect(props.allowAllEntryTypes).toBe(true);
+    expect(props.initialResult.entries.map(entry => entry.shopping_title)).toEqual(['Nudeln', 'Käse', 'Kakao']);
   });
 });

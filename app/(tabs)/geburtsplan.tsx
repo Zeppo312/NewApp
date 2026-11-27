@@ -3,7 +3,7 @@ import { StyleSheet, ScrollView, View, TextInput, TouchableOpacity, Alert, Activ
 import { useRouter } from 'expo-router';
 import { IconSymbol } from '@/components/ui/IconSymbol';
 import { ThemedText } from '@/components/ThemedText';
-import { ThemedBackground } from '@/components/ThemedBackground';
+import { HomeBackground } from '@/components/ui/home-glass';
 import { LiquidGlassCard, GLASS_OVERLAY, GLASS_OVERLAY_DARK, LAYOUT_PAD } from '@/constants/DesignGuide';
 import { Colors } from '@/constants/Colors';
 import { useColorScheme } from '@/hooks/useColorScheme';
@@ -307,7 +307,7 @@ export default function GeburtsplanScreen() {
   };
 
   return (
-    <ThemedBackground style={styles.container}>
+    <HomeBackground style={styles.container}>
       <SafeAreaView style={{ flex: 1 }}>
         <StatusBar barStyle={isDark ? 'light-content' : 'dark-content'} />
         
@@ -499,7 +499,7 @@ export default function GeburtsplanScreen() {
                 </LiquidGlassCard>
         </ScrollView>
       </SafeAreaView>
-    </ThemedBackground>
+    </HomeBackground>
   );
 }
 

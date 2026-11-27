@@ -1,5 +1,7 @@
 export const MIN_ASK_LOTTI_QUESTION_LENGTH = 2;
 export const MAX_ASK_LOTTI_QUESTION_LENGTH = 500;
+/** Listen/Einträge zum Eintragen dürfen länger sein als Fragen. */
+export const MAX_ASK_LOTTI_ENTRY_INPUT_LENGTH = 2000;
 
 export const normalizeAskLottiQuestion = (value: string) =>
   value.normalize("NFKC").replace(/\s+/g, " ").trim();

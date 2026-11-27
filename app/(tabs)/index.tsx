@@ -6,7 +6,7 @@ import { TYPOGRAPHY } from '@/constants/Typography';
 /* eslint-disable react-hooks/globals -- module helpers share the single app-wide locale */
 import Header from '@/components/Header';
 import { ProgressCircle } from '@/components/ProgressCircle';
-import { ThemedBackground } from '@/components/ThemedBackground';
+import { HomeBackground, HomeGlassSurface } from '@/components/ui/home-glass';
 import { ThemedText } from '@/components/ThemedText';
 import DateTimePicker from '@/components/ui/DateTimePicker';
 import { IconSymbol } from '@/components/ui/IconSymbol';
@@ -34,7 +34,6 @@ translateContractionText,
 } from '@/lib/contractionTranslations';
 import * as Notifications from '@/lib/notifications';
 import { deleteContraction,getContractions,getLinkedUsersWithDetails,saveContraction,syncAllExistingContractions,updateContraction } from '@/lib/supabase';
-import { BlurView } from 'expo-blur';
 import * as Device from 'expo-device';
 import { useRouter } from 'expo-router';
 import { useEffect,useMemo,useRef,useState } from 'react';
@@ -1041,7 +1040,7 @@ export default function HomeScreen() {
           disabled={isReadOnlyPreviewMode}
           activeOpacity={0.9}
         >
-          <BlurView intensity={24} tint={isDark ? "dark" : "light"} style={styles.liquidGlassCardBackground}>
+          <HomeGlassSurface intensity={24} tint={isDark ? "dark" : "light"} style={styles.liquidGlassCardBackground}>
             <View
               style={[
                 styles.card,
@@ -1060,7 +1059,7 @@ export default function HomeScreen() {
               <Text style={[styles.cardTitle, { color: textSecondary }]}>{t('timer.stop')}</Text>
               <Text style={[styles.cardDescription, { color: textSecondary }]}>{t('timer.stopHint')}</Text>
             </View>
-          </BlurView>
+          </HomeGlassSurface>
         </TouchableOpacity>
       ) : (
         <>
@@ -1074,7 +1073,7 @@ export default function HomeScreen() {
             disabled={isReadOnlyPreviewMode}
             activeOpacity={0.9}
           >
-            <BlurView intensity={24} tint={isDark ? "dark" : "light"} style={styles.liquidGlassCardBackground}>
+            <HomeGlassSurface intensity={24} tint={isDark ? "dark" : "light"} style={styles.liquidGlassCardBackground}>
               <View
                 style={[
                   styles.card,
@@ -1093,7 +1092,7 @@ export default function HomeScreen() {
                 <Text style={[styles.cardTitle, { color: textSecondary }]}>{t('timer.start')}</Text>
                 <Text style={[styles.cardDescription, { color: textSecondary }]}>{t('timer.startHint')}</Text>
               </View>
-            </BlurView>
+            </HomeGlassSurface>
           </TouchableOpacity>
 
           <TouchableOpacity
@@ -1106,7 +1105,7 @@ export default function HomeScreen() {
             disabled={isReadOnlyPreviewMode}
             activeOpacity={0.9}
           >
-            <BlurView intensity={24} tint={isDark ? "dark" : "light"} style={styles.liquidGlassCardBackground}>
+            <HomeGlassSurface intensity={24} tint={isDark ? "dark" : "light"} style={styles.liquidGlassCardBackground}>
               <View
                 style={[
                   styles.card,
@@ -1125,7 +1124,7 @@ export default function HomeScreen() {
                 <Text style={[styles.cardTitle, { color: textSecondary }]}>{t('timer.manual')}</Text>
                 <Text style={[styles.cardDescription, { color: textSecondary }]}>{t('timer.add')}</Text>
               </View>
-            </BlurView>
+            </HomeGlassSurface>
           </TouchableOpacity>
         </>
       )}
@@ -1133,7 +1132,7 @@ export default function HomeScreen() {
   );
 
   return (
-    <ThemedBackground style={styles.background}>
+    <HomeBackground style={styles.background}>
       <SafeAreaView style={styles.safeArea}>
         <StatusBar barStyle={isDark ? 'light-content' : 'dark-content'} />
 
@@ -1188,9 +1187,9 @@ export default function HomeScreen() {
                     return (
                       <View style={[styles.circleArea, { width: circleSize, height: circleSize, borderRadius: circleSize / 2 }]}>
                         <View style={[styles.glassCircle, { width: circleSize, height: circleSize, borderRadius: circleSize / 2 }]}>
-                          <BlurView intensity={18} tint={isDark ? 'dark' : 'light'} style={[styles.glassCircleBlur, { borderRadius: circleSize / 2 }]}>
+                          <HomeGlassSurface intensity={18} tint={isDark ? 'dark' : 'light'} style={[styles.glassCircleBlur, { borderRadius: circleSize / 2 }]}>
                             <View style={[styles.glassCircleOverlay, { borderRadius: circleSize / 2, borderColor: isDark ? 'rgba(255,255,255,0.25)' : 'rgba(255,255,255,0.6)' }]} />
-                          </BlurView>
+                          </HomeGlassSurface>
                         </View>
 
                         <View style={[styles.progressAbsolute, { width: circleSize, height: circleSize }]}>
@@ -1442,7 +1441,7 @@ export default function HomeScreen() {
             </FormSheet>
         )}
       </SafeAreaView>
-    </ThemedBackground>
+    </HomeBackground>
   );
 }
 

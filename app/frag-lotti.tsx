@@ -33,7 +33,12 @@ import {
 import VoiceLogModal from "@/components/VoiceLogModal";
 import { ReportAnswerButton } from "@/components/askLotti/ReportAnswerButton";
 import { useAuth } from "@/contexts/AuthContext";
-import { parseLottiEntries } from "@/lib/voiceLog/api";
+import { parseLottiEntries, parseTypedEntries } from "@/lib/voiceLog/api";
+import { emitVoiceLogSaved } from "@/lib/voiceLog/floatingButton";
+import {
+  classifyAskLottiInput,
+  shoppingItemsToEntries,
+} from "@/lib/askLotti/entryIntent";
 import type { VoiceLogParseResult } from "@/lib/voiceLog/types";
 import Header from "@/components/Header";
 import { LockedFeatureScreen } from "@/components/LockedFeatureScreen";
@@ -48,6 +53,7 @@ import { askLotti, AskLottiError } from "@/lib/askLotti/api";
 import {
   isAskLottiGreeting,
   isAskLottiThanks,
+  MAX_ASK_LOTTI_ENTRY_INPUT_LENGTH,
   MAX_ASK_LOTTI_QUESTION_LENGTH,
   MIN_ASK_LOTTI_QUESTION_LENGTH,
   normalizeAskLottiQuestion,
@@ -82,7 +88,15 @@ function ConsentedAskLottiScreen() {
   const { locale } = useLocale();
   const { activeBabyId, activeBaby } = useActiveBaby();
   const { user } = useAuth();
-  const [entryDraft, setEntryDraft] = useState<VoiceLogParseResult | null>(null);
+  // allowAllEntryTypes: Vorschläge aus der eigenen Nachricht (alle Typen);
+  // false bei Vorschlägen aus einer Lotti-Antwort (nur Einkauf/Planer/Arzt).
+  const [entryDraft, setEntryDraft] = useState<{
+    result: VoiceLogParseResult;
+    allowAllEntryTypes: boolean;
+  } | null>(null);
+  // Eintragen-Modus: die nächste Nachricht wird eingetragen statt beantwortet.
+  const [entryMode, setEntryMode] = useState(false);
+  const [pendingKind, setPendingKind] = useState<"question" | "entry">("question");
   const [importingMessageId, setImportingMessageId] = useState<string | null>(null);
   const importInFlightRef = useRef(false);
   // Vor der Geburt gibt es keine Baby-Einträge: Lotti antwortet dann aus der
@@ -226,7 +240,7 @@ function ConsentedAskLottiScreen() {
     setImportingMessageId(message.id);
     try {
       const result = await parseLottiEntries(message.text, activeBaby?.name ?? null, activeBabyId, locale, contextMode);
-      setEntryDraft(result);
+      setEntryDraft({ result, allowAllEntryTypes: false });
     } catch (error) {
       Alert.alert(t("importEntries"), error instanceof Error ? error.message : t("genericError"));
     } finally {
@@ -283,7 +297,7 @@ function ConsentedAskLottiScreen() {
     access === true &&
     !isSending &&
     normalizedQuestion.length >= MIN_ASK_LOTTI_QUESTION_LENGTH &&
-    normalizedQuestion.length <= MAX_ASK_LOTTI_QUESTION_LENGTH;
+    normalizedQuestion.length <= MAX_ASK_LOTTI_ENTRY_INPUT_LENGTH;
 
   useEffect(() => {
     const timer = setTimeout(
@@ -305,9 +319,16 @@ function ConsentedAskLottiScreen() {
 
   const send = async (preset?: string) => {
     if (requestInFlightRef.current) return;
-    const value = normalizeAskLottiQuestion(preset ?? question);
+    const rawInput = (preset ?? question).trim();
+    const value = normalizeAskLottiQuestion(rawInput);
     if (value.length < MIN_ASK_LOTTI_QUESTION_LENGTH) return;
-    if (value.length > MAX_ASK_LOTTI_QUESTION_LENGTH) {
+    // Vorschläge/Quick-Replies sind immer Fragen. Getippte Texte werden auf
+    // dem Rohtext geprüft, damit die Zeilen einer Liste erhalten bleiben.
+    const route = preset === undefined ? classifyAskLottiInput(rawInput) : null;
+    const wantsEntry = preset === undefined && (entryMode || route !== null);
+    if (
+      value.length > (wantsEntry ? MAX_ASK_LOTTI_ENTRY_INPUT_LENGTH : MAX_ASK_LOTTI_QUESTION_LENGTH)
+    ) {
       setMessages((current) => [
         ...current,
         {
@@ -323,11 +344,13 @@ function ConsentedAskLottiScreen() {
     const userMessage: ChatMessage = {
       id: createMessageId("user"),
       role: "user",
-      text: value,
+      text: wantsEntry ? rawInput : value,
     };
     if (Platform.OS === "ios")
       void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-    const localReply = isAskLottiGreeting(value)
+    const localReply = wantsEntry
+      ? null
+      : isAskLottiGreeting(value)
       ? t(isPregnancy ? "greetingPregnancy" : "greeting")
       : isAskLottiThanks(value)
         ? t("thanks")
@@ -341,7 +364,25 @@ function ConsentedAskLottiScreen() {
       setQuestion("");
       return;
     }
-    if (!isPregnancy && !activeBabyId) {
+    const appendLotti = (text: string, isError = false) =>
+      setMessages((current) => [
+        ...current,
+        { id: createMessageId(isError ? "error" : "lotti"), role: "lotti", text, isError: isError || undefined },
+      ]);
+
+    // Eine reine Liste ("Milch\nBrot\nKäse") wird lokal und ohne KI erkannt
+    // und direkt als Einkaufsliste zur Bestätigung angeboten.
+    if (route?.kind === "shoppingList") {
+      const entries = shoppingItemsToEntries(route.items);
+      setMessages((current) => [...current, userMessage]);
+      appendLotti(t("entryShoppingFound", { count: entries.length }));
+      setQuestion("");
+      setEntryMode(false);
+      setEntryDraft({ result: { transcript: rawInput, entries }, allowAllEntryTypes: true });
+      return;
+    }
+
+    if (!wantsEntry && !isPregnancy && !activeBabyId) {
       setMessages((current) => [
         ...current,
         userMessage,
@@ -360,6 +401,68 @@ function ConsentedAskLottiScreen() {
     setMessages((current) => [...current, userMessage]);
     setQuestion("");
     setIsSending(true);
+    setPendingKind(wantsEntry ? "entry" : "question");
+    try {
+      if (wantsEntry) {
+        const forced = entryMode;
+        setEntryMode(false);
+        const handled = await prepareEntries(rawInput, request, forced, appendLotti);
+        if (handled || requestInFlightRef.current !== request) return;
+        // Automatisch erkannt, aber nichts Eintragbares gefunden → normale Frage.
+        if (!isPregnancy && !activeBabyId) {
+          appendLotti(t("noBaby"), true);
+          return;
+        }
+        setPendingKind("question");
+      }
+      await askQuestion(value, request);
+    } finally {
+      if (requestInFlightRef.current === request) {
+        requestInFlightRef.current = null;
+        setIsSending(false);
+      }
+    }
+  };
+
+  /** true = erledigt (Vorschläge geöffnet oder Hinweis gezeigt). */
+  const prepareEntries = async (
+    value: string,
+    request: object,
+    forced: boolean,
+    appendLotti: (text: string, isError?: boolean) => void,
+  ): Promise<boolean> => {
+    try {
+      const result = await parseTypedEntries(
+        value,
+        activeBaby?.name ?? null,
+        isPregnancy ? null : activeBabyId,
+        locale,
+        contextMode,
+      );
+      if (requestInFlightRef.current !== request) return true;
+      if (result.entries.length > 0) {
+        appendLotti(
+          result.entries.every((entry) => entry.type === "shopping")
+            ? t("entryShoppingFound", { count: result.entries.length })
+            : t("entryFound", { count: result.entries.length }),
+        );
+        setEntryDraft({ result, allowAllEntryTypes: true });
+        return true;
+      }
+      if (forced) {
+        appendLotti(t("entryNone"));
+        return true;
+      }
+      return false;
+    } catch (error) {
+      if (requestInFlightRef.current !== request) return true;
+      if (!forced) return false;
+      appendLotti(error instanceof Error && error.message ? error.message : t("genericError"), true);
+      return true;
+    }
+  };
+
+  const askQuestion = async (value: string, request: object) => {
     try {
       const history: AskLottiHistoryItem[] = messages
         .filter((message) => message.id !== "intro")
@@ -430,11 +533,6 @@ function ConsentedAskLottiScreen() {
           retryQuestion: value,
         },
       ]);
-    } finally {
-      if (requestInFlightRef.current === request) {
-        requestInFlightRef.current = null;
-        setIsSending(false);
-      }
     }
   };
 
@@ -523,6 +621,15 @@ function ConsentedAskLottiScreen() {
                       <Text style={styles.capabilityText}>
                         {t(isPregnancy ? "personalHelpPregnancy" : "personalHelp")}
                       </Text>
+                    </View>
+                    <View style={styles.capabilityChip}>
+                      <IconSymbol
+                        name="checklist"
+                        size={11}
+                        color={palette.accent}
+                        weight="semibold"
+                      />
+                      <Text style={styles.capabilityText}>{t("entryHelp")}</Text>
                     </View>
                   </View>
                 </View>
@@ -705,7 +812,9 @@ function ConsentedAskLottiScreen() {
             {isSending ? (
               <View style={styles.loadingRow}>
                 <ActivityIndicator color={palette.spinner} />
-                <Text style={styles.loadingText}>{t("loading")}</Text>
+                <Text style={styles.loadingText}>
+                  {t(pendingKind === "entry" ? "entryLoading" : "loading")}
+                </Text>
               </View>
             ) : null}
           </ScrollView>
@@ -721,11 +830,40 @@ function ConsentedAskLottiScreen() {
                 <View style={styles.readyDot} />
                 <Text style={styles.readyText}>{t("ready")}</Text>
               </View>
-              {remainingToday !== null ? (
-                <Text style={styles.remaining}>
-                  {t("remaining", { count: remainingToday })}
-                </Text>
-              ) : null}
+              <View style={styles.composerMetaRight}>
+                {remainingToday !== null ? (
+                  <Text style={styles.remaining}>
+                    {t("remaining", { count: remainingToday })}
+                  </Text>
+                ) : null}
+                <Pressable
+                  accessibilityRole="switch"
+                  accessibilityLabel={t("entryMode")}
+                  accessibilityHint={t("entryModeOn")}
+                  accessibilityState={{ checked: entryMode, disabled: isSending || access !== true }}
+                  disabled={isSending || access !== true}
+                  onPress={() => {
+                    if (Platform.OS === "ios") void Haptics.selectionAsync();
+                    setEntryMode((current) => !current);
+                  }}
+                  hitSlop={8}
+                  style={({ pressed }) => [
+                    styles.entryToggle,
+                    entryMode && styles.entryToggleActive,
+                    pressed && styles.retryPressed,
+                  ]}
+                >
+                  <IconSymbol
+                    name={entryMode ? "checklist" : "plus.circle"}
+                    size={12}
+                    color={entryMode ? "#FFFFFF" : palette.accent}
+                    weight="semibold"
+                  />
+                  <Text style={[styles.entryToggleText, entryMode && styles.entryToggleTextActive]}>
+                    {t("entryMode")}
+                  </Text>
+                </Pressable>
+              </View>
             </View>
             <View style={[styles.composer, canSend && styles.composerActive]}>
               <BlurView
@@ -737,11 +875,17 @@ function ConsentedAskLottiScreen() {
               <TextInput
                 value={question}
                 onChangeText={setQuestion}
-                placeholder={t(isPregnancy ? "placeholderPregnancy" : "placeholder")}
+                placeholder={t(
+                  entryMode
+                    ? "placeholderEntry"
+                    : isPregnancy
+                      ? "placeholderPregnancy"
+                      : "placeholder",
+                )}
                 placeholderTextColor={palette.placeholder}
                 style={styles.input}
                 multiline
-                maxLength={MAX_ASK_LOTTI_QUESTION_LENGTH}
+                maxLength={MAX_ASK_LOTTI_ENTRY_INPUT_LENGTH}
                 editable={!isSending && access === true}
                 returnKeyType="send"
                 blurOnSubmit
@@ -764,7 +908,7 @@ function ConsentedAskLottiScreen() {
                   <ActivityIndicator size="small" color="#FFFFFF" />
                 ) : (
                   <IconSymbol
-                    name="paperplane.fill"
+                    name={entryMode ? "plus" : "paperplane.fill"}
                     size={19}
                     color="#FFFFFF"
                     weight="semibold"
@@ -774,7 +918,7 @@ function ConsentedAskLottiScreen() {
             </View>
             {question.length >= 400 ? (
               <Text style={styles.characterCount}>
-                {question.length}/{MAX_ASK_LOTTI_QUESTION_LENGTH}
+                {question.length}/{entryMode ? MAX_ASK_LOTTI_ENTRY_INPUT_LENGTH : MAX_ASK_LOTTI_QUESTION_LENGTH}
               </Text>
             ) : null}
           </View>
@@ -864,13 +1008,20 @@ function ConsentedAskLottiScreen() {
         {entryDraft ? (
           <VoiceLogModal
             visible
-            initialResult={entryDraft}
+            initialResult={entryDraft.result}
+            allowAllEntryTypes={entryDraft.allowAllEntryTypes}
             userId={user?.id ?? null}
             babyId={activeBabyId}
             babyName={activeBaby?.name ?? null}
             mode={contextMode}
             onClose={() => setEntryDraft(null)}
-            onSaved={() => {}}
+            onSaved={() => {
+              emitVoiceLogSaved();
+              setMessages((current) => [
+                ...current,
+                { id: createMessageId("lotti"), role: "lotti", text: t("entriesSaved") },
+              ]);
+            }}
           />
         ) : null}
       </SafeAreaView>
@@ -1297,7 +1448,29 @@ const createStyles = (isDark: boolean) => StyleSheet.create({
     paddingHorizontal: 5,
     paddingBottom: 6,
   },
-  readyStatus: { flexDirection: "row", alignItems: "center", gap: 5 },
+  readyStatus: { flexDirection: "row", alignItems: "center", gap: 5, flexShrink: 1 },
+  composerMetaRight: { flexDirection: "row", alignItems: "center", gap: 10 },
+  entryToggle: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 4,
+    paddingHorizontal: 9,
+    paddingVertical: 4,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: isDark ? "rgba(200,179,255,0.35)" : "rgba(101,68,184,0.25)",
+    backgroundColor: isDark ? "rgba(255,255,255,0.08)" : "rgba(255,255,255,0.6)",
+  },
+  entryToggleActive: {
+    backgroundColor: isDark ? "#7B57D4" : "#6542BD",
+    borderColor: "transparent",
+  },
+  entryToggleText: {
+    color: isDark ? "#C8B3FF" : "#6544B8",
+    fontSize: 11,
+    fontWeight: "600",
+  },
+  entryToggleTextActive: { color: "#FFFFFF" },
   readyDot: {
     width: 6,
     height: 6,

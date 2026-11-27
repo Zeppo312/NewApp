@@ -64,8 +64,12 @@ export function useScaledSize(size: number, max: number = MAX_LAYOUT_FONT_SCALE)
 export function useTileGridMetrics() {
   const scale = useFontScale();
   const columns = scale >= 1.3 ? 1 : 2;
+  // Zwei Spalten: feste Anteile (32 Padding + 54 Icon + 14 Abstände) plus
+  // eine Titelzeile und zwei Beschreibungszeilen (24 + 40), die mit der Schrift
+  // wachsen, plus etwas Luft. Ein zweizeiliger Titel passt dank zentriertem
+  // Inhalt noch ins Padding; mehr schneiden die Kacheln per numberOfLines ab.
   const itemHeight =
-    columns === 1 ? Math.round(92 * scale + 56) : Math.round(140 * scale);
+    columns === 1 ? Math.round(92 * scale + 56) : Math.round(108 + 64 * scale);
   return { columns, itemHeight, scale, isSingleColumn: columns === 1 };
 }
 

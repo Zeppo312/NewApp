@@ -10,7 +10,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Colors } from '@/constants/Colors';
 import { useColorScheme } from '@/hooks/useColorScheme';
 import { ThemedText } from '@/components/ThemedText';
-import { ThemedBackground } from '@/components/ThemedBackground';
+import { HomeBackground } from '@/components/ui/home-glass';
 import { IconSymbol } from '@/components/ui/IconSymbol';
 import { Redirect, useLocalSearchParams, useRouter, Stack } from 'expo-router';
 import { useAuth } from '@/contexts/AuthContext';
@@ -909,7 +909,7 @@ function FullAppSettingsScreen() {
   return (
     <>
       <Stack.Screen options={{ headerShown: false }} />
-      <ThemedBackground style={styles.backgroundImage}>
+      <HomeBackground style={styles.backgroundImage}>
         <SafeAreaView style={styles.safeArea}>
           <StatusBar hidden={true} />
           <View style={styles.container}>
@@ -1912,7 +1912,7 @@ function FullAppSettingsScreen() {
             </ScrollView>
           </View>
         </SafeAreaView>
-      </ThemedBackground>
+      </HomeBackground>
     </>
   );
 }

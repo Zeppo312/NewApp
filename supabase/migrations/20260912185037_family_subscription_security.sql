@@ -340,7 +340,8 @@ GRANT EXECUTE ON FUNCTION public.claim_family_subscription_rechecks() TO service
 ALTER TABLE public.lotti_ai_usage_buckets DROP CONSTRAINT lotti_ai_usage_buckets_feature_check;
 ALTER TABLE public.lotti_ai_usage_buckets ADD CONSTRAINT lotti_ai_usage_buckets_feature_check
   CHECK(feature IN ('ask_lotti','advisor'));
-CREATE FUNCTION public.consume_advisor_ai_quota(p_user_id uuid) RETURNS jsonb
+-- OR REPLACE: 20261127111201 legt eine Version ohne Familie schon vor dem Rollout an.
+CREATE OR REPLACE FUNCTION public.consume_advisor_ai_quota(p_user_id uuid) RETURNS jsonb
 LANGUAGE plpgsql SECURITY DEFINER SET search_path='' AS $$
 DECLARE owner_id uuid; used_count integer; day_start timestamptz;
 BEGIN

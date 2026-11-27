@@ -23,7 +23,7 @@ import {
 import DateTimePicker from '@/components/ui/DateTimePicker';
 import Svg, { Circle as SvgCircle } from 'react-native-svg';
 import { LinearGradient } from 'expo-linear-gradient';
-import { ThemedBackground } from '@/components/ThemedBackground';
+import { HomeBackground, GlassModalBoundary } from '@/components/ui/home-glass';
 import Header from '@/components/Header';
 import IOSBottomDatePicker from '@/components/modals/IOSBottomDatePicker';
 import { IconSymbol } from '@/components/ui/IconSymbol';
@@ -1613,7 +1613,7 @@ export default function PeriodTrackerScreen() {
 
   if (loading && !trackerData) {
     return (
-      <ThemedBackground style={styles.background}>
+      <HomeBackground style={styles.background}>
         <SafeAreaView style={styles.safeArea}>
           <StatusBar barStyle={isDark ? 'light-content' : 'dark-content'} />
           <Header title={t('screen.title')} showBackButton />
@@ -1621,12 +1621,12 @@ export default function PeriodTrackerScreen() {
             <ActivityIndicator size="large" color={C_OVULATION} />
           </View>
         </SafeAreaView>
-      </ThemedBackground>
+      </HomeBackground>
     );
   }
 
   return (
-    <ThemedBackground style={styles.background}>
+    <HomeBackground style={styles.background}>
       <SafeAreaView style={styles.safeArea}>
         <StatusBar barStyle={isDark ? 'light-content' : 'dark-content'} />
         <Header
@@ -1905,407 +1905,409 @@ export default function PeriodTrackerScreen() {
             animationType="fade"
             onRequestClose={closeLogEntryModal}
           >
-            <View
-              style={[
-                styles.logEntryOverlay,
-                { backgroundColor: isDark ? 'rgba(7, 10, 15, 0.68)' : 'rgba(32, 24, 20, 0.26)' },
-              ]}
-            >
-              <TouchableOpacity
-                style={StyleSheet.absoluteFill}
-                activeOpacity={1}
-                onPress={closeLogEntryModal}
-              />
-
+            <GlassModalBoundary>
               <View
                 style={[
-                  styles.logEntrySheet,
-                  {
-                    backgroundColor: isDark ? 'rgba(18, 18, 24, 0.95)' : 'rgba(255, 250, 244, 0.98)',
-                    borderColor: isDark ? 'rgba(255,255,255,0.10)' : 'rgba(255,255,255,0.72)',
-                  },
+                  styles.logEntryOverlay,
+                  { backgroundColor: isDark ? 'rgba(7, 10, 15, 0.68)' : 'rgba(32, 24, 20, 0.26)' },
                 ]}
               >
-                <View style={styles.logEntrySheetHandle} />
-                <ScrollView
-                  showsVerticalScrollIndicator={false}
-                  contentContainerStyle={styles.logEntrySheetScrollContent}
+                <TouchableOpacity
+                  style={StyleSheet.absoluteFill}
+                  activeOpacity={1}
+                  onPress={closeLogEntryModal}
+                />
+
+                <View
+                  style={[
+                    styles.logEntrySheet,
+                    {
+                      backgroundColor: isDark ? 'rgba(18, 18, 24, 0.95)' : 'rgba(255, 250, 244, 0.98)',
+                      borderColor: isDark ? 'rgba(255,255,255,0.10)' : 'rgba(255,255,255,0.72)',
+                    },
+                  ]}
                 >
-                  <LiquidGlassCard style={styles.logEntryCard}>
-                    <View style={styles.logEntryTopRow}>
-                      <View style={styles.logEntryHeader}>
-                        <View
-                          style={[
-                            styles.logEntryEyebrowBadge,
-                            {
-                              backgroundColor: isSelectedToday ? `${C_OVULATION}16` : 'rgba(125,90,80,0.10)',
-                            },
-                          ]}
-                        >
-                          <Text
-                            style={[
-                              styles.logEntryEyebrowText,
-                              { color: isSelectedToday ? C_OVULATION : textSecondary },
-                            ]}
-                          >
-                            {isSelectedToday ? t('common.todayUpper') : t('daily.logUpper')}
-                          </Text>
-                        </View>
-                        <Text style={[styles.logEntryTitle, { color: textPrimary }]}>{logEntryDateLabel}</Text>
-                        <Text style={[styles.logEntryMeta, { color: textSecondary }]}>
-                          {t('daily.cyclePhase', { day: prediction.currentDay, phase: t(activePhaseMeta.labelKey) })}
-                        </Text>
-                      </View>
-
-                      <TouchableOpacity
-                        style={[
-                          styles.logEntryCloseButton,
-                          {
-                            backgroundColor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(255,255,255,0.72)',
-                            borderColor: isDark ? 'rgba(255,255,255,0.10)' : 'rgba(0,0,0,0.06)',
-                          },
-                        ]}
-                        activeOpacity={0.88}
-                        onPress={closeLogEntryModal}
-                      >
-                        <IconSymbol name="xmark" size={16} color={textPrimary} />
-                      </TouchableOpacity>
-                    </View>
-
-                    <Text style={[styles.logEntrySectionEyebrow, { color: textSecondary }]}>
-                      {t('daily.primaryInput')}
-                    </Text>
-                    <TouchableOpacity
-                      style={[
-                        styles.periodHero,
-                        bleedingIntensity !== 'none' || spotting
-                          ? { backgroundColor: C_PERIOD, borderColor: `${C_PERIOD}AA` }
-                          : {
-                              backgroundColor: isDark ? 'rgba(232,112,106,0.12)' : 'rgba(255,245,244,0.98)',
-                              borderWidth: 1.5,
-                              borderColor: `${C_PERIOD}45`,
-                            },
-                      ]}
-                      onPress={() => toggleSection('period')}
-                      activeOpacity={0.82}
-                    >
-                      <View
-                        style={[
-                          styles.periodHeroIconBubble,
-                          {
-                            backgroundColor:
-                              bleedingIntensity !== 'none' || spotting
-                                ? 'rgba(255,255,255,0.16)'
-                                : `${C_PERIOD}12`,
-                          },
-                        ]}
-                      >
-                        <IconSymbol
-                          name="drop.fill"
-                          size={20}
-                          color={bleedingIntensity !== 'none' || spotting ? '#FFFFFF' : C_PERIOD}
-                        />
-                      </View>
-                      <View style={{ flex: 1 }}>
-                        <Text
-                          style={[
-                            styles.periodHeroTitle,
-                            {
-                              color: bleedingIntensity !== 'none' || spotting ? '#FFFFFF' : C_PERIOD,
-                            },
-                          ]}
-                        >
-                          {t('daily.bleedingPeriod')}
-                        </Text>
-                        <Text
-                          style={[
-                            styles.periodHeroSub,
-                            {
-                              color:
-                                bleedingIntensity !== 'none' || spotting
-                                  ? 'rgba(255,255,255,0.82)'
-                                  : textSecondary,
-                            },
-                          ]}
-                        >
-                          {bleedingIntensity !== 'none'
-                            ? `${bleedingLabel(bleedingIntensity)}${spotting ? ` · ${t('daily.spotting')}` : ''}`
-                            : spotting
-                              ? t('daily.spotting')
-                              : t('daily.primaryToday')}
-                        </Text>
-                      </View>
-                      <View
-                        style={[
-                          styles.periodHeroBadge,
-                          {
-                            backgroundColor:
-                              bleedingIntensity !== 'none' || spotting
-                                ? 'rgba(255,255,255,0.16)'
-                                : `${C_PERIOD}12`,
-                          },
-                        ]}
-                      >
-                        <Text
-                          style={[
-                            styles.periodHeroBadgeText,
-                            {
-                              color:
-                                bleedingIntensity !== 'none' || spotting ? '#FFFFFF' : C_PERIOD,
-                            },
-                          ]}
-                        >
-                          {bleedingIntensity !== 'none' || spotting ? t('daily.active') : t('daily.open')}
-                        </Text>
-                      </View>
-                      <IconSymbol
-                        name={expandedSection === 'period' ? 'chevron.up' : 'chevron.down'}
-                        size={14}
-                        color={bleedingIntensity !== 'none' || spotting ? '#FFFFFF' : C_PERIOD}
-                      />
-                    </TouchableOpacity>
-
-                    {expandedSection === 'period' ? (
-                      <View
-                        style={[
-                          styles.expandedSection,
-                          {
-                            backgroundColor: isDark ? 'rgba(255,255,255,0.05)' : 'rgba(232,112,106,0.06)',
-                          },
-                        ]}
-                      >
-                        <Text style={[styles.expandedSectionLabel, { color: textSecondary }]}>
-                          {t('daily.bleedingIntensity')}
-                        </Text>
-                        <ChipRow
-                          options={bleedingOptions}
-                          value={bleedingIntensity}
-                          onChange={setBleedingIntensity}
-                          isDark={isDark}
-                        />
-                        <View style={[styles.divider, { backgroundColor: divider, marginVertical: 4 }]} />
-                        <View style={styles.expandedToggleRow}>
-                          <Text style={[styles.expandedSectionLabel, { color: textSecondary }]}>
-                            {t('daily.spotting')}
-                          </Text>
-                          <TouchableOpacity
-                            onPress={() => setSpotting((current) => !current)}
-                            style={[
-                              styles.toggleBtn,
-                              spotting
-                                ? { backgroundColor: C_PERIOD }
-                                : {
-                                    backgroundColor: isDark
-                                      ? 'rgba(255,255,255,0.10)'
-                                      : 'rgba(0,0,0,0.06)',
-                                  },
-                            ]}
-                          >
-                            <Text
-                              style={[styles.toggleBtnText, { color: spotting ? '#FFFFFF' : textSecondary }]}
-                            >
-                              {spotting ? `✓ ${t('daily.yes')}` : t('daily.no')}
-                            </Text>
-                          </TouchableOpacity>
-                        </View>
-                      </View>
-                    ) : null}
-
-                    <Text style={[styles.logEntrySectionEyebrow, { color: textSecondary }]}>
-                      {t('daily.moreEntries')}
-                    </Text>
-                    <View style={styles.quickGridRow}>
-                      <QuickEntryTile
-                        icon={<IconSymbol name="drop.fill" size={20} color={C_FERTILE} />}
-                        label={t('factors.mucus')}
-                        helper={mucus ? t('daily.currentStatus') : t('daily.notLogged')}
-                        value={mucus ? mucusLabel(mucus) : t('daily.notLogged')}
-                        hasValue={mucus !== null}
-                        expanded={expandedSection === 'mucus'}
-                        onPress={() => toggleSection('mucus')}
-                        accentColor={C_FERTILE}
-                        isDark={isDark}
-                      />
-                      <QuickEntryTile
-                        icon={<IconSymbol name="magnifyingglass" size={20} color={C_OVULATION} />}
-                        label={t('factors.lh')}
-                        helper={lh ? t('daily.testResult') : t('daily.openToday')}
-                        value={lh ? lhLabel(lh) : t('value.lh.none')}
-                        hasValue={lh !== null}
-                        expanded={expandedSection === 'lh'}
-                        onPress={() => toggleSection('lh')}
-                        accentColor={C_OVULATION}
-                        isDark={isDark}
-                      />
-                    </View>
-                    <View style={styles.quickGridRow}>
-                      <QuickEntryTile
-                        icon={<IconSymbol name="heart.fill" size={20} color={C_OVULATION} />}
-                        label={t('daily.sex')}
-                        helper={sex ? t('daily.alreadyLogged') : t('daily.notLogged')}
-                        value={sex ? t('daily.yes') : t('daily.stillOpen')}
-                        hasValue={sex}
-                        expanded={false}
-                        onPress={() => setSex((current) => !current)}
-                        accentColor={C_OVULATION}
-                        isDark={isDark}
-                      />
-                      <QuickEntryTile
-                        icon={<IconSymbol name="waveform.path.ecg" size={20} color={C_FOLLICULAR} />}
-                        label={t('daily.temperature')}
-                        helper={bbt.trim() ? t('daily.lastValue') : t('daily.noValue')}
-                        value={bbt.trim() ? `${bbt} °C` : t('daily.notLogged')}
-                        hasValue={Boolean(bbt.trim())}
-                        expanded={expandedSection === 'bbt'}
-                        onPress={() => toggleSection('bbt')}
-                        accentColor={C_FOLLICULAR}
-                        isDark={isDark}
-                      />
-                    </View>
-
-                    {expandedSection === 'mucus' ? (
-                      <View
-                        style={[
-                          styles.expandedSection,
-                          {
-                            backgroundColor: isDark ? `${C_FERTILE}14` : `${C_FERTILE}10`,
-                          },
-                        ]}
-                      >
-                        <Text style={[styles.expandedSectionLabel, { color: textSecondary }]}>
-                          {t('factors.mucus')}
-                        </Text>
-                        <ChipRow options={mucusOptions} value={mucus} onChange={setMucus} isDark={isDark} />
-                      </View>
-                    ) : null}
-
-                    {expandedSection === 'lh' ? (
-                      <View
-                        style={[
-                          styles.expandedSection,
-                          {
-                            backgroundColor: isDark ? `${C_OVULATION}14` : `${C_OVULATION}0E`,
-                          },
-                        ]}
-                      >
-                        <Text style={[styles.expandedSectionLabel, { color: textSecondary }]}>
-                          {t('factors.lh')}
-                        </Text>
-                        <ChipRow options={lhOptions} value={lh} onChange={setLh} isDark={isDark} />
-                      </View>
-                    ) : null}
-
-                    {expandedSection === 'bbt' ? (
-                      <View
-                        style={[
-                          styles.expandedSection,
-                          {
-                            backgroundColor: isDark
-                              ? 'rgba(200,181,160,0.12)'
-                              : 'rgba(200,181,160,0.14)',
-                          },
-                        ]}
-                      >
-                        <Text style={[styles.expandedSectionLabel, { color: textSecondary }]}>
-                          {t('factors.bbt')} (°C)
-                        </Text>
-                        <TextInput
-                          value={bbt}
-                          onChangeText={setBbt}
-                          keyboardType="decimal-pad"
-                          style={[
-                            styles.bbtInput,
-                            { color: textPrimary, borderColor: `${C_FOLLICULAR}55` },
-                          ]}
-                          placeholderTextColor={textSecondary}
-                          placeholder={t('daily.temperaturePlaceholder')}
-                        />
-                      </View>
-                    ) : null}
-
-                    <Text style={[styles.logEntrySectionEyebrow, { color: textSecondary }]}>
-                      {t('daily.symptoms')}
-                    </Text>
-                    <TouchableOpacity
-                      style={[
-                        styles.symptomsRow,
-                        selectedSymptoms.length > 0
-                          ? {
-                              backgroundColor: isDark ? `${C_OVULATION}16` : `${C_OVULATION}0D`,
-                              borderColor: `${C_OVULATION}35`,
-                            }
-                          : {
-                              backgroundColor: isDark ? 'rgba(255,255,255,0.07)' : 'rgba(255,255,255,0.64)',
-                              borderColor: isDark ? 'rgba(255,255,255,0.10)' : 'rgba(0,0,0,0.07)',
-                            },
-                        expandedSection === 'symptoms' && { borderColor: C_OVULATION, borderWidth: 1.5 },
-                      ]}
-                      onPress={() => toggleSection('symptoms')}
-                      activeOpacity={0.82}
-                    >
-                      <View style={[styles.symptomsRowIconBubble, { backgroundColor: `${C_OVULATION}14` }]}>
-                        <IconSymbol name="sparkles" size={18} color={C_OVULATION} />
-                      </View>
-                      <View style={{ flex: 1 }}>
-                        <View style={styles.symptomsRowHeader}>
-                          <Text style={[styles.symptomsRowTitle, { color: textPrimary }]}>{t('daily.symptoms')}</Text>
+                  <View style={styles.logEntrySheetHandle} />
+                  <ScrollView
+                    showsVerticalScrollIndicator={false}
+                    contentContainerStyle={styles.logEntrySheetScrollContent}
+                  >
+                    <LiquidGlassCard style={styles.logEntryCard}>
+                      <View style={styles.logEntryTopRow}>
+                        <View style={styles.logEntryHeader}>
                           <View
                             style={[
-                              styles.symptomsCountBadge,
+                              styles.logEntryEyebrowBadge,
                               {
-                                backgroundColor:
-                                  selectedSymptoms.length > 0 ? `${C_OVULATION}14` : 'rgba(125,90,80,0.10)',
+                                backgroundColor: isSelectedToday ? `${C_OVULATION}16` : 'rgba(125,90,80,0.10)',
                               },
                             ]}
                           >
                             <Text
                               style={[
-                                styles.symptomsCountBadgeText,
-                                { color: selectedSymptoms.length > 0 ? C_OVULATION : textSecondary },
+                                styles.logEntryEyebrowText,
+                                { color: isSelectedToday ? C_OVULATION : textSecondary },
                               ]}
                             >
-                              {selectedSymptoms.length > 0 ? symptomsSummary : t('daily.open')}
+                              {isSelectedToday ? t('common.todayUpper') : t('daily.logUpper')}
                             </Text>
                           </View>
+                          <Text style={[styles.logEntryTitle, { color: textPrimary }]}>{logEntryDateLabel}</Text>
+                          <Text style={[styles.logEntryMeta, { color: textSecondary }]}>
+                            {t('daily.cyclePhase', { day: prediction.currentDay, phase: t(activePhaseMeta.labelKey) })}
+                          </Text>
                         </View>
-                        {selectedSymptoms.length > 0 ? (
-                          <Text style={[styles.symptomsRowSub, { color: C_OVULATION }]}>
-                            {selectedSymptoms.map((id) => {
-                              const symptom = SYMPTOMS.find((item) => item.id === id);
-                              return symptom ? t(symptom.labelKey) : id;
-                            }).join(' · ')}
-                          </Text>
-                        ) : (
-                          <Text style={[styles.symptomsRowSub, { color: textSecondary }]}>
-                            {t('daily.symptomsHint')}
-                          </Text>
-                        )}
-                      </View>
-                      <IconSymbol
-                        name={expandedSection === 'symptoms' ? 'chevron.up' : 'chevron.down'}
-                        size={15}
-                        color={selectedSymptoms.length > 0 ? C_OVULATION : textSecondary}
-                      />
-                    </TouchableOpacity>
 
-                    {expandedSection === 'symptoms' ? (
-                      <View style={styles.symptomGrid}>
-                        {SYMPTOMS.map((symptom) => (
-                          <SymptomChip
-                            key={symptom.id}
-                            emoji={symptom.emoji}
-                            label={t(symptom.labelKey)}
-                            selected={selectedSymptoms.includes(symptom.id)}
-                            onToggle={() => toggleSymptom(symptom.id)}
+                        <TouchableOpacity
+                          style={[
+                            styles.logEntryCloseButton,
+                            {
+                              backgroundColor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(255,255,255,0.72)',
+                              borderColor: isDark ? 'rgba(255,255,255,0.10)' : 'rgba(0,0,0,0.06)',
+                            },
+                          ]}
+                          activeOpacity={0.88}
+                          onPress={closeLogEntryModal}
+                        >
+                          <IconSymbol name="xmark" size={16} color={textPrimary} />
+                        </TouchableOpacity>
+                      </View>
+
+                      <Text style={[styles.logEntrySectionEyebrow, { color: textSecondary }]}>
+                        {t('daily.primaryInput')}
+                      </Text>
+                      <TouchableOpacity
+                        style={[
+                          styles.periodHero,
+                          bleedingIntensity !== 'none' || spotting
+                            ? { backgroundColor: C_PERIOD, borderColor: `${C_PERIOD}AA` }
+                            : {
+                                backgroundColor: isDark ? 'rgba(232,112,106,0.12)' : 'rgba(255,245,244,0.98)',
+                                borderWidth: 1.5,
+                                borderColor: `${C_PERIOD}45`,
+                              },
+                        ]}
+                        onPress={() => toggleSection('period')}
+                        activeOpacity={0.82}
+                      >
+                        <View
+                          style={[
+                            styles.periodHeroIconBubble,
+                            {
+                              backgroundColor:
+                                bleedingIntensity !== 'none' || spotting
+                                  ? 'rgba(255,255,255,0.16)'
+                                  : `${C_PERIOD}12`,
+                            },
+                          ]}
+                        >
+                          <IconSymbol
+                            name="drop.fill"
+                            size={20}
+                            color={bleedingIntensity !== 'none' || spotting ? '#FFFFFF' : C_PERIOD}
+                          />
+                        </View>
+                        <View style={{ flex: 1 }}>
+                          <Text
+                            style={[
+                              styles.periodHeroTitle,
+                              {
+                                color: bleedingIntensity !== 'none' || spotting ? '#FFFFFF' : C_PERIOD,
+                              },
+                            ]}
+                          >
+                            {t('daily.bleedingPeriod')}
+                          </Text>
+                          <Text
+                            style={[
+                              styles.periodHeroSub,
+                              {
+                                color:
+                                  bleedingIntensity !== 'none' || spotting
+                                    ? 'rgba(255,255,255,0.82)'
+                                    : textSecondary,
+                              },
+                            ]}
+                          >
+                            {bleedingIntensity !== 'none'
+                              ? `${bleedingLabel(bleedingIntensity)}${spotting ? ` · ${t('daily.spotting')}` : ''}`
+                              : spotting
+                                ? t('daily.spotting')
+                                : t('daily.primaryToday')}
+                          </Text>
+                        </View>
+                        <View
+                          style={[
+                            styles.periodHeroBadge,
+                            {
+                              backgroundColor:
+                                bleedingIntensity !== 'none' || spotting
+                                  ? 'rgba(255,255,255,0.16)'
+                                  : `${C_PERIOD}12`,
+                            },
+                          ]}
+                        >
+                          <Text
+                            style={[
+                              styles.periodHeroBadgeText,
+                              {
+                                color:
+                                  bleedingIntensity !== 'none' || spotting ? '#FFFFFF' : C_PERIOD,
+                              },
+                            ]}
+                          >
+                            {bleedingIntensity !== 'none' || spotting ? t('daily.active') : t('daily.open')}
+                          </Text>
+                        </View>
+                        <IconSymbol
+                          name={expandedSection === 'period' ? 'chevron.up' : 'chevron.down'}
+                          size={14}
+                          color={bleedingIntensity !== 'none' || spotting ? '#FFFFFF' : C_PERIOD}
+                        />
+                      </TouchableOpacity>
+
+                      {expandedSection === 'period' ? (
+                        <View
+                          style={[
+                            styles.expandedSection,
+                            {
+                              backgroundColor: isDark ? 'rgba(255,255,255,0.05)' : 'rgba(232,112,106,0.06)',
+                            },
+                          ]}
+                        >
+                          <Text style={[styles.expandedSectionLabel, { color: textSecondary }]}>
+                            {t('daily.bleedingIntensity')}
+                          </Text>
+                          <ChipRow
+                            options={bleedingOptions}
+                            value={bleedingIntensity}
+                            onChange={setBleedingIntensity}
                             isDark={isDark}
                           />
-                        ))}
+                          <View style={[styles.divider, { backgroundColor: divider, marginVertical: 4 }]} />
+                          <View style={styles.expandedToggleRow}>
+                            <Text style={[styles.expandedSectionLabel, { color: textSecondary }]}>
+                              {t('daily.spotting')}
+                            </Text>
+                            <TouchableOpacity
+                              onPress={() => setSpotting((current) => !current)}
+                              style={[
+                                styles.toggleBtn,
+                                spotting
+                                  ? { backgroundColor: C_PERIOD }
+                                  : {
+                                      backgroundColor: isDark
+                                        ? 'rgba(255,255,255,0.10)'
+                                        : 'rgba(0,0,0,0.06)',
+                                    },
+                              ]}
+                            >
+                              <Text
+                                style={[styles.toggleBtnText, { color: spotting ? '#FFFFFF' : textSecondary }]}
+                              >
+                                {spotting ? `✓ ${t('daily.yes')}` : t('daily.no')}
+                              </Text>
+                            </TouchableOpacity>
+                          </View>
+                        </View>
+                      ) : null}
+
+                      <Text style={[styles.logEntrySectionEyebrow, { color: textSecondary }]}>
+                        {t('daily.moreEntries')}
+                      </Text>
+                      <View style={styles.quickGridRow}>
+                        <QuickEntryTile
+                          icon={<IconSymbol name="drop.fill" size={20} color={C_FERTILE} />}
+                          label={t('factors.mucus')}
+                          helper={mucus ? t('daily.currentStatus') : t('daily.notLogged')}
+                          value={mucus ? mucusLabel(mucus) : t('daily.notLogged')}
+                          hasValue={mucus !== null}
+                          expanded={expandedSection === 'mucus'}
+                          onPress={() => toggleSection('mucus')}
+                          accentColor={C_FERTILE}
+                          isDark={isDark}
+                        />
+                        <QuickEntryTile
+                          icon={<IconSymbol name="magnifyingglass" size={20} color={C_OVULATION} />}
+                          label={t('factors.lh')}
+                          helper={lh ? t('daily.testResult') : t('daily.openToday')}
+                          value={lh ? lhLabel(lh) : t('value.lh.none')}
+                          hasValue={lh !== null}
+                          expanded={expandedSection === 'lh'}
+                          onPress={() => toggleSection('lh')}
+                          accentColor={C_OVULATION}
+                          isDark={isDark}
+                        />
                       </View>
-                    ) : null}
-                  </LiquidGlassCard>
-                </ScrollView>
+                      <View style={styles.quickGridRow}>
+                        <QuickEntryTile
+                          icon={<IconSymbol name="heart.fill" size={20} color={C_OVULATION} />}
+                          label={t('daily.sex')}
+                          helper={sex ? t('daily.alreadyLogged') : t('daily.notLogged')}
+                          value={sex ? t('daily.yes') : t('daily.stillOpen')}
+                          hasValue={sex}
+                          expanded={false}
+                          onPress={() => setSex((current) => !current)}
+                          accentColor={C_OVULATION}
+                          isDark={isDark}
+                        />
+                        <QuickEntryTile
+                          icon={<IconSymbol name="waveform.path.ecg" size={20} color={C_FOLLICULAR} />}
+                          label={t('daily.temperature')}
+                          helper={bbt.trim() ? t('daily.lastValue') : t('daily.noValue')}
+                          value={bbt.trim() ? `${bbt} °C` : t('daily.notLogged')}
+                          hasValue={Boolean(bbt.trim())}
+                          expanded={expandedSection === 'bbt'}
+                          onPress={() => toggleSection('bbt')}
+                          accentColor={C_FOLLICULAR}
+                          isDark={isDark}
+                        />
+                      </View>
+
+                      {expandedSection === 'mucus' ? (
+                        <View
+                          style={[
+                            styles.expandedSection,
+                            {
+                              backgroundColor: isDark ? `${C_FERTILE}14` : `${C_FERTILE}10`,
+                            },
+                          ]}
+                        >
+                          <Text style={[styles.expandedSectionLabel, { color: textSecondary }]}>
+                            {t('factors.mucus')}
+                          </Text>
+                          <ChipRow options={mucusOptions} value={mucus} onChange={setMucus} isDark={isDark} />
+                        </View>
+                      ) : null}
+
+                      {expandedSection === 'lh' ? (
+                        <View
+                          style={[
+                            styles.expandedSection,
+                            {
+                              backgroundColor: isDark ? `${C_OVULATION}14` : `${C_OVULATION}0E`,
+                            },
+                          ]}
+                        >
+                          <Text style={[styles.expandedSectionLabel, { color: textSecondary }]}>
+                            {t('factors.lh')}
+                          </Text>
+                          <ChipRow options={lhOptions} value={lh} onChange={setLh} isDark={isDark} />
+                        </View>
+                      ) : null}
+
+                      {expandedSection === 'bbt' ? (
+                        <View
+                          style={[
+                            styles.expandedSection,
+                            {
+                              backgroundColor: isDark
+                                ? 'rgba(200,181,160,0.12)'
+                                : 'rgba(200,181,160,0.14)',
+                            },
+                          ]}
+                        >
+                          <Text style={[styles.expandedSectionLabel, { color: textSecondary }]}>
+                            {t('factors.bbt')} (°C)
+                          </Text>
+                          <TextInput
+                            value={bbt}
+                            onChangeText={setBbt}
+                            keyboardType="decimal-pad"
+                            style={[
+                              styles.bbtInput,
+                              { color: textPrimary, borderColor: `${C_FOLLICULAR}55` },
+                            ]}
+                            placeholderTextColor={textSecondary}
+                            placeholder={t('daily.temperaturePlaceholder')}
+                          />
+                        </View>
+                      ) : null}
+
+                      <Text style={[styles.logEntrySectionEyebrow, { color: textSecondary }]}>
+                        {t('daily.symptoms')}
+                      </Text>
+                      <TouchableOpacity
+                        style={[
+                          styles.symptomsRow,
+                          selectedSymptoms.length > 0
+                            ? {
+                                backgroundColor: isDark ? `${C_OVULATION}16` : `${C_OVULATION}0D`,
+                                borderColor: `${C_OVULATION}35`,
+                              }
+                            : {
+                                backgroundColor: isDark ? 'rgba(255,255,255,0.07)' : 'rgba(255,255,255,0.64)',
+                                borderColor: isDark ? 'rgba(255,255,255,0.10)' : 'rgba(0,0,0,0.07)',
+                              },
+                          expandedSection === 'symptoms' && { borderColor: C_OVULATION, borderWidth: 1.5 },
+                        ]}
+                        onPress={() => toggleSection('symptoms')}
+                        activeOpacity={0.82}
+                      >
+                        <View style={[styles.symptomsRowIconBubble, { backgroundColor: `${C_OVULATION}14` }]}>
+                          <IconSymbol name="sparkles" size={18} color={C_OVULATION} />
+                        </View>
+                        <View style={{ flex: 1 }}>
+                          <View style={styles.symptomsRowHeader}>
+                            <Text style={[styles.symptomsRowTitle, { color: textPrimary }]}>{t('daily.symptoms')}</Text>
+                            <View
+                              style={[
+                                styles.symptomsCountBadge,
+                                {
+                                  backgroundColor:
+                                    selectedSymptoms.length > 0 ? `${C_OVULATION}14` : 'rgba(125,90,80,0.10)',
+                                },
+                              ]}
+                            >
+                              <Text
+                                style={[
+                                  styles.symptomsCountBadgeText,
+                                  { color: selectedSymptoms.length > 0 ? C_OVULATION : textSecondary },
+                                ]}
+                              >
+                                {selectedSymptoms.length > 0 ? symptomsSummary : t('daily.open')}
+                              </Text>
+                            </View>
+                          </View>
+                          {selectedSymptoms.length > 0 ? (
+                            <Text style={[styles.symptomsRowSub, { color: C_OVULATION }]}>
+                              {selectedSymptoms.map((id) => {
+                                const symptom = SYMPTOMS.find((item) => item.id === id);
+                                return symptom ? t(symptom.labelKey) : id;
+                              }).join(' · ')}
+                            </Text>
+                          ) : (
+                            <Text style={[styles.symptomsRowSub, { color: textSecondary }]}>
+                              {t('daily.symptomsHint')}
+                            </Text>
+                          )}
+                        </View>
+                        <IconSymbol
+                          name={expandedSection === 'symptoms' ? 'chevron.up' : 'chevron.down'}
+                          size={15}
+                          color={selectedSymptoms.length > 0 ? C_OVULATION : textSecondary}
+                        />
+                      </TouchableOpacity>
+
+                      {expandedSection === 'symptoms' ? (
+                        <View style={styles.symptomGrid}>
+                          {SYMPTOMS.map((symptom) => (
+                            <SymptomChip
+                              key={symptom.id}
+                              emoji={symptom.emoji}
+                              label={t(symptom.labelKey)}
+                              selected={selectedSymptoms.includes(symptom.id)}
+                              onToggle={() => toggleSymptom(symptom.id)}
+                              isDark={isDark}
+                            />
+                          ))}
+                        </View>
+                      ) : null}
+                    </LiquidGlassCard>
+                  </ScrollView>
+                </View>
               </View>
-            </View>
+            </GlassModalBoundary>
           </Modal>
 
           <View style={styles.sectionLabelRow}>
@@ -2465,41 +2467,43 @@ export default function PeriodTrackerScreen() {
           presentationStyle="pageSheet"
           onRequestClose={() => setShowSettings(false)}
         >
-          <ThemedBackground style={styles.settingsModalBackground}>
-            <SafeAreaView style={styles.settingsModalSafeArea}>
-              <View style={styles.settingsModalHeader}>
-                <View style={styles.settingsModalHeaderSpacer} />
-                <View style={styles.settingsModalTitleWrap}>
-                  <Text style={[styles.settingsModalTitle, { color: textPrimary }]}>{t('common.settings')}</Text>
-                  <Text style={[styles.settingsModalSubtitle, { color: textSecondary }]}>{t('settings.subtitle')}</Text>
+          <GlassModalBoundary>
+            <HomeBackground style={styles.settingsModalBackground}>
+              <SafeAreaView style={styles.settingsModalSafeArea}>
+                <View style={styles.settingsModalHeader}>
+                  <View style={styles.settingsModalHeaderSpacer} />
+                  <View style={styles.settingsModalTitleWrap}>
+                    <Text style={[styles.settingsModalTitle, { color: textPrimary }]}>{t('common.settings')}</Text>
+                    <Text style={[styles.settingsModalSubtitle, { color: textSecondary }]}>{t('settings.subtitle')}</Text>
+                  </View>
+                  <TouchableOpacity
+                    style={[styles.settingsCloseButton, { backgroundColor: isDark ? 'rgba(255,255,255,0.10)' : 'rgba(0,0,0,0.05)' }]}
+                    onPress={() => setShowSettings(false)}
+                    accessibilityLabel={t('screen.settings.close')}
+                  >
+                    <IconSymbol name="xmark" size={20} color={textPrimary} />
+                  </TouchableOpacity>
                 </View>
-                <TouchableOpacity
-                  style={[styles.settingsCloseButton, { backgroundColor: isDark ? 'rgba(255,255,255,0.10)' : 'rgba(0,0,0,0.05)' }]}
-                  onPress={() => setShowSettings(false)}
-                  accessibilityLabel={t('screen.settings.close')}
-                >
-                  <IconSymbol name="xmark" size={20} color={textPrimary} />
-                </TouchableOpacity>
-              </View>
-              <ScrollView contentContainerStyle={styles.settingsModalContent} showsVerticalScrollIndicator={false}>
-                <LiquidGlassCard style={styles.card}>
-                  <Text style={[styles.cardSubtitle, { color: textSecondary }]}>{t('section.settings.subtitle')}</Text>
-                  <Text style={[styles.settingsGroupLabel, { color: textSecondary }]}>{t('settings.remindersGroup')}</Text>
-                  <SettingToggleRow label={t('reminders.period.label')} helper={t('reminders.period.helper')} value={reminderSettings.periodReminder} onToggle={() => void handleToggleReminder('periodReminder')} isDark={isDark} />
-                  <SettingToggleRow label={t('reminders.fertile.label')} helper={t('reminders.fertile.helper')} value={reminderSettings.fertileReminder} onToggle={() => void handleToggleReminder('fertileReminder')} isDark={isDark} />
-                  <SettingToggleRow label={t('reminders.discreet.label')} helper={t('reminders.discreet.helper')} value={reminderSettings.discreet} onToggle={() => void handleToggleReminder('discreet')} isDark={isDark} />
-                  {reminderPermissionDenied ? <Text style={styles.reminderPermissionHint}>{t('reminders.permissionHint')}</Text> : null}
-                </LiquidGlassCard>
+                <ScrollView contentContainerStyle={styles.settingsModalContent} showsVerticalScrollIndicator={false}>
+                  <LiquidGlassCard style={styles.card}>
+                    <Text style={[styles.cardSubtitle, { color: textSecondary }]}>{t('section.settings.subtitle')}</Text>
+                    <Text style={[styles.settingsGroupLabel, { color: textSecondary }]}>{t('settings.remindersGroup')}</Text>
+                    <SettingToggleRow label={t('reminders.period.label')} helper={t('reminders.period.helper')} value={reminderSettings.periodReminder} onToggle={() => void handleToggleReminder('periodReminder')} isDark={isDark} />
+                    <SettingToggleRow label={t('reminders.fertile.label')} helper={t('reminders.fertile.helper')} value={reminderSettings.fertileReminder} onToggle={() => void handleToggleReminder('fertileReminder')} isDark={isDark} />
+                    <SettingToggleRow label={t('reminders.discreet.label')} helper={t('reminders.discreet.helper')} value={reminderSettings.discreet} onToggle={() => void handleToggleReminder('discreet')} isDark={isDark} />
+                    {reminderPermissionDenied ? <Text style={styles.reminderPermissionHint}>{t('reminders.permissionHint')}</Text> : null}
+                  </LiquidGlassCard>
 
-                <LiquidGlassCard style={styles.card}>
-                  <Text style={[styles.settingsGroupLabel, { color: textSecondary, marginTop: 0 }]}>{t('settings.lifePhaseGroup')}</Text>
-                  <SettingToggleRow label={t('lifePhase.postpartum.label')} helper={t('lifePhase.postpartum.helper')} value={Boolean(trackerData?.settings?.is_postpartum)} onToggle={() => void handleToggleLifePhase('is_postpartum')} disabled={isSavingLifePhase} isDark={isDark} />
-                  <SettingToggleRow label={t('lifePhase.breastfeeding.label')} helper={t('lifePhase.breastfeeding.helper')} value={Boolean(trackerData?.settings?.is_breastfeeding)} onToggle={() => void handleToggleLifePhase('is_breastfeeding')} disabled={isSavingLifePhase} isDark={isDark} />
-                  <SettingToggleRow label={t('lifePhase.perimenopause.label')} helper={t('lifePhase.perimenopause.helper')} value={Boolean(trackerData?.settings?.is_perimenopause)} onToggle={() => void handleToggleLifePhase('is_perimenopause')} disabled={isSavingLifePhase} isDark={isDark} />
-                </LiquidGlassCard>
-              </ScrollView>
-            </SafeAreaView>
-          </ThemedBackground>
+                  <LiquidGlassCard style={styles.card}>
+                    <Text style={[styles.settingsGroupLabel, { color: textSecondary, marginTop: 0 }]}>{t('settings.lifePhaseGroup')}</Text>
+                    <SettingToggleRow label={t('lifePhase.postpartum.label')} helper={t('lifePhase.postpartum.helper')} value={Boolean(trackerData?.settings?.is_postpartum)} onToggle={() => void handleToggleLifePhase('is_postpartum')} disabled={isSavingLifePhase} isDark={isDark} />
+                    <SettingToggleRow label={t('lifePhase.breastfeeding.label')} helper={t('lifePhase.breastfeeding.helper')} value={Boolean(trackerData?.settings?.is_breastfeeding)} onToggle={() => void handleToggleLifePhase('is_breastfeeding')} disabled={isSavingLifePhase} isDark={isDark} />
+                    <SettingToggleRow label={t('lifePhase.perimenopause.label')} helper={t('lifePhase.perimenopause.helper')} value={Boolean(trackerData?.settings?.is_perimenopause)} onToggle={() => void handleToggleLifePhase('is_perimenopause')} disabled={isSavingLifePhase} isDark={isDark} />
+                  </LiquidGlassCard>
+                </ScrollView>
+              </SafeAreaView>
+            </HomeBackground>
+          </GlassModalBoundary>
         </Modal>
 
         {showInitialSetupPrompt ? (
@@ -2580,7 +2584,7 @@ export default function PeriodTrackerScreen() {
           </View>
         ) : null}
       </SafeAreaView>
-    </ThemedBackground>
+    </HomeBackground>
   );
 }
 

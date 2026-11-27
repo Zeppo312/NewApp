@@ -187,6 +187,12 @@ type Props = {
   /** 'pregnancy': nur Einkaufsliste & Planer (kein Baby-Tracking). */
   mode?: VoiceLogMode;
   initialResult?: VoiceLogParseResult;
+  /**
+   * Vorschläge aus der eigenen Nachricht (Frag Lotti): alle Eintragstypen
+   * erlauben. Ohne Flag sind importierte Vorschläge aus Lotti-Antworten auf
+   * Einkauf/Planer/Arztfrage beschränkt.
+   */
+  allowAllEntryTypes?: boolean;
   onClose: () => void;
   /** Nach erfolgreichem Speichern (Home lädt Einträge/Schlafminuten neu). */
   onSaved: () => void;
@@ -225,6 +231,7 @@ const VoiceLogModal: React.FC<Props> = ({
   babyName,
   mode = 'baby',
   initialResult,
+  allowAllEntryTypes = false,
   onClose,
   onSaved,
 }) => {
@@ -249,9 +256,9 @@ const VoiceLogModal: React.FC<Props> = ({
   const entryTypeOptions = useMemo(
     () =>
       ENTRY_TYPE_OPTIONS.filter((option) =>
-        initialResult || isPregnancy ? ['shopping', 'planner', 'doctor_question'].includes(option.value) : true,
+        (initialResult && !allowAllEntryTypes) || isPregnancy ? ['shopping', 'planner', 'doctor_question'].includes(option.value) : true,
       ),
-    [initialResult, isPregnancy],
+    [allowAllEntryTypes, initialResult, isPregnancy],
   );
   const feedingTypeOptions = useMemo(() => FEEDING_TYPE_OPTIONS.map((option) => ({ ...option, label: option.value === 'BREAST' ? t('feeding.breast') : option.value === 'BOTTLE' ? t('card.bottle') : option.value === 'SOLIDS' ? t('feeding.solids') : option.value === 'PUMP' ? t('feeding.pump') : t('voice.waterTea') })), [t]);
   const feedingSideOptions = useMemo(() => FEEDING_SIDE_OPTIONS.map((option) => ({ ...option, label: option.value === 'LEFT' ? t('input.left') : option.value === 'RIGHT' ? t('input.right') : t('input.both') })), [t]);

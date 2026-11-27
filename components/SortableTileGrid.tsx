@@ -151,6 +151,10 @@ function SortableTileGridItem<T extends { id: string }>({
           onRequestEditMode();
         }}
         delayLongPress={250}
+        // Im Bearbeitungsmodus nicht gruppieren, damit TalkBack/VoiceOver
+        // den eingebetteten Ausblenden-Button separat erreicht.
+        accessible={!isEditing}
+        accessibilityRole="button"
         style={styles.tilePressable}
       >
         {renderTile({ item, isEditing, isActive })}

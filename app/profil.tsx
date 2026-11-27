@@ -13,12 +13,11 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { CachedImage } from '@/components/CachedImage';
-import { BlurView } from 'expo-blur';
 import { Redirect, router, Stack } from 'expo-router';
 import * as Linking from 'expo-linking';
 
 import { ThemedText } from '@/components/ThemedText';
-import { ThemedBackground } from '@/components/ThemedBackground';
+import { HomeBackground, HomeGlassSurface } from '@/components/ui/home-glass';
 import { IconSymbol } from '@/components/ui/IconSymbol';
 import Header from '@/components/Header';
 import TextInputOverlay from '@/components/modals/TextInputOverlay';
@@ -449,7 +448,7 @@ export default function ProfilScreen() {
   return (
     <>
       <Stack.Screen options={{ headerShown: false }} />
-      <ThemedBackground style={styles.container}>
+      <HomeBackground style={styles.container}>
         <SafeAreaView style={styles.safeArea}>
           <StatusBar hidden />
 
@@ -786,7 +785,7 @@ export default function ProfilScreen() {
                   disabled={isSaving}
                   style={styles.actionTouchable}
                 >
-                  <BlurView intensity={24} tint={isDark ? 'dark' : 'light'} style={styles.actionBlur}>
+                  <HomeGlassSurface intensity={24} tint={isDark ? 'dark' : 'light'} style={styles.actionBlur}>
                     <View
                       style={[
                         styles.actionCard,
@@ -811,7 +810,7 @@ export default function ProfilScreen() {
                       </View>
                       {!isSaving && <IconSymbol name="chevron.right" size={22} color={textSecondary} />}
                     </View>
-                  </BlurView>
+                  </HomeGlassSurface>
                 </TouchableOpacity>
 
                 <View style={styles.securitySection}>
@@ -824,7 +823,7 @@ export default function ProfilScreen() {
                     disabled={isSendingPasswordReset}
                     style={styles.actionTouchable}
                   >
-                    <BlurView intensity={24} tint={isDark ? 'dark' : 'light'} style={styles.actionBlur}>
+                    <HomeGlassSurface intensity={24} tint={isDark ? 'dark' : 'light'} style={styles.actionBlur}>
                       <View
                         style={[
                           styles.actionCard,
@@ -848,7 +847,7 @@ export default function ProfilScreen() {
                         </View>
                         {!isSendingPasswordReset && <IconSymbol name="chevron.right" size={22} color={textSecondary} />}
                       </View>
-                    </BlurView>
+                    </HomeGlassSurface>
                   </TouchableOpacity>
 
                   <TouchableOpacity
@@ -857,7 +856,7 @@ export default function ProfilScreen() {
                     disabled={isDeletingProfile}
                     style={styles.actionTouchable}
                   >
-                    <BlurView intensity={20} tint={isDark ? 'dark' : 'light'} style={styles.actionBlur}>
+                    <HomeGlassSurface intensity={20} tint={isDark ? 'dark' : 'light'} style={styles.actionBlur}>
                       <View
                         style={[
                           styles.actionCard,
@@ -882,14 +881,14 @@ export default function ProfilScreen() {
                         </View>
                         {!isDeletingProfile && <IconSymbol name="chevron.right" size={22} color="#FF6B6B" />}
                       </View>
-                    </BlurView>
+                    </HomeGlassSurface>
                   </TouchableOpacity>
                 </View>
               </>
             )}
           </ScrollView>
         </SafeAreaView>
-      </ThemedBackground>
+      </HomeBackground>
 
       <TextInputOverlay
         visible={emailOverlayVisible}

@@ -13,13 +13,12 @@ import {
 } from 'react-native';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { BlurView } from 'expo-blur';
 import DateTimePicker from '@/components/ui/DateTimePicker';
 import * as FileSystem from 'expo-file-system/legacy';
 import { Asset } from 'expo-asset';
 
 import { ThemedText } from '@/components/ThemedText';
-import { ThemedBackground } from '@/components/ThemedBackground';
+import { HomeBackground, HomeGlassSurface } from '@/components/ui/home-glass';
 import { Colors } from '@/constants/Colors';
 import { useColorScheme } from '@/hooks/useColorScheme';
 import { useAdaptiveColors } from '@/hooks/useAdaptiveColors';
@@ -530,14 +529,14 @@ export default function CountdownScreen() {
 
   if (isLoading) {
     return (
-      <ThemedBackground>
+      <HomeBackground>
         <SafeAreaView style={{ flex: 1 }}>
           <StatusBar barStyle={isDark ? 'light-content' : 'dark-content'} />
           <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
             <ActivityIndicator size="large" color={isDark ? adaptiveColors.accent : theme.tint} />
           </View>
         </SafeAreaView>
-      </ThemedBackground>
+      </HomeBackground>
     );
   }
 
@@ -547,7 +546,7 @@ export default function CountdownScreen() {
   const localizedOverdueInfo = getLocalizedOverdueInfo(ACTIVE_COUNTDOWN_LOCALE, daysOverdue) ?? germanDayInfo;
 
   return (
-    <ThemedBackground style={{ flex: 1 }}>
+    <HomeBackground style={{ flex: 1 }}>
       <SafeAreaView style={{ flex: 1 }}>
         <StatusBar barStyle={isDark ? 'light-content' : 'dark-content'} />
         <Header
@@ -618,7 +617,7 @@ export default function CountdownScreen() {
               accessibilityRole="button"
               accessibilityLabel={t('dueDate.accessibility')}
             >
-              <BlurView intensity={24} tint={cardBlurTint} style={styles.cardBlur}>
+              <HomeGlassSurface intensity={24} tint={cardBlurTint} style={styles.cardBlur}>
                 <View style={[styles.actionCard, { backgroundColor: actionPurpleBg, borderColor: cardBorderColor }]}>
                   <View style={[styles.actionIcon, { backgroundColor: accentPurple, borderColor: cardBorderColor }]}>
                     <IconSymbol name="calendar" size={24} color="#fff" />
@@ -633,7 +632,7 @@ export default function CountdownScreen() {
                   </View>
                   <IconSymbol name="chevron.right" size={17} color={textSecondary} />
                 </View>
-              </BlurView>
+              </HomeGlassSurface>
             </TouchableOpacity>
           </LiquidGlassCard>
 
@@ -826,7 +825,7 @@ export default function CountdownScreen() {
               accessibilityRole="button"
               accessibilityLabel={t(geburtsplanExists ? 'birthPlan.accessibilityEdit' : 'birthPlan.accessibilityCreate')}
             >
-              <BlurView intensity={24} tint={cardBlurTint} style={styles.cardBlur}>
+              <HomeGlassSurface intensity={24} tint={cardBlurTint} style={styles.cardBlur}>
                 <View style={[styles.actionCard, { backgroundColor: actionPurpleBg, borderColor: cardBorderColor }]}>
                   <View style={[styles.actionIcon, { backgroundColor: accentPurple, borderColor: cardBorderColor }]}>
                     <IconSymbol name={geburtsplanExists ? 'pencil' : 'plus.circle'} size={24} color="#fff" />
@@ -841,7 +840,7 @@ export default function CountdownScreen() {
                   </View>
                   <IconSymbol name="chevron.right" size={17} color={textSecondary} />
                 </View>
-              </BlurView>
+              </HomeGlassSurface>
             </TouchableOpacity>
 
             {/* Sekundäraktion: PDF Export als gleicher Stil (optional) */}
@@ -859,7 +858,7 @@ export default function CountdownScreen() {
                   accessibilityRole="button"
                   accessibilityLabel={t('birthPlan.download')}
                 >
-                  <BlurView intensity={24} tint={cardBlurTint} style={styles.cardBlur}>
+                  <HomeGlassSurface intensity={24} tint={cardBlurTint} style={styles.cardBlur}>
                     <View style={[styles.actionCard, { backgroundColor: actionMintBg, borderColor: cardBorderColor }]}>
                       <View style={[styles.actionIcon, { backgroundColor: accentMint, borderColor: cardBorderColor }]}>
                         <IconSymbol name="arrow.down.doc" size={22} color="#fff" />
@@ -870,7 +869,7 @@ export default function CountdownScreen() {
                       </View>
                       <IconSymbol name="chevron.right" size={17} color={textSecondary} />
                     </View>
-                  </BlurView>
+                  </HomeGlassSurface>
                 </TouchableOpacity>
               )
             )}
@@ -886,7 +885,7 @@ export default function CountdownScreen() {
               accessibilityRole="button"
               accessibilityLabel={t('born.accessibility')}
             >
-              <BlurView intensity={24} tint={cardBlurTint} style={styles.cardBlur}>
+              <HomeGlassSurface intensity={24} tint={cardBlurTint} style={styles.cardBlur}>
                 <View style={[styles.actionCard, { backgroundColor: actionWarnBg, borderColor: cardBorderColor }]}>
                   <View style={[styles.actionIcon, { backgroundColor: warnColor, borderColor: cardBorderColor }]}>
                     <IconSymbol name="heart.fill" size={22} color="#fff" />
@@ -897,7 +896,7 @@ export default function CountdownScreen() {
                   </View>
                   <IconSymbol name="chevron.right" size={17} color={textSecondary} />
                 </View>
-              </BlurView>
+              </HomeGlassSurface>
             </TouchableOpacity>
           )}
 
@@ -917,7 +916,7 @@ export default function CountdownScreen() {
           )}
         </ScrollView>
       </SafeAreaView>
-    </ThemedBackground>
+    </HomeBackground>
   );
 }
 

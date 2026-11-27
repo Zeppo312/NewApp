@@ -19,6 +19,8 @@ import {
 import { HomeGlassSurface, androidHomeShadow } from '@/components/ui/home-glass';
 import { useFontScale } from '@/lib/fontScaling';
 import { LinearGradient } from 'expo-linear-gradient';
+import { useScreenActive } from '@/hooks/useScreenActive';
+import { useReducedMotion } from 'react-native-reanimated';
 
 export interface PremiumHighlightItem {
   key: string;
@@ -55,13 +57,14 @@ const SPARKLES = [
   { left: 92, top: 70, size: 11, duration: 2500, delay: 900 },
 ] as const;
 
-const Sparkle: React.FC<(typeof SPARKLES)[number]> = ({ left, top, size, duration, delay }) => {
+const Sparkle: React.FC<(typeof SPARKLES)[number] & { animate: boolean }> = ({ left, top, size, duration, delay, animate }) => {
   const glow = React.useState(() => new Animated.Value(0))[0];
 
   useEffect(() => {
+    if (!animate) { glow.setValue(0); return; }
     const loop = Animated.loop(
       Animated.sequence([
-        Animated.delay(delay),
+        Animated.timing(glow, { toValue: 0, duration: delay, useNativeDriver: true, isInteraction: false }),
         Animated.timing(glow, {
           toValue: 1,
           duration,
@@ -78,7 +81,7 @@ const Sparkle: React.FC<(typeof SPARKLES)[number]> = ({ left, top, size, duratio
     );
     loop.start();
     return () => loop.stop();
-  }, [delay, duration, glow]);
+  }, [delay, duration, glow, animate]);
 
   return (
     <Animated.Text
@@ -101,19 +104,21 @@ const Sparkle: React.FC<(typeof SPARKLES)[number]> = ({ left, top, size, duratio
   );
 };
 
-const FeatureButton: React.FC<{ item: PremiumHighlightItem; pulseDelay: number; onUnlock: () => void }> = ({
+const FeatureButton: React.FC<{ item: PremiumHighlightItem; pulseDelay: number; onUnlock: () => void; animate: boolean }> = ({
   item,
   pulseDelay,
   onUnlock,
+  animate,
 }) => {
   const { locale } = useLocale();
   const pulse = React.useState(() => new Animated.Value(0))[0];
   const pressScale = React.useState(() => new Animated.Value(1))[0];
 
   useEffect(() => {
+    if (!animate) { pulse.setValue(0); return; }
     const loop = Animated.loop(
       Animated.sequence([
-        Animated.delay(pulseDelay),
+        Animated.timing(pulse, { toValue: 0, duration: pulseDelay, useNativeDriver: true, isInteraction: false }),
         Animated.timing(pulse, {
           toValue: 1,
           duration: 1800,
@@ -130,7 +135,7 @@ const FeatureButton: React.FC<{ item: PremiumHighlightItem; pulseDelay: number; 
     );
     loop.start();
     return () => loop.stop();
-  }, [pulse, pulseDelay]);
+  }, [pulse, pulseDelay, animate]);
 
   const animatePress = (toValue: number) =>
     Animated.spring(pressScale, {
@@ -175,6 +180,9 @@ const FeatureButton: React.FC<{ item: PremiumHighlightItem; pulseDelay: number; 
 };
 
 const PremiumHighlights: React.FC<Props> = ({ items, onUnlock }) => {
+  const screenActive = useScreenActive();
+  const reducedMotion = useReducedMotion();
+  const animate = screenActive && !reducedMotion && items.length > 0;
   const hasLockedItems = items.some((item) => item.locked);
   const { locale } = useLocale();
   const { width } = useWindowDimensions();
@@ -185,6 +193,7 @@ const PremiumHighlights: React.FC<Props> = ({ items, onUnlock }) => {
 
   // Glanz-Sweep: schmaler Lichtstreifen wandert alle paar Sekunden übers Panel.
   useEffect(() => {
+    if (!animate) { shimmer.setValue(0); return; }
     const loop = Animated.loop(
       Animated.sequence([
         Animated.timing(shimmer, {
@@ -193,13 +202,13 @@ const PremiumHighlights: React.FC<Props> = ({ items, onUnlock }) => {
           easing: Easing.inOut(Easing.quad),
           useNativeDriver: true,
         }),
-        Animated.delay(3200),
+        Animated.timing(shimmer, { toValue: 1, duration: 3200, useNativeDriver: true, isInteraction: false }),
         Animated.timing(shimmer, { toValue: 0, duration: 0, useNativeDriver: true }),
       ]),
     );
     loop.start();
     return () => loop.stop();
-  }, [shimmer]);
+  }, [shimmer, animate]);
 
   if (items.length === 0) return null;
 
@@ -246,7 +255,7 @@ const PremiumHighlights: React.FC<Props> = ({ items, onUnlock }) => {
         </Animated.View>
 
         {SPARKLES.map((sparkle) => (
-          <Sparkle key={`${sparkle.left}-${sparkle.top}`} {...sparkle} />
+          <Sparkle key={`${sparkle.left}-${sparkle.top}`} {...sparkle} animate={animate} />
         ))}
 
         <View style={styles.content}>
@@ -263,7 +272,7 @@ const PremiumHighlights: React.FC<Props> = ({ items, onUnlock }) => {
 
           <View style={[styles.featureRow, isStacked ? styles.featureRowStacked : null]}>
             {items.map((item, index) => (
-              <FeatureButton key={item.key} item={item} pulseDelay={index * 700} onUnlock={onUnlock} />
+              <FeatureButton key={item.key} item={item} pulseDelay={index * 700} onUnlock={onUnlock} animate={animate} />
             ))}
           </View>
         </View>

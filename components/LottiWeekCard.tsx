@@ -26,7 +26,8 @@ import {
   type ViewStyle,
 } from 'react-native';
 import Reanimated, { cubicBezier, useReducedMotion } from 'react-native-reanimated';
-import { HomeGlassSurface, androidHomeShadow } from '@/components/ui/home-glass';
+import { ContentCard } from '@/components/ui/content-card';
+import { androidHomeShadow } from '@/components/ui/home-glass';
 import { useRouter } from 'expo-router';
 import { ThemedText } from '@/components/ThemedText';
 import { IconSymbol } from '@/components/ui/IconSymbol';
@@ -208,9 +209,6 @@ export function LottiWeekCard({ style }: Props) {
   const textSecondary = isDark ? Colors.dark.textSecondary : '#7D5A50';
   const textTertiary = isDark ? Colors.dark.textTertiary : '#9C8178';
 
-  const glassBlurBg = isDark
-    ? 'rgba(0, 0, 0, 0.18)'
-    : 'rgba(255, 255, 255, 0.35)';
   const glassContainerBg = isDark
     ? 'rgba(255, 255, 255, 0.04)'
     : 'rgba(255, 255, 255, 0.22)';
@@ -360,11 +358,7 @@ export function LottiWeekCard({ style }: Props) {
         accessibilityLabel={isCardReady ? `${copy.title}. ${subtitle}` : c.title}
         accessibilityState={{ busy: !isCardReady, disabled: !isCardReady }}
       >
-        <HomeGlassSurface
-          intensity={22}
-          tint={isDark ? 'dark' : 'light'}
-          style={[styles.blur, { backgroundColor: glassBlurBg }]}
-        >
+        <ContentCard style={styles.blur}>
           <View
             style={[
               styles.container,
@@ -605,7 +599,7 @@ export function LottiWeekCard({ style }: Props) {
               </View>
             </View>
           </View>
-        </HomeGlassSurface>
+        </ContentCard>
       </TouchableOpacity>
 
       <WochenkarteStory

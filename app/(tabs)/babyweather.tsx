@@ -5,7 +5,7 @@ import { StyleSheet, View, ScrollView, StatusBar, TouchableOpacity, Image, Activ
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { ThemedText } from '@/components/ThemedText';
 import { ThemedView } from '@/components/ThemedView';
-import { ThemedBackground } from '@/components/ThemedBackground';
+import { HomeBackground } from '@/components/ui/home-glass';
 import { Colors } from '@/constants/Colors';
 import { useColorScheme } from '@/hooks/useColorScheme';
 import { useAdaptiveColors } from '@/hooks/useAdaptiveColors';
@@ -1631,7 +1631,7 @@ export default function BabyWeatherScreen() {
   return (
     <>
       <Stack.Screen options={{ headerShown: false }} />
-      <ThemedBackground style={styles.backgroundImage}>
+      <HomeBackground style={styles.backgroundImage}>
         <SafeAreaView style={styles.container}>
           <StatusBar barStyle={isDark ? 'light-content' : 'dark-content'} />
           
@@ -1681,7 +1681,7 @@ export default function BabyWeatherScreen() {
             )}
           </ScrollView>
         </SafeAreaView>
-      </ThemedBackground>
+      </HomeBackground>
     </>
   );
 }

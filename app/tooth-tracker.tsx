@@ -1,7 +1,7 @@
 import Header from '@/components/Header';
 import IOSBottomDatePicker from '@/components/modals/IOSBottomDatePicker';
 import TextInputOverlay from '@/components/modals/TextInputOverlay';
-import { ThemedBackground } from '@/components/ThemedBackground';
+import { HomeBackground } from '@/components/ui/home-glass';
 import { ThemedText } from '@/components/ThemedText';
 import DateTimePicker from '@/components/ui/DateTimePicker';
 import { FormField,FormSheet } from '@/components/ui/form-sheet';
@@ -693,7 +693,7 @@ export default function ToothTrackerScreen() {
   return (
     <>
       <Stack.Screen options={{ headerShown: false }} />
-      <ThemedBackground style={styles.backgroundImage}>
+      <HomeBackground style={styles.backgroundImage}>
         <SafeAreaView style={styles.container}>
           <StatusBar barStyle={isDark ? 'light-content' : 'dark-content'} />
           <Header title={t('screen.title')} subtitle={headerSubtitle} showBackButton />
@@ -822,7 +822,7 @@ export default function ToothTrackerScreen() {
             </TouchableOpacity>
           </View>
         </SafeAreaView>
-      </ThemedBackground>
+      </HomeBackground>
 
       <FormSheet
           visible={editorVisible}

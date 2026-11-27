@@ -12,6 +12,15 @@ const de = {
 
   importEntries: "Einträge übernehmen",
   importLoading: "Vorschläge werden vorbereitet …",
+  entryMode: "Eintragen",
+  entryModeOn: "Eintragen-Modus an: Lotti trägt deine Nachricht ein, statt zu antworten.",
+  placeholderEntry: "Was soll ich eintragen? z. B. Einkaufsliste oder „120 ml Fläschchen um 14 Uhr“",
+  entryLoading: "Lotti bereitet die Einträge vor …",
+  entryShoppingFound: "Ich habe {{count}} Posten für eure Einkaufsliste erkannt. Prüf sie kurz und tippe dann auf Speichern.",
+  entryFound: "Ich habe {{count}} Einträge erkannt. Prüf sie kurz und tippe dann auf Speichern.",
+  entryNone: "Darin habe ich nichts zum Eintragen gefunden. Schreib z. B. „120 ml Fläschchen um 14 Uhr“ oder schick eine Liste mit einem Produkt pro Zeile.",
+  entriesSaved: "Erledigt – ist eingetragen.",
+  entryHelp: "Einträge & Einkaufsliste",
 
   subtitle: "Alltagstipps – persönlich, wenn Daten passen",
   loading: "Lotti denkt nach und prüft passende Einträge …",
@@ -94,6 +103,15 @@ const en: Record<Key, string> = {
 
   importEntries: "Save entries",
   importLoading: "Preparing suggestions …",
+  entryMode: "Log",
+  entryModeOn: "Log mode on: Lotti saves your message as entries instead of answering.",
+  placeholderEntry: "What should I log? e.g. a shopping list or “120 ml bottle at 2 pm”",
+  entryLoading: "Lotti is preparing your entries …",
+  entryShoppingFound: "I found {{count}} items for your shopping list. Check them quickly, then tap Save.",
+  entryFound: "I found {{count}} entries. Check them quickly, then tap Save.",
+  entryNone: "I couldn't find anything to log. Try “120 ml bottle at 2 pm” or send a list with one product per line.",
+  entriesSaved: "Done – it's saved.",
+  entryHelp: "Entries & shopping list",
 
   subtitle: "Everyday guidance, personalized when it helps",
   loading: "Lotti is thinking and checking relevant records …",
@@ -175,6 +193,15 @@ const es: Record<Key, string> = {
 
   importEntries: "Guardar entradas",
   importLoading: "Preparando sugerencias …",
+  entryMode: "Anotar",
+  entryModeOn: "Modo anotar activado: Lotti guarda tu mensaje como registros en lugar de responder.",
+  placeholderEntry: "¿Qué anoto? p. ej. una lista de la compra o «biberón de 120 ml a las 14:00»",
+  entryLoading: "Lotti está preparando los registros …",
+  entryShoppingFound: "He encontrado {{count}} productos para vuestra lista de la compra. Revísalos y toca Guardar.",
+  entryFound: "He encontrado {{count}} registros. Revísalos y toca Guardar.",
+  entryNone: "No he encontrado nada que anotar. Prueba con «biberón de 120 ml a las 14:00» o envía una lista con un producto por línea.",
+  entriesSaved: "Listo, ya está guardado.",
+  entryHelp: "Registros y lista de la compra",
 
   subtitle: "Orientación diaria, personalizada cuando ayuda",
   loading: "Lotti está pensando y revisando datos relevantes …",
