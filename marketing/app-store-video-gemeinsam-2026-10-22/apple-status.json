@@ -1,0 +1,22 @@
+{
+  "appId": "6745569710",
+  "checkedAt": "2026-10-22T08:14:30.290Z",
+  "pageId": "2cc489c9-282c-4ed0-a233-c38e108340e5",
+  "versionId": "a4e0bce6-574e-43b7-b505-752e45d3e452",
+  "url": "https://apps.apple.com/us/app/lotti-baby-schlaf-stillen/id6745569710?ppid=2cc489c9-282c-4ed0-a233-c38e108340e5",
+  "localizationId": "0c305206-8cae-43e3-ac71-9271e132fefa",
+  "previewSetId": "78c92e48-5599-48ee-abf2-2661c5713782",
+  "initialized": true,
+  "previewId": "ca400019-2113-89ae-8111-57de4207b340",
+  "assetDeliveryState": {
+    "errors": [],
+    "warnings": null,
+    "state": "COMPLETE"
+  },
+  "bytes": 36745399,
+  "sha256": "67cd7b8075702a8b37bd6401dea655e93e332c72ef6e2fc6b3448a6d799b3fae",
+  "serverMetadata": {
+    "fileName": "lotti-baby-vorschau-gemeinsam-de.mp4",
+    "sourceFileChecksum": "3b78581d7495e20804474f097038ef05"
+  }
+}

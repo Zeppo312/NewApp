@@ -1,0 +1,148 @@
+{
+  "appId": "6745569710",
+  "createdAt": "2026-10-19T08:19:02.931Z",
+  "assets": [
+    {
+      "file": "lotti-baby-kopfzeile-3840x1646.png",
+      "name": "Lotti Baby | Kopfzeile | 2026-10-19",
+      "placement": "PRODUCT_PAGE_HEADER_ASSET",
+      "locales": [
+        "de-DE",
+        "en-US",
+        "es-ES"
+      ],
+      "width": 3840,
+      "height": 1646,
+      "id": "c2800019-2113-89ae-8039-8e801784f9bc",
+      "bytes": 4159311,
+      "sha256": "4ca6f01aae4a3b07937d754eb729c397a2647d5b1a09b373b55815abfb1f3bf5",
+      "state": "WAITING_FOR_REVIEW",
+      "specId": "1eb43b80-e0b7-4d96-bd32-47a42a8c5fed",
+      "imageSize": {
+        "width": 3840,
+        "height": 1646
+      },
+      "stateDetails": null
+    },
+    {
+      "file": "lotti-baby-suchergebnisse-de-DE-3840x2560.png",
+      "name": "Lotti Baby | Suche | de-DE | 2026-10-19",
+      "placement": "APP_STORE_SEARCH_RESULTS_ASSET",
+      "locales": [
+        "de-DE"
+      ],
+      "width": 3840,
+      "height": 2560,
+      "id": "18400019-2113-89ae-800f-1f155794e201",
+      "bytes": 1112751,
+      "sha256": "e34514c7e4b4d8f502b1a3c9c6c2444c99731f6b29e7ea78cbfe7dacd21c9ca1",
+      "state": "WAITING_FOR_REVIEW",
+      "specId": "d2ffa3b7-6c55-5cdf-8512-229d92791333",
+      "imageSize": {
+        "width": 3840,
+        "height": 2560
+      },
+      "stateDetails": null
+    },
+    {
+      "file": "lotti-baby-suchergebnisse-en-US-3840x2560.png",
+      "name": "Lotti Baby | Suche | en-US | 2026-10-19",
+      "placement": "APP_STORE_SEARCH_RESULTS_ASSET",
+      "locales": [
+        "en-US"
+      ],
+      "width": 3840,
+      "height": 2560,
+      "id": "fa000019-2113-89ae-8003-44bbe47c6c79",
+      "bytes": 1114123,
+      "sha256": "26e6ef1e36a8d738a7e7018a5d5e96cec103e96366112c09b7ff8cb7cc9c6984",
+      "state": "WAITING_FOR_REVIEW",
+      "specId": "d2ffa3b7-6c55-5cdf-8512-229d92791333",
+      "imageSize": {
+        "width": 3840,
+        "height": 2560
+      },
+      "stateDetails": null
+    },
+    {
+      "file": "lotti-baby-suchergebnisse-es-ES-3840x2560.png",
+      "name": "Lotti Baby | Suche | es-ES | 2026-10-19",
+      "placement": "APP_STORE_SEARCH_RESULTS_ASSET",
+      "locales": [
+        "es-ES"
+      ],
+      "width": 3840,
+      "height": 2560,
+      "id": "3d000019-2113-89ae-801d-102a332ba5b9",
+      "bytes": 1110418,
+      "sha256": "eacb916acd47e26a520b6eeb929404584f486522657c95c48e9261d5cab43e41",
+      "state": "WAITING_FOR_REVIEW",
+      "specId": "d2ffa3b7-6c55-5cdf-8512-229d92791333",
+      "imageSize": {
+        "width": 3840,
+        "height": 2560
+      },
+      "stateDetails": null
+    }
+  ],
+  "checkedAt": "2026-10-19T08:31:37.148Z",
+  "review": {
+    "id": "afa87924-1573-4fa1-9ab7-817102109d93",
+    "state": "WAITING_FOR_REVIEW",
+    "items": [
+      {
+        "assetId": "c2800019-2113-89ae-8039-8e801784f9bc",
+        "itemId": "YWZhODc5MjQtMTU3My00ZmExLTlhYjctODE3MTAyMTA5ZDkzfDE1fGMyODAwMDE5LTIxMTMtODlhZS04MDM5LThlODAxNzg0ZjliYw"
+      },
+      {
+        "assetId": "18400019-2113-89ae-800f-1f155794e201",
+        "itemId": "YWZhODc5MjQtMTU3My00ZmExLTlhYjctODE3MTAyMTA5ZDkzfDE1fDE4NDAwMDE5LTIxMTMtODlhZS04MDBmLTFmMTU1Nzk0ZTIwMQ"
+      },
+      {
+        "assetId": "fa000019-2113-89ae-8003-44bbe47c6c79",
+        "itemId": "YWZhODc5MjQtMTU3My00ZmExLTlhYjctODE3MTAyMTA5ZDkzfDE1fGZhMDAwMDE5LTIxMTMtODlhZS04MDAzLTQ0YmJlNDdjNmM3OQ"
+      },
+      {
+        "assetId": "3d000019-2113-89ae-801d-102a332ba5b9",
+        "itemId": "YWZhODc5MjQtMTU3My00ZmExLTlhYjctODE3MTAyMTA5ZDkzfDE1fDNkMDAwMDE5LTIxMTMtODlhZS04MDFkLTEwMmEzMzJiYTViOQ"
+      }
+    ],
+    "submittedDate": "2026-10-19T08:20:37.967Z"
+  },
+  "appVersion": {
+    "version": "1.0.25",
+    "state": "PENDING_DEVELOPER_RELEASE",
+    "releaseType": "MANUAL"
+  },
+  "placementState": "Awaiting Apple approval of standalone creative assets; no new placements made.",
+  "assignmentAttempt": {
+    "checkedAt": "2026-10-19T08:31:37.148Z",
+    "result": "Blocked pending Apple approval",
+    "assetStates": [
+      {
+        "id": "c2800019-2113-89ae-8039-8e801784f9bc",
+        "state": "WAITING_FOR_REVIEW"
+      },
+      {
+        "id": "18400019-2113-89ae-800f-1f155794e201",
+        "state": "WAITING_FOR_REVIEW"
+      },
+      {
+        "id": "fa000019-2113-89ae-8003-44bbe47c6c79",
+        "state": "WAITING_FOR_REVIEW"
+      },
+      {
+        "id": "3d000019-2113-89ae-801d-102a332ba5b9",
+        "state": "WAITING_FOR_REVIEW"
+      }
+    ],
+    "version": "1.0.25",
+    "reason": "The approved version allows selection of approved creative assets only.",
+    "uiEvidence": {
+      "dialog": "Inhalts-Mediathek durchsuchen",
+      "filter": "Status: Bestätigt",
+      "result": "Keine Inhalte verfügbar",
+      "nextButtonDisabled": true
+    }
+  }
+}

@@ -1,0 +1,583 @@
+{
+  "note": "A/B-Varianten für Apples Produktseiten-Test. Aufnahmen, Layouts und Formate kommen unverändert aus ../app-store-neugestaltung-2026-10-14/serie/series.json. Hier stehen nur Reihenfolge, Farbthema und abweichende Texte. Fehlt ein Text für ein Motiv, gilt der Text der Originalserie.",
+  "variants": [
+    {
+      "id": "t1-gemeinsam",
+      "test": "T1",
+      "hypothesis": "Paare reagieren stärker auf den gemeinsamen Überblick als auf eine Einzelfunktion.",
+      "theme": "standard",
+      "order": [
+        "02-gemeinsam",
+        "01-mahlzeiten",
+        "06-familienalltag",
+        "03-schlaf",
+        "04-schwangerschaft",
+        "05-erinnerungen",
+        "07-babywetter"
+      ],
+      "text": {
+        "02-gemeinsam": {
+          "de-DE": {
+            "title": [
+              [
+                "Wer hat zuletzt"
+              ],
+              [
+                "gefüttert?",
+                true
+              ]
+            ],
+            "support": "Ein Überblick für euch beide."
+          },
+          "en-US": {
+            "title": [
+              [
+                "Who fed"
+              ],
+              [
+                "the baby last?",
+                true
+              ]
+            ],
+            "support": "One overview for both of you."
+          },
+          "es-ES": {
+            "title": [
+              [
+                "¿Quién le dio"
+              ],
+              [
+                "la última toma?",
+                true
+              ]
+            ],
+            "support": "Un resumen para los dos."
+          }
+        },
+        "01-mahlzeiten": {
+          "de-DE": {
+            "title": [
+              [
+                "Nachts um drei."
+              ],
+              [
+                "Kein Rätselraten.",
+                true
+              ]
+            ],
+            "support": "Letzte Mahlzeit und Menge im Blick."
+          },
+          "en-US": {
+            "title": [
+              [
+                "3 a.m.?"
+              ],
+              [
+                "No guesswork.",
+                true
+              ]
+            ],
+            "support": "Last feed and amount at a glance."
+          },
+          "es-ES": {
+            "title": [
+              [
+                "¿Las tres de la noche?"
+              ],
+              [
+                "Sin adivinar.",
+                true
+              ]
+            ],
+            "support": "Última toma y cantidad de un vistazo."
+          }
+        },
+        "06-familienalltag": {
+          "de-DE": {
+            "title": [
+              [
+                "Termine & Aufgaben."
+              ],
+              [
+                "Gemeinsam geplant.",
+                true
+              ]
+            ],
+            "support": "Ein Planer für eure Familie."
+          },
+          "en-US": {
+            "title": [
+              [
+                "Plans & to-dos."
+              ],
+              [
+                "Shared together.",
+                true
+              ]
+            ],
+            "support": "One planner for your family."
+          },
+          "es-ES": {
+            "title": [
+              [
+                "Citas y tareas."
+              ],
+              [
+                "Planificadas juntos.",
+                true
+              ]
+            ],
+            "support": "Un planificador para la familia."
+          }
+        },
+        "03-schlaf": {
+          "de-DE": {
+            "title": [
+              [
+                "Einer startet den Schlaf."
+              ],
+              [
+                "Beide sehen ihn.",
+                true
+              ]
+            ],
+            "support": "Schlafphasen mit einem Tippen."
+          },
+          "en-US": {
+            "title": [
+              [
+                "One starts the nap."
+              ],
+              [
+                "Both can see it.",
+                true
+              ]
+            ],
+            "support": "Sleep logged with one tap."
+          },
+          "es-ES": {
+            "title": [
+              [
+                "Uno inicia la siesta."
+              ],
+              [
+                "Los dos la veis.",
+                true
+              ]
+            ],
+            "support": "El sueño, con un toque."
+          }
+        }
+      }
+    },
+    {
+      "id": "t4-kraeftig",
+      "test": "T4",
+      "hypothesis": "Ein dunkler, kräftiger Hintergrund hebt sich in den Suchergebnissen von hellen Konkurrenzmotiven ab.",
+      "theme": "kraeftig",
+      "order": [
+        "01-mahlzeiten",
+        "02-gemeinsam",
+        "03-schlaf",
+        "04-schwangerschaft",
+        "05-erinnerungen",
+        "06-familienalltag",
+        "07-babywetter"
+      ],
+      "text": {}
+    },
+    {
+      "id": "t6-emotion",
+      "test": "T6",
+      "hypothesis": "Eine emotionale Botschaft im ersten Bild überzeugt mehr als eine Funktionsbeschreibung.",
+      "theme": "standard",
+      "order": [
+        "01-mahlzeiten",
+        "02-gemeinsam",
+        "04-schwangerschaft",
+        "03-schlaf",
+        "05-erinnerungen",
+        "06-familienalltag",
+        "07-babywetter"
+      ],
+      "text": {
+        "01-mahlzeiten": {
+          "de-DE": {
+            "title": [
+              [
+                "Weniger merken."
+              ],
+              [
+                "Mehr da sein.",
+                true
+              ]
+            ],
+            "support": "Mahlzeiten, Windeln und Schlaf."
+          },
+          "en-US": {
+            "title": [
+              [
+                "Remember less."
+              ],
+              [
+                "Be there more.",
+                true
+              ]
+            ],
+            "support": "Feeds, diapers and sleep."
+          },
+          "es-ES": {
+            "title": [
+              [
+                "Recuerda menos."
+              ],
+              [
+                "Disfruta más.",
+                true
+              ]
+            ],
+            "support": "Tomas, pañales y sueño."
+          }
+        },
+        "02-gemeinsam": {
+          "de-DE": {
+            "title": [
+              [
+                "Euer Babyalltag."
+              ],
+              [
+                "Ruhig sortiert.",
+                true
+              ]
+            ],
+            "support": "Alles vom Tag an einem Ort."
+          },
+          "en-US": {
+            "title": [
+              [
+                "Baby days,"
+              ],
+              [
+                "calmly sorted.",
+                true
+              ]
+            ],
+            "support": "Your whole day in one place."
+          },
+          "es-ES": {
+            "title": [
+              [
+                "Vuestro día a día,"
+              ],
+              [
+                "en calma.",
+                true
+              ]
+            ],
+            "support": "Todo el día en un solo lugar."
+          }
+        },
+        "04-schwangerschaft": {
+          "de-DE": {
+            "title": [
+              [
+                "Von der ersten SSW"
+              ],
+              [
+                "bis zum ersten Lächeln.",
+                true
+              ]
+            ],
+            "support": "Schwangerschaft und Babyzeit in einer App."
+          },
+          "en-US": {
+            "title": [
+              [
+                "From the first week"
+              ],
+              [
+                "to the first smile.",
+                true
+              ]
+            ],
+            "support": "Pregnancy and baby time in one app."
+          },
+          "es-ES": {
+            "title": [
+              [
+                "De la primera semana"
+              ],
+              [
+                "a la primera sonrisa.",
+                true
+              ]
+            ],
+            "support": "Embarazo y bebé en una sola app."
+          }
+        },
+        "03-schlaf": {
+          "de-DE": {
+            "title": [
+              [
+                "Schlaf festhalten."
+              ],
+              [
+                "Ohne Druck.",
+                true
+              ]
+            ],
+            "support": "Kein Schlafziel, nur euer Verlauf."
+          },
+          "en-US": {
+            "title": [
+              [
+                "Track sleep."
+              ],
+              [
+                "No pressure.",
+                true
+              ]
+            ],
+            "support": "No sleep goals, just your history."
+          },
+          "es-ES": {
+            "title": [
+              [
+                "Registra el sueño."
+              ],
+              [
+                "Sin presión.",
+                true
+              ]
+            ],
+            "support": "Sin metas, solo vuestro historial."
+          }
+        },
+        "06-familienalltag": {
+          "de-DE": {
+            "title": [
+              [
+                "Von Eltern"
+              ],
+              [
+                "für Eltern gemacht.",
+                true
+              ]
+            ],
+            "support": "Termine und Aufgaben für eure Familie."
+          },
+          "en-US": {
+            "title": [
+              [
+                "Made by parents"
+              ],
+              [
+                "for parents.",
+                true
+              ]
+            ],
+            "support": "Plans and to-dos for your family."
+          },
+          "es-ES": {
+            "title": [
+              [
+                "Hecha por padres"
+              ],
+              [
+                "para padres.",
+                true
+              ]
+            ],
+            "support": "Citas y tareas para la familia."
+          }
+        }
+      }
+    },
+    {
+      "id": "p-stillen",
+      "test": "Seite",
+      "hypothesis": "Eigene Produktseite für Stillen/Fläschchen: passt zu Spot „nachts“, SEO-Seite /stillprotokoll/ und Keyword „stillen“.",
+      "theme": "standard",
+      "order": [
+        "01-mahlzeiten",
+        "02-gemeinsam",
+        "03-schlaf",
+        "06-familienalltag",
+        "05-erinnerungen",
+        "04-schwangerschaft",
+        "07-babywetter"
+      ],
+      "text": {
+        "01-mahlzeiten": {
+          "de-DE": {
+            "title": [
+              [
+                "Nachts um drei?"
+              ],
+              [
+                "Ein Blick genügt.",
+                true
+              ]
+            ],
+            "support": "Letzte Mahlzeit und Menge im Blick."
+          },
+          "en-US": {
+            "title": [
+              [
+                "3 a.m.?"
+              ],
+              [
+                "One glance.",
+                true
+              ]
+            ],
+            "support": "Last feed and amount at a glance."
+          },
+          "es-ES": {
+            "title": [
+              [
+                "¿A las tres?"
+              ],
+              [
+                "Un vistazo basta.",
+                true
+              ]
+            ],
+            "support": "Última toma y cantidad de un vistazo."
+          }
+        },
+        "02-gemeinsam": {
+          "de-DE": {
+            "title": [
+              [
+                "Stillen, Fläschchen,"
+              ],
+              [
+                "Abpumpen.",
+                true
+              ]
+            ],
+            "support": "Mit wenigen Fingertipps festgehalten."
+          },
+          "en-US": {
+            "title": [
+              [
+                "Nursing, bottles,"
+              ],
+              [
+                "pumping.",
+                true
+              ]
+            ],
+            "support": "Logged in a few taps."
+          },
+          "es-ES": {
+            "title": [
+              [
+                "Lactancia, biberón,"
+              ],
+              [
+                "extracción.",
+                true
+              ]
+            ],
+            "support": "Registrado en pocos toques."
+          }
+        }
+      }
+    },
+    {
+      "id": "p-schlaf",
+      "test": "Seite",
+      "hypothesis": "Eigene Produktseite für Babyschlaf: passt zu Spot „schlaf“, SEO-Seite /babyschlaf/ und Keyword „babyschlaf“.",
+      "theme": "standard",
+      "order": [
+        "03-schlaf",
+        "02-gemeinsam",
+        "01-mahlzeiten",
+        "06-familienalltag",
+        "05-erinnerungen",
+        "04-schwangerschaft",
+        "07-babywetter"
+      ],
+      "text": {
+        "03-schlaf": {
+          "de-DE": {
+            "title": [
+              [
+                "Endlich"
+              ],
+              [
+                "eingeschlafen?",
+                true
+              ]
+            ],
+            "support": "Schlaf mit einem Tippen starten."
+          },
+          "en-US": {
+            "title": [
+              [
+                "Finally"
+              ],
+              [
+                "asleep?",
+                true
+              ]
+            ],
+            "support": "Start sleep tracking with one tap."
+          },
+          "es-ES": {
+            "title": [
+              [
+                "¿Por fin"
+              ],
+              [
+                "dormido?",
+                true
+              ]
+            ],
+            "support": "Inicia el registro con un toque."
+          }
+        },
+        "02-gemeinsam": {
+          "de-DE": {
+            "title": [
+              [
+                "Schlaf, Mahlzeiten"
+              ],
+              [
+                "und Windeln.",
+                true
+              ]
+            ],
+            "support": "Euer Tag auf einen Blick."
+          },
+          "en-US": {
+            "title": [
+              [
+                "Sleep, feeds"
+              ],
+              [
+                "and diapers.",
+                true
+              ]
+            ],
+            "support": "Your day at a glance."
+          },
+          "es-ES": {
+            "title": [
+              [
+                "Sueño, tomas"
+              ],
+              [
+                "y pañales.",
+                true
+              ]
+            ],
+            "support": "Vuestro día de un vistazo."
+          }
+        }
+      }
+    }
+  ]
+}

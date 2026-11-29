@@ -1,0 +1,3168 @@
+{
+  "date": "2026-10-22",
+  "repository": "https://github.com/Zeppo312/Werbematerial",
+  "release": "https://github.com/Zeppo312/Werbematerial/releases/tag/archiv-2026-10-22",
+  "backupVerified": true,
+  "removedFiles": 631,
+  "removedBytes": 1357150192,
+  "preservedStoreAssets": 64,
+  "freeBytesBefore": 10000371712,
+  "freeBytesAfter": 11361136640,
+  "files": [
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/uebersicht-de.png",
+      "bytes": 1946933,
+      "sha256": "0b04de365b76db1eb81bcec87bd543fc62080f60d8291ca1f31368dcfd11c0f5"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/uebersicht-p-schlaf-de-DE.png",
+      "bytes": 648287,
+      "sha256": "481a0c6e6f7186291f76cdaffabf3b4d82552ed12cd0ca4c3a27d66eee67b6d7"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/uebersicht-p-schlaf-en-US.png",
+      "bytes": 622677,
+      "sha256": "709eec4d67100448728597bdb5e3f82bad1bfdc74a5b49a2a97d15afda6a2e5f"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/uebersicht-p-schlaf-es-ES.png",
+      "bytes": 627929,
+      "sha256": "71ee818e55fe8f1c9eaaae9eed6478cdcf314a63591df1d77c5f3c17cdeb380f"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/uebersicht-p-stillen-de-DE.png",
+      "bytes": 650268,
+      "sha256": "f7d9a7884881910f25647293076980a5483515cfe0263fa72e534c48e0eb4114"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/uebersicht-p-stillen-en-US.png",
+      "bytes": 621543,
+      "sha256": "089248eab446fe4c1dbdf3fb89023f3392b14cbb6f59147eb809db04684a2f70"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/uebersicht-p-stillen-es-ES.png",
+      "bytes": 631768,
+      "sha256": "c9e99cbf48293e44426d757c64a7f7bcb495260662f48f5c2d242656dc81d837"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/uebersicht-t1-gemeinsam-de-DE.png",
+      "bytes": 653629,
+      "sha256": "d294e4b3b0ff04263c630a37b45ec6f8466c827eef3d65417accc9ac2ff5eba9"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/uebersicht-t1-gemeinsam-en-US.png",
+      "bytes": 630212,
+      "sha256": "50070721596b716c8d88ee12cba9a39239bdf8de31b48f4ec3dca5c6eeb44ca3"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/uebersicht-t1-gemeinsam-es-ES.png",
+      "bytes": 633846,
+      "sha256": "68578275a2955edde84ade8affbad07b0b887dc5b7b9244d63b5f9dbe1f3d6ed"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/uebersicht-t4-kraeftig-de-DE.png",
+      "bytes": 643011,
+      "sha256": "d5bf3fbccb0fe78a4d4af6baa79c4cf3294b0afeff33aab27912499337b0ace5"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/uebersicht-t4-kraeftig-en-US.png",
+      "bytes": 618074,
+      "sha256": "09e2b058b8325068b22fed7e502959d2cd1d0b4cccb9eec3d0cd4cd14becaf3b"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/uebersicht-t4-kraeftig-es-ES.png",
+      "bytes": 624325,
+      "sha256": "82e705835a0b61c0ff7d0aa5edee4a78fcda0d33c75ab44b5a57a7c8cf98d509"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/uebersicht-t6-emotion-de-DE.png",
+      "bytes": 649461,
+      "sha256": "9aa313488e1b09b713d864aee3637ac030ac2b91632e3b368dbf5ded71f3062f"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/uebersicht-t6-emotion-en-US.png",
+      "bytes": 628761,
+      "sha256": "e788c2964546da09c034306dee9984a513b837866e8004b506daa298a39af90b"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/uebersicht-t6-emotion-es-ES.png",
+      "bytes": 631998,
+      "sha256": "6f61a1df7dda28ac970233630e26a124c8a71e9a6359766b17305a7576261ad4"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-schlaf/de-DE/APP_IPAD_PRO_3GEN_129/01-schlaf.png",
+      "bytes": 1759808,
+      "sha256": "719db333fedaeda5f07fea33187be3fd551ea85ceeaf5a85f823ee62cf47f56e"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-schlaf/de-DE/APP_IPAD_PRO_3GEN_129/02-gemeinsam.png",
+      "bytes": 2045146,
+      "sha256": "4c5dce64cc5ebcd9ceab9e777554244bedff23dd120adac6c74ccb8502a62b5d"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-schlaf/de-DE/APP_IPAD_PRO_3GEN_129/03-mahlzeiten.png",
+      "bytes": 1486553,
+      "sha256": "7d628aae1a6bcb6cf25b07d7fa66a3d2f9167b6cce3596100709adca1d20bc34"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-schlaf/de-DE/APP_IPAD_PRO_3GEN_129/04-familienalltag.png",
+      "bytes": 2426155,
+      "sha256": "6979ebef24c2fbc4f24bf7b17dcba37595307a8997bcddb6135ddb30f47cc9fc"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-schlaf/de-DE/APP_IPAD_PRO_3GEN_129/05-erinnerungen.png",
+      "bytes": 1775193,
+      "sha256": "2f6a8665f947761c6b7a3af465fcf509a7893c6c2cc23ccb4acdc069a7762152"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-schlaf/de-DE/APP_IPAD_PRO_3GEN_129/06-schwangerschaft.png",
+      "bytes": 1781488,
+      "sha256": "d26636b8bd08b723cbc144c25d8375ff1a6f236bb2d4926112ca3761cb7b62ce"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-schlaf/de-DE/APP_IPAD_PRO_3GEN_129/07-babywetter.png",
+      "bytes": 1549335,
+      "sha256": "a664c2a6bc9d48b1f97cfb187279c8d8f41988dafdc989c8f3782fb588a82ac7"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-schlaf/de-DE/APP_IPHONE_65/01-schlaf.png",
+      "bytes": 1287512,
+      "sha256": "cdcbc830174f4a0c75632fb5ef3291b951ed8af3d5c4af32f23a384595fb9355"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-schlaf/de-DE/APP_IPHONE_65/02-gemeinsam.png",
+      "bytes": 1495084,
+      "sha256": "8e9700628e0806004329764c8f308b10a9de3ea4c88d9da424b27886983b6e2e"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-schlaf/de-DE/APP_IPHONE_65/03-mahlzeiten.png",
+      "bytes": 1005129,
+      "sha256": "1509527f4f34faf75107504aa1bb84e40f8569cfd70dc6d170394ebd0f8668d4"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-schlaf/de-DE/APP_IPHONE_65/04-familienalltag.png",
+      "bytes": 1424968,
+      "sha256": "d5ba94247c1b6d329fb1fa1e9f98d40f5c0f2ff2b727d2238e12ffed03be57ec"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-schlaf/de-DE/APP_IPHONE_65/05-erinnerungen.png",
+      "bytes": 1250682,
+      "sha256": "d1a477b8b2836fcf94f0e538feca516b7582012526ee394a3b3921216c8dd86d"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-schlaf/de-DE/APP_IPHONE_65/06-schwangerschaft.png",
+      "bytes": 1084343,
+      "sha256": "81db6da96600827b9dcc0ae8fc4e6703866c8c036e8af53e3417997783821ab0"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-schlaf/de-DE/APP_IPHONE_65/07-babywetter.png",
+      "bytes": 1220101,
+      "sha256": "383a82f683700ada2f9277d8e1606f0d3feecfc4792a5a1d1d59c55f37034b14"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-schlaf/de-DE/APP_IPHONE_67/01-schlaf.png",
+      "bytes": 1341502,
+      "sha256": "ac8b246fe15b4613682a5f2d4c7a4b61e096d924033a4cf8898ec418df82c54b"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-schlaf/de-DE/APP_IPHONE_67/02-gemeinsam.png",
+      "bytes": 1559445,
+      "sha256": "e843183eaea4fccbc0f24f41ac157645fff8e04ac3d98985382388f08578bbfb"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-schlaf/de-DE/APP_IPHONE_67/03-mahlzeiten.png",
+      "bytes": 1046961,
+      "sha256": "39f527b7381f528f87e0c6095697acc3ee8aac05d9d4203d1b82d372e51aa16b"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-schlaf/de-DE/APP_IPHONE_67/04-familienalltag.png",
+      "bytes": 1487016,
+      "sha256": "0e5080f03f34057bde6abb1e28ded89a71906ec652e6cd367b8ac30899fefc02"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-schlaf/de-DE/APP_IPHONE_67/05-erinnerungen.png",
+      "bytes": 1302772,
+      "sha256": "6206a256aebe8b072c2e0bdaf4ea5dd68a18c812271a55f26ae6f7ce546f039a"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-schlaf/de-DE/APP_IPHONE_67/06-schwangerschaft.png",
+      "bytes": 1126342,
+      "sha256": "b2cba7f8366a353b3ae80eb4a7c6fcec648d36a59adb8bf47ae6e27ceec4d757"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-schlaf/de-DE/APP_IPHONE_67/07-babywetter.png",
+      "bytes": 1272708,
+      "sha256": "6083c94d340670e701b4e7e74dfeb301a8b9bd7129626b591c7fe702906c0d30"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-schlaf/en-US/APP_IPAD_PRO_3GEN_129/01-schlaf.png",
+      "bytes": 1753830,
+      "sha256": "cb221735a79a24c8a6af0a12f5c8034aeee7395ea7d29a1f87a5ad801a6984a8"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-schlaf/en-US/APP_IPAD_PRO_3GEN_129/02-gemeinsam.png",
+      "bytes": 2042733,
+      "sha256": "0bb36107894e14a841c098a4ed9fdb645318cf1d26fdf500ef4c27fb3e6001c2"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-schlaf/en-US/APP_IPAD_PRO_3GEN_129/03-mahlzeiten.png",
+      "bytes": 1471759,
+      "sha256": "af1acc4ccc1d8702401b5ff5f6865777a1338381a866e4f46b05427d64192295"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-schlaf/en-US/APP_IPAD_PRO_3GEN_129/04-familienalltag.png",
+      "bytes": 2419684,
+      "sha256": "45e0c5b11d92febfddac8d6b272ff1301a01b216f02e85c7794d362231465d73"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-schlaf/en-US/APP_IPAD_PRO_3GEN_129/05-erinnerungen.png",
+      "bytes": 1762591,
+      "sha256": "37eb275622b9d3e0c0b0bd32cc6b6df6ae80fe19f3fd35efd23c45a39ba737fd"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-schlaf/en-US/APP_IPAD_PRO_3GEN_129/06-schwangerschaft.png",
+      "bytes": 1767145,
+      "sha256": "fac13d599cfeb9213e6d4ef78c9b8b03019e2ab5d5dfdf002058416ac6292cf4"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-schlaf/en-US/APP_IPAD_PRO_3GEN_129/07-babywetter.png",
+      "bytes": 1373878,
+      "sha256": "200ee4bb060d36cb0e75e8ef43eabd694ff3bdba17245156d25dccf000f8102b"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-schlaf/en-US/APP_IPHONE_65/01-schlaf.png",
+      "bytes": 1301100,
+      "sha256": "bc35dc36b4d2189eeb6346d4f66c6bd4d6c11418f129f10b34d1c539d5835c7d"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-schlaf/en-US/APP_IPHONE_65/02-gemeinsam.png",
+      "bytes": 1492245,
+      "sha256": "b80358f9ae8c303344b3ed215bf9eeb860efe7dced772f64e472b5af88fc1223"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-schlaf/en-US/APP_IPHONE_65/03-mahlzeiten.png",
+      "bytes": 995832,
+      "sha256": "f48451ec2599d21cbbb72d99f025c437f7a3096631ed865a5dcd62d07f876452"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-schlaf/en-US/APP_IPHONE_65/04-familienalltag.png",
+      "bytes": 1441132,
+      "sha256": "bc46433b48832aa9ec5364ec67d46d7c13d035418f7d7e7a733593634dae9493"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-schlaf/en-US/APP_IPHONE_65/05-erinnerungen.png",
+      "bytes": 1242910,
+      "sha256": "a3b0e49081b6172e791d8af9963fe901f3e352c7f88ea245cd89ad83f8bd932e"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-schlaf/en-US/APP_IPHONE_65/06-schwangerschaft.png",
+      "bytes": 1078313,
+      "sha256": "1b0137a5839802d7ab066d51533804c1a821effbfeccca3987b79ce86ef97546"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-schlaf/en-US/APP_IPHONE_65/07-babywetter.png",
+      "bytes": 1163445,
+      "sha256": "9e3a72a288ed128d660d408e086de23e1c8e51e35a956054061ec2894ad256fd"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-schlaf/en-US/APP_IPHONE_67/01-schlaf.png",
+      "bytes": 1357221,
+      "sha256": "914a9eb4786205a0d9032cea164acf2ef34ec8006509d6d432d108b26f0a9799"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-schlaf/en-US/APP_IPHONE_67/02-gemeinsam.png",
+      "bytes": 1558030,
+      "sha256": "6ac2689c9794cc4ec53088b39a7f6b4d5089bca9412789da376101904fc89edc"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-schlaf/en-US/APP_IPHONE_67/03-mahlzeiten.png",
+      "bytes": 1038253,
+      "sha256": "d09ee11dd2baefef4ca2e918771bceea76feff8f56226d0e847fd4fd6809afdf"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-schlaf/en-US/APP_IPHONE_67/04-familienalltag.png",
+      "bytes": 1501191,
+      "sha256": "dbcb54bf5fb3bab644e367104475c78be3200d8e18a86b15089a0cd597aeb586"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-schlaf/en-US/APP_IPHONE_67/05-erinnerungen.png",
+      "bytes": 1295926,
+      "sha256": "70acd2c0156d6a6f81c1022fae1fc8c8fbe7cf0778cc137cadaff0e83fde1333"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-schlaf/en-US/APP_IPHONE_67/06-schwangerschaft.png",
+      "bytes": 1121425,
+      "sha256": "28b6032722d175d05bc06165d2e27d783c591c85fdd9512ac9d8bc92a65dac75"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-schlaf/en-US/APP_IPHONE_67/07-babywetter.png",
+      "bytes": 1212902,
+      "sha256": "47498270998ae892c997171ea4efab518749b884cdd79367bddfebdbb7654744"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-schlaf/es-ES/APP_IPAD_PRO_3GEN_129/01-schlaf.png",
+      "bytes": 1960371,
+      "sha256": "2f27885f0e1aff7653f4bd505706e1731198af8584883e930ff85756bfe40b04"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-schlaf/es-ES/APP_IPAD_PRO_3GEN_129/02-gemeinsam.png",
+      "bytes": 2047919,
+      "sha256": "4f79a64ba9ccdb919f8b77841d7087cfb4f031491814983d159798242ae09ddf"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-schlaf/es-ES/APP_IPAD_PRO_3GEN_129/03-mahlzeiten.png",
+      "bytes": 1489553,
+      "sha256": "0835a00bcb1ea37be57620e768a6a692c32acb1fc5f1c9375e24660bcbb85980"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-schlaf/es-ES/APP_IPAD_PRO_3GEN_129/04-familienalltag.png",
+      "bytes": 2423481,
+      "sha256": "2489913ac590ed0ab73b48d675b13faeaf6f1c1b0c95880979725c6d5cbdb7a1"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-schlaf/es-ES/APP_IPAD_PRO_3GEN_129/05-erinnerungen.png",
+      "bytes": 1775738,
+      "sha256": "5b84059559c6645ce7ebf12d36ea7d2ec61fdf068a80d86bacd2460b962cf36d"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-schlaf/es-ES/APP_IPAD_PRO_3GEN_129/06-schwangerschaft.png",
+      "bytes": 1776163,
+      "sha256": "1a30b0e096e38e42403b72f6bca4e8efa0d1dac56f6ff8397ce6066e7bd3f1e2"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-schlaf/es-ES/APP_IPAD_PRO_3GEN_129/07-babywetter.png",
+      "bytes": 1560516,
+      "sha256": "32429a269c326084869e85d81dfde0793d3afab4a34b419611a1549c32ded357"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-schlaf/es-ES/APP_IPHONE_65/01-schlaf.png",
+      "bytes": 1269320,
+      "sha256": "10eaf97b4e115df4630482d472ad10ac88696d82db3283b1f029e59d8280cf30"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-schlaf/es-ES/APP_IPHONE_65/02-gemeinsam.png",
+      "bytes": 1495852,
+      "sha256": "e15383bc8c1b0c41a615b0664de6d5b6f38b533cf0098375ed03eee39a4a639a"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-schlaf/es-ES/APP_IPHONE_65/03-mahlzeiten.png",
+      "bytes": 994365,
+      "sha256": "8265d6fea77fcb5b4fb1fe1fcc5aa7560d3d5bdde4bef6806f39dfac7f847707"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-schlaf/es-ES/APP_IPHONE_65/04-familienalltag.png",
+      "bytes": 1419845,
+      "sha256": "79f76ec2bcbb2bcd931e11389f9402ffa17034e47252771da6377194818ff59a"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-schlaf/es-ES/APP_IPHONE_65/05-erinnerungen.png",
+      "bytes": 1265838,
+      "sha256": "8bcb21c54caebb64233115f20dc3cf54a4f73bac233264ecf93fcdee7e260670"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-schlaf/es-ES/APP_IPHONE_65/06-schwangerschaft.png",
+      "bytes": 1186511,
+      "sha256": "7f996fb4186014d2613521dae13c53ac4a65b7adbadc52fd0dc02cbc63744828"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-schlaf/es-ES/APP_IPHONE_65/07-babywetter.png",
+      "bytes": 1123432,
+      "sha256": "8411f1876e3f507951b27027ac73cad5cbfc31c81930cadf8f49418ea8a77de1"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-schlaf/es-ES/APP_IPHONE_67/01-schlaf.png",
+      "bytes": 1324148,
+      "sha256": "1e0a3e04ad44e2b46e4c39e8aadc31f02cc5df83c9656fc7281474c825ba96c5"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-schlaf/es-ES/APP_IPHONE_67/02-gemeinsam.png",
+      "bytes": 1561554,
+      "sha256": "89eb08e34f968ae11a5c82e727b433a478cb6c83af6d79b67be1a16f1c0898d9"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-schlaf/es-ES/APP_IPHONE_67/03-mahlzeiten.png",
+      "bytes": 1035586,
+      "sha256": "923b1eb8530c704c3cc5aa3a620e2c46a2ab5297a60a8b974a45bc29f034cd0c"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-schlaf/es-ES/APP_IPHONE_67/04-familienalltag.png",
+      "bytes": 1480795,
+      "sha256": "688cebfe66fa559a059a38d9373cfe0d6f6e441b04522b9a29ab98b269e2b9b5"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-schlaf/es-ES/APP_IPHONE_67/05-erinnerungen.png",
+      "bytes": 1321889,
+      "sha256": "3216055790212761fd78b2657a58d471b9ba7182454373461bbef9b4e777ae9a"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-schlaf/es-ES/APP_IPHONE_67/06-schwangerschaft.png",
+      "bytes": 1235677,
+      "sha256": "4a3e04a899d8f0acc5e6f20ad883228c8c7012d5a1263ca14bb6735baf7228b6"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-schlaf/es-ES/APP_IPHONE_67/07-babywetter.png",
+      "bytes": 1174181,
+      "sha256": "05b45d1c9de0b49f93a3bf2b002ba501454fc7727be14db8cb300a0b1c108a45"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-stillen/de-DE/APP_IPAD_PRO_3GEN_129/01-mahlzeiten.png",
+      "bytes": 1488550,
+      "sha256": "f204f6b097b3746ca6b040b0911ee73e54e2a3e88cc13a6b5aa60327a3bb7e74"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-stillen/de-DE/APP_IPAD_PRO_3GEN_129/02-gemeinsam.png",
+      "bytes": 2052224,
+      "sha256": "8993da2522c1b96e65040a32c0c1bcc339b8786aafe94c877621a49715a81bbd"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-stillen/de-DE/APP_IPAD_PRO_3GEN_129/03-schlaf.png",
+      "bytes": 1771542,
+      "sha256": "4794510aa254384378508a3ae2ca58ad10d174e063f60f111b03b1f161072a46"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-stillen/de-DE/APP_IPAD_PRO_3GEN_129/04-familienalltag.png",
+      "bytes": 2426155,
+      "sha256": "6979ebef24c2fbc4f24bf7b17dcba37595307a8997bcddb6135ddb30f47cc9fc"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-stillen/de-DE/APP_IPAD_PRO_3GEN_129/05-erinnerungen.png",
+      "bytes": 1775193,
+      "sha256": "2f6a8665f947761c6b7a3af465fcf509a7893c6c2cc23ccb4acdc069a7762152"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-stillen/de-DE/APP_IPAD_PRO_3GEN_129/06-schwangerschaft.png",
+      "bytes": 1781488,
+      "sha256": "d26636b8bd08b723cbc144c25d8375ff1a6f236bb2d4926112ca3761cb7b62ce"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-stillen/de-DE/APP_IPAD_PRO_3GEN_129/07-babywetter.png",
+      "bytes": 1549335,
+      "sha256": "a664c2a6bc9d48b1f97cfb187279c8d8f41988dafdc989c8f3782fb588a82ac7"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-stillen/de-DE/APP_IPHONE_65/01-mahlzeiten.png",
+      "bytes": 1004455,
+      "sha256": "a1775447ffe988018526cfcdd5ed421341cba80a31e99ab44e9b63009a69e90e"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-stillen/de-DE/APP_IPHONE_65/02-gemeinsam.png",
+      "bytes": 1498619,
+      "sha256": "b4696f1bd451a1cfba6cccdf37af195bf5da67eee16f2d864c13acea0e0077cb"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-stillen/de-DE/APP_IPHONE_65/03-schlaf.png",
+      "bytes": 1293399,
+      "sha256": "4815703d9d3684146d4632dbab983e089547006f902b63f3f0aeb975a48fcd45"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-stillen/de-DE/APP_IPHONE_65/04-familienalltag.png",
+      "bytes": 1424094,
+      "sha256": "15e2f74c16eeed05a7f257715543f12e5335e7375671f4ff7d02720391fe192f"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-stillen/de-DE/APP_IPHONE_65/05-erinnerungen.png",
+      "bytes": 1250682,
+      "sha256": "d1a477b8b2836fcf94f0e538feca516b7582012526ee394a3b3921216c8dd86d"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-stillen/de-DE/APP_IPHONE_65/06-schwangerschaft.png",
+      "bytes": 1083546,
+      "sha256": "cba64a2473f5c65bb1945f78322e6a8c985890d59982ea1bf0892b268f573a26"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-stillen/de-DE/APP_IPHONE_65/07-babywetter.png",
+      "bytes": 1219194,
+      "sha256": "945668e0540352379793376c8d1d347c712167fb93ab34de223f575215434be4"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-stillen/de-DE/APP_IPHONE_67/01-mahlzeiten.png",
+      "bytes": 1046232,
+      "sha256": "ec761aae3fded7688c3b7be1db71140429ff268e523710e1105339420e6596ed"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-stillen/de-DE/APP_IPHONE_67/02-gemeinsam.png",
+      "bytes": 1564695,
+      "sha256": "ac4541480639bf61ac121e986976d6d5dbe6a02d65b29ed0d445fded16d04a58"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-stillen/de-DE/APP_IPHONE_67/03-schlaf.png",
+      "bytes": 1348957,
+      "sha256": "f07d30acb46271179ee750bf0b8e7c878c0c05f8537efe5bd77733ed96907ed7"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-stillen/de-DE/APP_IPHONE_67/04-familienalltag.png",
+      "bytes": 1487016,
+      "sha256": "0e5080f03f34057bde6abb1e28ded89a71906ec652e6cd367b8ac30899fefc02"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-stillen/de-DE/APP_IPHONE_67/05-erinnerungen.png",
+      "bytes": 1302772,
+      "sha256": "6206a256aebe8b072c2e0bdaf4ea5dd68a18c812271a55f26ae6f7ce546f039a"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-stillen/de-DE/APP_IPHONE_67/06-schwangerschaft.png",
+      "bytes": 1126342,
+      "sha256": "b2cba7f8366a353b3ae80eb4a7c6fcec648d36a59adb8bf47ae6e27ceec4d757"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-stillen/de-DE/APP_IPHONE_67/07-babywetter.png",
+      "bytes": 1272708,
+      "sha256": "6083c94d340670e701b4e7e74dfeb301a8b9bd7129626b591c7fe702906c0d30"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-stillen/en-US/APP_IPAD_PRO_3GEN_129/01-mahlzeiten.png",
+      "bytes": 1466387,
+      "sha256": "23eaadef615e06f9272877adbfd3a939173654fd4e992e0a78977934c366002f"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-stillen/en-US/APP_IPAD_PRO_3GEN_129/02-gemeinsam.png",
+      "bytes": 2043675,
+      "sha256": "24710f006582d5fa465d37acfbb2053db834eb0b77d29722411cad9e0445f46f"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-stillen/en-US/APP_IPAD_PRO_3GEN_129/03-schlaf.png",
+      "bytes": 1763470,
+      "sha256": "05775285756c9fb0333a81ea7a32da2e86398fa1c6543a07342983c9ee919fc1"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-stillen/en-US/APP_IPAD_PRO_3GEN_129/04-familienalltag.png",
+      "bytes": 2419684,
+      "sha256": "45e0c5b11d92febfddac8d6b272ff1301a01b216f02e85c7794d362231465d73"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-stillen/en-US/APP_IPAD_PRO_3GEN_129/05-erinnerungen.png",
+      "bytes": 1762591,
+      "sha256": "37eb275622b9d3e0c0b0bd32cc6b6df6ae80fe19f3fd35efd23c45a39ba737fd"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-stillen/en-US/APP_IPAD_PRO_3GEN_129/06-schwangerschaft.png",
+      "bytes": 1767145,
+      "sha256": "fac13d599cfeb9213e6d4ef78c9b8b03019e2ab5d5dfdf002058416ac6292cf4"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-stillen/en-US/APP_IPAD_PRO_3GEN_129/07-babywetter.png",
+      "bytes": 1373878,
+      "sha256": "200ee4bb060d36cb0e75e8ef43eabd694ff3bdba17245156d25dccf000f8102b"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-stillen/en-US/APP_IPHONE_65/01-mahlzeiten.png",
+      "bytes": 989798,
+      "sha256": "dcde87984ec0684f1c30daa00939c20d485aff5459dcceac69d1866f98b2e147"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-stillen/en-US/APP_IPHONE_65/02-gemeinsam.png",
+      "bytes": 1492970,
+      "sha256": "a35e79e1ff81d37606baec4d597459f99978f0b8fef2a355bc8b85d77b727ccc"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-stillen/en-US/APP_IPHONE_65/03-schlaf.png",
+      "bytes": 1307256,
+      "sha256": "ff4774be3abfabd99daedddc74099a09f9482a6e2d3aa39a16be61b390980909"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-stillen/en-US/APP_IPHONE_65/04-familienalltag.png",
+      "bytes": 1440071,
+      "sha256": "dec41d6b59654aa737065260680ccbb5b779bf35cb82450a52d9928e89437231"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-stillen/en-US/APP_IPHONE_65/05-erinnerungen.png",
+      "bytes": 1242903,
+      "sha256": "2d77c89549fb7d10b7d05b0e5096a61e11773198e3f3bd7b45548bd8dc03044e"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-stillen/en-US/APP_IPHONE_65/06-schwangerschaft.png",
+      "bytes": 1078313,
+      "sha256": "1b0137a5839802d7ab066d51533804c1a821effbfeccca3987b79ce86ef97546"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-stillen/en-US/APP_IPHONE_65/07-babywetter.png",
+      "bytes": 1162509,
+      "sha256": "708546e90afba01d2493075579dcfdc89da15a0665becc57a85afa10db12ca47"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-stillen/en-US/APP_IPHONE_67/01-mahlzeiten.png",
+      "bytes": 1033907,
+      "sha256": "b5dd22ea021043c241c6d38b13846474d813e4e75a32c1e426ca0a010fec7f23"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-stillen/en-US/APP_IPHONE_67/02-gemeinsam.png",
+      "bytes": 1558338,
+      "sha256": "6d3099770fb6a14c91c39dec54698aaf8655bf90c30b1ddb2f531e7427ba4f31"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-stillen/en-US/APP_IPHONE_67/03-schlaf.png",
+      "bytes": 1364815,
+      "sha256": "e38f433f31df9a79f6aac20aba5c595bea54f50347f4155b524cbaa45e2c5b29"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-stillen/en-US/APP_IPHONE_67/04-familienalltag.png",
+      "bytes": 1501191,
+      "sha256": "dbcb54bf5fb3bab644e367104475c78be3200d8e18a86b15089a0cd597aeb586"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-stillen/en-US/APP_IPHONE_67/05-erinnerungen.png",
+      "bytes": 1295926,
+      "sha256": "70acd2c0156d6a6f81c1022fae1fc8c8fbe7cf0778cc137cadaff0e83fde1333"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-stillen/en-US/APP_IPHONE_67/06-schwangerschaft.png",
+      "bytes": 1121425,
+      "sha256": "28b6032722d175d05bc06165d2e27d783c591c85fdd9512ac9d8bc92a65dac75"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-stillen/en-US/APP_IPHONE_67/07-babywetter.png",
+      "bytes": 1212846,
+      "sha256": "b927e22102dc37782c7dd540d20cbf678ae1061c3ce9b48cf308f67543490afe"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-stillen/es-ES/APP_IPAD_PRO_3GEN_129/01-mahlzeiten.png",
+      "bytes": 1490298,
+      "sha256": "c6b9cc1a82bbabbe86717eb6933e11a72f7239c74647472c0c6d40741d918ab4"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-stillen/es-ES/APP_IPAD_PRO_3GEN_129/02-gemeinsam.png",
+      "bytes": 2053502,
+      "sha256": "ff9e4160370ed1486491af973577d5bce00eb240b77956f722261f7fc6a986fa"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-stillen/es-ES/APP_IPAD_PRO_3GEN_129/03-schlaf.png",
+      "bytes": 1975280,
+      "sha256": "c57fd8eb3d4702cc8ee1ee1644bcb3a45fda33501cdd0052ef2cf7f95b5cfa40"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-stillen/es-ES/APP_IPAD_PRO_3GEN_129/04-familienalltag.png",
+      "bytes": 2423481,
+      "sha256": "2489913ac590ed0ab73b48d675b13faeaf6f1c1b0c95880979725c6d5cbdb7a1"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-stillen/es-ES/APP_IPAD_PRO_3GEN_129/05-erinnerungen.png",
+      "bytes": 1775738,
+      "sha256": "5b84059559c6645ce7ebf12d36ea7d2ec61fdf068a80d86bacd2460b962cf36d"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-stillen/es-ES/APP_IPAD_PRO_3GEN_129/06-schwangerschaft.png",
+      "bytes": 1776163,
+      "sha256": "1a30b0e096e38e42403b72f6bca4e8efa0d1dac56f6ff8397ce6066e7bd3f1e2"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-stillen/es-ES/APP_IPAD_PRO_3GEN_129/07-babywetter.png",
+      "bytes": 1560516,
+      "sha256": "32429a269c326084869e85d81dfde0793d3afab4a34b419611a1549c32ded357"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-stillen/es-ES/APP_IPHONE_65/01-mahlzeiten.png",
+      "bytes": 993278,
+      "sha256": "015fe4ca5048192a64d525877a93408d7364fbe6a9b4cf367a04fe1b11fec848"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-stillen/es-ES/APP_IPHONE_65/02-gemeinsam.png",
+      "bytes": 1499142,
+      "sha256": "792d5417e072ca98a13fa30e97da41e49db20112e9454c9a6f77752ff7df3c5e"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-stillen/es-ES/APP_IPHONE_65/03-schlaf.png",
+      "bytes": 1278828,
+      "sha256": "16c4646f5ed301ff90c3a8090319875f970654136b028ae2f332f6c7bb8d6672"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-stillen/es-ES/APP_IPHONE_65/04-familienalltag.png",
+      "bytes": 1418895,
+      "sha256": "ac97c1a26bc45a161273b31ae9c597c8c2f23cd2f98b8dbbee2913ed0008e575"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-stillen/es-ES/APP_IPHONE_65/05-erinnerungen.png",
+      "bytes": 1265838,
+      "sha256": "8bcb21c54caebb64233115f20dc3cf54a4f73bac233264ecf93fcdee7e260670"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-stillen/es-ES/APP_IPHONE_65/06-schwangerschaft.png",
+      "bytes": 1185281,
+      "sha256": "e3d283b5c77f185f7ea3238fe0ed5e83a9ba29d0bc3123cfc30fdf5342fc3e86"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-stillen/es-ES/APP_IPHONE_65/07-babywetter.png",
+      "bytes": 1122530,
+      "sha256": "ce822c0c73dcba62987fa4a1ac530dddc68505ae4f34113081a95a945a446868"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-stillen/es-ES/APP_IPHONE_67/01-mahlzeiten.png",
+      "bytes": 1035432,
+      "sha256": "fbb496917364c0fa94ec70e9855b31e99bef4a7e345abe54ca7e2359fdc56527"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-stillen/es-ES/APP_IPHONE_67/02-gemeinsam.png",
+      "bytes": 1565545,
+      "sha256": "27579670ee430cfdfdeb4967a102e59b49aae109f29136ddd22abb1bd43e8952"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-stillen/es-ES/APP_IPHONE_67/03-schlaf.png",
+      "bytes": 1331761,
+      "sha256": "e3cb394b42bb47c322495f79d046161b260e4ce44605bccb771e1e31cf22ecd4"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-stillen/es-ES/APP_IPHONE_67/04-familienalltag.png",
+      "bytes": 1480795,
+      "sha256": "688cebfe66fa559a059a38d9373cfe0d6f6e441b04522b9a29ab98b269e2b9b5"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-stillen/es-ES/APP_IPHONE_67/05-erinnerungen.png",
+      "bytes": 1321889,
+      "sha256": "3216055790212761fd78b2657a58d471b9ba7182454373461bbef9b4e777ae9a"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-stillen/es-ES/APP_IPHONE_67/06-schwangerschaft.png",
+      "bytes": 1235677,
+      "sha256": "4a3e04a899d8f0acc5e6f20ad883228c8c7012d5a1263ca14bb6735baf7228b6"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/p-stillen/es-ES/APP_IPHONE_67/07-babywetter.png",
+      "bytes": 1174181,
+      "sha256": "05b45d1c9de0b49f93a3bf2b002ba501454fc7727be14db8cb300a0b1c108a45"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t1-gemeinsam/de-DE/APP_IPAD_PRO_3GEN_129/01-gemeinsam.png",
+      "bytes": 2042562,
+      "sha256": "83352f1dc4724aa4767a25db32800565ab192330662f925cec7a530d60622630"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t1-gemeinsam/de-DE/APP_IPAD_PRO_3GEN_129/02-mahlzeiten.png",
+      "bytes": 1487294,
+      "sha256": "f329e901c90cb632c1e284de52188047fe98eef0fd095630dbf17f2b26cf81ad"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t1-gemeinsam/de-DE/APP_IPAD_PRO_3GEN_129/03-familienalltag.png",
+      "bytes": 2436567,
+      "sha256": "f1613543db229d630c8cace39a0f16a0a48063050cf31857df4054956c224271"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t1-gemeinsam/de-DE/APP_IPAD_PRO_3GEN_129/04-schlaf.png",
+      "bytes": 1772254,
+      "sha256": "15c2c6b81232d14da6306236d29bf1b728bf05f22ca6cbde5242f4b3be2dcee3"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t1-gemeinsam/de-DE/APP_IPAD_PRO_3GEN_129/05-schwangerschaft.png",
+      "bytes": 1781488,
+      "sha256": "d26636b8bd08b723cbc144c25d8375ff1a6f236bb2d4926112ca3761cb7b62ce"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t1-gemeinsam/de-DE/APP_IPAD_PRO_3GEN_129/06-erinnerungen.png",
+      "bytes": 1775193,
+      "sha256": "2f6a8665f947761c6b7a3af465fcf509a7893c6c2cc23ccb4acdc069a7762152"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t1-gemeinsam/de-DE/APP_IPAD_PRO_3GEN_129/07-babywetter.png",
+      "bytes": 1549335,
+      "sha256": "a664c2a6bc9d48b1f97cfb187279c8d8f41988dafdc989c8f3782fb588a82ac7"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t1-gemeinsam/de-DE/APP_IPHONE_65/01-gemeinsam.png",
+      "bytes": 1492329,
+      "sha256": "c7c81188ba95ca1accd003e2dc0edfc4a956efeb009db5173deade5eb9aa8093"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t1-gemeinsam/de-DE/APP_IPHONE_65/02-mahlzeiten.png",
+      "bytes": 1004836,
+      "sha256": "603b598426bc158dd0052e730c2368bec28e2f52b474fc19b03bf4ebd4a6d158"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t1-gemeinsam/de-DE/APP_IPHONE_65/03-familienalltag.png",
+      "bytes": 1433176,
+      "sha256": "4b6ecce513d2a2d240b7e19ebe2c8620932c62f3ff853c6d0a16e4ff0ee479dd"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t1-gemeinsam/de-DE/APP_IPHONE_65/04-schlaf.png",
+      "bytes": 1296461,
+      "sha256": "b0fdc0f4287f96af968146a86a1477d443054e83c45ad18ca05fdd3c9c89401d"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t1-gemeinsam/de-DE/APP_IPHONE_65/05-schwangerschaft.png",
+      "bytes": 1084350,
+      "sha256": "13fe7f109bc5396517f3e916de2fe5f07da7c494bcb40675037d1f902164f14e"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t1-gemeinsam/de-DE/APP_IPHONE_65/06-erinnerungen.png",
+      "bytes": 1249657,
+      "sha256": "5b61bcd52b95506c87e32c61ea41803bb5dbf9d6801a159a918427c405fa8b62"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t1-gemeinsam/de-DE/APP_IPHONE_65/07-babywetter.png",
+      "bytes": 1220151,
+      "sha256": "7d327bc971b7ed40a3b67f4ed9f6b859e40578c5864dcc4d1af41a1acfe3ec26"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t1-gemeinsam/de-DE/APP_IPHONE_67/01-gemeinsam.png",
+      "bytes": 1557833,
+      "sha256": "25a627d9a916aa3a65599b7634868ed44ab11160eb63166611048fb1b329b45d"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t1-gemeinsam/de-DE/APP_IPHONE_67/02-mahlzeiten.png",
+      "bytes": 1047359,
+      "sha256": "1fb7ace13d40ecae8c1f3651367a1463c34f059584b8a92abe1abd8ff662e6cf"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t1-gemeinsam/de-DE/APP_IPHONE_67/03-familienalltag.png",
+      "bytes": 1493101,
+      "sha256": "fd35426bd8bc0aeee68aa015669febe67548cfec4b5d004d4d766a6496de2548"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t1-gemeinsam/de-DE/APP_IPHONE_67/04-schlaf.png",
+      "bytes": 1351518,
+      "sha256": "9997641d9fd51c9b624250ae13b732a03ada99f7a6f50341270c0726097b5407"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t1-gemeinsam/de-DE/APP_IPHONE_67/05-schwangerschaft.png",
+      "bytes": 1126342,
+      "sha256": "b2cba7f8366a353b3ae80eb4a7c6fcec648d36a59adb8bf47ae6e27ceec4d757"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t1-gemeinsam/de-DE/APP_IPHONE_67/06-erinnerungen.png",
+      "bytes": 1302772,
+      "sha256": "6206a256aebe8b072c2e0bdaf4ea5dd68a18c812271a55f26ae6f7ce546f039a"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t1-gemeinsam/de-DE/APP_IPHONE_67/07-babywetter.png",
+      "bytes": 1272708,
+      "sha256": "6083c94d340670e701b4e7e74dfeb301a8b9bd7129626b591c7fe702906c0d30"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t1-gemeinsam/en-US/APP_IPAD_PRO_3GEN_129/01-gemeinsam.png",
+      "bytes": 2043628,
+      "sha256": "2c5cf8e7f6529dc6969a2a69205315ae1c5a550a4ca602dcc2570ed3984a43f5"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t1-gemeinsam/en-US/APP_IPAD_PRO_3GEN_129/02-mahlzeiten.png",
+      "bytes": 1470263,
+      "sha256": "e9e38a0c12a8299e4a8570af1a4db42aa2eb1ddee5a16ebc866edddd47c76f40"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t1-gemeinsam/en-US/APP_IPAD_PRO_3GEN_129/03-familienalltag.png",
+      "bytes": 2427370,
+      "sha256": "56bf3fea85c7c8bcdce361c3f2999aa12faf7807d49755bea2f4cd859f3afd1c"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t1-gemeinsam/en-US/APP_IPAD_PRO_3GEN_129/04-schlaf.png",
+      "bytes": 1768541,
+      "sha256": "ef3050a060821ea450ea65f6b0b9db359d44c9fe9e050788849478fee4989105"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t1-gemeinsam/en-US/APP_IPAD_PRO_3GEN_129/05-schwangerschaft.png",
+      "bytes": 1767145,
+      "sha256": "fac13d599cfeb9213e6d4ef78c9b8b03019e2ab5d5dfdf002058416ac6292cf4"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t1-gemeinsam/en-US/APP_IPAD_PRO_3GEN_129/06-erinnerungen.png",
+      "bytes": 1762591,
+      "sha256": "37eb275622b9d3e0c0b0bd32cc6b6df6ae80fe19f3fd35efd23c45a39ba737fd"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t1-gemeinsam/en-US/APP_IPAD_PRO_3GEN_129/07-babywetter.png",
+      "bytes": 1373878,
+      "sha256": "200ee4bb060d36cb0e75e8ef43eabd694ff3bdba17245156d25dccf000f8102b"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t1-gemeinsam/en-US/APP_IPHONE_65/01-gemeinsam.png",
+      "bytes": 1494308,
+      "sha256": "e9f1d04479385fa9a00ac8e32f0923b51fa1069bba055dbd5cf413ff5a06e990"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t1-gemeinsam/en-US/APP_IPHONE_65/02-mahlzeiten.png",
+      "bytes": 993529,
+      "sha256": "c3268127af7196f14d53e87cbab36e4983863c6f2458476cea9930c41d8d8537"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t1-gemeinsam/en-US/APP_IPHONE_65/03-familienalltag.png",
+      "bytes": 1445755,
+      "sha256": "e50ec5ee10b7298b4d6df8ffac0993c6a73e56229676b6fedb9386028b0ffee5"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t1-gemeinsam/en-US/APP_IPHONE_65/04-schlaf.png",
+      "bytes": 1312280,
+      "sha256": "104633312a445f692b10767e616bf90b6728800e6718240b872515dcc298a5ad"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t1-gemeinsam/en-US/APP_IPHONE_65/05-schwangerschaft.png",
+      "bytes": 1077466,
+      "sha256": "b25063fe03df8e8481443b760589417374366755c156d94a8486339f348a395e"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t1-gemeinsam/en-US/APP_IPHONE_65/06-erinnerungen.png",
+      "bytes": 1242910,
+      "sha256": "a3b0e49081b6172e791d8af9963fe901f3e352c7f88ea245cd89ad83f8bd932e"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t1-gemeinsam/en-US/APP_IPHONE_65/07-babywetter.png",
+      "bytes": 1163472,
+      "sha256": "b72d19fc8a2bfe0e54b423cc4e3edbc6b41bcb3b390e689197a0e1f17676b756"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t1-gemeinsam/en-US/APP_IPHONE_67/01-gemeinsam.png",
+      "bytes": 1558733,
+      "sha256": "ace01ffa97a1c2506de0e94ae354f090983de764a8ad1ef77f92412d6c0f213e"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t1-gemeinsam/en-US/APP_IPHONE_67/02-mahlzeiten.png",
+      "bytes": 1036589,
+      "sha256": "0e42cc20854d2cb45edf4a78bd3afc1d6ff1b9b214f84eb896678eb5a6e38a82"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t1-gemeinsam/en-US/APP_IPHONE_67/03-familienalltag.png",
+      "bytes": 1505387,
+      "sha256": "fac6ccd6a87e31fb7207752c77bcf9a38e5d42b95629488da290b05051b19e12"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t1-gemeinsam/en-US/APP_IPHONE_67/04-schlaf.png",
+      "bytes": 1368280,
+      "sha256": "cfb875104f83b32cccc4be50979469ff76cc678c00eefb136c3daf9317ac99f4"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t1-gemeinsam/en-US/APP_IPHONE_67/05-schwangerschaft.png",
+      "bytes": 1121425,
+      "sha256": "28b6032722d175d05bc06165d2e27d783c591c85fdd9512ac9d8bc92a65dac75"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t1-gemeinsam/en-US/APP_IPHONE_67/06-erinnerungen.png",
+      "bytes": 1295926,
+      "sha256": "70acd2c0156d6a6f81c1022fae1fc8c8fbe7cf0778cc137cadaff0e83fde1333"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t1-gemeinsam/en-US/APP_IPHONE_67/07-babywetter.png",
+      "bytes": 1212846,
+      "sha256": "b927e22102dc37782c7dd540d20cbf678ae1061c3ce9b48cf308f67543490afe"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t1-gemeinsam/es-ES/APP_IPAD_PRO_3GEN_129/01-gemeinsam.png",
+      "bytes": 2047612,
+      "sha256": "85a96c407184a7c3e01dabfe2330f7b303754c65ac137d05e9040925490369a4"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t1-gemeinsam/es-ES/APP_IPAD_PRO_3GEN_129/02-mahlzeiten.png",
+      "bytes": 1495029,
+      "sha256": "ea7796f89d34d13f65b5aa7be207831d160d6c1303a89bbb79e145db5dea1396"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t1-gemeinsam/es-ES/APP_IPAD_PRO_3GEN_129/03-familienalltag.png",
+      "bytes": 2428777,
+      "sha256": "e63581e470213e4af8b7c5bd0f90ed6682049fd4db3532f8e0e156e12e170af8"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t1-gemeinsam/es-ES/APP_IPAD_PRO_3GEN_129/04-schlaf.png",
+      "bytes": 1972581,
+      "sha256": "186f7bd522cfbdd283cdd50c351bccc352211e26b6e18a64cfa4e165b2dcd167"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t1-gemeinsam/es-ES/APP_IPAD_PRO_3GEN_129/05-schwangerschaft.png",
+      "bytes": 1776163,
+      "sha256": "1a30b0e096e38e42403b72f6bca4e8efa0d1dac56f6ff8397ce6066e7bd3f1e2"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t1-gemeinsam/es-ES/APP_IPAD_PRO_3GEN_129/06-erinnerungen.png",
+      "bytes": 1775738,
+      "sha256": "5b84059559c6645ce7ebf12d36ea7d2ec61fdf068a80d86bacd2460b962cf36d"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t1-gemeinsam/es-ES/APP_IPAD_PRO_3GEN_129/07-babywetter.png",
+      "bytes": 1560516,
+      "sha256": "32429a269c326084869e85d81dfde0793d3afab4a34b419611a1549c32ded357"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t1-gemeinsam/es-ES/APP_IPHONE_65/01-gemeinsam.png",
+      "bytes": 1494772,
+      "sha256": "758ed083d11308d1007da5de8672401e745da4b518bdbb3bffa752b0d5ae99dd"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t1-gemeinsam/es-ES/APP_IPHONE_65/02-mahlzeiten.png",
+      "bytes": 996265,
+      "sha256": "33834dbd31d49c008f79fb42fa310fb01f8e7a3c9a6c3f1f3633f5294e445268"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t1-gemeinsam/es-ES/APP_IPHONE_65/03-familienalltag.png",
+      "bytes": 1422986,
+      "sha256": "f0b7c79f5d08d590a649093de207dd1709211ef626e3849062359a0265e3479e"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t1-gemeinsam/es-ES/APP_IPHONE_65/04-schlaf.png",
+      "bytes": 1278200,
+      "sha256": "4d3d3684548b3320ee98553a0fdc89d853754e3308bfca9775b476dbdfae6b11"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t1-gemeinsam/es-ES/APP_IPHONE_65/05-schwangerschaft.png",
+      "bytes": 1186574,
+      "sha256": "3815decd7a5cdfa1af83afcf406c0785d72de9bbe6c39c2d0e9c0a5ff774866a"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t1-gemeinsam/es-ES/APP_IPHONE_65/06-erinnerungen.png",
+      "bytes": 1265838,
+      "sha256": "8bcb21c54caebb64233115f20dc3cf54a4f73bac233264ecf93fcdee7e260670"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t1-gemeinsam/es-ES/APP_IPHONE_65/07-babywetter.png",
+      "bytes": 1122530,
+      "sha256": "ce822c0c73dcba62987fa4a1ac530dddc68505ae4f34113081a95a945a446868"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t1-gemeinsam/es-ES/APP_IPHONE_67/01-gemeinsam.png",
+      "bytes": 1561535,
+      "sha256": "b24687cbe2c076b22e997187d5b7755dc40570cc2b5017637e5ca155fb5d4c53"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t1-gemeinsam/es-ES/APP_IPHONE_67/02-mahlzeiten.png",
+      "bytes": 1038421,
+      "sha256": "84a10dc5ab0cfeca7574fcf020814388ec7d0e6e16151fd80cfa12f411e22d79"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t1-gemeinsam/es-ES/APP_IPHONE_67/03-familienalltag.png",
+      "bytes": 1483233,
+      "sha256": "8901c6c2252eb42480159aa76d9768ea89349c88caa0f975ee6b21829e8c5d42"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t1-gemeinsam/es-ES/APP_IPHONE_67/04-schlaf.png",
+      "bytes": 1331654,
+      "sha256": "16aea73f7e5d42fc299eb5906873867cc84d5077422800cc7790116e414a9135"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t1-gemeinsam/es-ES/APP_IPHONE_67/05-schwangerschaft.png",
+      "bytes": 1235677,
+      "sha256": "4a3e04a899d8f0acc5e6f20ad883228c8c7012d5a1263ca14bb6735baf7228b6"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t1-gemeinsam/es-ES/APP_IPHONE_67/06-erinnerungen.png",
+      "bytes": 1321889,
+      "sha256": "3216055790212761fd78b2657a58d471b9ba7182454373461bbef9b4e777ae9a"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t1-gemeinsam/es-ES/APP_IPHONE_67/07-babywetter.png",
+      "bytes": 1174181,
+      "sha256": "05b45d1c9de0b49f93a3bf2b002ba501454fc7727be14db8cb300a0b1c108a45"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t4-kraeftig/de-DE/APP_IPAD_PRO_3GEN_129/01-mahlzeiten.png",
+      "bytes": 1468647,
+      "sha256": "f9d42b6cb85500cf37fc3fc45777daccd2d63e0792896ddbe2ba9055d7d49b14"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t4-kraeftig/de-DE/APP_IPAD_PRO_3GEN_129/02-gemeinsam.png",
+      "bytes": 2035257,
+      "sha256": "31c6c38cdd4e2d801302503c60b82c0429ccd3a63c6a62871957f2b6802af5c8"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t4-kraeftig/de-DE/APP_IPAD_PRO_3GEN_129/03-schlaf.png",
+      "bytes": 1763111,
+      "sha256": "7ca6db128cd4e1b59cd399b293df6467f9b96d49b6b2a531262ca417e964f502"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t4-kraeftig/de-DE/APP_IPAD_PRO_3GEN_129/04-schwangerschaft.png",
+      "bytes": 1770408,
+      "sha256": "4c6dc0d21e5a6762e22090152997be4380cda72fb2e5b31fcbd06c2e52dd0a6a"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t4-kraeftig/de-DE/APP_IPAD_PRO_3GEN_129/05-erinnerungen.png",
+      "bytes": 1763300,
+      "sha256": "71d7adf3a0bb0416e9db2b2d0c374bb26b1c7242097dcae94952b2e46b6dc5ba"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t4-kraeftig/de-DE/APP_IPAD_PRO_3GEN_129/06-familienalltag.png",
+      "bytes": 2422913,
+      "sha256": "afd1402a4db9959cb2171bc4e391f190905e3ec7b85e9e0b61fde495a788c2ff"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t4-kraeftig/de-DE/APP_IPAD_PRO_3GEN_129/07-babywetter.png",
+      "bytes": 1540368,
+      "sha256": "56e0be056ffb531cff7f3c45c8048090dca872234a0ed7ad6a27c8d07ab5d1e0"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t4-kraeftig/de-DE/APP_IPHONE_65/01-mahlzeiten.png",
+      "bytes": 966827,
+      "sha256": "e045c06dcee9961235d7f6192f181a0ef6853e65fe212ef7ce3bc9b60d5fa45d"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t4-kraeftig/de-DE/APP_IPHONE_65/02-gemeinsam.png",
+      "bytes": 1462605,
+      "sha256": "326d65d564105cef05d79e0c130fb23418b9dbfac580ecbde142e870d9ac1357"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t4-kraeftig/de-DE/APP_IPHONE_65/03-schlaf.png",
+      "bytes": 1260986,
+      "sha256": "2164cba2f27a1aa5b6e6a4814627cb73725b3684234b127eea191e011468dd77"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t4-kraeftig/de-DE/APP_IPHONE_65/04-schwangerschaft.png",
+      "bytes": 1051266,
+      "sha256": "ef27eb1f72028c32aafaf760edd9ed09679235d527bbaa32c1f7481a289b41c1"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t4-kraeftig/de-DE/APP_IPHONE_65/05-erinnerungen.png",
+      "bytes": 1218766,
+      "sha256": "bc290f49072083af7e6135340b60152d9810a2d8c9bd41f00942743864a7440e"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t4-kraeftig/de-DE/APP_IPHONE_65/06-familienalltag.png",
+      "bytes": 1393236,
+      "sha256": "8c653ad9089f71957bcc7336514ea92f6b85ce09cc85b04370d76c9347df99c5"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t4-kraeftig/de-DE/APP_IPHONE_65/07-babywetter.png",
+      "bytes": 1186792,
+      "sha256": "0e91401233b9a979a8a136bfd78182d570c7a1226c683afd215b73f9f60bbbe6"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t4-kraeftig/de-DE/APP_IPHONE_67/01-mahlzeiten.png",
+      "bytes": 1001803,
+      "sha256": "8fe980de881fa685cde3b9b0fea3f9f18ff3b6d945e89142ef03cf9b39150c54"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t4-kraeftig/de-DE/APP_IPHONE_67/02-gemeinsam.png",
+      "bytes": 1519798,
+      "sha256": "aab8eac71a69d40a09a6b778cba52ea934c62c15119b9ff54e635ba44b87f600"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t4-kraeftig/de-DE/APP_IPHONE_67/03-schlaf.png",
+      "bytes": 1309628,
+      "sha256": "3cf2bafb596bf021560386b3fc900ba45b25ceb0e5f9a7b9c94c32afc3fb5e64"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t4-kraeftig/de-DE/APP_IPHONE_67/04-schwangerschaft.png",
+      "bytes": 1085341,
+      "sha256": "e26c32e657441253280a68361aad0c145d1f8453daeecf832e0a3a0a05830485"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t4-kraeftig/de-DE/APP_IPHONE_67/05-erinnerungen.png",
+      "bytes": 1263253,
+      "sha256": "898482b0acbff320aacbc0638cdbb30d3ba4631f943ea81a6fcabfa56786581f"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t4-kraeftig/de-DE/APP_IPHONE_67/06-familienalltag.png",
+      "bytes": 1447728,
+      "sha256": "20c1819774833ffc25b65c8773cf485c6b3258a462bc9c0193d89c64890d68a1"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t4-kraeftig/de-DE/APP_IPHONE_67/07-babywetter.png",
+      "bytes": 1231865,
+      "sha256": "3e9a4a365d554b7afc17eca8faa33c7d629791dad1ec69a95e1a00fef6ee698e"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t4-kraeftig/en-US/APP_IPAD_PRO_3GEN_129/01-mahlzeiten.png",
+      "bytes": 1454385,
+      "sha256": "96bed908c5c76ee9be1fc7de75f8fae6a2a9f6c97b40c71f01332c9eea7a2c10"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t4-kraeftig/en-US/APP_IPAD_PRO_3GEN_129/02-gemeinsam.png",
+      "bytes": 2032440,
+      "sha256": "584c9b6b001529d20c531d647f24756bf4f911e6ce60f3d4ee3dcb3d76dc6133"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t4-kraeftig/en-US/APP_IPAD_PRO_3GEN_129/03-schlaf.png",
+      "bytes": 1755933,
+      "sha256": "6d81e8b20d51de64d9ebc7eb0411a0a32c741d4060fdc6c88d9efa3d0f7ee426"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t4-kraeftig/en-US/APP_IPAD_PRO_3GEN_129/04-schwangerschaft.png",
+      "bytes": 1755906,
+      "sha256": "38b001e113b807dcb3c11596f2d6ccbb85eff27551cc179bc03c41e2687aabec"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t4-kraeftig/en-US/APP_IPAD_PRO_3GEN_129/05-erinnerungen.png",
+      "bytes": 1751236,
+      "sha256": "fcdf36c700349d38f870f8106cbce93eb44cce3eabf903fd0b287de7c7bad352"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t4-kraeftig/en-US/APP_IPAD_PRO_3GEN_129/06-familienalltag.png",
+      "bytes": 2416031,
+      "sha256": "d53ce1cd993f179c96ed7d4ef252370521093840c2d875901ce2f0cd3cce26be"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t4-kraeftig/en-US/APP_IPAD_PRO_3GEN_129/07-babywetter.png",
+      "bytes": 1361068,
+      "sha256": "5cb2a944bcf270b1a9181ca2517b9f074e450b5aaa26ca9ce7658f228c482ac4"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t4-kraeftig/en-US/APP_IPHONE_65/01-mahlzeiten.png",
+      "bytes": 957258,
+      "sha256": "ed6802a59c465652ba1556acae7c1058ed5056ee9ffe3e226c021edf0376c752"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t4-kraeftig/en-US/APP_IPHONE_65/02-gemeinsam.png",
+      "bytes": 1462442,
+      "sha256": "1990f0f5a6c092e06a4089bfd4d79a14d44d74544952ea0dbe64364b53b931cc"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t4-kraeftig/en-US/APP_IPHONE_65/03-schlaf.png",
+      "bytes": 1276126,
+      "sha256": "8fe821ce5b7fa686bf81246a3489e6bb7f269222bc8fdb1fbf2fdbf2ec677d92"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t4-kraeftig/en-US/APP_IPHONE_65/04-schwangerschaft.png",
+      "bytes": 1044718,
+      "sha256": "174ef630465ea1305c044d8945e1070dd7904fad5af9628fde656e99791fb6e2"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t4-kraeftig/en-US/APP_IPHONE_65/05-erinnerungen.png",
+      "bytes": 1209682,
+      "sha256": "141c4d8c6942ebc5c250df9770e0740c19e301883cb49164ab7723c175891560"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t4-kraeftig/en-US/APP_IPHONE_65/06-familienalltag.png",
+      "bytes": 1410442,
+      "sha256": "9b48e0116fa5c0d05c6086ecda37ee195b1635522f13d987b01c1579a13ac726"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t4-kraeftig/en-US/APP_IPHONE_65/07-babywetter.png",
+      "bytes": 1130852,
+      "sha256": "7cbe0ba92e6f49a59743a8cdd072ebdf79e5afdaa8bbc806a06759f8b0ee40c6"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t4-kraeftig/en-US/APP_IPHONE_67/01-mahlzeiten.png",
+      "bytes": 994210,
+      "sha256": "a5c50eb2b0dc80370b31645209a70236f072f9aff72d36007cdfb3a2a6935e01"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t4-kraeftig/en-US/APP_IPHONE_67/02-gemeinsam.png",
+      "bytes": 1518003,
+      "sha256": "a6b9cbba64955569655d8e77c1cf970fb553e904fbe79acc94b1d499238feb68"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t4-kraeftig/en-US/APP_IPHONE_67/03-schlaf.png",
+      "bytes": 1325560,
+      "sha256": "2a2e1a4a57b34d72cb04eafee30272684ef52dbb3b45f5d62d8c7711c7f5e1e8"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t4-kraeftig/en-US/APP_IPHONE_67/04-schwangerschaft.png",
+      "bytes": 1080313,
+      "sha256": "88f15e382dedbb788be4492fcb09f9e7da07a2dc6bf9b18adb4a8decf98e1c7f"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t4-kraeftig/en-US/APP_IPHONE_67/05-erinnerungen.png",
+      "bytes": 1257076,
+      "sha256": "664a1b39a240ef83eae00190d99207c0c116121266c246e508b3cc723b8fdb23"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t4-kraeftig/en-US/APP_IPHONE_67/06-familienalltag.png",
+      "bytes": 1462691,
+      "sha256": "4b739b85aebf416eb6490732ace40bcc454050947e33cdcadfd3bd6b78cb9730"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t4-kraeftig/en-US/APP_IPHONE_67/07-babywetter.png",
+      "bytes": 1173071,
+      "sha256": "de5fe02358b05ee459c5ba92db96c37461f3fbcdfae94373cc87988e5d337aa6"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t4-kraeftig/es-ES/APP_IPAD_PRO_3GEN_129/01-mahlzeiten.png",
+      "bytes": 1470981,
+      "sha256": "3e01b3379bb46762e348f5ad3e2cd151a277d0cd0f1aea1c1165d265c5ae4183"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t4-kraeftig/es-ES/APP_IPAD_PRO_3GEN_129/02-gemeinsam.png",
+      "bytes": 2039709,
+      "sha256": "ae56d340961620104bf29372de0cc791861f5df883c74f3cfa7a3ad6b4c8ee05"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t4-kraeftig/es-ES/APP_IPAD_PRO_3GEN_129/03-schlaf.png",
+      "bytes": 1966774,
+      "sha256": "4b78e99f60fe1a5c4fe7c58e2793dab64170fb8fe3160570d9b3e1cde867147d"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t4-kraeftig/es-ES/APP_IPAD_PRO_3GEN_129/04-schwangerschaft.png",
+      "bytes": 1764627,
+      "sha256": "e05752b1341a3a66489c274845c110187ded0443eef91f7d9791b25d6701d1aa"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t4-kraeftig/es-ES/APP_IPAD_PRO_3GEN_129/05-erinnerungen.png",
+      "bytes": 1763204,
+      "sha256": "99cb2e7d2a423ad047eb9dc4ced9168e7bb8498c49fc1e84dd4743c9ce7a15cb"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t4-kraeftig/es-ES/APP_IPAD_PRO_3GEN_129/06-familienalltag.png",
+      "bytes": 2420006,
+      "sha256": "290e6c3f818db0a904b30b1592535b7b51143df4189caa025ef14f962b1d21c0"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t4-kraeftig/es-ES/APP_IPAD_PRO_3GEN_129/07-babywetter.png",
+      "bytes": 1549812,
+      "sha256": "fc717a058f4b8cad01b89e1c8ef13d44a35428856cd7539adaa912b142790bf5"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t4-kraeftig/es-ES/APP_IPHONE_65/01-mahlzeiten.png",
+      "bytes": 955941,
+      "sha256": "852389f07bfa5a73e7a20dbf7dc10d5ae9157cc5086c156e5cabd53509c0fe2a"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t4-kraeftig/es-ES/APP_IPHONE_65/02-gemeinsam.png",
+      "bytes": 1464970,
+      "sha256": "272d1b87ba633f999fa93441bfd9c263aedd20b9a6e42e0a6bf4369355df292f"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t4-kraeftig/es-ES/APP_IPHONE_65/03-schlaf.png",
+      "bytes": 1247303,
+      "sha256": "05419ac57304fdf714fa4e868d449f4f95f8189ef19e6e1b64a279f44664fd07"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t4-kraeftig/es-ES/APP_IPHONE_65/04-schwangerschaft.png",
+      "bytes": 1152107,
+      "sha256": "ce5035dd1de45f9bb7b8a4804f460d1bfcbd5733ce9afcb8fc62bbae8690d08b"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t4-kraeftig/es-ES/APP_IPHONE_65/05-erinnerungen.png",
+      "bytes": 1233211,
+      "sha256": "6aca188727cb85178e98a0b6d2204d7115fba3931d349b53590550484fe63717"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t4-kraeftig/es-ES/APP_IPHONE_65/06-familienalltag.png",
+      "bytes": 1388200,
+      "sha256": "f89c994d69d6334c957e3da2a0c8af811f61a7721af73a98c57971d86a58d53a"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t4-kraeftig/es-ES/APP_IPHONE_65/07-babywetter.png",
+      "bytes": 1091287,
+      "sha256": "c52f6f455509d090cfb22fc0cc4277480eddc8d0ab516ca46926c65d45d91b16"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t4-kraeftig/es-ES/APP_IPHONE_67/01-mahlzeiten.png",
+      "bytes": 990661,
+      "sha256": "88654bfdfce0d434cfb62b44047d3b0eede93fa4ebd972359b19662280aa0373"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t4-kraeftig/es-ES/APP_IPHONE_67/02-gemeinsam.png",
+      "bytes": 1523619,
+      "sha256": "9a066997e0a66c73f111520136e4e0fe3fd6afc6eba22e447dc781941e1617e1"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t4-kraeftig/es-ES/APP_IPHONE_67/03-schlaf.png",
+      "bytes": 1292787,
+      "sha256": "30b2beac58118f17fe52db6df3d717f4b20b3ae28ec753214ea11dec7ebf41be"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t4-kraeftig/es-ES/APP_IPHONE_67/04-schwangerschaft.png",
+      "bytes": 1194353,
+      "sha256": "c26a25cf84a25df197762fa57ee10f930a2dcb349d016d922e1d593c9b08660b"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t4-kraeftig/es-ES/APP_IPHONE_67/05-erinnerungen.png",
+      "bytes": 1282208,
+      "sha256": "5f7463421788a752749e9c9ba03f82d288ed8deed641973a8289a028455ee21b"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t4-kraeftig/es-ES/APP_IPHONE_67/06-familienalltag.png",
+      "bytes": 1441403,
+      "sha256": "82ff5cd11b9961bde3905088afb74e0052d5ba68c76fac87a153b93a41d21519"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t4-kraeftig/es-ES/APP_IPHONE_67/07-babywetter.png",
+      "bytes": 1132538,
+      "sha256": "908347f4f55346b16ef85214e71b6799434840814d2f50f2d76bf332aa5e6763"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t6-emotion/de-DE/APP_IPAD_PRO_3GEN_129/01-mahlzeiten.png",
+      "bytes": 1486663,
+      "sha256": "c24e879e75454ccadec566dd0bd40614e91b24ab1ae9501a0f2c6bc7c1269a05"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t6-emotion/de-DE/APP_IPAD_PRO_3GEN_129/02-gemeinsam.png",
+      "bytes": 2047689,
+      "sha256": "01b92c3a278d3d73f0c108cc9ff189724dac97a915a94382403f13e6bca9872f"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t6-emotion/de-DE/APP_IPAD_PRO_3GEN_129/03-schwangerschaft.png",
+      "bytes": 1788221,
+      "sha256": "9785fb1ae4930c16520f31b2e9fbff2d79316a29ff6c7376ee14ea5366470c48"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t6-emotion/de-DE/APP_IPAD_PRO_3GEN_129/04-schlaf.png",
+      "bytes": 1766889,
+      "sha256": "3672a4f5e4219ed7982f18a6215ae4b8dcb6421f4a29b9ec2069341fa654cc2d"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t6-emotion/de-DE/APP_IPAD_PRO_3GEN_129/05-erinnerungen.png",
+      "bytes": 1775193,
+      "sha256": "2f6a8665f947761c6b7a3af465fcf509a7893c6c2cc23ccb4acdc069a7762152"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t6-emotion/de-DE/APP_IPAD_PRO_3GEN_129/06-familienalltag.png",
+      "bytes": 2423797,
+      "sha256": "387dd77ce95d0ffae63a273dc27f9e39b970cbede9751d5740a7f368098764b3"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t6-emotion/de-DE/APP_IPAD_PRO_3GEN_129/07-babywetter.png",
+      "bytes": 1549335,
+      "sha256": "a664c2a6bc9d48b1f97cfb187279c8d8f41988dafdc989c8f3782fb588a82ac7"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t6-emotion/de-DE/APP_IPHONE_65/01-mahlzeiten.png",
+      "bytes": 1004073,
+      "sha256": "728c9d3dad8e70130fec6559ee0eaea4c86c429d60c8ccc537c7648ea6bbece0"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t6-emotion/de-DE/APP_IPHONE_65/02-gemeinsam.png",
+      "bytes": 1495504,
+      "sha256": "60c740c5cd44868e8f913a5c9abee90db68e38444abd2fce3cafd70f2c875f0d"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t6-emotion/de-DE/APP_IPHONE_65/03-schwangerschaft.png",
+      "bytes": 1088261,
+      "sha256": "0e6eb2c7ac5981fdc3dfadc52fa55bc22accf77e87e447a1f02cf1e3c7532fd3"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t6-emotion/de-DE/APP_IPHONE_65/04-schlaf.png",
+      "bytes": 1290470,
+      "sha256": "9b923bc672abd4039eb7c863bc30a893c82ba32c492586a80deba423c50f8a56"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t6-emotion/de-DE/APP_IPHONE_65/05-erinnerungen.png",
+      "bytes": 1249657,
+      "sha256": "5b61bcd52b95506c87e32c61ea41803bb5dbf9d6801a159a918427c405fa8b62"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t6-emotion/de-DE/APP_IPHONE_65/06-familienalltag.png",
+      "bytes": 1425509,
+      "sha256": "fa3859770acd241856a5614145d5984c4d2516916e41957d7c27dddc2692c530"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t6-emotion/de-DE/APP_IPHONE_65/07-babywetter.png",
+      "bytes": 1219194,
+      "sha256": "945668e0540352379793376c8d1d347c712167fb93ab34de223f575215434be4"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t6-emotion/de-DE/APP_IPHONE_67/01-mahlzeiten.png",
+      "bytes": 1045286,
+      "sha256": "b6a0565f2bb193c31587cb2168417a506ed7532cd81ec3361e499afaca1c6e52"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t6-emotion/de-DE/APP_IPHONE_67/02-gemeinsam.png",
+      "bytes": 1561414,
+      "sha256": "b642336b1730c261b9298727869c24723ec8302720d74a3176f1709c65ac0456"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t6-emotion/de-DE/APP_IPHONE_67/03-schwangerschaft.png",
+      "bytes": 1132674,
+      "sha256": "82133fdc8c85c6df3a0fbe71f3c6276d2e37354c35d7905dd88af6f25889d55a"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t6-emotion/de-DE/APP_IPHONE_67/04-schlaf.png",
+      "bytes": 1345420,
+      "sha256": "490fd8159b0b31e21b347612168c538c405db9d27b71d1fd395c6f73757b9fdc"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t6-emotion/de-DE/APP_IPHONE_67/05-erinnerungen.png",
+      "bytes": 1302772,
+      "sha256": "6206a256aebe8b072c2e0bdaf4ea5dd68a18c812271a55f26ae6f7ce546f039a"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t6-emotion/de-DE/APP_IPHONE_67/06-familienalltag.png",
+      "bytes": 1486630,
+      "sha256": "d0e3e090dfdf36979a5bcad5337a956585bcc794309b5e85f897744ee48bf6cf"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t6-emotion/de-DE/APP_IPHONE_67/07-babywetter.png",
+      "bytes": 1272708,
+      "sha256": "6083c94d340670e701b4e7e74dfeb301a8b9bd7129626b591c7fe702906c0d30"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t6-emotion/en-US/APP_IPAD_PRO_3GEN_129/01-mahlzeiten.png",
+      "bytes": 1470664,
+      "sha256": "46321335fbce1f2fc02563cdb9c5e9f3ffcb07cf8227c71d38a3ee70b766348c"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t6-emotion/en-US/APP_IPAD_PRO_3GEN_129/02-gemeinsam.png",
+      "bytes": 2047120,
+      "sha256": "8a2feb2a9f6525ec772d641d6ed2fbeb7614c002846eaff1a3deb424ac424642"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t6-emotion/en-US/APP_IPAD_PRO_3GEN_129/03-schwangerschaft.png",
+      "bytes": 1772343,
+      "sha256": "59feb2d8f604713e77ba4c8c7c192a401b5b64f18fb139808d0007adedff1294"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t6-emotion/en-US/APP_IPAD_PRO_3GEN_129/04-schlaf.png",
+      "bytes": 1761442,
+      "sha256": "83694ee70789360931987f9fb93ded07554f3793ca192b44c845f26f02605c29"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t6-emotion/en-US/APP_IPAD_PRO_3GEN_129/05-erinnerungen.png",
+      "bytes": 1762591,
+      "sha256": "37eb275622b9d3e0c0b0bd32cc6b6df6ae80fe19f3fd35efd23c45a39ba737fd"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t6-emotion/en-US/APP_IPAD_PRO_3GEN_129/06-familienalltag.png",
+      "bytes": 2426322,
+      "sha256": "c1a41aae8101af026e09c5889c9861178cfbda320fba7711e850cd01f6a7b2c0"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t6-emotion/en-US/APP_IPAD_PRO_3GEN_129/07-babywetter.png",
+      "bytes": 1373878,
+      "sha256": "200ee4bb060d36cb0e75e8ef43eabd694ff3bdba17245156d25dccf000f8102b"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t6-emotion/en-US/APP_IPHONE_65/01-mahlzeiten.png",
+      "bytes": 995449,
+      "sha256": "ba253e8b977bfa9979b1c51f7834db02f8b45521d62fb10452f23c42486e825e"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t6-emotion/en-US/APP_IPHONE_65/02-gemeinsam.png",
+      "bytes": 1495231,
+      "sha256": "15c32eb9064f4e780c9a61f3f242d079215a0a9c8303f551e307172fd2286803"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t6-emotion/en-US/APP_IPHONE_65/03-schwangerschaft.png",
+      "bytes": 1079846,
+      "sha256": "67360f1ab4c1d695936c39309670ad7ffa93925e307675a28d221714384c18c2"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t6-emotion/en-US/APP_IPHONE_65/04-schlaf.png",
+      "bytes": 1306070,
+      "sha256": "10377ee25d54d435f7a1cead1baae3832cdbc3c2d3f879c0f9449b4835750dde"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t6-emotion/en-US/APP_IPHONE_65/05-erinnerungen.png",
+      "bytes": 1242910,
+      "sha256": "a3b0e49081b6172e791d8af9963fe901f3e352c7f88ea245cd89ad83f8bd932e"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t6-emotion/en-US/APP_IPHONE_65/06-familienalltag.png",
+      "bytes": 1444766,
+      "sha256": "a280c506c3621f2a94e51460c565590cb78ec31190de7c34c2d178019cdb6c51"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t6-emotion/en-US/APP_IPHONE_65/07-babywetter.png",
+      "bytes": 1162509,
+      "sha256": "708546e90afba01d2493075579dcfdc89da15a0665becc57a85afa10db12ca47"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t6-emotion/en-US/APP_IPHONE_67/01-mahlzeiten.png",
+      "bytes": 1037086,
+      "sha256": "8c0549ef3fdee272dc9c7742241cbf489675e0a9bf0236b87e1dc55080c40079"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t6-emotion/en-US/APP_IPHONE_67/02-gemeinsam.png",
+      "bytes": 1560624,
+      "sha256": "757d3ec6c1c7aba71893150a521fc003645f536ecd117652173f885731fd10bd"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t6-emotion/en-US/APP_IPHONE_67/03-schwangerschaft.png",
+      "bytes": 1123855,
+      "sha256": "0945c34c8b9d723d9654f0fb41ed5068bf38ea88b1b50c46781c8d907e2f1c1f"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t6-emotion/en-US/APP_IPHONE_67/04-schlaf.png",
+      "bytes": 1364348,
+      "sha256": "9f2bb93c0125a97ffb8f123a59d33c437c6422896084fbe29dd29a20d4a61a22"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t6-emotion/en-US/APP_IPHONE_67/05-erinnerungen.png",
+      "bytes": 1295926,
+      "sha256": "70acd2c0156d6a6f81c1022fae1fc8c8fbe7cf0778cc137cadaff0e83fde1333"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t6-emotion/en-US/APP_IPHONE_67/06-familienalltag.png",
+      "bytes": 1505755,
+      "sha256": "f9392b4670ea2257a50d30baa620666a6b81c4ae13d975874908a1b24ef37c1b"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t6-emotion/en-US/APP_IPHONE_67/07-babywetter.png",
+      "bytes": 1212846,
+      "sha256": "b927e22102dc37782c7dd540d20cbf678ae1061c3ce9b48cf308f67543490afe"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t6-emotion/es-ES/APP_IPAD_PRO_3GEN_129/01-mahlzeiten.png",
+      "bytes": 1487739,
+      "sha256": "45826bda056a2a2bb569e8d940aad4e5897e01928ca08ae2fe6ea9f19340bc4d"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t6-emotion/es-ES/APP_IPAD_PRO_3GEN_129/02-gemeinsam.png",
+      "bytes": 2048255,
+      "sha256": "ef9dc29fbabcbb3f995c4c9f651e500e57c75f76a69e4b328cb853569a4693ae"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t6-emotion/es-ES/APP_IPAD_PRO_3GEN_129/03-schwangerschaft.png",
+      "bytes": 1780809,
+      "sha256": "1e19e283af3cdaddcaa33d21a3df673fba4711af383fa3ae049858d9b4d7f558"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t6-emotion/es-ES/APP_IPAD_PRO_3GEN_129/04-schlaf.png",
+      "bytes": 1974178,
+      "sha256": "acf20905e378814903569c17f02c0844c2004fc89f09f19eaa5c2c6c46739614"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t6-emotion/es-ES/APP_IPAD_PRO_3GEN_129/05-erinnerungen.png",
+      "bytes": 1775738,
+      "sha256": "5b84059559c6645ce7ebf12d36ea7d2ec61fdf068a80d86bacd2460b962cf36d"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t6-emotion/es-ES/APP_IPAD_PRO_3GEN_129/06-familienalltag.png",
+      "bytes": 2423756,
+      "sha256": "319fc5b73432c713c49cafa5bf7b8cf82f451f4285cf792abe511c67628433cb"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t6-emotion/es-ES/APP_IPAD_PRO_3GEN_129/07-babywetter.png",
+      "bytes": 1560516,
+      "sha256": "32429a269c326084869e85d81dfde0793d3afab4a34b419611a1549c32ded357"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t6-emotion/es-ES/APP_IPHONE_65/01-mahlzeiten.png",
+      "bytes": 991984,
+      "sha256": "0472b72803e675031f91591a38af7cec2e3a6dd1d7fd82046b45878205eae1e7"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t6-emotion/es-ES/APP_IPHONE_65/02-gemeinsam.png",
+      "bytes": 1494192,
+      "sha256": "a280fa452ebff8417d7576112b2498e6dc3e10d5eb856c84f2e9c08fa62fbb91"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t6-emotion/es-ES/APP_IPHONE_65/03-schwangerschaft.png",
+      "bytes": 1189532,
+      "sha256": "80cc97d500e7424eacb4c0351fcb6eb5d367c23a3d4fcb9d796bda07c2c844e0"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t6-emotion/es-ES/APP_IPHONE_65/04-schlaf.png",
+      "bytes": 1279612,
+      "sha256": "91b38839b99ac6a93dc964e08022fc37151d3af1d018b9eb94dd0f05bc085d89"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t6-emotion/es-ES/APP_IPHONE_65/05-erinnerungen.png",
+      "bytes": 1265784,
+      "sha256": "e0c4fae12d249718410b0300f85ab718bfc513cf070b1a65084eb331c060c8e9"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t6-emotion/es-ES/APP_IPHONE_65/06-familienalltag.png",
+      "bytes": 1422441,
+      "sha256": "8eb25980e6d20c0ebe01d85a0d904fd7d76bf6ecab69a0d204d4052ff414891e"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t6-emotion/es-ES/APP_IPHONE_65/07-babywetter.png",
+      "bytes": 1122530,
+      "sha256": "ce822c0c73dcba62987fa4a1ac530dddc68505ae4f34113081a95a945a446868"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t6-emotion/es-ES/APP_IPHONE_67/01-mahlzeiten.png",
+      "bytes": 1034341,
+      "sha256": "8e8700ca1beb9798a2ee00cc9865a52cfca884fbd5db68923769664d312e0907"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t6-emotion/es-ES/APP_IPHONE_67/02-gemeinsam.png",
+      "bytes": 1561677,
+      "sha256": "80522f91b5b284c557049e9f0d196dd987b1f2bb4a36c9c22c5036df497c6a65"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t6-emotion/es-ES/APP_IPHONE_67/03-schwangerschaft.png",
+      "bytes": 1240093,
+      "sha256": "018fdcf6256dee735e022b8cb286c8ab9dede8373e7125cab5986c5d9f60d068"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t6-emotion/es-ES/APP_IPHONE_67/04-schlaf.png",
+      "bytes": 1331793,
+      "sha256": "ef15c30a9430ad513a7572b3143124d4138e6973b0ad89595f2665b89d9ad284"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t6-emotion/es-ES/APP_IPHONE_67/05-erinnerungen.png",
+      "bytes": 1321889,
+      "sha256": "3216055790212761fd78b2657a58d471b9ba7182454373461bbef9b4e777ae9a"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t6-emotion/es-ES/APP_IPHONE_67/06-familienalltag.png",
+      "bytes": 1482778,
+      "sha256": "eb549df905f8b8e277655aac8345c8cb6b3d8bd23617811c0366103a4ab48377"
+    },
+    {
+      "path": "marketing/app-store-ab-varianten-2026-10-22/export/t6-emotion/es-ES/APP_IPHONE_67/07-babywetter.png",
+      "bytes": 1174181,
+      "sha256": "05b45d1c9de0b49f93a3bf2b002ba501454fc7727be14db8cb300a0b1c108a45"
+    },
+    {
+      "path": "marketing/app-store-kopfzeile-2026-10-19/export/lotti-baby-kopfzeile-3840x1646.png",
+      "bytes": 4159311,
+      "sha256": "4ca6f01aae4a3b07937d754eb729c397a2647d5b1a09b373b55815abfb1f3bf5"
+    },
+    {
+      "path": "marketing/app-store-kopfzeile-2026-10-19/export/lotti-baby-suchergebnisse-de-DE-3840x2560.png",
+      "bytes": 1112751,
+      "sha256": "e34514c7e4b4d8f502b1a3c9c6c2444c99731f6b29e7ea78cbfe7dacd21c9ca1"
+    },
+    {
+      "path": "marketing/app-store-kopfzeile-2026-10-19/export/lotti-baby-suchergebnisse-en-US-3840x2560.png",
+      "bytes": 1114123,
+      "sha256": "26e6ef1e36a8d738a7e7018a5d5e96cec103e96366112c09b7ff8cb7cc9c6984"
+    },
+    {
+      "path": "marketing/app-store-kopfzeile-2026-10-19/export/lotti-baby-suchergebnisse-es-ES-3840x2560.png",
+      "bytes": 1110418,
+      "sha256": "eacb916acd47e26a520b6eeb929404584f486522657c95c48e9261d5cab43e41"
+    },
+    {
+      "path": "marketing/app-store-kopfzeile-2026-10-19/export/sicherer-ausschnitt-kopfzeile.png",
+      "bytes": 712047,
+      "sha256": "f78abd53a297457af441d4a6dbf6ac80a980eb6f544d9533db23ec92bd47f0b8"
+    },
+    {
+      "path": "marketing/app-store-kopfzeile-2026-10-19/export/sicherer-ausschnitt-suche-de-DE.png",
+      "bytes": 283847,
+      "sha256": "5d46126f872c7c9dae0a106608b6394a992dcdefc6aa4caeb1a0866a26b70a07"
+    },
+    {
+      "path": "marketing/app-store-kopfzeile-2026-10-19/export/sicherer-ausschnitt-suche-en-US.png",
+      "bytes": 279753,
+      "sha256": "b68cfb00b9ec2dced4e8a3a3c3adc8e29a1de9b40c4899f8f604f3ae163da47c"
+    },
+    {
+      "path": "marketing/app-store-kopfzeile-2026-10-19/export/sicherer-ausschnitt-suche-es-ES.png",
+      "bytes": 274660,
+      "sha256": "9e88737103d4e849e509b02cfb69af0588c937d3b44294208cc4bcceea999aa1"
+    },
+    {
+      "path": "marketing/app-store-kopfzeile-2026-10-19/export/vorschau-kopfzeile.png",
+      "bytes": 941713,
+      "sha256": "8c5cc3a6bcf856a03055f691e67d012a172c8d984da8455404312ebbf68a0ea2"
+    },
+    {
+      "path": "marketing/app-store-kopfzeile-2026-10-19/export/vorschau-suche-de-DE.png",
+      "bytes": 191323,
+      "sha256": "fd07c627dff913209abccd49199d04309c3ba941f9d2853f82db1a37bc7e1b32"
+    },
+    {
+      "path": "marketing/app-store-kopfzeile-2026-10-19/export/vorschau-suche-en-US.png",
+      "bytes": 188493,
+      "sha256": "2fdf2ccb85fd3c3da9f4e55079bc7955e6aeb505c05e9b36a4e2331b9445417f"
+    },
+    {
+      "path": "marketing/app-store-kopfzeile-2026-10-19/export/vorschau-suche-es-ES.png",
+      "bytes": 185162,
+      "sha256": "ab492635ef7f8e606c31f92be5d42865d59998e0439e10f2b4c614f5894d3e2b"
+    },
+    {
+      "path": "marketing/app-store-kopfzeile-2026-10-19/quelle/kopfzeile-illustration.png",
+      "bytes": 1577330,
+      "sha256": "a08b540470cac9a9aab085aec21d6692dbe0288ec4adf589164d8b750dd3c36c"
+    },
+    {
+      "path": "marketing/app-store-neugestaltung-2026-10-14/vergleich-pruefung.png",
+      "bytes": 581220,
+      "sha256": "97027daf874fdc7b913c92fffa5ef1e06d98b68a410deba68709010838ec196c"
+    },
+    {
+      "path": "marketing/app-store-neugestaltung-2026-10-14/icon-pruefung/icon-kleine-groessen.png",
+      "bytes": 173899,
+      "sha256": "46133644fb48e50bf6607349f56d955f137bf16003397a87920d84a2ae2f83d3"
+    },
+    {
+      "path": "marketing/app-store-neugestaltung-2026-10-14/icon-pruefung/icon-vorschlag-ohne-schrift.png",
+      "bytes": 407293,
+      "sha256": "8274df1d106283a8769c575e0e93f8d8e6cdf7dd731b00ffa86ef91fc0e3c8bd"
+    },
+    {
+      "path": "marketing/app-store-neugestaltung-2026-10-14/serie/v2-eintrag-pruefung.png",
+      "bytes": 354040,
+      "sha256": "0c9f2ff3863c760b35141fe4cf1ace07f3987f8189b31c6be03c187f4a23a1c9"
+    },
+    {
+      "path": "marketing/app-store-neugestaltung-2026-10-14/serie/v3-gemeinsam-pruefung.png",
+      "bytes": 275434,
+      "sha256": "e87b003c4fef6fbe50d210dfa59e1918664257f6461afdeeaff19aaa5904e38d"
+    },
+    {
+      "path": "marketing/app-store-neugestaltung-2026-10-14/serie/v4-schlaf-raw-pruefung.png",
+      "bytes": 649272,
+      "sha256": "5fb93cbcefb0f68dbd4ad4f18edf86a0dd8829897548bb198da0f7e5d5dc58f5"
+    },
+    {
+      "path": "marketing/app-store-neugestaltung-2026-10-14/serie/video-ende-pruefung.png",
+      "bytes": 341025,
+      "sha256": "eff1722df05cb473eb578291ce734cb8e50e16447369f996671012c7b9236335"
+    },
+    {
+      "path": "marketing/app-store-neugestaltung-2026-10-14/serie/video-pruefung.png",
+      "bytes": 1200023,
+      "sha256": "375901b29d4c850817d37efe92feba9a59b9f72f9cee72478970793ccf10931e"
+    },
+    {
+      "path": "marketing/app-store-neugestaltung-2026-10-14/serie/video-start-ergebnis-pruefung.png",
+      "bytes": 318844,
+      "sha256": "2e6cb73a5075c6407c886665359d9342229a4dcdf30c724db4926fde5333122c"
+    },
+    {
+      "path": "marketing/app-store-neugestaltung-2026-10-14/serie/video-start-pruefung.png",
+      "bytes": 349369,
+      "sha256": "2c8caca85253af452a41b1e5b03be780c8f3ee4b1f0fe029dde5cee4795d0f0a"
+    },
+    {
+      "path": "marketing/app-store-neugestaltung-2026-10-14/serie/captures/de-DE/ipad/01-mahlzeiten.png",
+      "bytes": 3209593,
+      "sha256": "9dde10138ee12cf4a4499c8ef96cad0dce5ec203c658b73bcf5f8e8314c30962"
+    },
+    {
+      "path": "marketing/app-store-neugestaltung-2026-10-14/serie/captures/de-DE/ipad/02-gemeinsam.png",
+      "bytes": 3819163,
+      "sha256": "467009b80ad927c1ea73ba42cf65c15b30d0712bdd085b1df3d964030418c9af"
+    },
+    {
+      "path": "marketing/app-store-neugestaltung-2026-10-14/serie/captures/de-DE/ipad/03-schlaf.png",
+      "bytes": 3297594,
+      "sha256": "d8e1217e64da26b0c4d0da1fb576936b8248078b9880723abf141d4d64a96314"
+    },
+    {
+      "path": "marketing/app-store-neugestaltung-2026-10-14/serie/captures/de-DE/ipad/04-schwangerschaft.png",
+      "bytes": 4069081,
+      "sha256": "d08078cb56c0c375708f5223238bfd40c32336d691e48fa54ce85d6bfecf83c6"
+    },
+    {
+      "path": "marketing/app-store-neugestaltung-2026-10-14/serie/captures/de-DE/ipad/05-erinnerungen.png",
+      "bytes": 3253434,
+      "sha256": "3cb1b82d06f0894a163916fdbd735752f154b8764a50591f38ce0fa5bf132089"
+    },
+    {
+      "path": "marketing/app-store-neugestaltung-2026-10-14/serie/captures/de-DE/ipad/06-familienalltag.png",
+      "bytes": 4544111,
+      "sha256": "81020859b74746247571db0d537296036f29d3c8e01b94398729749002a94fb9"
+    },
+    {
+      "path": "marketing/app-store-neugestaltung-2026-10-14/serie/captures/de-DE/ipad/07-babywetter.png",
+      "bytes": 3046887,
+      "sha256": "72eca36d93060b7128fd2c8177ca84e98ef90dcb80d998b3ca986fcf9b10bea7"
+    },
+    {
+      "path": "marketing/app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/01-mahlzeiten.png",
+      "bytes": 1694003,
+      "sha256": "5f169c99f1351ab773340acec7b4601a0c914f26c55ec4fea23cf0666019e41f"
+    },
+    {
+      "path": "marketing/app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/02-gemeinsam.png",
+      "bytes": 2383827,
+      "sha256": "e5f9575ba0b029db34b77d12b2025abe59017bb96c0fdb19562157a6d28a7ddb"
+    },
+    {
+      "path": "marketing/app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/03-schlaf.png",
+      "bytes": 1987983,
+      "sha256": "a2f28a2f457e1cc0929572661a32c55c5614e8187603a344a6b6c3e7c967d19c"
+    },
+    {
+      "path": "marketing/app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/04-schwangerschaft.png",
+      "bytes": 1599386,
+      "sha256": "b605a6136307fb32de896faa549e6991464c8df0df2a8d2143c480dc4ce7510a"
+    },
+    {
+      "path": "marketing/app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/05-erinnerungen.png",
+      "bytes": 1970019,
+      "sha256": "cb5e32362ad747733e7d943e0cf63a55cdebd16f350a0801c779f3f572745dc5"
+    },
+    {
+      "path": "marketing/app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/06-familienalltag.png",
+      "bytes": 2256566,
+      "sha256": "d85fb3a8bed942f5b177323a2057fcbae7b62289f50422edd052c52fd7c388f7"
+    },
+    {
+      "path": "marketing/app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/07-babywetter.png",
+      "bytes": 1890596,
+      "sha256": "9fba8838d9a9a05be5cf96f85adfcf49e39485dfdb3ac5b3625442009d4441b9"
+    },
+    {
+      "path": "marketing/app-store-neugestaltung-2026-10-14/serie/captures/de-DE/video/v1-mahlzeiten.mp4",
+      "bytes": 1552533,
+      "sha256": "f2acfcf90b64516a3b4dc98a7d5c4b17af050879a5e2867c37fbd0be97fc70ce"
+    },
+    {
+      "path": "marketing/app-store-neugestaltung-2026-10-14/serie/captures/de-DE/video/v2-eintrag.mp4",
+      "bytes": 3403503,
+      "sha256": "345f8c6121583d8bfa59e7d95d1f9ab31b369e1c5d5c856c22a51be5621863d7"
+    },
+    {
+      "path": "marketing/app-store-neugestaltung-2026-10-14/serie/captures/de-DE/video/v3-gemeinsam.mp4",
+      "bytes": 5689163,
+      "sha256": "2b020a1ec7a585d1abaaae9becfc4f9abbf658c89a9ca6832974f02c720d6635"
+    },
+    {
+      "path": "marketing/app-store-neugestaltung-2026-10-14/serie/captures/de-DE/video/v4-schlaf-raw.mp4",
+      "bytes": 7794839,
+      "sha256": "90d9e6fbd194f9d6e599cd4564a00da4b619df2fb3e854e7d313ef4c08e9ef1c"
+    },
+    {
+      "path": "marketing/app-store-neugestaltung-2026-10-14/serie/captures/de-DE/video/v4-schlaf.mp4",
+      "bytes": 2065094,
+      "sha256": "fa926aa4a468f56586f0a89881b897235507cf1940eff2fae86b440b33ac0072"
+    },
+    {
+      "path": "marketing/app-store-neugestaltung-2026-10-14/serie/captures/de-DE/video/v5-start.mp4",
+      "bytes": 1993220,
+      "sha256": "b9a7e85d42c499ad2b1349cb30937fc0fd113da0385c4b2c1508e831a130b73c"
+    },
+    {
+      "path": "marketing/app-store-neugestaltung-2026-10-14/serie/captures/en-US/ipad/01-mahlzeiten.png",
+      "bytes": 3204661,
+      "sha256": "f3ca7c80a132a6f1cbe848f45ffb6603975bd668c721404fb83388c19b11e977"
+    },
+    {
+      "path": "marketing/app-store-neugestaltung-2026-10-14/serie/captures/en-US/ipad/02-gemeinsam.png",
+      "bytes": 3826503,
+      "sha256": "03cb9dba020d5f937c7489fdaa856e52150b47f1e33e3a9bdd19f403c54b4d03"
+    },
+    {
+      "path": "marketing/app-store-neugestaltung-2026-10-14/serie/captures/en-US/ipad/03-schlaf.png",
+      "bytes": 3300412,
+      "sha256": "0c3656f4f5891a4f93ca7b1cb8a791054f756a01c80245e6725634cfe86eca91"
+    },
+    {
+      "path": "marketing/app-store-neugestaltung-2026-10-14/serie/captures/en-US/ipad/04-schwangerschaft.png",
+      "bytes": 4063583,
+      "sha256": "b2d6bb505462400c518ee9f19c528c1fc6ee2e12c6d5b0405095759d2da8a1ba"
+    },
+    {
+      "path": "marketing/app-store-neugestaltung-2026-10-14/serie/captures/en-US/ipad/05-erinnerungen.png",
+      "bytes": 3251691,
+      "sha256": "58eb7c5a0440de70a0d4628cc8b85cb59393accbe1a9e1946fda92009912068d"
+    },
+    {
+      "path": "marketing/app-store-neugestaltung-2026-10-14/serie/captures/en-US/ipad/06-familienalltag.png",
+      "bytes": 4541641,
+      "sha256": "33efeaa7b3197219aa4b5e7dda3b17bb6e8450686a716e513c6f4250692c9ec5"
+    },
+    {
+      "path": "marketing/app-store-neugestaltung-2026-10-14/serie/captures/en-US/ipad/07-babywetter.png",
+      "bytes": 2759454,
+      "sha256": "67b4a5589605f158f6fc9a4a1c66bdfae0fa7181bcca60de0e72972b15daf795"
+    },
+    {
+      "path": "marketing/app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/01-mahlzeiten.png",
+      "bytes": 1694490,
+      "sha256": "6772c9e9bfff7871384b8d0f6c13df1ed9b5d146a4e075296b101019d93b905c"
+    },
+    {
+      "path": "marketing/app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/02-gemeinsam.png",
+      "bytes": 2393183,
+      "sha256": "d5c1fa545351dfaa8ba6e854bbab8fc85d6ff4a545a2b7386623c111da51b52e"
+    },
+    {
+      "path": "marketing/app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/03-schlaf.png",
+      "bytes": 2027156,
+      "sha256": "13d38e07bcf7de572e9eec190f2fa773deb3695a637efd520b40e7ca3faf402d"
+    },
+    {
+      "path": "marketing/app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/04-schwangerschaft.png",
+      "bytes": 1599737,
+      "sha256": "a31a8f5ae2215814b250a82a0fe8d0173644315760c6338dc72a9bb8ea443fb6"
+    },
+    {
+      "path": "marketing/app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/05-erinnerungen.png",
+      "bytes": 1958485,
+      "sha256": "eecc7656cadf6533e3e8b603a3008ee3a26e4313b1d79892045881c068e1fa03"
+    },
+    {
+      "path": "marketing/app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/06-familienalltag.png",
+      "bytes": 2276070,
+      "sha256": "5d469735f7eb74a8c42568cbf767158831b5e8514276858e230d664f0bbee42a"
+    },
+    {
+      "path": "marketing/app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/07-babywetter.png",
+      "bytes": 1794786,
+      "sha256": "55676a904cfe9a0a1d011a7a1ef0ae8b2af002512f09c4f0298f646d72714c5f"
+    },
+    {
+      "path": "marketing/app-store-neugestaltung-2026-10-14/serie/captures/es-ES/ipad/01-mahlzeiten.png",
+      "bytes": 3215858,
+      "sha256": "baa0d09dc4e963a0f3cfea3540212d3402ae6373d8c7d1431ce33f192729fc8f"
+    },
+    {
+      "path": "marketing/app-store-neugestaltung-2026-10-14/serie/captures/es-ES/ipad/02-gemeinsam.png",
+      "bytes": 3828505,
+      "sha256": "3f06a1f4a87ecc3895e6488c52a308f22c07fbcff72acc4f490bc3462d317ac3"
+    },
+    {
+      "path": "marketing/app-store-neugestaltung-2026-10-14/serie/captures/es-ES/ipad/03-schlaf.png",
+      "bytes": 3685983,
+      "sha256": "a187256ea06dd3fc5f86ca7bce16efcfb297a1e3ae62a64d3972f0e60b017156"
+    },
+    {
+      "path": "marketing/app-store-neugestaltung-2026-10-14/serie/captures/es-ES/ipad/04-schwangerschaft.png",
+      "bytes": 4069501,
+      "sha256": "ab4c1461c05f618dfd36cdb987d363b5d4fd52f025601fd8d953c4177b9fb48c"
+    },
+    {
+      "path": "marketing/app-store-neugestaltung-2026-10-14/serie/captures/es-ES/ipad/05-erinnerungen.png",
+      "bytes": 3252743,
+      "sha256": "2db6d114c8970e1670f20b8b1fb411e391458668cb5580a72f2a8978a1ffb1c5"
+    },
+    {
+      "path": "marketing/app-store-neugestaltung-2026-10-14/serie/captures/es-ES/ipad/06-familienalltag.png",
+      "bytes": 4541330,
+      "sha256": "73665468804fd062617fa24e50eba198ebe299490bca5f59641988fbc62d7810"
+    },
+    {
+      "path": "marketing/app-store-neugestaltung-2026-10-14/serie/captures/es-ES/ipad/07-babywetter.png",
+      "bytes": 3052682,
+      "sha256": "279a66274acbe1cdebfee2a24c63b8808aea7e940ed6d5c39afb3e647099bad2"
+    },
+    {
+      "path": "marketing/app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/01-mahlzeiten.png",
+      "bytes": 1666684,
+      "sha256": "13975fb1e30b37e9f007f4d8a057fd06a823ebd249dad216dfcebe34d09afc50"
+    },
+    {
+      "path": "marketing/app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/02-gemeinsam.png",
+      "bytes": 2388868,
+      "sha256": "a024a0dc1b28d724377741dcb34111e017c14724c464dacb7e73ac9786d1fc92"
+    },
+    {
+      "path": "marketing/app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/03-schlaf.png",
+      "bytes": 1955386,
+      "sha256": "08e85f031709f69a5939abaee7724acac2dd40452622c73d42ee96103053ef6d"
+    },
+    {
+      "path": "marketing/app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/04-schwangerschaft.png",
+      "bytes": 1927840,
+      "sha256": "284d70ec58e50b765f187bfce614ce76f2cba777ef4cb8eb9137365e88973e2d"
+    },
+    {
+      "path": "marketing/app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/05-erinnerungen.png",
+      "bytes": 1986327,
+      "sha256": "8c0db3a430af244b1f484d3ddab20106c6adb470cf81aeb99ba4c400918ad024"
+    },
+    {
+      "path": "marketing/app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/06-familienalltag.png",
+      "bytes": 2245593,
+      "sha256": "ab7160b10195afda7bdcdceb2a4e7d95f486020f76d69aed66c3a383f71c6103"
+    },
+    {
+      "path": "marketing/app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/07-babywetter.png",
+      "bytes": 1686942,
+      "sha256": "1bd85f50e2871aafd8c31398d5f890e029ff0e489091a6ceda984098edbd05c5"
+    },
+    {
+      "path": "marketing/app-store-neugestaltung-2026-10-14/serie/export/kleine-vorschau-de-DE.png",
+      "bytes": 602546,
+      "sha256": "eea3010f6c3fd3a019583febb726989b67d8bf0e144dc870cdb17cca607bdce5"
+    },
+    {
+      "path": "marketing/app-store-neugestaltung-2026-10-14/serie/export/kleine-vorschau-en-US.png",
+      "bytes": 600008,
+      "sha256": "82c6c568207a7d659ae5a0d424bac4ba61c3675de6d4e15c8b550b51d6bbbc5b"
+    },
+    {
+      "path": "marketing/app-store-neugestaltung-2026-10-14/serie/export/kleine-vorschau-es-ES.png",
+      "bytes": 607580,
+      "sha256": "eb69e16d96ee8ee6fa89a7e38ae6339f29433bbf1367e0e7adb802bc490db135"
+    },
+    {
+      "path": "marketing/app-store-neugestaltung-2026-10-14/serie/export/uebersicht-de-DE.png",
+      "bytes": 1275129,
+      "sha256": "69c5e4bb7d5792248ffe81dfa07142b91a22fd75b4ef924ec4edfeb53693419d"
+    },
+    {
+      "path": "marketing/app-store-neugestaltung-2026-10-14/serie/export/uebersicht-en-US.png",
+      "bytes": 1236321,
+      "sha256": "fe20dc5fab3d505e05ae89aa84885cc85edd37a73c14f23bc8d7043acfab2859"
+    },
+    {
+      "path": "marketing/app-store-neugestaltung-2026-10-14/serie/export/uebersicht-es-ES.png",
+      "bytes": 1261199,
+      "sha256": "1e2e5e102439963fa2e5937e196f4ccf226b3e15bce2bd791d95999749091538"
+    },
+    {
+      "path": "marketing/app-store-neugestaltung-2026-10-14/serie/export/de-DE/APP_PREVIEW_IPHONE/lotti-baby-vorschau-poster.png",
+      "bytes": 536965,
+      "sha256": "9872e917ddada02fa9bb471a082560f08de3dfd0dc5aee5094370289aebc8662"
+    },
+    {
+      "path": "marketing/app-store-neugestaltung-2026-10-14/serie/export/de-DE/APP_PREVIEW_IPHONE/lotti-baby-vorschau.mp4",
+      "bytes": 30549802,
+      "sha256": "15f67d749a7c2a1f5153787e057044bdbca3769616f67a1612c5d52192cf2771"
+    },
+    {
+      "path": "marketing/app-store-optimierung-2026-09-07/Lotti-Baby-Screenshots-7-Motive.zip",
+      "bytes": 8331130,
+      "sha256": "eebe01061e7becc32e252c79afeee7683baf1423041513aa233f31af459742d9"
+    },
+    {
+      "path": "marketing/app-store-optimierung-2026-09-07/Lotti-Baby-Screenshots-7-Motive/01-babyalltag.png",
+      "bytes": 1556854,
+      "sha256": "7396fb0f20e9b2f723b2ecbeb347c8961992f793af61bdcfc922135daa6eb712"
+    },
+    {
+      "path": "marketing/app-store-optimierung-2026-09-07/Lotti-Baby-Screenshots-7-Motive/02-gemeinsam.png",
+      "bytes": 1451156,
+      "sha256": "a556a711590c4314bbd801b7e8dc42fa80ef6a57026e7a1066ba7c6c5518a745"
+    },
+    {
+      "path": "marketing/app-store-optimierung-2026-09-07/Lotti-Baby-Screenshots-7-Motive/03-schlaf.png",
+      "bytes": 1563890,
+      "sha256": "cf29b240a1ceafadc0fd199e06f829f6b9834f0a912c5ab59fd3c44012e097a6"
+    },
+    {
+      "path": "marketing/app-store-optimierung-2026-09-07/Lotti-Baby-Screenshots-7-Motive/04-kliniktasche.png",
+      "bytes": 1012874,
+      "sha256": "0544a219486f86313a0c93ca41f142db73b4940b97f8c48955b28cb5be5b89ad"
+    },
+    {
+      "path": "marketing/app-store-optimierung-2026-09-07/Lotti-Baby-Screenshots-7-Motive/05-erste-zaehne.png",
+      "bytes": 801870,
+      "sha256": "581ca2108098d598f3e7426e1ee24147ec144ac120e9a3c6602d60de124b27b0"
+    },
+    {
+      "path": "marketing/app-store-optimierung-2026-09-07/Lotti-Baby-Screenshots-7-Motive/06-tagesplanung.png",
+      "bytes": 1116392,
+      "sha256": "1ef5f2b8b7e6019910a02048e6cbb044b959c3801c4de1db13fb46149da08b15"
+    },
+    {
+      "path": "marketing/app-store-optimierung-2026-09-07/Lotti-Baby-Screenshots-7-Motive/07-babywetter.png",
+      "bytes": 939469,
+      "sha256": "539d890ae65655c70f6c8976ead6ec08192bbb6a9d3261a47237562cbd8afa33"
+    },
+    {
+      "path": "marketing/app-store-optimierung-2026-09-07/Lotti-Baby-Screenshots-7-Motive 2/01-babyalltag.png",
+      "bytes": 1556854,
+      "sha256": "7396fb0f20e9b2f723b2ecbeb347c8961992f793af61bdcfc922135daa6eb712"
+    },
+    {
+      "path": "marketing/app-store-optimierung-2026-09-07/Lotti-Baby-Screenshots-7-Motive 2/02-gemeinsam.png",
+      "bytes": 1451156,
+      "sha256": "a556a711590c4314bbd801b7e8dc42fa80ef6a57026e7a1066ba7c6c5518a745"
+    },
+    {
+      "path": "marketing/app-store-optimierung-2026-09-07/Lotti-Baby-Screenshots-7-Motive 2/03-schlaf.png",
+      "bytes": 1563890,
+      "sha256": "cf29b240a1ceafadc0fd199e06f829f6b9834f0a912c5ab59fd3c44012e097a6"
+    },
+    {
+      "path": "marketing/app-store-optimierung-2026-09-07/Lotti-Baby-Screenshots-7-Motive 2/04-kliniktasche.png",
+      "bytes": 987145,
+      "sha256": "62f3aac2f7b8d8b34921c729a85e87b08b9cdfab960ae2a3b1b341a50710c6e3"
+    },
+    {
+      "path": "marketing/app-store-optimierung-2026-09-07/Lotti-Baby-Screenshots-7-Motive 2/05-erste-zaehne.png",
+      "bytes": 789297,
+      "sha256": "b64ce3eb53e2fbd05decd9efee2c8487c354e3f258cec4ba31e85a140f0ee4fb"
+    },
+    {
+      "path": "marketing/app-store-optimierung-2026-09-07/Lotti-Baby-Screenshots-7-Motive 2/06-tagesplanung.png",
+      "bytes": 1085335,
+      "sha256": "e8bd35255466c67a3f801260c35f25ea44e21c18da4a1784a479904d3f6b0e7c"
+    },
+    {
+      "path": "marketing/app-store-optimierung-2026-09-07/Lotti-Baby-Screenshots-7-Motive 2/07-babywetter.png",
+      "bytes": 923061,
+      "sha256": "ae61d69a03978bf9d2aba506011603237ef7b47d5752e1efdcb75864f4ab38d2"
+    },
+    {
+      "path": "marketing/app-store-optimierung-2026-09-07/screenshots/01-babyalltag.png",
+      "bytes": 1556854,
+      "sha256": "7396fb0f20e9b2f723b2ecbeb347c8961992f793af61bdcfc922135daa6eb712"
+    },
+    {
+      "path": "marketing/app-store-optimierung-2026-09-07/screenshots/02-gemeinsam.png",
+      "bytes": 1451156,
+      "sha256": "a556a711590c4314bbd801b7e8dc42fa80ef6a57026e7a1066ba7c6c5518a745"
+    },
+    {
+      "path": "marketing/app-store-optimierung-2026-09-07/screenshots/03-schlaf.png",
+      "bytes": 1563890,
+      "sha256": "cf29b240a1ceafadc0fd199e06f829f6b9834f0a912c5ab59fd3c44012e097a6"
+    },
+    {
+      "path": "marketing/app-store-optimierung-2026-09-07/screenshots/04-kliniktasche.png",
+      "bytes": 987145,
+      "sha256": "62f3aac2f7b8d8b34921c729a85e87b08b9cdfab960ae2a3b1b341a50710c6e3"
+    },
+    {
+      "path": "marketing/app-store-optimierung-2026-09-07/screenshots/05-erste-zaehne.png",
+      "bytes": 789297,
+      "sha256": "b64ce3eb53e2fbd05decd9efee2c8487c354e3f258cec4ba31e85a140f0ee4fb"
+    },
+    {
+      "path": "marketing/app-store-optimierung-2026-09-07/screenshots/06-tagesplanung.png",
+      "bytes": 1085335,
+      "sha256": "e8bd35255466c67a3f801260c35f25ea44e21c18da4a1784a479904d3f6b0e7c"
+    },
+    {
+      "path": "marketing/app-store-optimierung-2026-09-07/screenshots/07-babywetter.png",
+      "bytes": 923061,
+      "sha256": "ae61d69a03978bf9d2aba506011603237ef7b47d5752e1efdcb75864f4ab38d2"
+    },
+    {
+      "path": "marketing/app-store-optimierung-2026-09-07/screenshots/ki-entwuerfe/01.png",
+      "bytes": 1401014,
+      "sha256": "da86e69e3358e4ac4e19bbca7a0ab00b6730ee5535c78ac008153205b5b0585a"
+    },
+    {
+      "path": "marketing/app-store-optimierung-2026-09-07/screenshots/ki-entwuerfe/02.png",
+      "bytes": 1427336,
+      "sha256": "2b5644220ba3fe097f719262d6817f60fab40d671cd0a00780411b1251e050c9"
+    },
+    {
+      "path": "marketing/app-store-optimierung-2026-09-07/screenshots/ki-entwuerfe/03.png",
+      "bytes": 1386508,
+      "sha256": "6d4b7ed962c66e94843be767ff3562e944de794c0b298a308d24d2af135285ec"
+    },
+    {
+      "path": "marketing/app-store-optimierung-2026-09-07/screenshots-v1/01-flaeschchen.png",
+      "bytes": 730647,
+      "sha256": "b0a4d4046a7d54ac8ac25aa9341e99d5209d4e1a5d7ecb3ebf9e38a55344e004"
+    },
+    {
+      "path": "marketing/app-store-optimierung-2026-09-07/screenshots-v1/02-gemeinsam.png",
+      "bytes": 1306840,
+      "sha256": "0634fdc0a1dd76496c0c9f6105b756133afbda90fb574774b7c66488bbca2630"
+    },
+    {
+      "path": "marketing/app-store-optimierung-2026-09-07/screenshots-v1/03-schlaf.png",
+      "bytes": 1450442,
+      "sha256": "ae2b2606f444cd41239f1d565f842617efad48f67dd94ca69bbbe0526d31b158"
+    },
+    {
+      "path": "marketing/app-store-optimierung-2026-09-07/screenshots-v1/Lotti-Baby-ASO-3-Screenshots.zip",
+      "bytes": 3457406,
+      "sha256": "8a77320fd125857f973b6f91248f436158469adbcfa0c6a3db49dfe3f705864f"
+    },
+    {
+      "path": "marketing/app-store-optimierung-2026-09-07/screenshots-v1/vorschau.png",
+      "bytes": 794765,
+      "sha256": "6ef16e254033c429b932e07d318e3bafb17b961510d57c8f7fbbbb477d15fc9e"
+    },
+    {
+      "path": "marketing/app-store-optimierung-2026-09-07/screenshots-v1/raw/day.png",
+      "bytes": 2688177,
+      "sha256": "e6979c67a9fa42ee4c7e82e17d64e42a61c17f34c93371350ff92ba0e0931cb6"
+    },
+    {
+      "path": "marketing/app-store-optimierung-2026-09-07/screenshots-v1/raw/meals.png",
+      "bytes": 1450516,
+      "sha256": "5bf0b0d8b22f3aad51549645fb90f230bff704fd1a3fd60a60ee5fb48a8ef6de"
+    },
+    {
+      "path": "marketing/app-store-optimierung-2026-09-07/screenshots-v1/raw/sleep.png",
+      "bytes": 2532627,
+      "sha256": "9a92b56c389c8e9ee38146efe7f24fac9c1edcb49d25af9241f0a3c2f7d519d4"
+    },
+    {
+      "path": "marketing/app-store-video-gemeinsam-2026-10-22/export/kontaktbogen.png",
+      "bytes": 2111051,
+      "sha256": "34b3eade9e82c5fa9f4752503fb1704c023305112d157d3b3a8d77897f41f34f"
+    },
+    {
+      "path": "marketing/app-store-video-gemeinsam-2026-10-22/export/lotti-baby-vorschau-gemeinsam-de-ohne-musik.mp4",
+      "bytes": 36745399,
+      "sha256": "2a97f877a104b1ba0f0c1cdc70a8f5242aee649bd3ef35b393a50dfe7730c3cf"
+    },
+    {
+      "path": "marketing/app-store-video-gemeinsam-2026-10-22/export/lotti-baby-vorschau-gemeinsam-de-poster.png",
+      "bytes": 748889,
+      "sha256": "90ab3fe1a179bc831fc8339efce96dced0a906efa1e25715d0f2eecc839ffc71"
+    },
+    {
+      "path": "marketing/app-store-video-gemeinsam-2026-10-22/export/lotti-baby-vorschau-gemeinsam-de.mp4",
+      "bytes": 36745399,
+      "sha256": "67cd7b8075702a8b37bd6401dea655e93e332c72ef6e2fc6b3448a6d799b3fae"
+    },
+    {
+      "path": "marketing/app-store-video-gemeinsam-2026-10-22/export/arbeit/render-master.mp4",
+      "bytes": 8604106,
+      "sha256": "d018297f782aae7a75d06bb8fb9b98129316e85c27e6a9a605ac74183ed2ac60"
+    },
+    {
+      "path": "marketing/app-store-video-gemeinsam-2026-10-22/projekt/.thumbnails/v5_2a05d17d67e1821c_ffa9f422fb8be6d3_jpeg_source_index.html_886x1920_886x1920_1792043862657_0.00.jpg",
+      "bytes": 92403,
+      "sha256": "c286b0800abda4cda4257941d93c4c65746bd7779c43c961febf8e018f6b4ec7"
+    },
+    {
+      "path": "marketing/app-store-video-gemeinsam-2026-10-22/projekt/.thumbnails/v5_v3_2a05d17d67e1821c_ffa9f422fb8be6d3_jpeg_preview_index.html_886x1920_62x135_1792043862657_13.50_8a5f391f8fe0f498_0.jpg",
+      "bytes": 869,
+      "sha256": "0928cdff0a8f4bf1be280ac5d6f2132e5026038fbf46cd117d2613718de3af04"
+    },
+    {
+      "path": "marketing/app-store-video-gemeinsam-2026-10-22/projekt/.thumbnails/v5_v3_2a05d17d67e1821c_ffa9f422fb8be6d3_jpeg_preview_index.html_886x1920_62x135_1792043862657_13.50_9b59c049088d847c_0.jpg",
+      "bytes": 827,
+      "sha256": "7b65c9e4a7644cdf7fa86351e2af108273416a3c18e0f036c5b8e293519da63f"
+    },
+    {
+      "path": "marketing/app-store-video-gemeinsam-2026-10-22/projekt/.thumbnails/v5_v3_2a05d17d67e1821c_ffa9f422fb8be6d3_jpeg_preview_index.html_886x1920_62x135_1792043862657_13.50_b5132d8de60c5f87_0.jpg",
+      "bytes": 903,
+      "sha256": "0c14aaa9aaf4ee41d2c93f90c3a2cfd711c8e35bf8ca0503e2f9a3f9d3874219"
+    },
+    {
+      "path": "marketing/app-store-video-gemeinsam-2026-10-22/projekt/.thumbnails/v5_v3_2a05d17d67e1821c_ffa9f422fb8be6d3_jpeg_preview_index.html_886x1920_62x135_1792043862657_3.00.jpg",
+      "bytes": 3278,
+      "sha256": "9bfaab9a5af6cd6b6c0d02ce6d75a0095f609655056100a696b72326b9e2adaf"
+    },
+    {
+      "path": "marketing/app-store-video-gemeinsam-2026-10-22/projekt/.thumbnails/v5_v3_5e710e0ebdb63fc7_860356760e1e0c5f_jpeg_preview_index.html_886x1920_62x135_1792044049262_13.50_8a5f391f8fe0f498_0.jpg",
+      "bytes": 868,
+      "sha256": "8fb60e5a3daea1623dd9626a7e65aee4a9e3e8d4388b15857c404e0e6292fd9e"
+    },
+    {
+      "path": "marketing/app-store-video-gemeinsam-2026-10-22/projekt/.thumbnails/v5_v3_5e710e0ebdb63fc7_860356760e1e0c5f_jpeg_preview_index.html_886x1920_62x135_1792044049262_13.50_9b59c049088d847c_0.jpg",
+      "bytes": 829,
+      "sha256": "9152a1c2690018733d5f4692f0883dd6dfd151e220d74e97b2f0714ec8b51308"
+    },
+    {
+      "path": "marketing/app-store-video-gemeinsam-2026-10-22/projekt/.thumbnails/v5_v3_5e710e0ebdb63fc7_860356760e1e0c5f_jpeg_preview_index.html_886x1920_62x135_1792044049262_13.75_8a5f391f8fe0f498_0.jpg",
+      "bytes": 868,
+      "sha256": "eb4f14b95d6b4698ae94c0e68e0b6b206b9d83003ef7c65fa1b53eea6eb36657"
+    },
+    {
+      "path": "marketing/app-store-video-gemeinsam-2026-10-22/projekt/.thumbnails/v5_v3_5e710e0ebdb63fc7_860356760e1e0c5f_jpeg_preview_index.html_886x1920_62x135_1792044049262_13.75_9b59c049088d847c_0.jpg",
+      "bytes": 826,
+      "sha256": "e98d9c729b81b75356bc7786ffeeda5fe9703818b410d8dbf1d6f38a12c66315"
+    },
+    {
+      "path": "marketing/app-store-video-gemeinsam-2026-10-22/projekt/.thumbnails/v5_v3_5e710e0ebdb63fc7_860356760e1e0c5f_jpeg_preview_index.html_886x1920_62x135_1792044049262_13.75_b5132d8de60c5f87_0.jpg",
+      "bytes": 906,
+      "sha256": "4afb466ee03464f0f0ee6ed5a5eba0c66a17b5694984a1bfa0fc5b52ebe165d9"
+    },
+    {
+      "path": "marketing/app-store-video-gemeinsam-2026-10-22/projekt/.thumbnails/v5_v3_5e710e0ebdb63fc7_860356760e1e0c5f_jpeg_preview_index.html_886x1920_62x135_1792044049262_3.00.jpg",
+      "bytes": 3282,
+      "sha256": "c7fa5479ddcad97e6cfebda4f3458f9bdef2e8027af9972633047667e9a510b1"
+    },
+    {
+      "path": "marketing/app-store-video-gemeinsam-2026-10-22/projekt/.thumbnails/v5_v3_a803f3f63eb044ac_860356760e1e0c5f_jpeg_preview_index.html_886x1920_62x135_1792044049262_13.50_8a5f391f8fe0f498_0.jpg",
+      "bytes": 868,
+      "sha256": "8fb60e5a3daea1623dd9626a7e65aee4a9e3e8d4388b15857c404e0e6292fd9e"
+    },
+    {
+      "path": "marketing/app-store-video-gemeinsam-2026-10-22/projekt/.thumbnails/v5_v3_a803f3f63eb044ac_860356760e1e0c5f_jpeg_preview_index.html_886x1920_62x135_1792044049262_13.50_9b59c049088d847c_0.jpg",
+      "bytes": 829,
+      "sha256": "9152a1c2690018733d5f4692f0883dd6dfd151e220d74e97b2f0714ec8b51308"
+    },
+    {
+      "path": "marketing/app-store-video-gemeinsam-2026-10-22/projekt/.thumbnails/v5_v3_ad919e03c993d00f_606f2bfd087479d5_jpeg_preview_index.html_886x1920_62x135_1792043999190_13.50_8a5f391f8fe0f498_0.jpg",
+      "bytes": 869,
+      "sha256": "0928cdff0a8f4bf1be280ac5d6f2132e5026038fbf46cd117d2613718de3af04"
+    },
+    {
+      "path": "marketing/app-store-video-gemeinsam-2026-10-22/projekt/.thumbnails/v5_v3_ad919e03c993d00f_606f2bfd087479d5_jpeg_preview_index.html_886x1920_62x135_1792043999190_13.50_9b59c049088d847c_0.jpg",
+      "bytes": 827,
+      "sha256": "7b65c9e4a7644cdf7fa86351e2af108273416a3c18e0f036c5b8e293519da63f"
+    },
+    {
+      "path": "marketing/app-store-video-gemeinsam-2026-10-22/projekt/.thumbnails/v5_v3_ad919e03c993d00f_606f2bfd087479d5_jpeg_preview_index.html_886x1920_62x135_1792043999190_13.50_b5132d8de60c5f87_0.jpg",
+      "bytes": 903,
+      "sha256": "0c14aaa9aaf4ee41d2c93f90c3a2cfd711c8e35bf8ca0503e2f9a3f9d3874219"
+    },
+    {
+      "path": "marketing/app-store-video-gemeinsam-2026-10-22/projekt/.thumbnails/v5_v3_ad919e03c993d00f_606f2bfd087479d5_jpeg_preview_index.html_886x1920_62x135_1792043999190_3.00.jpg",
+      "bytes": 3276,
+      "sha256": "1b60766d72215a59b6c2899fb0e303a17e0f63e48846204f17197206172febf9"
+    },
+    {
+      "path": "marketing/app-store-video-gemeinsam-2026-10-22/projekt/.thumbnails/v5_v3_de39743a349d2824_ce9c309c97f2eecb_jpeg_preview_index.html_886x1920_62x135_1792044030892_13.50_8a5f391f8fe0f498_0.jpg",
+      "bytes": 869,
+      "sha256": "0928cdff0a8f4bf1be280ac5d6f2132e5026038fbf46cd117d2613718de3af04"
+    },
+    {
+      "path": "marketing/app-store-video-gemeinsam-2026-10-22/projekt/.thumbnails/v5_v3_de39743a349d2824_ce9c309c97f2eecb_jpeg_preview_index.html_886x1920_62x135_1792044030892_13.50_9b59c049088d847c_0.jpg",
+      "bytes": 827,
+      "sha256": "7b65c9e4a7644cdf7fa86351e2af108273416a3c18e0f036c5b8e293519da63f"
+    },
+    {
+      "path": "marketing/app-store-video-gemeinsam-2026-10-22/projekt/.thumbnails/v5_v3_de39743a349d2824_ce9c309c97f2eecb_jpeg_preview_index.html_886x1920_62x135_1792044030892_13.50_b5132d8de60c5f87_0.jpg",
+      "bytes": 903,
+      "sha256": "0c14aaa9aaf4ee41d2c93f90c3a2cfd711c8e35bf8ca0503e2f9a3f9d3874219"
+    },
+    {
+      "path": "marketing/app-store-video-gemeinsam-2026-10-22/projekt/.thumbnails/v5_v3_de39743a349d2824_ce9c309c97f2eecb_jpeg_preview_index.html_886x1920_62x135_1792044030892_3.00.jpg",
+      "bytes": 3276,
+      "sha256": "1b60766d72215a59b6c2899fb0e303a17e0f63e48846204f17197206172febf9"
+    },
+    {
+      "path": "marketing/app-store-video-gemeinsam-2026-10-22/projekt/assets/audio/lotti-score.wav",
+      "bytes": 7920044,
+      "sha256": "075f7a0e070a308f033372ba8310437a728599b2fb32532de78834a0da916f98"
+    },
+    {
+      "path": "marketing/app-store-video-gemeinsam-2026-10-22/projekt/assets/brand/app-icon.png",
+      "bytes": 329550,
+      "sha256": "4398f481086c729fd84ec83312bc8ff80d15567ab1422028752354546bf72d8a"
+    },
+    {
+      "path": "marketing/app-store-video-gemeinsam-2026-10-22/projekt/assets/clips/v1-mahlzeiten.mp4",
+      "bytes": 5094591,
+      "sha256": "51ebdf2a781543b7ecc2ca0877967f5818e1ba368f53ae8c655490db51d3ab69"
+    },
+    {
+      "path": "marketing/app-store-video-gemeinsam-2026-10-22/projekt/assets/clips/v2-eintrag.mp4",
+      "bytes": 14240986,
+      "sha256": "30c5a8d5385d5346318c53c964eaacf6f968fa0757fe94c4d5c4a26a487521ee"
+    },
+    {
+      "path": "marketing/app-store-video-gemeinsam-2026-10-22/projekt/assets/clips/v3-gemeinsam.mp4",
+      "bytes": 28140442,
+      "sha256": "a5b53faa43658b44eaac06d366ab0a812ec28c5b953e68824ee84e0d5119e5f7"
+    },
+    {
+      "path": "marketing/app-store-video-gemeinsam-2026-10-22/projekt/assets/clips/v4-schlaf-raw.mp4",
+      "bytes": 23892419,
+      "sha256": "a11397c9c33388fd24bafa2c2cdcd4af9af41cec3b773f998a549905c04ecdf7"
+    },
+    {
+      "path": "marketing/app-store-video-gemeinsam-2026-10-22/projekt/assets/fonts/inter-latin-ext-wght-normal.woff2",
+      "bytes": 85068,
+      "sha256": "34b9c504cab7a73e37b746343a449132e56cf7b5481af2cb81dc74dcff25c956"
+    },
+    {
+      "path": "marketing/app-store-video-gemeinsam-2026-10-22/projekt/assets/fonts/inter-latin-wght-normal.woff2",
+      "bytes": 48256,
+      "sha256": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62"
+    },
+    {
+      "path": "marketing/app-store-video-motion-2026-10-15/export/kontaktbogen.png",
+      "bytes": 2132222,
+      "sha256": "4090ec459b26e6dd334a9ffb08b0cb8481895c446b73c9f03d541dca27a6b92d"
+    },
+    {
+      "path": "marketing/app-store-video-motion-2026-10-15/export/lotti-baby-vorschau-motion-de-ohne-musik.mp4",
+      "bytes": 36745337,
+      "sha256": "65166b9108d6ef88cd2401903058175dd41c98fc39abd126747218aff8a91669"
+    },
+    {
+      "path": "marketing/app-store-video-motion-2026-10-15/export/lotti-baby-vorschau-motion-de-poster.png",
+      "bytes": 768080,
+      "sha256": "49bef4915f6930ae93c0ee8cf96c75a2496b70963ebf9fd659af2bf7a87f5a96"
+    },
+    {
+      "path": "marketing/app-store-video-motion-2026-10-15/export/arbeit/render-master.mp4",
+      "bytes": 8664242,
+      "sha256": "a4b43d430ca069e3f0c698a76e0b012efaa34a3aaf3659f84a5124ae806a14d8"
+    },
+    {
+      "path": "marketing/app-store-video-motion-2026-10-15/projekt/.thumbnails/v5_2a05d17d67e1821c_ffa9f422fb8be6d3_jpeg_source_index.html_886x1920_886x1920_1792043862657_0.00.jpg",
+      "bytes": 92403,
+      "sha256": "c286b0800abda4cda4257941d93c4c65746bd7779c43c961febf8e018f6b4ec7"
+    },
+    {
+      "path": "marketing/app-store-video-motion-2026-10-15/projekt/.thumbnails/v5_v3_2a05d17d67e1821c_ffa9f422fb8be6d3_jpeg_preview_index.html_886x1920_62x135_1792043862657_13.50_8a5f391f8fe0f498_0.jpg",
+      "bytes": 869,
+      "sha256": "0928cdff0a8f4bf1be280ac5d6f2132e5026038fbf46cd117d2613718de3af04"
+    },
+    {
+      "path": "marketing/app-store-video-motion-2026-10-15/projekt/.thumbnails/v5_v3_2a05d17d67e1821c_ffa9f422fb8be6d3_jpeg_preview_index.html_886x1920_62x135_1792043862657_13.50_9b59c049088d847c_0.jpg",
+      "bytes": 827,
+      "sha256": "7b65c9e4a7644cdf7fa86351e2af108273416a3c18e0f036c5b8e293519da63f"
+    },
+    {
+      "path": "marketing/app-store-video-motion-2026-10-15/projekt/.thumbnails/v5_v3_2a05d17d67e1821c_ffa9f422fb8be6d3_jpeg_preview_index.html_886x1920_62x135_1792043862657_13.50_b5132d8de60c5f87_0.jpg",
+      "bytes": 903,
+      "sha256": "0c14aaa9aaf4ee41d2c93f90c3a2cfd711c8e35bf8ca0503e2f9a3f9d3874219"
+    },
+    {
+      "path": "marketing/app-store-video-motion-2026-10-15/projekt/.thumbnails/v5_v3_2a05d17d67e1821c_ffa9f422fb8be6d3_jpeg_preview_index.html_886x1920_62x135_1792043862657_3.00.jpg",
+      "bytes": 3278,
+      "sha256": "9bfaab9a5af6cd6b6c0d02ce6d75a0095f609655056100a696b72326b9e2adaf"
+    },
+    {
+      "path": "marketing/app-store-video-motion-2026-10-15/projekt/.thumbnails/v5_v3_5e710e0ebdb63fc7_860356760e1e0c5f_jpeg_preview_index.html_886x1920_62x135_1792044049262_13.50_8a5f391f8fe0f498_0.jpg",
+      "bytes": 868,
+      "sha256": "8fb60e5a3daea1623dd9626a7e65aee4a9e3e8d4388b15857c404e0e6292fd9e"
+    },
+    {
+      "path": "marketing/app-store-video-motion-2026-10-15/projekt/.thumbnails/v5_v3_5e710e0ebdb63fc7_860356760e1e0c5f_jpeg_preview_index.html_886x1920_62x135_1792044049262_13.50_9b59c049088d847c_0.jpg",
+      "bytes": 829,
+      "sha256": "9152a1c2690018733d5f4692f0883dd6dfd151e220d74e97b2f0714ec8b51308"
+    },
+    {
+      "path": "marketing/app-store-video-motion-2026-10-15/projekt/.thumbnails/v5_v3_5e710e0ebdb63fc7_860356760e1e0c5f_jpeg_preview_index.html_886x1920_62x135_1792044049262_13.75_8a5f391f8fe0f498_0.jpg",
+      "bytes": 868,
+      "sha256": "eb4f14b95d6b4698ae94c0e68e0b6b206b9d83003ef7c65fa1b53eea6eb36657"
+    },
+    {
+      "path": "marketing/app-store-video-motion-2026-10-15/projekt/.thumbnails/v5_v3_5e710e0ebdb63fc7_860356760e1e0c5f_jpeg_preview_index.html_886x1920_62x135_1792044049262_13.75_9b59c049088d847c_0.jpg",
+      "bytes": 826,
+      "sha256": "e98d9c729b81b75356bc7786ffeeda5fe9703818b410d8dbf1d6f38a12c66315"
+    },
+    {
+      "path": "marketing/app-store-video-motion-2026-10-15/projekt/.thumbnails/v5_v3_5e710e0ebdb63fc7_860356760e1e0c5f_jpeg_preview_index.html_886x1920_62x135_1792044049262_13.75_b5132d8de60c5f87_0.jpg",
+      "bytes": 906,
+      "sha256": "4afb466ee03464f0f0ee6ed5a5eba0c66a17b5694984a1bfa0fc5b52ebe165d9"
+    },
+    {
+      "path": "marketing/app-store-video-motion-2026-10-15/projekt/.thumbnails/v5_v3_5e710e0ebdb63fc7_860356760e1e0c5f_jpeg_preview_index.html_886x1920_62x135_1792044049262_3.00.jpg",
+      "bytes": 3282,
+      "sha256": "c7fa5479ddcad97e6cfebda4f3458f9bdef2e8027af9972633047667e9a510b1"
+    },
+    {
+      "path": "marketing/app-store-video-motion-2026-10-15/projekt/.thumbnails/v5_v3_a803f3f63eb044ac_860356760e1e0c5f_jpeg_preview_index.html_886x1920_62x135_1792044049262_13.50_8a5f391f8fe0f498_0.jpg",
+      "bytes": 868,
+      "sha256": "8fb60e5a3daea1623dd9626a7e65aee4a9e3e8d4388b15857c404e0e6292fd9e"
+    },
+    {
+      "path": "marketing/app-store-video-motion-2026-10-15/projekt/.thumbnails/v5_v3_a803f3f63eb044ac_860356760e1e0c5f_jpeg_preview_index.html_886x1920_62x135_1792044049262_13.50_9b59c049088d847c_0.jpg",
+      "bytes": 829,
+      "sha256": "9152a1c2690018733d5f4692f0883dd6dfd151e220d74e97b2f0714ec8b51308"
+    },
+    {
+      "path": "marketing/app-store-video-motion-2026-10-15/projekt/.thumbnails/v5_v3_ad919e03c993d00f_606f2bfd087479d5_jpeg_preview_index.html_886x1920_62x135_1792043999190_13.50_8a5f391f8fe0f498_0.jpg",
+      "bytes": 869,
+      "sha256": "0928cdff0a8f4bf1be280ac5d6f2132e5026038fbf46cd117d2613718de3af04"
+    },
+    {
+      "path": "marketing/app-store-video-motion-2026-10-15/projekt/.thumbnails/v5_v3_ad919e03c993d00f_606f2bfd087479d5_jpeg_preview_index.html_886x1920_62x135_1792043999190_13.50_9b59c049088d847c_0.jpg",
+      "bytes": 827,
+      "sha256": "7b65c9e4a7644cdf7fa86351e2af108273416a3c18e0f036c5b8e293519da63f"
+    },
+    {
+      "path": "marketing/app-store-video-motion-2026-10-15/projekt/.thumbnails/v5_v3_ad919e03c993d00f_606f2bfd087479d5_jpeg_preview_index.html_886x1920_62x135_1792043999190_13.50_b5132d8de60c5f87_0.jpg",
+      "bytes": 903,
+      "sha256": "0c14aaa9aaf4ee41d2c93f90c3a2cfd711c8e35bf8ca0503e2f9a3f9d3874219"
+    },
+    {
+      "path": "marketing/app-store-video-motion-2026-10-15/projekt/.thumbnails/v5_v3_ad919e03c993d00f_606f2bfd087479d5_jpeg_preview_index.html_886x1920_62x135_1792043999190_3.00.jpg",
+      "bytes": 3276,
+      "sha256": "1b60766d72215a59b6c2899fb0e303a17e0f63e48846204f17197206172febf9"
+    },
+    {
+      "path": "marketing/app-store-video-motion-2026-10-15/projekt/.thumbnails/v5_v3_de39743a349d2824_ce9c309c97f2eecb_jpeg_preview_index.html_886x1920_62x135_1792044030892_13.50_8a5f391f8fe0f498_0.jpg",
+      "bytes": 869,
+      "sha256": "0928cdff0a8f4bf1be280ac5d6f2132e5026038fbf46cd117d2613718de3af04"
+    },
+    {
+      "path": "marketing/app-store-video-motion-2026-10-15/projekt/.thumbnails/v5_v3_de39743a349d2824_ce9c309c97f2eecb_jpeg_preview_index.html_886x1920_62x135_1792044030892_13.50_9b59c049088d847c_0.jpg",
+      "bytes": 827,
+      "sha256": "7b65c9e4a7644cdf7fa86351e2af108273416a3c18e0f036c5b8e293519da63f"
+    },
+    {
+      "path": "marketing/app-store-video-motion-2026-10-15/projekt/.thumbnails/v5_v3_de39743a349d2824_ce9c309c97f2eecb_jpeg_preview_index.html_886x1920_62x135_1792044030892_13.50_b5132d8de60c5f87_0.jpg",
+      "bytes": 903,
+      "sha256": "0c14aaa9aaf4ee41d2c93f90c3a2cfd711c8e35bf8ca0503e2f9a3f9d3874219"
+    },
+    {
+      "path": "marketing/app-store-video-motion-2026-10-15/projekt/.thumbnails/v5_v3_de39743a349d2824_ce9c309c97f2eecb_jpeg_preview_index.html_886x1920_62x135_1792044030892_3.00.jpg",
+      "bytes": 3276,
+      "sha256": "1b60766d72215a59b6c2899fb0e303a17e0f63e48846204f17197206172febf9"
+    },
+    {
+      "path": "marketing/app-store-video-motion-2026-10-15/projekt/assets/audio/lotti-score.wav",
+      "bytes": 7920044,
+      "sha256": "075f7a0e070a308f033372ba8310437a728599b2fb32532de78834a0da916f98"
+    },
+    {
+      "path": "marketing/app-store-video-motion-2026-10-15/projekt/assets/brand/app-icon.png",
+      "bytes": 329550,
+      "sha256": "4398f481086c729fd84ec83312bc8ff80d15567ab1422028752354546bf72d8a"
+    },
+    {
+      "path": "marketing/app-store-video-motion-2026-10-15/projekt/assets/clips/v1-mahlzeiten.mp4",
+      "bytes": 5094591,
+      "sha256": "51ebdf2a781543b7ecc2ca0877967f5818e1ba368f53ae8c655490db51d3ab69"
+    },
+    {
+      "path": "marketing/app-store-video-motion-2026-10-15/projekt/assets/clips/v2-eintrag.mp4",
+      "bytes": 14240986,
+      "sha256": "30c5a8d5385d5346318c53c964eaacf6f968fa0757fe94c4d5c4a26a487521ee"
+    },
+    {
+      "path": "marketing/app-store-video-motion-2026-10-15/projekt/assets/clips/v3-gemeinsam.mp4",
+      "bytes": 28140442,
+      "sha256": "a5b53faa43658b44eaac06d366ab0a812ec28c5b953e68824ee84e0d5119e5f7"
+    },
+    {
+      "path": "marketing/app-store-video-motion-2026-10-15/projekt/assets/clips/v4-schlaf-raw.mp4",
+      "bytes": 23892419,
+      "sha256": "a11397c9c33388fd24bafa2c2cdcd4af9af41cec3b773f998a549905c04ecdf7"
+    },
+    {
+      "path": "marketing/app-store-video-motion-2026-10-15/projekt/assets/fonts/inter-latin-ext-wght-normal.woff2",
+      "bytes": 85068,
+      "sha256": "34b9c504cab7a73e37b746343a449132e56cf7b5481af2cb81dc74dcff25c956"
+    },
+    {
+      "path": "marketing/app-store-video-motion-2026-10-15/projekt/assets/fonts/inter-latin-wght-normal.woff2",
+      "bytes": 48256,
+      "sha256": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62"
+    },
+    {
+      "path": "marketing/lottibaby-produktspot/LottiBaby-Live-Motion.mp4",
+      "bytes": 13010735,
+      "sha256": "a45819210cb2c046ba4061661111521d7f2ce93f6c51b6cefd0d0f41577e38eb"
+    },
+    {
+      "path": "marketing/lottibaby-produktspot/LottiBaby-Live-Produktspot.mp4",
+      "bytes": 6474423,
+      "sha256": "215f87f97a686dead808d16d66afcd69f2fedded8da205b08365f287c4474483"
+    },
+    {
+      "path": "marketing/lottibaby-produktspot/LottiBaby-Produktspot-iPhone-voll.mp4",
+      "bytes": 6406318,
+      "sha256": "a2739e2ee2d090c1dcc1773d3c836d13ad8c642d474295c540aedd86b3348463"
+    },
+    {
+      "path": "marketing/lottibaby-produktspot/LottiBaby-Produktspot.mp4",
+      "bytes": 11980138,
+      "sha256": "05b101be82c4874b255ac60da299fa1d075e1caf602e39176faedb795019dd39"
+    },
+    {
+      "path": "marketing/lottibaby-produktspot/Vorschau-iPhone-voll.jpg",
+      "bytes": 37067,
+      "sha256": "cc0c8815245cb8a9a30308d3c7a09bdd3f9040ac72696d6b6a31be9386155af4"
+    },
+    {
+      "path": "marketing/lottibaby-produktspot/Vorschau.jpg",
+      "bytes": 39041,
+      "sha256": "b1779dd7b9260c37b8dc13adb2221bf8b35e9adda8b1a03fd8c0b949f6fbc7e6"
+    },
+    {
+      "path": "marketing/lottibaby-produktspot/assets/live-intro.mp4",
+      "bytes": 1585045,
+      "sha256": "13c92550070da2963551813258263b2730e969dc99c359d60cbc0e26a4b27357"
+    },
+    {
+      "path": "marketing/lottibaby-produktspot/assets/live-partner.mp4",
+      "bytes": 1652620,
+      "sha256": "0d98a27b7a608bb5165587818645703ea8570f0b02489cf80c55993aa6a25b61"
+    },
+    {
+      "path": "marketing/lottibaby-produktspot/assets/live-schlaf.mp4",
+      "bytes": 2088034,
+      "sha256": "66df7d67e477f6eaad3869aa1e6b6dc9f94f0256d36778fb9960a17379603257"
+    },
+    {
+      "path": "marketing/lottibaby-produktspot/assets/live-tag.mp4",
+      "bytes": 640651,
+      "sha256": "845c590ef4c6d6fd66f33a194a195d1532f9f5295c90782e9292d44f397e2ee8"
+    },
+    {
+      "path": "marketing/lottibaby-produktspot/assets/musik-schnitt.wav",
+      "bytes": 2560044,
+      "sha256": "74c2c0c35999488dc09355a80b8d067c19b36b368b5bfe2adf985c7de0efee99"
+    },
+    {
+      "path": "marketing/lottibaby-produktspot/assets/musik.wav",
+      "bytes": 2560044,
+      "sha256": "6c8f90249344d2d5fd145cd38ebf35d9be2cb7c52339dd0a4de8784b2dfd6be2"
+    },
+    {
+      "path": "marketing/lottibaby-produktspot/assets/partner-voll.png",
+      "bytes": 2268432,
+      "sha256": "00a121816426856f3149bef24d6640416c9a065ce601aef0ea076d7d57f5c617"
+    },
+    {
+      "path": "marketing/lottibaby-produktspot/assets/partner.png",
+      "bytes": 1050249,
+      "sha256": "bc68f55ccf125f751bc347fb88e23a4c95de10afada27d9d0cb309f21850a016"
+    },
+    {
+      "path": "marketing/lottibaby-produktspot/assets/schlaf-intro-voll.png",
+      "bytes": 2626165,
+      "sha256": "7b8dbc2879c646243497bf6a77db2d2ea53467b435394b66597d85a6b579f56d"
+    },
+    {
+      "path": "marketing/lottibaby-produktspot/assets/schlaf-intro.png",
+      "bytes": 1968973,
+      "sha256": "4e44b15228923ed682c6d729d8942654efcd1f5082ab0665917119d366db1c14"
+    },
+    {
+      "path": "marketing/lottibaby-produktspot/assets/schlaf-voll.png",
+      "bytes": 2626165,
+      "sha256": "7b8dbc2879c646243497bf6a77db2d2ea53467b435394b66597d85a6b579f56d"
+    },
+    {
+      "path": "marketing/lottibaby-produktspot/assets/schlaf.png",
+      "bytes": 1968973,
+      "sha256": "4e44b15228923ed682c6d729d8942654efcd1f5082ab0665917119d366db1c14"
+    },
+    {
+      "path": "marketing/lottibaby-produktspot/assets/unser-tag-voll.png",
+      "bytes": 2698865,
+      "sha256": "8a1c1c27d3b038b67e6b87929c879b2c4dd602150fe4ea4b86e400b10a5eda85"
+    },
+    {
+      "path": "marketing/lottibaby-produktspot/assets/unser-tag.png",
+      "bytes": 2696396,
+      "sha256": "9200697ecd0517916f33ce46df2cb6df8caf2a9b29653aee2e0f3b2bc88030de"
+    },
+    {
+      "path": "marketing/lottibaby-produktspot/recordings/export-kontrolle.jpg",
+      "bytes": 55342,
+      "sha256": "cd2475bfe940be962620fb7b2c65e3888301a928152cd9d2f14a4c053e4df88d"
+    },
+    {
+      "path": "marketing/lottibaby-produktspot/recordings/iphone-bedienung.mov",
+      "bytes": 26817289,
+      "sha256": "ea74b894b809d0998de4c6afe395ebe91b7daafb692a8f0f8f4bc03ef71e5acc"
+    },
+    {
+      "path": "marketing/lottibaby-produktspot/recordings/kontakt.jpg",
+      "bytes": 64504,
+      "sha256": "354da892e7d4f10161c2e25420db42f022116a7ebd7a9b5e4c9327559e7c5bb6"
+    },
+    {
+      "path": "marketing/lottibaby-produktspot/recordings/motion-kontrolle.jpg",
+      "bytes": 57300,
+      "sha256": "efcbe6b2e9d105627dd6d4aadc2fd5d3df90f8e236637c85f08c96fbeae1d53d"
+    },
+    {
+      "path": "marketing/lottibaby-produktspot/recordings/motion-uebergang.jpg",
+      "bytes": 29219,
+      "sha256": "0c1dcbe8ff5ecd4af59168edbb0828b02f63e4a6987d97668cdc28c0dacfc0c3"
+    },
+    {
+      "path": "marketing/lottibaby-produktspot/recordings/schlaf-zeiten.jpg",
+      "bytes": 35872,
+      "sha256": "0d3b196a2f314453813ac8a2788a8f35a73094190ee16c75e8f64d79f71ae60b"
+    },
+    {
+      "path": "marketing/lottibaby-produktspot/recordings/tag-schnitt.jpg",
+      "bytes": 23692,
+      "sha256": "0be946c97059687a61a86783856023e7ee36749595976c80e0200b57d11a0d4e"
+    },
+    {
+      "path": "marketing/lottibaby-produktspot/recordings/tag-zeiten.jpg",
+      "bytes": 33512,
+      "sha256": "47b257211fcf65affc804ac09343f0a69d824b789fd7496113a49dd3e90ab9c0"
+    },
+    {
+      "path": "marketing/partner-post/01_accounts-linked.png",
+      "bytes": 1814220,
+      "sha256": "2dc0841c296117e395ca62aec466a5dd8cf3f244e4772c924bffb0efbdb4f6fe"
+    },
+    {
+      "path": "marketing/partner-post/02_partner-update.png",
+      "bytes": 1770226,
+      "sha256": "fb7afce19c7b8851db2d18f2cf182f9fda0c2bbed11a4f5fa46c7fadfe8085ae"
+    },
+    {
+      "path": "marketing/partner-post/03_shared-overview.png",
+      "bytes": 2200098,
+      "sha256": "af1632f8db9c60ecc8d479df78e1d06e4b4b803ad5a83642765557a954f7acef"
+    },
+    {
+      "path": "marketing/partner-post/04_partner-notification.png",
+      "bytes": 2616006,
+      "sha256": "0cf1465127d1c4c08f4def10a921207deb8414ed9f1d2ba0b6f39e4b2e60ccb6"
+    },
+    {
+      "path": "marketing/partner-post/simulator-account-linking-shot.png",
+      "bytes": 1050249,
+      "sha256": "bc68f55ccf125f751bc347fb88e23a4c95de10afada27d9d0cb309f21850a016"
+    },
+    {
+      "path": "marketing/partner-post/simulator-account-linking.png",
+      "bytes": 1564994,
+      "sha256": "f433615b139ea8af01bda05f85f5438f92eecb5710851b513f225d9f7e187b17"
+    },
+    {
+      "path": "marketing/partner-post/simulator-baby-stats.png",
+      "bytes": 147294,
+      "sha256": "8dfe7fd4909a86d30d00660fcfa0e5dfdb7697efa59ceb1a8592284e3ca7fd38"
+    },
+    {
+      "path": "marketing/partner-post/simulator-home.png",
+      "bytes": 154211,
+      "sha256": "391a1e94e3f860b5d476e17aec2075b2a843fae10be2fcf83f30b620eff1d334"
+    },
+    {
+      "path": "marketing/partner-post/simulator-more.png",
+      "bytes": 1789335,
+      "sha256": "c7878147978d9fb53736c9f11e7581b043d8d66df58d41e8868bfa86c932a9e0"
+    },
+    {
+      "path": "marketing/partner-post/simulator-sleep-tracker-clean.png",
+      "bytes": 1789326,
+      "sha256": "ceb245ea4ed3e3bf321ae491479cf9bb143c850413ffa6942a3f6ee5763ce7f4"
+    },
+    {
+      "path": "marketing/partner-post/simulator-sleep-tracker-shot.png",
+      "bytes": 1968973,
+      "sha256": "4e44b15228923ed682c6d729d8942654efcd1f5082ab0665917119d366db1c14"
+    },
+    {
+      "path": "marketing/partner-post/simulator-sleep-tracker.png",
+      "bytes": 2696078,
+      "sha256": "413c35c5c04a43880f3816151d5fbb49be762ac49080c58704beb0552e7e89c2"
+    },
+    {
+      "path": "marketing/partner-video-avatar/LottiBaby-2D-Entwurf.zip",
+      "bytes": 6006716,
+      "sha256": "991a60ef2b2c2f319ca02a341736a0f32d9db2db7c0714e6e355f9d4b2fc4e0b"
+    },
+    {
+      "path": "marketing/partner-video-avatar/audio/0.wav",
+      "bytes": 350038,
+      "sha256": "fa8a399529ea9eb3af19fc6bc2279197bddf81cf3ea219a83556d93b4564bf65"
+    },
+    {
+      "path": "marketing/partner-video-avatar/audio/1.wav",
+      "bytes": 271966,
+      "sha256": "6376458a996d038d2d1784318b9a9a80ee6ea717d77344c4bf18eb7cb98f9127"
+    },
+    {
+      "path": "marketing/partner-video-avatar/audio/2.wav",
+      "bytes": 406940,
+      "sha256": "bc7a4e50f56171e2a1e9c3f396b7212c4566c471ff31fa649d9213bb42399f46"
+    },
+    {
+      "path": "marketing/partner-video-avatar/audio/3.wav",
+      "bytes": 528026,
+      "sha256": "50552d3a08f61a508f4899bd9ccc0db8deca0da13cca8e4c8040fdb51a2e4341"
+    },
+    {
+      "path": "marketing/partner-video-avatar/audio/4.wav",
+      "bytes": 413492,
+      "sha256": "f2edc312803541769f935fb226cb220438d26e4f20d4d77708d345cae8cfb55d"
+    },
+    {
+      "path": "marketing/partner-video-avatar/audio/5.wav",
+      "bytes": 332940,
+      "sha256": "9c7af6086375925468e73c68b7de6d300587ca9b47526276224d26b2bf8455ef"
+    },
+    {
+      "path": "marketing/partner-video-avatar/audio/sprecherin.wav",
+      "bytes": 2303012,
+      "sha256": "c791615299a66aa31bc4e1f94b043c0741573bef8537147a1dd602b1809d9cc2"
+    },
+    {
+      "path": "marketing/partner-video-avatar/exports/LottiBaby-Partner-2D-Entwurf.mp4",
+      "bytes": 1356609,
+      "sha256": "754e11dfefb3d942691f6469972812d373ff958411668c28d48e5418bf1f29a7"
+    },
+    {
+      "path": "marketing/partner-video-avatar/exports/Vorschaubild.png",
+      "bytes": 141817,
+      "sha256": "1e95cc35a953d3ef9f1d240d494b9fd18d546d5e384bd72e110a5ffd21e91b41"
+    },
+    {
+      "path": "marketing/partner-video-avatar/quelle/pruefung-0.png",
+      "bytes": 81446,
+      "sha256": "373cb1dd4e30b00b090666faa8096b2c0f6348760d7df6489b18052d60eaa1f9"
+    },
+    {
+      "path": "marketing/partner-video-avatar/quelle/pruefung-125.png",
+      "bytes": 79255,
+      "sha256": "82bafc34424a1b9763b1e37d42bd17970d8f1e2eda0ac3ed223b4773a7ef7d42"
+    },
+    {
+      "path": "marketing/partner-video-avatar/quelle/pruefung-250.png",
+      "bytes": 81397,
+      "sha256": "3c8666c3e313142712b62cfbd150567bd5c1bad3f5d2cfc7f32fef28af5689d9"
+    },
+    {
+      "path": "marketing/partner-video-avatar/quelle/pruefung-375.png",
+      "bytes": 77907,
+      "sha256": "3b2d0f8b206aca73249857438775afcd142e5e8318226d1c745db9c78b666adf"
+    },
+    {
+      "path": "marketing/partner-video-avatar/quelle/pruefung-500.png",
+      "bytes": 84111,
+      "sha256": "d36972a516c812453dc46e5d49eeec2149b452a5891166c1bdc473c2bb641f44"
+    },
+    {
+      "path": "marketing/partner-video-avatar/quelle/pruefung-abschluss.png",
+      "bytes": 115611,
+      "sha256": "a3b4b2144dfabab16b5fdf39e426012278e11bb88f8f8bcc586c7fb304f7affd"
+    },
+    {
+      "path": "marketing/werbespots-2026-10-22/export/lotti-baby-alles-in-einer-app-de.mp4",
+      "bytes": 4818530,
+      "sha256": "efdeec9f624e6ccc6ff6e1c8c28abaf4045b476cad9c3e5d71599e6d296c9e54"
+    },
+    {
+      "path": "marketing/werbespots-2026-10-22/export/lotti-baby-alles-in-einer-app-en.mp4",
+      "bytes": 4785881,
+      "sha256": "469bd509593622e1033075e7846be46a1cd6dac7ee340cdec69d6d409277572e"
+    },
+    {
+      "path": "marketing/werbespots-2026-10-22/export/lotti-baby-alles-in-einer-app-es.mp4",
+      "bytes": 4842779,
+      "sha256": "8abd4acb8421a719d4037d4ad221dd8bb5ca7b18b7185e349731a8f3c26ff4ed"
+    },
+    {
+      "path": "marketing/werbespots-2026-10-22/export/lotti-baby-gemeinsam-de.mp4",
+      "bytes": 3185366,
+      "sha256": "7508eb8dab41e6371ea25c645e4f70932ab3606bb469cc1752ddadbc14e61527"
+    },
+    {
+      "path": "marketing/werbespots-2026-10-22/export/lotti-baby-nachts-de.mp4",
+      "bytes": 2867404,
+      "sha256": "17d5087c6243481afc35ed1c828048988d4f122ac40f08903c07371a53e8fe0b"
+    },
+    {
+      "path": "marketing/werbespots-2026-10-22/export/lotti-baby-schlaf-de.mp4",
+      "bytes": 1933527,
+      "sha256": "ec54b477ae5b66968fc752af133b9510378bb7e75ff781f4973bd7be14b86af7"
+    },
+    {
+      "path": "marketing/werbespots-2026-10-22/export/lotti-baby-schwangerschaft-de.mp4",
+      "bytes": 2194946,
+      "sha256": "319e9a8dfa9e991183ff8725f2bfa3dea2164e2e250c6f2d628ce0a4177cc050"
+    },
+    {
+      "path": "marketing/werbespots-2026-10-22/export/lotti-baby-schwangerschaft-en.mp4",
+      "bytes": 2172914,
+      "sha256": "f445978c82ed6113bf5843adf2c2168304e71533c678cebccb0870d768556453"
+    },
+    {
+      "path": "marketing/werbespots-2026-10-22/export/lotti-baby-schwangerschaft-es.mp4",
+      "bytes": 2262473,
+      "sha256": "01058afc53651219a889de34cc0b593fb5bc01fd79d477f887acf22bb89e393c"
+    },
+    {
+      "path": "marketing/werbespots-2026-10-22/export/lotti-baby-store-schlaf-de.mp4",
+      "bytes": 20059930,
+      "sha256": "89a689be4311c229448322e8a0073425bb2d8a30e770c6ff6226fcb305cecfc2"
+    },
+    {
+      "path": "marketing/werbespots-2026-10-22/export/lotti-baby-store-schnell-de.mp4",
+      "bytes": 20463579,
+      "sha256": "3c14c7ccd8f886466d3093b8933f996ee64922654bc2e9f26f28cd82397bbd1a"
+    },
+    {
+      "path": "marketing/werbespots-2026-10-22/export/arbeit/alles-in-einer-app-de-master.mp4",
+      "bytes": 7205965,
+      "sha256": "17779f65842c203df8317c3671b913e4e2d1311543259d8107a62929387c393d"
+    },
+    {
+      "path": "marketing/werbespots-2026-10-22/export/arbeit/alles-in-einer-app-en-master.mp4",
+      "bytes": 7090884,
+      "sha256": "fb2ff93217217a8b300eef8df14546ada0e51f6288e5ab7cf1b630c0815813a1"
+    },
+    {
+      "path": "marketing/werbespots-2026-10-22/export/arbeit/alles-in-einer-app-es-master.mp4",
+      "bytes": 7255575,
+      "sha256": "6d5b7299e76ce1a5b9fe14f8687ba2e1bb0cfb61a84630ec218369bed48a8db1"
+    },
+    {
+      "path": "marketing/werbespots-2026-10-22/export/arbeit/gemeinsam-de-master.mp4",
+      "bytes": 4951300,
+      "sha256": "09aecb61b9e9f08a6626aca6e6399b73f9f7e7f0ed2fe155680f390d1d278b32"
+    },
+    {
+      "path": "marketing/werbespots-2026-10-22/export/arbeit/kontakt-alles-in-einer-app-de.png",
+      "bytes": 1082453,
+      "sha256": "4cafccaa269c3e4366ce365131d77f4331e54a526a9f0c8d596a94bc452adb46"
+    },
+    {
+      "path": "marketing/werbespots-2026-10-22/export/arbeit/kontakt-alles-in-einer-app-en.png",
+      "bytes": 1077088,
+      "sha256": "60b1bb12ab6799f30ca600615c1a42781194d20b44e9f50b116c80653314b1b3"
+    },
+    {
+      "path": "marketing/werbespots-2026-10-22/export/arbeit/kontakt-alles-in-einer-app-es.png",
+      "bytes": 1077893,
+      "sha256": "79b90b5947c1f76c4c7c0bf17d1f3101848e72192e182aafb15e44c86c3b7d4d"
+    },
+    {
+      "path": "marketing/werbespots-2026-10-22/export/arbeit/kontakt-gemeinsam-de.png",
+      "bytes": 747675,
+      "sha256": "a2dc923274cbd0e094e5f9cba6e62a53fafb8c0891ffb92cd12d2c43a14dd181"
+    },
+    {
+      "path": "marketing/werbespots-2026-10-22/export/arbeit/kontakt-nachts-de.png",
+      "bytes": 673440,
+      "sha256": "490096a93981461da84cfe80615c80e24b02c7d28fd9a91f7b54449c7757f732"
+    },
+    {
+      "path": "marketing/werbespots-2026-10-22/export/arbeit/kontakt-schlaf-de.png",
+      "bytes": 484857,
+      "sha256": "cdbb84f64ab08370349fbb30e68d880fd276fdd2e64cf40c52e46e9e4dfabc16"
+    },
+    {
+      "path": "marketing/werbespots-2026-10-22/export/arbeit/kontakt-schwangerschaft-de.png",
+      "bytes": 501165,
+      "sha256": "df2dd3125e46c47b7cd36168288965d73f3bee4ffdbab376575ba3635f8148d9"
+    },
+    {
+      "path": "marketing/werbespots-2026-10-22/export/arbeit/kontakt-schwangerschaft-en.png",
+      "bytes": 496706,
+      "sha256": "d5788550c65e799c8f909ec188e8e9dc4d285943b5cd0b19e09fa810fb2d280e"
+    },
+    {
+      "path": "marketing/werbespots-2026-10-22/export/arbeit/kontakt-schwangerschaft-es.png",
+      "bytes": 502132,
+      "sha256": "b1047c60f949b8a81eda132db2bf4de18a4e3d5bbddad286cf3b1b478714cb77"
+    },
+    {
+      "path": "marketing/werbespots-2026-10-22/export/arbeit/kontakt-store-schlaf-de.png",
+      "bytes": 1611406,
+      "sha256": "723894ab82e7a1f2e8f3718e1ffe2136faf2cd77dff75bea2054e177574e0910"
+    },
+    {
+      "path": "marketing/werbespots-2026-10-22/export/arbeit/kontakt-store-schnell-de.png",
+      "bytes": 1479157,
+      "sha256": "37fd83e1ae01f59846d6bb73da2724f2f081fdc4d23aa58bad9424bde3266b15"
+    },
+    {
+      "path": "marketing/werbespots-2026-10-22/export/arbeit/nachts-de-master.mp4",
+      "bytes": 4391602,
+      "sha256": "e3ffda79da478335c5f7d702f1f4416b22266160c3db5e0fb42c136fc07c7ba0"
+    },
+    {
+      "path": "marketing/werbespots-2026-10-22/export/arbeit/schlaf-de-master.mp4",
+      "bytes": 2737103,
+      "sha256": "2ae7bd0eeae1b385457a6d25106d4a94505d9c3ac0c663cef1deb9588fa889a4"
+    },
+    {
+      "path": "marketing/werbespots-2026-10-22/export/arbeit/schwangerschaft-de-master.mp4",
+      "bytes": 3094204,
+      "sha256": "646fa7558b95c007e91d17376ab8317425f0fec67de8bfbc9e24113a76033257"
+    },
+    {
+      "path": "marketing/werbespots-2026-10-22/export/arbeit/schwangerschaft-en-master.mp4",
+      "bytes": 3146154,
+      "sha256": "2379ccf4c2aa0af9a23fff29f6e2c1d536868db3e0ad50dd2e686d04d4c35a7d"
+    },
+    {
+      "path": "marketing/werbespots-2026-10-22/export/arbeit/schwangerschaft-es-master.mp4",
+      "bytes": 3247318,
+      "sha256": "d3227a502d6204885ec95b3ea79e172d098af62682ab6829cb8cd4db878e0ca1"
+    },
+    {
+      "path": "marketing/werbespots-2026-10-22/export/arbeit/store-schlaf-de-master.mp4",
+      "bytes": 4034313,
+      "sha256": "4d530960566e0a6f97b147390ad6ab5ae8ca64dc17c1a535cacaf114b6a8fc9c"
+    },
+    {
+      "path": "marketing/werbespots-2026-10-22/export/arbeit/store-schnell-de-master.mp4",
+      "bytes": 4031051,
+      "sha256": "cffa1f78de2d7a9d4bbe05a64928704a9f72aa064712e304c3b0243a94272379"
+    },
+    {
+      "path": "marketing/werbespots-2026-10-22/projekt/assets/audio/spot.wav",
+      "bytes": 2899244,
+      "sha256": "1e90af493f676d9c13754ecadaa3e9ca7dded9fbed2d0fda0cd996c4c032a057"
+    },
+    {
+      "path": "marketing/werbespots-2026-10-22/projekt/assets/brand/app-icon.png",
+      "bytes": 329550,
+      "sha256": "4398f481086c729fd84ec83312bc8ff80d15567ab1422028752354546bf72d8a"
+    },
+    {
+      "path": "marketing/werbespots-2026-10-22/projekt/assets/clips/v-partner.mp4",
+      "bytes": 306028,
+      "sha256": "1176cfb0fddc8c49002c3cf032c5877d145a53368158984ee6c0b53de50d0451"
+    },
+    {
+      "path": "marketing/werbespots-2026-10-22/projekt/assets/clips/v-schlaffenster.mp4",
+      "bytes": 524580,
+      "sha256": "f816bbd42e2c871c952c5fe2a9634c6e74a4a0254880a570b8a02c6a2b5ce586"
+    },
+    {
+      "path": "marketing/werbespots-2026-10-22/projekt/assets/clips/v-start.mp4",
+      "bytes": 546726,
+      "sha256": "7b9e24d74d62922a60a96f2589fc010223d15851f414e6e1eac9bad57b43fac4"
+    },
+    {
+      "path": "marketing/werbespots-2026-10-22/projekt/assets/clips/v1-mahlzeiten.mp4",
+      "bytes": 5094591,
+      "sha256": "51ebdf2a781543b7ecc2ca0877967f5818e1ba368f53ae8c655490db51d3ab69"
+    },
+    {
+      "path": "marketing/werbespots-2026-10-22/projekt/assets/clips/v2-eintrag.mp4",
+      "bytes": 14240986,
+      "sha256": "30c5a8d5385d5346318c53c964eaacf6f968fa0757fe94c4d5c4a26a487521ee"
+    },
+    {
+      "path": "marketing/werbespots-2026-10-22/projekt/assets/clips/v3-gemeinsam.mp4",
+      "bytes": 28140442,
+      "sha256": "a5b53faa43658b44eaac06d366ab0a812ec28c5b953e68824ee84e0d5119e5f7"
+    },
+    {
+      "path": "marketing/werbespots-2026-10-22/projekt/assets/clips/v4-schlaf-raw.mp4",
+      "bytes": 23892419,
+      "sha256": "a11397c9c33388fd24bafa2c2cdcd4af9af41cec3b773f998a549905c04ecdf7"
+    },
+    {
+      "path": "marketing/werbespots-2026-10-22/projekt/assets/fonts/inter-latin-ext-wght-normal.woff2",
+      "bytes": 85068,
+      "sha256": "34b9c504cab7a73e37b746343a449132e56cf7b5481af2cb81dc74dcff25c956"
+    },
+    {
+      "path": "marketing/werbespots-2026-10-22/projekt/assets/fonts/inter-latin-wght-normal.woff2",
+      "bytes": 48256,
+      "sha256": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62"
+    },
+    {
+      "path": "marketing/werbespots-2026-10-22/projekt/assets/shots/de-DE/01-mahlzeiten.png",
+      "bytes": 632233,
+      "sha256": "e6961b9657212ad67a952343cda78e6526837da030d3441b26b93af405aaa872"
+    },
+    {
+      "path": "marketing/werbespots-2026-10-22/projekt/assets/shots/de-DE/02-gemeinsam.png",
+      "bytes": 845661,
+      "sha256": "f68b500d2c823d6c2f02160e712def811bef633fe62d017416b99634e8347044"
+    },
+    {
+      "path": "marketing/werbespots-2026-10-22/projekt/assets/shots/de-DE/03-schlaf.png",
+      "bytes": 742217,
+      "sha256": "b62c3f960c48a088d06818c22fa1cf0f078ba0a30bc5743d3b52b58f7af4c4c0"
+    },
+    {
+      "path": "marketing/werbespots-2026-10-22/projekt/assets/shots/de-DE/04-schwangerschaft.png",
+      "bytes": 669926,
+      "sha256": "837c7b7687fe9e36173d8d518e06fc594671d32ed7c144598c5c43b8b8c93a66"
+    },
+    {
+      "path": "marketing/werbespots-2026-10-22/projekt/assets/shots/de-DE/05-erinnerungen.png",
+      "bytes": 769799,
+      "sha256": "ddf03ff62fb7fbb16a03c06c70113c3142613e882d19167992a6d5d24a871983"
+    },
+    {
+      "path": "marketing/werbespots-2026-10-22/projekt/assets/shots/de-DE/06-familienalltag.png",
+      "bytes": 836503,
+      "sha256": "3a74d5d616d667f0c424c703a513618327cb30757f88e64060554fe2cb944509"
+    },
+    {
+      "path": "marketing/werbespots-2026-10-22/projekt/assets/shots/de-DE/07-babywetter.png",
+      "bytes": 736696,
+      "sha256": "19456993b8f681a6558079add2cd6286e5985d9dafbd761e4bbc86a53e39770f"
+    },
+    {
+      "path": "marketing/werbespots-2026-10-22/projekt/assets/shots/en-US/01-mahlzeiten.png",
+      "bytes": 626320,
+      "sha256": "38389d46ce96a83fc27739ab1d78d7dcfca64648fa22c77dd35df7bce53bc809"
+    },
+    {
+      "path": "marketing/werbespots-2026-10-22/projekt/assets/shots/en-US/02-gemeinsam.png",
+      "bytes": 851731,
+      "sha256": "25846465db005cf9497e2f1ef8fee516090a20d75c7e98dba996cd4339650b0a"
+    },
+    {
+      "path": "marketing/werbespots-2026-10-22/projekt/assets/shots/en-US/03-schlaf.png",
+      "bytes": 757431,
+      "sha256": "e851cc885550c9fbbe4e2d95d1952145a4c7755da2373e24357edfa37b7167d6"
+    },
+    {
+      "path": "marketing/werbespots-2026-10-22/projekt/assets/shots/en-US/04-schwangerschaft.png",
+      "bytes": 670240,
+      "sha256": "1451f4a8e84bfbf9745455dfb9d5e5abe29a8d11d00212c81c01504790b76c91"
+    },
+    {
+      "path": "marketing/werbespots-2026-10-22/projekt/assets/shots/en-US/05-erinnerungen.png",
+      "bytes": 769641,
+      "sha256": "19d709e83a91215fb916547c8662da466501348ad1a29ddcd4d9bcd3e811e3cb"
+    },
+    {
+      "path": "marketing/werbespots-2026-10-22/projekt/assets/shots/en-US/06-familienalltag.png",
+      "bytes": 843118,
+      "sha256": "3cd6a2e717d8ac94da9bde0671babeab3d319a37629b12ad2f5b5ee7a4a9874b"
+    },
+    {
+      "path": "marketing/werbespots-2026-10-22/projekt/assets/shots/en-US/07-babywetter.png",
+      "bytes": 702201,
+      "sha256": "106635ac56886a4f10ee1cbf265adcd84d9b30d74d663393addbe9e42940da78"
+    },
+    {
+      "path": "marketing/werbespots-2026-10-22/projekt/assets/shots/es-ES/01-mahlzeiten.png",
+      "bytes": 618818,
+      "sha256": "641eb5a0119e32c202451e83d0bf3217a014045688ae9e0c07d6a699d5d6e467"
+    },
+    {
+      "path": "marketing/werbespots-2026-10-22/projekt/assets/shots/es-ES/02-gemeinsam.png",
+      "bytes": 846611,
+      "sha256": "f269d4c77a3e7999b07af67879380240338a8b2fac3d938843724a9cbeec5629"
+    },
+    {
+      "path": "marketing/werbespots-2026-10-22/projekt/assets/shots/es-ES/03-schlaf.png",
+      "bytes": 737845,
+      "sha256": "4e759999d7ecfb5a3bb7e4091897f1f7e4925726a5f238e458f8c4f8dcbf11fd"
+    },
+    {
+      "path": "marketing/werbespots-2026-10-22/projekt/assets/shots/es-ES/04-schwangerschaft.png",
+      "bytes": 718739,
+      "sha256": "20b5b10a11f6ad2421eeae318d8b52d203bd9b2d0acc760f5df91a86f329c0e3"
+    },
+    {
+      "path": "marketing/werbespots-2026-10-22/projekt/assets/shots/es-ES/05-erinnerungen.png",
+      "bytes": 774632,
+      "sha256": "b3d137889a66ef2ed0762bf269bc679f3481ec90cb4010c78090467ea2e1fa71"
+    },
+    {
+      "path": "marketing/werbespots-2026-10-22/projekt/assets/shots/es-ES/06-familienalltag.png",
+      "bytes": 828341,
+      "sha256": "9a94e681738dd352ce759e9a603e3e62bbf9887ec4958260f99ca3c2c778387f"
+    },
+    {
+      "path": "marketing/werbespots-2026-10-22/projekt/assets/shots/es-ES/07-babywetter.png",
+      "bytes": 675232,
+      "sha256": "801033e230a31d0fc3b0f376a06c396827a9a5961a74ecb3bb34286e56378a4f"
+    }
+  ]
+}
