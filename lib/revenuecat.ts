@@ -99,6 +99,19 @@ export const getRevenueCatConfigurationIssue = () => {
 
 class RevenueCatConfigurationError extends Error {}
 
+/**
+ * Thrown when the signed-in account changes (logout, account switch) while a
+ * queued RevenueCat operation for the previous account is still pending. This
+ * is an intentional cancellation, not a RevenueCat failure, so it must not be
+ * reported to Sentry (LOTTI-BABY-3S).
+ */
+export class RevenueCatSessionChangedError extends Error {
+  constructor() {
+    super('Das angemeldete Konto hat sich geändert. Bitte erneut versuchen.');
+    this.name = 'RevenueCatSessionChangedError';
+  }
+}
+
 const loggedConfigurationIssues = new Set<string>();
 const warnRevenueCatFailure = (message: string, error: unknown) => {
   // Missing local configuration is actionable in the paywall, but repeated
@@ -127,6 +140,7 @@ const reportRevenueCatFailure = async (
   error: unknown,
 ) => {
   if (__DEV__ && error instanceof RevenueCatConfigurationError) return;
+  if (error instanceof RevenueCatSessionChangedError) return;
   let userHash: string | null = null;
   try {
     userHash = (
@@ -192,7 +206,7 @@ let sessionRevision = 0;
 const assertSession = (userId: string, revision = sessionRevision) => {
   if (!userId.trim() || revision !== sessionRevision ||
       (sessionUserId !== undefined && sessionUserId !== userId)) {
-    throw new Error('Das angemeldete Konto hat sich geändert. Bitte erneut versuchen.');
+    throw new RevenueCatSessionChangedError();
   }
 };
 
