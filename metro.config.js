@@ -96,6 +96,30 @@ config.resolver.resolveRequest = (context, moduleName, platform) => {
   return resolve(moduleName === 'three' ? { ...context, isESMImport: true } : context, moduleName, platform);
 };
 
+// Route every AsyncStorage import (app code and libraries such as Supabase auth)
+// through lib/asyncStorageEntry/index.ts. On iOS it waits while Data Protection
+// keeps the storage files locked (background launch before first unlock)
+// instead of rejecting with "Failed to read storage file" (Sentry LOTTI-BABY-11).
+// Only the entry module receives the original package. Metro caches
+// resolutions per directory of the importing file, so the entry lives alone in
+// its own directory and the check compares directories.
+const path = require("path");
+const asyncStorageModule = "@react-native-async-storage/async-storage";
+const asyncStorageEntryDir = path.join(__dirname, "lib", "asyncStorageEntry");
+const asyncStorageEntry = path.join(asyncStorageEntryDir, "index.ts");
+const upstreamResolveRequest = config.resolver.resolveRequest;
+config.resolver.resolveRequest = (context, moduleName, platform) => {
+  if (
+    moduleName === asyncStorageModule &&
+    path.dirname(context.originModulePath) !== asyncStorageEntryDir
+  ) {
+    return { type: "sourceFile", filePath: asyncStorageEntry };
+  }
+  return upstreamResolveRequest
+    ? upstreamResolveRequest(context, moduleName, platform)
+    : context.resolveRequest(context, moduleName, platform);
+};
+
 config.watcher = {
   ...(config.watcher || {}),
   watchman: false,
