@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { StyleSheet, View, ScrollView, Image, TouchableOpacity, ImageSourcePropType } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
+import { useRouter } from 'expo-router';
 import { ThemedText } from '@/components/ThemedText';
 import { Colors } from '@/constants/Colors';
 import { IconSymbol } from '@/components/ui/IconSymbol';
@@ -142,6 +143,8 @@ export default function BabySizeDetail({ week, onWeekChange, cardStyle }: BabySi
   const [imageError, setImageError] = useState(false);
 
   const currentWeek = clampBabySizeWeek(week);
+  const router = useRouter();
+  const openViewer = () => router.push({ pathname: '/pregnancy-week-viewer' as any, params: { week: String(currentWeek) } });
 
   const babyData = useMemo<BabySizeData>(() => {
     return localizedBabySizeData.find((item) => item.week === currentWeek) ?? localizedBabySizeData[0];
@@ -213,13 +216,31 @@ export default function BabySizeDetail({ week, onWeekChange, cardStyle }: BabySi
                 </ThemedText>
               </View>
 
-              <Image
-                source={heroImageSource}
-                style={styles.heroImage}
-                resizeMode="contain"
-                onError={() => setImageError(true)}
-              />
+              <TouchableOpacity
+                onPress={openViewer}
+                activeOpacity={0.8}
+                accessibilityRole="button"
+                accessibilityLabel={t('viewer.openHint')}
+              >
+                <Image
+                  source={heroImageSource}
+                  style={styles.heroImage}
+                  resizeMode="contain"
+                  onError={() => setImageError(true)}
+                />
+              </TouchableOpacity>
             </View>
+
+            <TouchableOpacity
+              onPress={openViewer}
+              activeOpacity={0.85}
+              style={[styles.viewerButton, { backgroundColor: quickStatIconBackground }]}
+              accessibilityRole="button"
+            >
+              <IconSymbol name="cube.transparent" size={16} color={textPrimary} />
+              <ThemedText style={[styles.viewerButtonText, { color: textPrimary }]}>{t('viewer.openHint')}</ThemedText>
+              <IconSymbol name="chevron.right" size={14} color={textSecondary} />
+            </TouchableOpacity>
           </View>
 
           <View style={styles.quickStatRow}>
@@ -363,6 +384,20 @@ const styles = StyleSheet.create({
     fontWeight: '800',
     lineHeight: 32,
     marginTop: 4,
+  },
+  viewerButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    alignSelf: 'flex-start',
+    gap: 8,
+    marginTop: 12,
+    paddingHorizontal: 14,
+    paddingVertical: 9,
+    borderRadius: 18,
+  },
+  viewerButtonText: {
+    fontSize: 14,
+    fontWeight: '600',
   },
   heroImage: {
     width: 120,

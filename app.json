@@ -2,7 +2,7 @@
   "expo": {
     "name": "Lotti Baby",
     "slug": "LottiBaby",
-    "version": "1.0.27",
+    "version": "1.0.28",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "com.lottibaby.app",
@@ -10,9 +10,9 @@
     "ios": {
       "supportsTablet": true,
       "appleTeamId": "FWCPXYUKA2",
-      "buildNumber": "84",
-      "runtimeVersion": "1.0.27",
-      "version": "1.0.27",
+      "buildNumber": "85",
+      "runtimeVersion": "1.0.28",
+      "version": "1.0.28",
       "bundleIdentifier": "com.LottiBaby.app",
       "privacyManifests": {
         "NSPrivacyAccessedAPITypes": [
@@ -65,7 +65,7 @@
         "android.permission.WAKE_LOCK"
       ],
       "package": "com.LottiBaby.app",
-      "versionCode": 84
+      "versionCode": 85
     },
     "web": {
       "bundler": "metro",
@@ -160,7 +160,7 @@
       }
     },
     "owner": "janzeppi",
-    "runtimeVersion": "1.0.27",
+    "runtimeVersion": "1.0.28",
     "updates": {
       "url": "https://u.expo.dev/d7120520-e4ff-4967-a797-627a2cb3680b",
       "enabled": true,

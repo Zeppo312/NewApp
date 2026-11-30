@@ -863,6 +863,7 @@ function RootLayoutNav() {
         <Stack.Screen name="pregnancy-setup" />
         <Stack.Screen name="milestones" />
         <Stack.Screen name="wochenmoment" />
+        <Stack.Screen name="pregnancy-week-viewer" options={{ animation: 'fade' }} />
         <Stack.Screen name="admin-dashboard" />
         <Stack.Screen name="moderation-admin" />
         <Stack.Screen name="invite" />

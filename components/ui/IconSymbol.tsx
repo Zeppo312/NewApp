@@ -190,6 +190,7 @@ const MAPPING: Record<string, MaterialIconName> = {
   'waveform': 'graphic-eq',
   'wrench.fill': 'build',
   'xmark': 'close',
+  'cube.transparent': 'view-in-ar',
   'zzz': 'snooze',
   'eye.slash': 'visibility-off',
   'line.3.horizontal': 'drag-handle',

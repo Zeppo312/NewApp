@@ -1,0 +1,247 @@
+{
+  "_hinweis": "Grad, lokale Knochenachsen. +X beugt Wirbelsäule/Kopf/Knie/Ellbogen/Schulter nach vorn, an der Hüfte ist Beugung -X. '.*' = beide Seiten (gespiegelt).",
+  "spine05": {
+    "rot": [
+      10,
+      0,
+      0
+    ]
+  },
+  "spine04": {
+    "rot": [
+      10,
+      0,
+      0
+    ]
+  },
+  "spine03": {
+    "rot": [
+      10,
+      0,
+      0
+    ]
+  },
+  "spine02": {
+    "rot": [
+      8,
+      0,
+      0
+    ]
+  },
+  "spine01": {
+    "rot": [
+      6,
+      0,
+      0
+    ]
+  },
+  "neck01": {
+    "rot": [
+      6,
+      0,
+      0
+    ]
+  },
+  "neck02": {
+    "rot": [
+      4,
+      0,
+      0
+    ]
+  },
+  "head": {
+    "rot": [
+      10,
+      0,
+      0
+    ],
+    "scale": 1.36
+  },
+  "upperleg01.*": {
+    "rot": [
+      -92,
+      0,
+      -10
+    ]
+  },
+  "lowerleg01.*": {
+    "rot": [
+      112,
+      0,
+      0
+    ]
+  },
+  "foot.*": {
+    "rot": [
+      10,
+      0,
+      0
+    ]
+  },
+  "upperarm01.*": {
+    "rot": [
+      40,
+      0,
+      -30
+    ]
+  },
+  "lowerarm01.*": {
+    "rot": [
+      110,
+      0,
+      0
+    ]
+  },
+  "root": {
+    "rot": [
+      -40,
+      0,
+      0
+    ]
+  },
+  "_ik": {
+    "lowerarm02.L": {
+      "offset": [
+        0.014,
+        0.04,
+        -0.035
+      ],
+      "chain": 4
+    },
+    "lowerarm02.R": {
+      "offset": [
+        0.016,
+        -0.03,
+        0.004
+      ],
+      "chain": 4
+    }
+  },
+  "finger2-1.*": {
+    "rot": [
+      22,
+      0,
+      -10
+    ]
+  },
+  "finger2-2.*": {
+    "rot": [
+      26,
+      0,
+      0
+    ]
+  },
+  "finger2-3.*": {
+    "rot": [
+      16,
+      0,
+      0
+    ]
+  },
+  "finger3-1.*": {
+    "rot": [
+      22,
+      0,
+      -3
+    ]
+  },
+  "finger3-2.*": {
+    "rot": [
+      26,
+      0,
+      0
+    ]
+  },
+  "finger3-3.*": {
+    "rot": [
+      16,
+      0,
+      0
+    ]
+  },
+  "finger4-1.*": {
+    "rot": [
+      22,
+      0,
+      4
+    ]
+  },
+  "finger4-2.*": {
+    "rot": [
+      26,
+      0,
+      0
+    ]
+  },
+  "finger4-3.*": {
+    "rot": [
+      16,
+      0,
+      0
+    ]
+  },
+  "finger5-1.*": {
+    "rot": [
+      22,
+      0,
+      10
+    ]
+  },
+  "finger5-2.*": {
+    "rot": [
+      26,
+      0,
+      0
+    ]
+  },
+  "finger5-3.*": {
+    "rot": [
+      16,
+      0,
+      0
+    ]
+  },
+  "finger1-2.*": {
+    "rot": [
+      8,
+      0,
+      0
+    ]
+  },
+  "finger1-3.*": {
+    "rot": [
+      8,
+      0,
+      0
+    ]
+  },
+  "_body": {
+    "macro": {
+      "weight": 0.05
+    },
+    "targets": {
+      "legs/*-upperleg-fat-decr": 0.7,
+      "legs/*-upperleg-scale-horiz-decr": 0.2,
+      "legs/*-upperleg-scale-depth-decr": 0.2,
+      "legs/*-lowerleg-fat-decr": 0.7,
+      "legs/*-lowerleg-scale-horiz-decr": 0.15,
+      "legs/*-lowerleg-scale-depth-decr": 0.15,
+      "legs/measure-thigh-circ-decr": 0.3,
+      "legs/measure-calf-circ-decr": 0.25,
+      "arms/*-upperarm-fat-decr": 0.8,
+      "arms/*-lowerarm-fat-decr": 0.6,
+      "nose/nose-scale-depth-decr": 0.45,
+      "nose/nose-hump-decr": 0.5,
+      "mouth/mouth-upperlip-volume-decr": 0.4,
+      "mouth/mouth-lowerlip-volume-decr": 0.4,
+      "mouth/mouth-scale-depth-decr": 0.3
+    }
+  },
+  "wrist.*": {
+    "rot": [
+      -25,
+      0,
+      0
+    ]
+  }
+}

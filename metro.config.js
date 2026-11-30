@@ -86,6 +86,16 @@ config.resolver = {
   }
 };
 
+// 3D-Modelle (Schwangerschafts-Viewer) als Assets bündeln
+config.resolver.assetExts = Array.from(new Set([...(config.resolver.assetExts || []), 'glb']));
+
+// Keep React Three Fiber and the GLTF loader on the same Three.js instance.
+const resolveRequest = config.resolver.resolveRequest;
+config.resolver.resolveRequest = (context, moduleName, platform) => {
+  const resolve = resolveRequest ?? context.resolveRequest;
+  return resolve(moduleName === 'three' ? { ...context, isESMImport: true } : context, moduleName, platform);
+};
+
 config.watcher = {
   ...(config.watcher || {}),
   watchman: false,

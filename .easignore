@@ -33,6 +33,7 @@ venv/
 docs/
 backup/
 output/
+outputs/
 tmp/
 # Store screenshots/videos and marketing projects are not application inputs.
 store/

@@ -94,8 +94,8 @@ android {
         applicationId 'com.LottiBaby.app'
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 84
-        versionName "1.0.27"
+        versionCode 85
+        versionName "1.0.28"
 
         resourceConfigurations += ["de", "en", "es"]
 
