@@ -45,13 +45,14 @@ export async function loadAllVisibleSleepEntries(babyId?: string, signal?: Abort
     }
 
     // 2) Direkter Abruf, der auch partner_id und legacy shared_with_user_id berücksichtigt
-    let partnerQuery = supabase
-      .from('sleep_entries')
-      .select('*')
-      .or(`user_id.eq.${user.user.id},partner_id.eq.${user.user.id},shared_with_user_id.eq.${user.user.id}`);
+    //    Mit Baby: alle Einträge des Babys (RLS begrenzt auf Baby-Mitglieder),
+    //    damit auch neu verknüpfte Partnerkonten alles sehen.
+    let partnerQuery = supabase.from('sleep_entries').select('*');
 
     if (babyId) {
       partnerQuery = partnerQuery.eq('baby_id', babyId);
+    } else {
+      partnerQuery = partnerQuery.or(`user_id.eq.${user.user.id},partner_id.eq.${user.user.id},shared_with_user_id.eq.${user.user.id}`);
     }
 
     const partnerOrdered = partnerQuery.order('start_time', { ascending: false });
