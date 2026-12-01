@@ -147,33 +147,18 @@ export async function getLinkedUsersAlternative(): Promise<{
     const profileNameById = new Map<string, string>();
 
     if (partnerIds.length > 0) {
-      const profileQuery = await supabase
+      // profiles hat live keine display_name-Spalte – Name aus first_name/last_name bilden.
+      const { data: profiles, error: profilesError } = await supabase
         .from('profiles')
-        .select('id, display_name, first_name, last_name')
+        .select('id, first_name, last_name')
         .in('id', partnerIds);
-      let profiles: Array<Record<string, any>> | null = profileQuery.data as Array<Record<string, any>> | null;
-      let profilesError = profileQuery.error;
-
-      if (profilesError && profilesError.code === '42703') {
-        // Some environments do not have display_name in profiles.
-        const fallbackResult = await supabase
-          .from('profiles')
-          .select('id, first_name, last_name')
-          .in('id', partnerIds);
-        profiles = fallbackResult.data;
-        profilesError = fallbackResult.error;
-      }
 
       if (profilesError) {
         console.warn('getLinkedUsersAlternative: Profile konnten nicht geladen werden:', profilesError);
       } else {
         for (const profile of profiles || []) {
-          const first = (profile as any).first_name ?? '';
-          const last = (profile as any).last_name ?? '';
-          const fullName = `${first} ${last}`.trim();
-          const fallbackName = fullName.length > 0 ? fullName : 'Unbekannter Benutzer';
-          const displayName = ((profile as any).display_name as string | null) ?? fallbackName;
-          profileNameById.set((profile as any).id as string, displayName);
+          const fullName = `${profile.first_name ?? ''} ${profile.last_name ?? ''}`.trim();
+          profileNameById.set(profile.id, fullName.length > 0 ? fullName : 'Unbekannter Benutzer');
         }
       }
     }
@@ -760,16 +745,15 @@ export async function checkForActiveSleepEntry(babyId?: string): Promise<{
     }
     
     // Wenn es Partner gibt, prüfe auch deren aktive Einträge
-    let partnerEntry: {
-      user_id: string;
-      profiles?: { display_name?: string | null } | null;
-    } | null = null;
+    let partnerEntry: { user_id: string } | null = null;
     let partnerName: string | undefined;
     
     if (partnerIds.length > 0) {
       let partnerQuery = supabase
         .from('sleep_entries')
-        .select('*, profiles:user_id(display_name)')
+        // Kein profiles-Embed: sleep_entries.user_id referenziert auth.users, nicht profiles.
+        // Den Namen liefert linkedUsers (dort aus profiles.first_name/last_name gebaut).
+        .select('id, user_id, start_time')
         .in('user_id', partnerIds)
         .is('end_time', null);
 
@@ -786,14 +770,8 @@ export async function checkForActiveSleepEntry(babyId?: string): Promise<{
       } else if (partnerData && partnerData.length > 0) {
         const activePartnerEntry = partnerData[0];
         partnerEntry = activePartnerEntry;
-        // Versuche, den Namen des Partners zu ermitteln
-        if (activePartnerEntry.profiles?.display_name) {
-          partnerName = activePartnerEntry.profiles.display_name;
-        } else {
-          // Nutze die linkedUsers Liste, um den Namen zu finden
-          const matchingPartner = linkedUsers?.find(user => user.userId === activePartnerEntry.user_id);
-          partnerName = matchingPartner?.displayName || 'Dein Partner';
-        }
+        const matchingPartner = linkedUsers?.find(user => user.userId === activePartnerEntry.user_id);
+        partnerName = matchingPartner?.displayName || 'Dein Partner';
       }
     }
 
