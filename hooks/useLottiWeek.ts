@@ -161,14 +161,16 @@ export function useLottiWeek() {
         let sleepQuery = supabase
           .from('sleep_entries')
           .select('start_time, duration_minutes')
-          .or(
-            `user_id.eq.${userId},partner_id.eq.${userId},shared_with_user_id.eq.${userId}`,
-          )
           .gte('start_time', startISO)
           .lte('start_time', endISO);
 
+        // Mit Baby: alle Einträge des Babys (RLS begrenzt auf Baby-Mitglieder).
         if (activeBabyId) {
           sleepQuery = sleepQuery.eq('baby_id', activeBabyId);
+        } else {
+          sleepQuery = sleepQuery.or(
+            `user_id.eq.${userId},partner_id.eq.${userId},shared_with_user_id.eq.${userId}`,
+          );
         }
 
         const results = await Promise.all([careQuery.abortSignal(signal), sleepQuery.abortSignal(signal)]);

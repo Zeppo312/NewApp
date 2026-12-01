@@ -141,13 +141,15 @@ export function useLottiLevel(): LottiLevelData {
         let sleepQuery = supabase
           .from('sleep_entries')
           .select('start_time')
-          .or(
-            `user_id.eq.${userId},partner_id.eq.${userId},shared_with_user_id.eq.${userId}`,
-          )
           .limit(FETCH_LIMIT);
 
+        // Mit Baby: alle Einträge des Babys (RLS begrenzt auf Baby-Mitglieder).
         if (activeBabyId) {
           sleepQuery = sleepQuery.eq('baby_id', activeBabyId);
+        } else {
+          sleepQuery = sleepQuery.or(
+            `user_id.eq.${userId},partner_id.eq.${userId},shared_with_user_id.eq.${userId}`,
+          );
         }
 
         const results = await Promise.all([careQuery.abortSignal(signal), sleepQuery.abortSignal(signal)]);

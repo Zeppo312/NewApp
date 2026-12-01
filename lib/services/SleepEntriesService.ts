@@ -117,15 +117,17 @@ export class SleepEntriesService extends BaseDataService {
       return { data: snapshot.entries.map(e => ({ ...e, sync_scope_revision: snapshot.scopeRevision })) as SleepEntry[], error: null, source: 'supabase' };
     }
     const supabaseOperation = async () => {
-      let query = supabase
-        .from('sleep_entries')
-        .select('*')
-        .or(
-          `user_id.eq.${this.userId},partner_id.eq.${this.userId},shared_with_user_id.eq.${this.userId}`
-        );
+      // Mit Baby: alle Einträge des Babys laden, RLS begrenzt auf Baby-Mitglieder.
+      // partner_id zeigt nur auf EIN verknüpftes Konto; ein neu verknüpftes
+      // Partnerkonto (z. B. nach Handywechsel) sähe sonst fast nichts.
+      let query = supabase.from('sleep_entries').select('*');
 
       if (babyId) {
         query = query.eq('baby_id', babyId);
+      } else {
+        query = query.or(
+          `user_id.eq.${this.userId},partner_id.eq.${this.userId},shared_with_user_id.eq.${this.userId}`
+        );
       }
 
       const { data, error } = await query.order('start_time', { ascending: false });
