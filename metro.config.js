@@ -86,16 +86,6 @@ config.resolver = {
   }
 };
 
-// 3D-Modelle (Schwangerschafts-Viewer) als Assets bündeln
-config.resolver.assetExts = Array.from(new Set([...(config.resolver.assetExts || []), 'glb']));
-
-// Keep React Three Fiber and the GLTF loader on the same Three.js instance.
-const resolveRequest = config.resolver.resolveRequest;
-config.resolver.resolveRequest = (context, moduleName, platform) => {
-  const resolve = resolveRequest ?? context.resolveRequest;
-  return resolve(moduleName === 'three' ? { ...context, isESMImport: true } : context, moduleName, platform);
-};
-
 // Route every AsyncStorage import (app code and libraries such as Supabase auth)
 // through lib/asyncStorageEntry/index.ts. On iOS it waits while Data Protection
 // keeps the storage files locked (background launch before first unlock)

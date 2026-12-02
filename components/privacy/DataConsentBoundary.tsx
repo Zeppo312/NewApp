@@ -18,7 +18,7 @@ export const protectedConsentRoutes = ['index','(tabs)','(auth)','auth/callback'
   'admin-dashboard','baby-names','baby-size','caregiver','caregiver-join','debug-notifications',
   'doctor-questions','dsgvo','feature-requests','frag-lotti','invite','lottis-empfehlungen','lottis-fuersorge',
   'loyalty-cards','milestones','moderation-admin','my-recipes','paywall','paywall-access-admin','paywall-content-admin',
-  'planner/index','pregnancy-briefing','pregnancy-week-viewer','pregnancy-setup','pregnancy-stats','prints-shop','profil','recipe-generator',
+  'planner/index','pregnancy-briefing','pregnancy-setup','pregnancy-stats','prints-shop','profil','recipe-generator',
   'startup-message-admin','subscription-features-admin','tooth-tracker','wochenmoment'];
 type ConsentGate = { gated: boolean; release: () => void };
 const ConsentGateContext = createContext<ConsentGate>({ gated: false, release: () => {} });
