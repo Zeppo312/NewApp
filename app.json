@@ -65,7 +65,7 @@
         "android.permission.WAKE_LOCK"
       ],
       "package": "com.LottiBaby.app",
-      "versionCode": 85
+      "versionCode": 86
     },
     "web": {
       "bundler": "metro",
