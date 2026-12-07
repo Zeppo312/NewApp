@@ -302,6 +302,26 @@ describe('Frag Lotti request ownership (real screen and persistence)', () => {
     expect(messages()).toEqual([t('intro'), questionA, foreignAnswer, questionB, ownAnswer]);
   });
 
+  it('marks a shared family quota and its limit message', async () => {
+    const a = deferred(); const limited = deferred();
+    ask.mockReturnValueOnce(a.promise).mockReturnValueOnce(limited.promise);
+    await mount(); send();
+    await act(async () => { a.resolve({ ...response(foreignAnswer, 5), sharedQuota: true }); });
+    expect(uiText()).toContain(t('remainingShared', { count: 5 }));
+    expect(uiText()).not.toContain(t('remaining', { count: 5 }));
+    send(questionB);
+    await act(async () => { limited.reject(new AskLottiError('rate_limit', 'rate_limit', 429, null, true)); });
+    expect(messages()).toContain(t('rateLimitShared'));
+  });
+
+  it('keeps the personal limit text without a shared quota', async () => {
+    const a = deferred();
+    ask.mockReturnValueOnce(a.promise);
+    await mount(); send();
+    await act(async () => { a.reject(new AskLottiError('rate_limit', 'rate_limit', 429)); });
+    expect(messages()).toContain(t('rateLimit'));
+  });
+
   it('preserves a normal error and the actual retry button', async () => {
     const a = deferred(); const retry = deferred();
     ask.mockReturnValueOnce(a.promise).mockReturnValueOnce(retry.promise);

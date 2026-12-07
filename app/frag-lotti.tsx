@@ -150,6 +150,7 @@ function ConsentedAskLottiScreen() {
   }, []);
   const [isSending, setIsSending] = useState(false);
   const [remainingToday, setRemainingToday] = useState<number | null>(null);
+  const [sharedQuota, setSharedQuota] = useState(false);
   // The intro is rendered, never stored: it is locale-dependent and would
   // otherwise freeze the language a chat was started in.
   const introMessage = useMemo<ChatMessage>(
@@ -176,6 +177,7 @@ function ConsentedAskLottiScreen() {
     requestInFlightRef.current = null;
     setIsSending(false);
     setRemainingToday(null);
+    setSharedQuota(false);
   }, []);
 
   // Discard all late outcomes after leaving a conversation or identity context,
@@ -481,6 +483,7 @@ function ConsentedAskLottiScreen() {
       if (requestInFlightRef.current !== request) return;
       if (typeof response.remaining?.day === "number")
         setRemainingToday(response.remaining.day);
+      setSharedQuota(response.sharedQuota === true);
       setMessages((current) => [
         ...current,
         {
@@ -513,7 +516,7 @@ function ConsentedAskLottiScreen() {
       const askLottiError = error instanceof AskLottiError ? error : null;
       const errorText =
         askLottiError?.status === 429
-          ? t("rateLimit")
+          ? t(askLottiError.sharedQuota || sharedQuota ? "rateLimitShared" : "rateLimit")
           : askLottiError?.status === 401
             ? t("sessionExpired")
             : askLottiError?.status === 403
@@ -833,7 +836,7 @@ function ConsentedAskLottiScreen() {
               <View style={styles.composerMetaRight}>
                 {remainingToday !== null ? (
                   <Text style={styles.remaining}>
-                    {t("remaining", { count: remainingToday })}
+                    {t(sharedQuota ? "remainingShared" : "remaining", { count: remainingToday })}
                   </Text>
                 ) : null}
                 <Pressable
