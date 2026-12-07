@@ -63,6 +63,8 @@ export type AskLottiResponse = {
   mode: AskLottiMode;
   followUps: AskLottiFollowUp[];
   remaining: { minute?: number; day?: number; month?: number } | null;
+  /** True when the couple shares one family quota. Missing on older servers. */
+  sharedQuota?: boolean;
 };
 
 export type AskLottiRequest = {

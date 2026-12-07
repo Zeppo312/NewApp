@@ -15,6 +15,7 @@ export class AskLottiError extends Error {
     public readonly code: string,
     public readonly status: number | null = null,
     public readonly retryAt: string | null = null,
+    public readonly sharedQuota: boolean = false,
   ) {
     super(message);
     this.name = "AskLottiError";
@@ -82,12 +83,13 @@ export const askLotti = async (
   );
   if (error) {
     const response = (error as { context?: Response }).context;
-    let errorBody: { error?: string; retryAt?: string } | null = null;
+    let errorBody: { error?: string; retryAt?: string; sharedQuota?: boolean } | null = null;
     if (response && typeof response.json === "function") {
       try {
         errorBody = (await response.json()) as {
           error?: string;
           retryAt?: string;
+          sharedQuota?: boolean;
         };
       } catch {
         // Use the stable fallback below when the gateway body is not JSON.
@@ -98,6 +100,7 @@ export const askLotti = async (
       errorBody?.error ?? "request_failed",
       response?.status ?? null,
       errorBody?.retryAt ?? null,
+      errorBody?.sharedQuota === true,
     );
   }
   if (!isResponse(data))

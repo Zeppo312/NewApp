@@ -29,6 +29,7 @@ const de = {
   placeholder: "Frag zu Schlaf, Ernährung, Größen oder eurem Alltag …",
   send: "Senden",
   remaining: "Heute noch {{count}} Fragen",
+  remainingShared: "Heute noch {{count}} gemeinsame Fragen",
   source: "Aus euren Daten einbezogen",
   safety:
     "Ich nutze allgemeines Wissen und ergänze eure App-Daten, wenn sie wirklich zur Frage passen. Freie Notizen werden nicht an die KI gesendet.",
@@ -54,6 +55,8 @@ const de = {
     "Lotti ist gerade nicht erreichbar. Bitte versuche es in ein paar Minuten erneut.",
   rateLimit:
     "Du hast dein aktuelles Fragenlimit erreicht. Bitte versuche es später wieder.",
+  rateLimitShared:
+    "Ihr habt euer gemeinsames Fragenlimit erreicht – „Frag Lotti“ teilt ihr euch als Paar. Bitte versuche es später wieder.",
   premium: "„Frag Lotti“ ist in Lotti Premium enthalten.",
   q1: "Welche Windelgröße könnte als Nächstes passen?",
   q2: "Wie hat sich die Trinkmenge diese Woche entwickelt?",
@@ -120,6 +123,7 @@ const en: Record<Key, string> = {
   placeholder: "Ask about sleep, feeding, sizes, or your routine …",
   send: "Send",
   remaining: "{{count}} questions left today",
+  remainingShared: "{{count}} shared questions left today",
   source: "Included from your data",
   safety:
     "I use general knowledge and add your app data when it genuinely fits the question. Free-text notes are not sent to the AI.",
@@ -146,6 +150,8 @@ const en: Record<Key, string> = {
     "Lotti is temporarily unavailable. Please try again in a few minutes.",
   rateLimit:
     "You have reached the current question limit. Please try again later.",
+  rateLimitShared:
+    "You and your partner have reached your shared question limit – you share Ask Lotti as a couple. Please try again later.",
   premium: "Ask Lotti is included with Lotti Premium.",
   q1: "Which diaper size might fit next?",
   q2: "How has feeding volume changed this week?",
@@ -210,6 +216,7 @@ const es: Record<Key, string> = {
   placeholder: "Pregunta sobre sueño, alimentación, tallas o rutina …",
   send: "Enviar",
   remaining: "Quedan {{count}} preguntas hoy",
+  remainingShared: "Quedan {{count}} preguntas compartidas hoy",
   source: "Incluido de vuestros datos",
   safety:
     "Uso conocimientos generales y añado datos de la app cuando encajan de verdad con la pregunta. Las notas de texto libre no se envían a la IA.",
@@ -234,6 +241,8 @@ const es: Record<Key, string> = {
     "Lotti no está disponible en este momento. Inténtalo de nuevo en unos minutos.",
   rateLimit:
     "Has alcanzado el límite actual de preguntas. Inténtalo más tarde.",
+  rateLimitShared:
+    "Habéis alcanzado vuestro límite compartido de preguntas: compartís Pregunta a Lotti en pareja. Inténtalo más tarde.",
   premium: "Pregunta a Lotti está incluido en Lotti Premium.",
   q1: "¿Qué talla de pañal podría ser la siguiente?",
   q2: "¿Cómo ha cambiado la cantidad de las tomas esta semana?",

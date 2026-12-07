@@ -128,6 +128,8 @@ type QuotaResult = {
   window?: string;
   retryAt?: string;
   remaining?: { minute?: number; day?: number; month?: number };
+  /** True when the couple shares one family quota (both partners). */
+  shared?: boolean;
 };
 type ModelUsage = { input_tokens?: number; output_tokens?: number } | null;
 type FollowUp = { id: string; label: string; question: string };
@@ -1018,7 +1020,7 @@ serve(async (req: Request) => {
             )
           : 60;
         return json(
-          { error: "rate_limit", window: quota.window, retryAt: quota.retryAt },
+          { error: "rate_limit", window: quota.window, retryAt: quota.retryAt, sharedQuota: quota.shared === true },
           429,
           { "Retry-After": String(retrySeconds) },
         );
@@ -1052,7 +1054,7 @@ serve(async (req: Request) => {
         .eq("user_id", userId)
         .eq("request_id", requestId);
     };
-    const commonResponse = { remaining: quota.remaining ?? null };
+    const commonResponse = { remaining: quota.remaining ?? null, sharedQuota: quota.shared === true };
     const directLanguage = detectAskLottiLanguage(question, appLocale);
     const directText = copyFor(mode, directLanguage);
 
@@ -1448,7 +1450,7 @@ serve(async (req: Request) => {
     if (error instanceof Error && /^(health|ai)_consent_required$/.test(error.message)) return json({ error: error.message }, 403);
     // Failed or withdrawn consent must not become an error-path private write.
     let mayRecordFailure = false;
-    try { mayRecordFailure = !!admin && !!userId && await dataProcessingAllowed(admin,userId,'ai'); } catch { /* fail closed */ }
+    try { mayRecordFailure = accountActive && !!admin && !!userId && await dataProcessingAllowed(admin,userId,'ai'); } catch { /* fail closed */ }
     if (mayRecordFailure && requestId) {
       await admin
         .from("lotti_ai_requests")
