@@ -92,25 +92,6 @@ const lightenHex = (hex: string, amount = 0.35) => {
   return `#${toHex(lightenChannel(r))}${toHex(lightenChannel(g))}${toHex(lightenChannel(b))}`;
 };
 
-type GlassCardProps = {
-  children: React.ReactNode;
-  contentStyle?: any;
-  radius: number;
-  intensity?: number;
-  overlayColor?: string;
-};
-
-// LiquidGlassCard applies `style` to its outer frame, not to the glass that
-// holds the children. Padding and layout therefore live on an inner view, or
-// content runs flush to the rounded edge and gets clipped.
-function GlassCard({ children, contentStyle, radius, intensity, overlayColor }: GlassCardProps) {
-  return (
-    <LiquidGlassCard style={styles.cardShell} radius={radius} intensity={intensity} overlayColor={overlayColor}>
-      <View style={contentStyle}>{children}</View>
-    </LiquidGlassCard>
-  );
-}
-
 // Joining a paying partner must be possible before this account has a plan.
 // Subscription and shared-feature authorization remain server-side.
 export default function AccountLinkingScreen() {
@@ -504,15 +485,15 @@ function AccountLinkingScreenContent() {
             keyboardShouldPersistTaps="handled"
           >
             {isLoading ? (
-              <GlassCard contentStyle={styles.centerCard} radius={26} intensity={26} overlayColor={glassOverlay}>
+              <LiquidGlassCard style={styles.centerCard} intensity={26} overlayColor={glassOverlay}>
                 <ActivityIndicator size="large" color={isDark ? adaptiveColors.accent : theme.accent} />
                 <ThemedText style={[styles.loadingText, { color: textSecondary }]}>
                   {t('screen.loading')}
                 </ThemedText>
-              </GlassCard>
+              </LiquidGlassCard>
             ) : (
               <>
-                <GlassCard contentStyle={styles.heroCard} radius={28} intensity={30} overlayColor={glassOverlay}>
+                <LiquidGlassCard style={styles.heroCard} intensity={30} overlayColor={glassOverlay}>
                   <View style={[styles.heroOrb, styles.heroOrbTop, { backgroundColor: toRgba(accentPurple, 0.16) }]} />
                   <View style={[styles.heroOrb, styles.heroOrbBottom, { backgroundColor: toRgba(accentMint, 0.2) }]} />
 
@@ -543,9 +524,9 @@ function AccountLinkingScreenContent() {
                       </ThemedText>
                     </View>
                   </View>
-                </GlassCard>
+                </LiquidGlassCard>
 
-                <GlassCard contentStyle={styles.sectionCard} radius={24} intensity={26} overlayColor={glassOverlay}>
+                <LiquidGlassCard style={styles.sectionCard} intensity={26} overlayColor={glassOverlay}>
                   <View style={styles.sectionHeader}>
                     <View style={[styles.sectionIcon, { backgroundColor: toRgba(accentPurple, isDark ? 0.22 : 0.12) }]}>
                       <IconSymbol name="paperplane.fill" size={20} color={accentPurple} />
@@ -596,9 +577,9 @@ function AccountLinkingScreenContent() {
                       {t('create.hint')}
                     </ThemedText>
                   </View>
-                </GlassCard>
+                </LiquidGlassCard>
 
-                <GlassCard contentStyle={styles.sectionCard} radius={24} intensity={26} overlayColor={glassOverlay}>
+                <LiquidGlassCard style={styles.sectionCard} intensity={26} overlayColor={glassOverlay}>
                   <View style={styles.sectionHeader}>
                     <View style={[styles.sectionIcon, { backgroundColor: toRgba(accentMint, isDark ? 0.24 : 0.18) }]}>
                       <IconSymbol name="link" size={20} color={accentMint} />
@@ -691,10 +672,10 @@ function AccountLinkingScreenContent() {
                       {t(codeWasScanned ? 'qr.scanned' : 'redeem.hint')}
                     </ThemedText>
                   </View>
-                </GlassCard>
+                </LiquidGlassCard>
 
                 {linkedUsers.length > 0 && (
-                  <GlassCard contentStyle={styles.sectionCard} radius={24} intensity={26} overlayColor={glassOverlay}>
+                  <LiquidGlassCard style={styles.sectionCard} intensity={26} overlayColor={glassOverlay}>
                     <View style={styles.listHeader}>
                       <ThemedText style={[styles.sectionTitle, { color: textPrimary }]}>
                         {t('linked.title')}
@@ -750,11 +731,11 @@ function AccountLinkingScreenContent() {
                         {t('linked.familyReinvite')}
                       </ThemedText>
                     </View>
-                  </GlassCard>
+                  </LiquidGlassCard>
                 )}
 
                 {pendingInvitations.length > 0 && (
-                  <GlassCard contentStyle={styles.sectionCard} radius={24} intensity={26} overlayColor={glassOverlay}>
+                  <LiquidGlassCard style={styles.sectionCard} intensity={26} overlayColor={glassOverlay}>
                     <View style={styles.listHeader}>
                       <ThemedText style={[styles.sectionTitle, { color: textPrimary }]}>
                         {t('pending.title')}
@@ -815,7 +796,7 @@ function AccountLinkingScreenContent() {
                           </View>
                         ))}
                     </View>
-                  </GlassCard>
+                  </LiquidGlassCard>
                 )}
 
                 <TouchableOpacity
@@ -823,7 +804,7 @@ function AccountLinkingScreenContent() {
                   activeOpacity={0.85}
                   onPress={() => router.push('/caregiver')}
                 >
-                  <GlassCard contentStyle={styles.caretakerCard} radius={24} intensity={26} overlayColor={glassOverlay}>
+                  <LiquidGlassCard style={styles.caretakerCard} intensity={26} overlayColor={glassOverlay}>
                     <View style={[styles.sectionIcon, { backgroundColor: toRgba(accentOrange, isDark ? 0.24 : 0.14) }]}>
                       <IconSymbol name="figure.and.child.holdinghands" size={20} color={accentOrange} />
                     </View>
@@ -842,7 +823,7 @@ function AccountLinkingScreenContent() {
                       </ThemedText>
                     </View>
                     <IconSymbol name="chevron.right" size={16} color={textSecondary} />
-                  </GlassCard>
+                  </LiquidGlassCard>
                 </TouchableOpacity>
               </>
             )}
@@ -872,7 +853,6 @@ const styles = StyleSheet.create({
   background: { flex: 1, width: '100%', backgroundColor: '#F5EEE0' },
   backgroundDark: { backgroundColor: Colors.dark.background },
   safeArea: { flex: 1 },
-  cardShell: { width: '100%' },
   scrollContent: {
     paddingHorizontal: LAYOUT_PAD,
     paddingBottom: 140,
