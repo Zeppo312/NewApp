@@ -2,8 +2,9 @@ import { invalidateFamilyAccess, refreshFamilyAccess } from '@/lib/familySubscri
 /* eslint-disable react-hooks/globals -- module helpers share the single app-wide locale */
 import { caretakerCopy } from '@/lib/caretaker-copy';
 import { useLocale } from '@/contexts/LocaleContext';
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import {
+  AppState,
   StyleSheet,
   ScrollView,
   View,
@@ -59,6 +60,7 @@ const ACCENT_PURPLE  = '#8E4EC6';
 const ACCENT_MINT    = '#A8C4C1';
 const ACCENT_ORANGE  = '#FF8C42';
 const ACCENT_RED     = '#E06464';
+const INVITATION_POLL_MS = 5000;
 
 let ACTIVE_ACCOUNT_LINKING_LOCALE = DEFAULT_ACCOUNT_LINKING_LOCALE;
 let ACCOUNT_LINKING_LOCALE_TAG = getAccountLinkingLocaleTag(ACTIVE_ACCOUNT_LINKING_LOCALE);
@@ -89,6 +91,25 @@ const lightenHex = (hex: string, amount = 0.35) => {
 
   return `#${toHex(lightenChannel(r))}${toHex(lightenChannel(g))}${toHex(lightenChannel(b))}`;
 };
+
+type GlassCardProps = {
+  children: React.ReactNode;
+  contentStyle?: any;
+  radius: number;
+  intensity?: number;
+  overlayColor?: string;
+};
+
+// LiquidGlassCard applies `style` to its outer frame, not to the glass that
+// holds the children. Padding and layout therefore live on an inner view, or
+// content runs flush to the rounded edge and gets clipped.
+function GlassCard({ children, contentStyle, radius, intensity, overlayColor }: GlassCardProps) {
+  return (
+    <LiquidGlassCard style={styles.cardShell} radius={radius} intensity={intensity} overlayColor={overlayColor}>
+      <View style={contentStyle}>{children}</View>
+    </LiquidGlassCard>
+  );
+}
 
 // Joining a paying partner must be possible before this account has a plan.
 // Subscription and shared-feature authorization remain server-side.
@@ -141,37 +162,101 @@ function AccountLinkingScreenContent() {
     linkedUserId: string;
     linkedUserName?: string | null;
   } | null>(null);
+  const [isCreating, setIsCreating] = useState(false);
+  const [isFocused, setIsFocused] = useState(false);
+  // Expired codes are dropped when loading, so they never show as open.
   const pendingInvitations = invitations.filter((invitation) => invitation.status === 'pending');
+  const userId = user?.id;
 
-  useFocusEffect(useCallback(() => () => setQrMode(null), [setQrMode]));
+  // Refs keep the background refresh free of stale closures and overlap.
+  const hasLoadedRef = useRef(false);
+  const loadInFlightRef = useRef(false);
+  const knownLinkIdsRef = useRef<Set<string> | null>(null);
+  const redeemingRef = useRef(false);
+  const focusedRef = useRef(false);
+  const linkAddedHandlerRef = useRef<(added: LinkedUser[]) => void>(() => {});
 
-  const loadData = useCallback(async () => {
-    if (!user?.id) {
+  useEffect(() => {
+    hasLoadedRef.current = false;
+    knownLinkIdsRef.current = null;
+  }, [userId]);
+
+  const loadData = useCallback(async ({ silent = false }: { silent?: boolean } = {}) => {
+    if (!userId) {
       setInvitations([]);
       setLinkedUsers([]);
       return;
     }
+    if (silent && loadInFlightRef.current) return;
 
-    setIsLoading(true);
+    loadInFlightRef.current = true;
+    const showSpinner = !silent && !hasLoadedRef.current;
+    if (showSpinner) setIsLoading(true);
     try {
-      const invitationsResult = await getUserInvitations(user.id);
-      if (invitationsResult.success) setInvitations(invitationsResult.invitations);
+      const [invitationsResult, linkedUsersResult] = await Promise.all([
+        getUserInvitations(userId),
+        getLinkedUsers(userId),
+      ]);
+      if (invitationsResult?.success) {
+        const now = Date.now();
+        setInvitations(((invitationsResult.invitations ?? []) as Invitation[]).filter((invitation) =>
+          invitation.status !== 'pending' || new Date(invitation.expiresAt).getTime() > now));
+      }
 
-      const linkedUsersResult = await getLinkedUsers(user.id);
-      if (linkedUsersResult.success) setLinkedUsers(linkedUsersResult.linkedUsers);
+      if (linkedUsersResult?.success) {
+        const nextLinkedUsers: LinkedUser[] = linkedUsersResult.linkedUsers ?? [];
+        setLinkedUsers(nextLinkedUsers);
+        const known = knownLinkIdsRef.current;
+        knownLinkIdsRef.current = new Set(nextLinkedUsers.map((linkedUser) => linkedUser.linkId));
+        const added = known ? nextLinkedUsers.filter((linkedUser) => !known.has(linkedUser.linkId)) : [];
+        if (added.length > 0 && !redeemingRef.current) linkAddedHandlerRef.current(added);
+      }
+      hasLoadedRef.current = true;
     } catch (error) {
       console.error('Error loading account linking data:', error);
-      Alert.alert(t('common.error'), t('screen.loadFailed'));
+      if (!silent) Alert.alert(t('common.error'), t('screen.loadFailed'));
     } finally {
-      setIsLoading(false);
+      loadInFlightRef.current = false;
+      if (showSpinner) setIsLoading(false);
     }
-  }, [user]);
+  }, [userId]);
 
   useEffect(() => {
-    if (user) {
+    if (userId) {
       void loadData();
     }
-  }, [loadData, user]);
+  }, [loadData, userId]);
+
+  useFocusEffect(useCallback(() => {
+    focusedRef.current = true;
+    setIsFocused(true);
+    if (hasLoadedRef.current) void loadData({ silent: true });
+    return () => {
+      focusedRef.current = false;
+      setIsFocused(false);
+      setQrMode(null);
+    };
+  }, [loadData]));
+
+  useEffect(() => {
+    const subscription = AppState.addEventListener('change', (state) => {
+      if (state === 'active' && focusedRef.current && hasLoadedRef.current) {
+        void loadData({ silent: true });
+      }
+    });
+    return () => subscription.remove();
+  }, [loadData]);
+
+  // While an own invitation can still be redeemed, watch for the partner
+  // accepting it so this screen never keeps showing a stale open invitation.
+  const isWaitingForPartner = Boolean(qrMode?.code) || pendingInvitations.length > 0;
+  useEffect(() => {
+    if (!isFocused || !isWaitingForPartner || !userId) return;
+    const interval = setInterval(() => {
+      if (AppState.currentState === 'active') void loadData({ silent: true });
+    }, INVITATION_POLL_MS);
+    return () => clearInterval(interval);
+  }, [isFocused, isWaitingForPartner, loadData, userId]);
 
   useEffect(() => {
     if (prefilledInvitationCode) {
@@ -192,13 +277,31 @@ function AccountLinkingScreenContent() {
 
   }, [loadData, refreshBabies, refreshBabyDetails, user]);
 
+  const handleLinkAdded = (added: LinkedUser[]) => {
+    setQrMode((current) => (current?.code ? null : current));
+    if (user?.id) {
+      invalidateFamilyAccess(user.id);
+      void refreshFamilyAccess(user.id, { force: true });
+    }
+    void Promise.allSettled([refreshBabies(), refreshBabyDetails()]);
+    Alert.alert(
+      t('linked.newTitle'),
+      t('linked.newMessage', {
+        name: [added[0].firstName, added[0].lastName].filter(Boolean).join(' ').trim() || t('common.user'),
+      }),
+    );
+  };
+  useEffect(() => {
+    linkAddedHandlerRef.current = handleLinkAdded;
+  });
+
   const handleCreateInvitation = async (showQr = false) => {
     if (!user?.id) {
       Alert.alert(t('common.error'), t('auth.signInAgain'));
       return;
     }
 
-    setIsLoading(true);
+    setIsCreating(true);
     try {
       const result = await createInvitationLink(user.id);
       if (result.success && result.invitationCode && result.invitationLink) {
@@ -222,7 +325,7 @@ function AccountLinkingScreenContent() {
       console.error('Error creating invitation:', error);
       Alert.alert(t('common.error'), t('create.failed'));
     } finally {
-      setIsLoading(false);
+      setIsCreating(false);
     }
   };
 
@@ -244,6 +347,7 @@ function AccountLinkingScreenContent() {
     const cleanedCode = rawCode.replace(/\s+/g, '').toUpperCase();
 
     setIsRedeeming(true);
+    redeemingRef.current = true;
     try {
       if (!user?.id) {
         Alert.alert(t('common.error'), t('auth.signInAgain'));
@@ -282,6 +386,7 @@ function AccountLinkingScreenContent() {
         t('redeem.unexpected', { message: error?.message ?? t('redeem.unknownError') }),
       );
     } finally {
+      redeemingRef.current = false;
       setIsRedeeming(false);
     }
   }, [refreshLinkedBabyState, setCodeWasScanned, setInvitationCode, setIsRedeeming, setPendingBabySelection, user]);
@@ -398,20 +503,16 @@ function AccountLinkingScreenContent() {
             showsVerticalScrollIndicator={false}
             keyboardShouldPersistTaps="handled"
           >
-            <TouchableOpacity accessibilityRole="button" onPress={() => router.push('/caregiver')} style={{ padding: 18, gap: 6 }}>
-              <ThemedText style={{ color: textPrimary, fontSize: 18, fontWeight: '600' }}>{caretakerCopy(ACTIVE_ACCOUNT_LINKING_LOCALE).title} · Premium</ThemedText>
-              <ThemedText style={{ color: textSecondary }}>{caretakerCopy(ACTIVE_ACCOUNT_LINKING_LOCALE).subtitle}</ThemedText>
-            </TouchableOpacity>
             {isLoading ? (
-              <LiquidGlassCard style={styles.centerCard} intensity={26} overlayColor={glassOverlay}>
+              <GlassCard contentStyle={styles.centerCard} radius={26} intensity={26} overlayColor={glassOverlay}>
                 <ActivityIndicator size="large" color={isDark ? adaptiveColors.accent : theme.accent} />
                 <ThemedText style={[styles.loadingText, { color: textSecondary }]}>
                   {t('screen.loading')}
                 </ThemedText>
-              </LiquidGlassCard>
+              </GlassCard>
             ) : (
               <>
-                <LiquidGlassCard style={styles.heroCard} intensity={30} overlayColor={glassOverlay}>
+                <GlassCard contentStyle={styles.heroCard} radius={28} intensity={30} overlayColor={glassOverlay}>
                   <View style={[styles.heroOrb, styles.heroOrbTop, { backgroundColor: toRgba(accentPurple, 0.16) }]} />
                   <View style={[styles.heroOrb, styles.heroOrbBottom, { backgroundColor: toRgba(accentMint, 0.2) }]} />
 
@@ -442,9 +543,9 @@ function AccountLinkingScreenContent() {
                       </ThemedText>
                     </View>
                   </View>
-                </LiquidGlassCard>
+                </GlassCard>
 
-                <LiquidGlassCard style={styles.sectionCard} intensity={26} overlayColor={glassOverlay}>
+                <GlassCard contentStyle={styles.sectionCard} radius={24} intensity={26} overlayColor={glassOverlay}>
                   <View style={styles.sectionHeader}>
                     <View style={[styles.sectionIcon, { backgroundColor: toRgba(accentPurple, isDark ? 0.22 : 0.12) }]}>
                       <IconSymbol name="paperplane.fill" size={20} color={accentPurple} />
@@ -461,13 +562,17 @@ function AccountLinkingScreenContent() {
 
                   <TouchableOpacity
                     onPress={() => void handleCreateInvitation()}
-                    disabled={isLoading}
+                    disabled={isCreating}
                     activeOpacity={0.9}
                     accessibilityRole="button"
-                    style={[styles.primaryAction, { backgroundColor: accentPurple }]}
+                    style={[styles.primaryAction, { backgroundColor: accentPurple }, isCreating && styles.actionDisabled]}
                   >
                     <View style={styles.actionLabelRow}>
-                      <IconSymbol name="plus" size={20} color="#FFFFFF" />
+                      {isCreating ? (
+                        <ActivityIndicator color="#FFFFFF" />
+                      ) : (
+                        <IconSymbol name="plus" size={20} color="#FFFFFF" />
+                      )}
                       <ThemedText style={styles.primaryActionText}>{t('create.button')}</ThemedText>
                     </View>
                     <View style={styles.actionArrowLight}>
@@ -477,12 +582,12 @@ function AccountLinkingScreenContent() {
 
                   <TouchableOpacity
                     onPress={handleShowQr}
-                    disabled={isLoading}
+                    disabled={isCreating}
                     accessibilityRole="button"
-                    style={[styles.secondaryAction, { borderColor: accentPurple }]}
+                    style={[styles.secondaryAction, { borderColor: toRgba(accentPurple, 0.55) }, isCreating && styles.actionDisabled]}
                   >
                     <IconSymbol name="qrcode" size={22} color={accentPurple} />
-                    <ThemedText style={[styles.primaryActionText, { color: textPrimary }]}>{t('qr.show')}</ThemedText>
+                    <ThemedText style={[styles.secondaryActionText, { color: textPrimary }]}>{t('qr.show')}</ThemedText>
                   </TouchableOpacity>
 
                   <View style={styles.hintRow}>
@@ -491,9 +596,9 @@ function AccountLinkingScreenContent() {
                       {t('create.hint')}
                     </ThemedText>
                   </View>
-                </LiquidGlassCard>
+                </GlassCard>
 
-                <LiquidGlassCard style={styles.sectionCard} intensity={26} overlayColor={glassOverlay}>
+                <GlassCard contentStyle={styles.sectionCard} radius={24} intensity={26} overlayColor={glassOverlay}>
                   <View style={styles.sectionHeader}>
                     <View style={[styles.sectionIcon, { backgroundColor: toRgba(accentMint, isDark ? 0.24 : 0.18) }]}>
                       <IconSymbol name="link" size={20} color={accentMint} />
@@ -518,7 +623,7 @@ function AccountLinkingScreenContent() {
                     style={[styles.secondaryAction, styles.scanAction, { borderColor: accentMint }, isRedeeming && styles.actionDisabled]}
                   >
                     <IconSymbol name="barcode.viewfinder" size={22} color={textPrimary} />
-                    <ThemedText style={[styles.primaryActionText, { color: textPrimary }]}>{t('qr.scan')}</ThemedText>
+                    <ThemedText style={[styles.secondaryActionText, { color: textPrimary }]}>{t('qr.scan')}</ThemedText>
                   </TouchableOpacity>
 
                   <View
@@ -586,19 +691,16 @@ function AccountLinkingScreenContent() {
                       {t(codeWasScanned ? 'qr.scanned' : 'redeem.hint')}
                     </ThemedText>
                   </View>
-                </LiquidGlassCard>
+                </GlassCard>
 
                 {linkedUsers.length > 0 && (
-                  <LiquidGlassCard style={styles.sectionCard} intensity={26} overlayColor={glassOverlay}>
+                  <GlassCard contentStyle={styles.sectionCard} radius={24} intensity={26} overlayColor={glassOverlay}>
                     <View style={styles.listHeader}>
                       <ThemedText style={[styles.sectionTitle, { color: textPrimary }]}>
                         {t('linked.title')}
                       </ThemedText>
                       <ThemedText style={[styles.listSubtitle, { color: textSecondary }]}>
                         {t('linked.subtitle')}
-                      </ThemedText>
-                      <ThemedText style={[styles.listSubtitle, { color: textSecondary }]}>
-                        {t('linked.familyReinvite')}
                       </ThemedText>
                     </View>
 
@@ -641,11 +743,18 @@ function AccountLinkingScreenContent() {
                         </View>
                       ))}
                     </View>
-                  </LiquidGlassCard>
+
+                    <View style={[styles.hintRow, styles.hintRowLeft]}>
+                      <IconSymbol name="info.circle" size={13} color={textSecondary} />
+                      <ThemedText style={[styles.hintText, { color: textSecondary }]}>
+                        {t('linked.familyReinvite')}
+                      </ThemedText>
+                    </View>
+                  </GlassCard>
                 )}
 
                 {pendingInvitations.length > 0 && (
-                  <LiquidGlassCard style={styles.sectionCard} intensity={26} overlayColor={glassOverlay}>
+                  <GlassCard contentStyle={styles.sectionCard} radius={24} intensity={26} overlayColor={glassOverlay}>
                     <View style={styles.listHeader}>
                       <ThemedText style={[styles.sectionTitle, { color: textPrimary }]}>
                         {t('pending.title')}
@@ -683,7 +792,7 @@ function AccountLinkingScreenContent() {
                                 style={[styles.pendingQrAction, { backgroundColor: sharePillBg, borderColor: sharePillBorder }]}
                               >
                                 <IconSymbol name="qrcode" size={18} color={accentPurple} />
-                                <ThemedText style={[styles.statusText, { color: textPrimary }]}>{t('qr.show')}</ThemedText>
+                                <ThemedText style={[styles.pendingQrText, { color: textPrimary }]}>{t('qr.show')}</ThemedText>
                               </TouchableOpacity>
 
                               <TouchableOpacity
@@ -706,8 +815,35 @@ function AccountLinkingScreenContent() {
                           </View>
                         ))}
                     </View>
-                  </LiquidGlassCard>
+                  </GlassCard>
                 )}
+
+                <TouchableOpacity
+                  accessibilityRole="button"
+                  activeOpacity={0.85}
+                  onPress={() => router.push('/caregiver')}
+                >
+                  <GlassCard contentStyle={styles.caretakerCard} radius={24} intensity={26} overlayColor={glassOverlay}>
+                    <View style={[styles.sectionIcon, { backgroundColor: toRgba(accentOrange, isDark ? 0.24 : 0.14) }]}>
+                      <IconSymbol name="figure.and.child.holdinghands" size={20} color={accentOrange} />
+                    </View>
+                    <View style={styles.sectionHeadingText}>
+                      <View style={styles.caretakerTitleRow}>
+                        <ThemedText style={[styles.caretakerTitle, { color: textPrimary }]}>
+                          {caretakerCopy(ACTIVE_ACCOUNT_LINKING_LOCALE).title}
+                        </ThemedText>
+                        <View style={[styles.premiumBadge, { backgroundColor: toRgba(accentPurple, isDark ? 0.28 : 0.12) }]}>
+                          <IconSymbol name="crown.fill" size={11} color={accentPurple} />
+                          <ThemedText style={[styles.premiumBadgeText, { color: accentPurple }]}>Premium</ThemedText>
+                        </View>
+                      </View>
+                      <ThemedText style={[styles.sectionDescription, { color: textSecondary }]}>
+                        {caretakerCopy(ACTIVE_ACCOUNT_LINKING_LOCALE).subtitle}
+                      </ThemedText>
+                    </View>
+                    <IconSymbol name="chevron.right" size={16} color={textSecondary} />
+                  </GlassCard>
+                </TouchableOpacity>
               </>
             )}
           </ScrollView>
@@ -736,6 +872,7 @@ const styles = StyleSheet.create({
   background: { flex: 1, width: '100%', backgroundColor: '#F5EEE0' },
   backgroundDark: { backgroundColor: Colors.dark.background },
   safeArea: { flex: 1 },
+  cardShell: { width: '100%' },
   scrollContent: {
     paddingHorizontal: LAYOUT_PAD,
     paddingBottom: 140,
@@ -781,7 +918,7 @@ const styles = StyleSheet.create({
     marginBottom: 7,
   },
   heroTitle: {
-    maxWidth: 290,
+    maxWidth: 320,
     fontSize: 24,
     lineHeight: 30,
     fontWeight: '800',
@@ -803,15 +940,17 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   statusPill: {
+    maxWidth: '100%',
     minHeight: 34,
     paddingHorizontal: 12,
+    paddingVertical: 7,
     borderRadius: 17,
     borderWidth: 1,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 7,
   },
-  statusText: { fontSize: 12, fontWeight: '700' },
+  statusText: { flexShrink: 1, fontSize: 12, lineHeight: 16, fontWeight: '700' },
   sectionCard: {
     borderRadius: 24,
     padding: 20,
@@ -845,6 +984,7 @@ const styles = StyleSheet.create({
     minHeight: 56,
     borderRadius: 18,
     paddingHorizontal: 18,
+    paddingVertical: 12,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
@@ -871,7 +1011,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 10,
   },
-  primaryActionText: { color: '#FFFFFF', fontSize: 15, fontWeight: '800' },
+  primaryActionText: { flexShrink: 1, color: '#FFFFFF', fontSize: 15, lineHeight: 20, fontWeight: '800' },
+  secondaryActionText: { flexShrink: 1, fontSize: 15, lineHeight: 20, fontWeight: '800', textAlign: 'center' },
   actionArrowLight: {
     width: 30,
     height: 30,
@@ -895,6 +1036,7 @@ const styles = StyleSheet.create({
     marginTop: 12,
     paddingHorizontal: 4,
   },
+  hintRowLeft: { marginTop: 14, paddingHorizontal: 2 },
   hintText: { flex: 1, fontSize: 12, lineHeight: 17 },
   inputShell: {
     minHeight: 56,
@@ -927,7 +1069,28 @@ const styles = StyleSheet.create({
   pendingInvitation: { flexDirection: 'column', alignItems: 'stretch' },
   pendingDetails: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   pendingActions: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  pendingQrAction: { flex: 1, minHeight: 44, padding: 10, borderWidth: 1, borderRadius: 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 },
+  pendingQrAction: { flex: 1, minHeight: 44, paddingHorizontal: 12, paddingVertical: 10, borderWidth: 1, borderRadius: 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 },
+  pendingQrText: { flexShrink: 1, fontSize: 14, lineHeight: 18, fontWeight: '700', textAlign: 'center' },
+  caretakerCard: {
+    borderRadius: 24,
+    paddingHorizontal: 18,
+    paddingVertical: 16,
+    overflow: 'hidden',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 13,
+  },
+  caretakerTitleRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 },
+  caretakerTitle: { flexShrink: 1, fontSize: 17, lineHeight: 22, fontWeight: '800', letterSpacing: -0.2 },
+  premiumBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: 10,
+  },
+  premiumBadgeText: { fontSize: 11, lineHeight: 14, fontWeight: '800' },
   listItemText: { flex: 1, minWidth: 0 },
   avatar: {
     width: 42,
