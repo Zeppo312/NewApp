@@ -16,6 +16,14 @@ describe('isolated family QA configuration', () => {
     expect(resolveBackendEnvironment()).toBeNull();
     expect(familySharingEnvironment(USER, read({}))).toBe('production');
   });
+  it('lets only listed production test sponsors share sandbox purchases', () => {
+    const other = '22222222-2222-4222-8222-222222222222';
+    expect(familySharingEnvironment(USER, read({ FAMILY_SANDBOX_SPONSOR_IDS: `${other}, ${USER}` }))).toBe('sandbox');
+    expect(familySharingEnvironment(other, read({ FAMILY_SANDBOX_SPONSOR_IDS: USER }))).toBe('production');
+    for (const list of ['', 'untrusted', `${USER},untrusted`, Array(9).fill(USER).join(',')]) {
+      expect(familySharingEnvironment(USER, read({ FAMILY_SANDBOX_SPONSOR_IDS: list }))).toBe('production');
+    }
+  });
   it('requires an explicit matching isolated project in the app', () => {
     expect(resolveBackendEnvironment('family-qa',url,key,ref)).toEqual({url,key,projectRef:ref});
     expect(() => resolveBackendEnvironment('family-qa')).toThrow();
@@ -50,7 +58,7 @@ describe('isolated family QA configuration', () => {
     expect((await fetchRevenueCatTier(USER,'key','project',config,familySharingEnvironment(USER,read(qaEnv)))).paid)
       .toMatchObject({tier:'premium',subscriptionId:'sub-paid'});
   });
-  it.each([{ownership:'family_shared'},{status:'trialing'},{environment:'production'},{customer_id:'another-user'}])
+  it.each([{ownership:'family_shared'},{status:'unknown'},{environment:'production'},{customer_id:'another-user'}])
     ('does not bypass payer verification in QA: %j', async overrides => {
       jest.spyOn(globalThis,'fetch').mockImplementation(async input => {
         const path = new URL(String(input)).pathname;

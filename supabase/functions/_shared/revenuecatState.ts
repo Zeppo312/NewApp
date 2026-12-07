@@ -158,14 +158,17 @@ export async function fetchRevenueCatTier(
       if (!shortLease && !grantEnds.includes(null)) end = Math.min(end, Math.max(...grantEnds as number[]));
       if (end <= Date.now()) throw new Error('revenuecat_access_lease_expired');
       best = choose(best, { tier, productId: product.store_identifier, expiresAt: new Date(end).toISOString() });
-      // A store's family_shared ownership, a trial, a sandbox purchase, an alias
-      // or a free/promotional grant must never sponsor another account.
+      // A store's family_shared ownership, a sandbox purchase, an alias or a
+      // free/promotional grant must never sponsor another account. A running
+      // store trial (status 'trialing', no revenue yet) does sponsor until the
+      // trial ends (decision 07.12.2026): partners can try the family plan too.
+      const trialing = sub.status === 'trialing';
       if (sub.customer_id === userId && sub.ownership === 'purchased' &&
           sub.environment === sharingEnvironment &&
-          (sub.status === 'active' || sub.status === 'in_grace_period') &&
+          (sub.status === 'active' || sub.status === 'in_grace_period' || trialing) &&
           typeof sub.total_revenue_in_usd?.gross === 'number' &&
           Number.isFinite(sub.total_revenue_in_usd.gross) &&
-          (sharingEnvironment === 'sandbox' ? sub.total_revenue_in_usd.gross >= 0 : sub.total_revenue_in_usd.gross > 0) &&
+          (sharingEnvironment === 'sandbox' || trialing ? sub.total_revenue_in_usd.gross >= 0 : sub.total_revenue_in_usd.gross > 0) &&
           typeof sub.id === 'string' && sub.id.length > 0) {
         const paidEnd = new Date(end).toISOString();
         if (!paidBest || rank(tier) > rank(paidBest.tier) ||

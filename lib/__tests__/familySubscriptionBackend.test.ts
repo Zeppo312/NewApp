@@ -56,7 +56,7 @@ describe('paid evidence for partner sharing', () => {
     route([purchased({ ends_at: end, auto_renewal_status: 'will_not_renew' })]);
     expect((await fetchRevenueCatTier(USER, 'key', 'project', config)).paid?.expiresAt).toBe(new Date(end).toISOString());
   });
-  it.each([{ ownership: 'family_shared' }, { status: 'trialing' }, { customer_id: OTHER_USER }, { environment: 'sandbox' }])(
+  it.each([{ ownership: 'family_shared' }, { customer_id: OTHER_USER }, { environment: 'sandbox' }])(
     'never turns renewal continuity into payer evidence for %j', async overrides => {
       route([purchased({ ends_at: Date.now() - 1000, ...overrides })], []);
       expect((await fetchRevenueCatTier(USER, 'key', 'project', config)).paid).toBeNull();
@@ -102,11 +102,20 @@ describe('paid evidence for partner sharing', () => {
   });
   it.each([
     { ownership: 'family_shared' }, { ownership: undefined }, { environment: 'sandbox' }, { environment: undefined },
-    { status: 'trialing' }, { status: 'unknown' }, { customer_id: OTHER_USER }, { customer_id: undefined },
+    { status: 'unknown' }, { status: 'in_billing_retry' }, { customer_id: OTHER_USER }, { customer_id: undefined },
+    { status: 'trialing', environment: 'sandbox' }, { status: 'trialing', ownership: 'family_shared' },
+    { status: 'trialing', total_revenue_in_usd: undefined },
     { total_revenue_in_usd: { gross: 0 } }, { total_revenue_in_usd: { gross: -2 } }, { total_revenue_in_usd: undefined },
   ])('does not share unproven or unpaid access: %j', async overrides => {
     route([purchased(overrides)]);
     expect((await fetchRevenueCatTier(USER,'key','project',config)).paid).toBeNull();
+  });
+  it('shares a running production trial until the trial ends (no revenue yet)', async () => {
+    const end = Date.now() + 3 * 86_400_000;
+    route([purchased({ status: 'trialing', total_revenue_in_usd: { gross: 0 }, ends_at: end })],
+      [{ entitlement_id: SHARED, expires_at: end }]);
+    expect((await fetchRevenueCatTier(USER, 'key', 'project', config)).paid)
+      .toEqual({ tier: 'premium', expiresAt: new Date(end).toISOString(), subscriptionId: 'sub-paid' });
   });
   it('does not share a promotional entitlement', async () => {
     route([], [{ entitlement_id: 'ent-premium', expires_at: future() }]);

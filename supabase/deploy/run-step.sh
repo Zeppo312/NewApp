@@ -26,6 +26,15 @@
 #   display-name-postcheck    nur lesend
 #   display-name-rollback     Spalte wieder entfernen
 #
+#   family-dryrun             5 Familien-Migrationen + Prüfungen in EINER Transaktion, endet immer mit Abbruch
+#                             (sperrt account_links kurz! nur nachts; erwartet "DRYRUN_OK")
+#   family-apply              5 Familien-Migrationen in EINER Transaktion + Register
+#                             VORHER: family-subscription-access + reconcile-family-subscriptions deployen,
+#                             SUBSCRIPTION_RECONCILE_SECRET + Vault-Secrets setzen (PLAN-familienabo.md)
+#   family-postcheck          nur lesend
+#   family-rollback           supabase/rollback/family_rollout.rollback.sql + Registereinträge weg
+#                             VORHER: Cron entfernen, Webhook auf v16 zurück
+#
 # Jeder schreibende Schritt läuft in EINER Transaktion mit lock_timeout und
 # statement_timeout. Bei "lock timeout" einfach erneut ausführen – es wird
 # nichts halb angewendet. Danach immer `locks` prüfen.
@@ -77,6 +86,31 @@ unregister_sql() { echo "DELETE FROM supabase_migrations.schema_migrations WHERE
 fp_before() { # $1 = exclude_funcs, $2 = exclude_cols (SQL-Arrays)
   echo "CREATE TEMP TABLE _fp_before ON COMMIT DROP AS SELECT pg_temp.schema_fingerprint($1, $2) AS fp;"
 }
+
+# Familien-Migrationen in Einspiel-Reihenfolge (20270907 vor dem Backfill).
+FAMILY_MIGS=(20260912185037_family_subscription_security 20260924074150_family_rollout_guards
+  20260929074500_family_negative_recheck 20270907000000_family_rollout_smooth_access
+  20261127120000_family_backfill_existing_partners)
+family_parts() { # füllt PARTS mit den Dateien ohne eigenes BEGIN;/COMMIT; (bash-3.2-tauglich)
+  local m f
+  PARTS=()
+  for m in "${FAMILY_MIGS[@]}"; do
+    f="$MIG/$m.sql"
+    if [[ "$(grep -c '^BEGIN;$' "$f")" != 1 || "$(grep -c '^COMMIT;$' "$f")" != 1 ]]; then
+      echo "Abbruch: $f hat nicht genau ein BEGIN;/COMMIT;" >&2; exit 1
+    fi
+    sed '/^BEGIN;$/d; /^COMMIT;$/d' "$f" > "$TMP/$m.sql"
+    PARTS+=("$TMP/$m.sql")
+  done
+}
+FAMILY_PRE="DO \$\$ BEGIN
+  IF to_regprocedure('public.get_family_subscription_access()') IS NOT NULL THEN
+    RAISE EXCEPTION 'Abbruch: get_family_subscription_access existiert schon (Stub live?) - 20260912185037 nutzt CREATE FUNCTION';
+  END IF;
+  IF EXISTS (SELECT 1 FROM supabase_migrations.schema_migrations WHERE version IN ('20260912185037','20270907000000')) THEN
+    RAISE EXCEPTION 'Abbruch: Familien-Migrationen stehen schon im Register';
+  END IF;
+END \$\$;"
 
 step="${1:-}"
 case "$step" in
@@ -130,6 +164,27 @@ case "$step" in
       "$(unregister_sql 20270903100001)" "NOTIFY pgrst, 'reload schema';" "COMMIT;"
     run_file "$TMP/x.sql" ;;
 
+  family-dryrun)
+    family_parts
+    wrap "$TMP/x.sql" "1s" "60s" "$FAMILY_PRE" "${PARTS[@]}" "$DEPLOY/sql/family.dryrun_checks.sql"
+    run_file "$TMP/x.sql" ;;
+  family-apply)
+    family_parts
+    wrap "$TMP/x.sql" "3s" "60s" "$FAMILY_PRE" "${PARTS[@]}" \
+      "$(register_sql 20260912185037 family_subscription_security)" \
+      "$(register_sql 20260924074150 family_rollout_guards)" \
+      "$(register_sql 20260929074500 family_negative_recheck)" \
+      "$(register_sql 20270907000000 family_rollout_smooth_access)" \
+      "$(register_sql 20261127120000 family_backfill_existing_partners)" \
+      "NOTIFY pgrst, 'reload schema';" "COMMIT;"
+    run_file "$TMP/x.sql" ;;
+  family-postcheck) run_file "$DEPLOY/sql/family.postcheck.sql" ;;
+  family-rollback)
+    # Die Rollback-Datei hat eigenes BEGIN/COMMIT; Registereinträge danach separat.
+    run_file "$RB/family_rollout.rollback.sql"
+    { for v in 20260912185037 20260924074150 20260929074500 20270907000000 20261127120000; do unregister_sql "$v"; done; } > "$TMP/x.sql"
+    run_file "$TMP/x.sql" ;;
+
   *)
-    sed -n '2,30p' "$0"; exit 1 ;;
+    sed -n '2,40p' "$0"; exit 1 ;;
 esac
