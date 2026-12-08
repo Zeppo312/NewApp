@@ -385,6 +385,10 @@ describe('Google purchases, existing subscriptions and account isolation', () =>
     jest.spyOn(console, 'warn').mockImplementation(() => {});
     await expect(oldStatus).resolves.toMatchObject({ status: 'unavailable' });
     await rejectedPurchase;
+    // An account switch cancels the old check on purpose; it is not a
+    // RevenueCat failure and must not reach Sentry (LOTTI-BABY-3S).
+    expect(mockCaptureException.mock.calls.map(([error]: [Error]) => error.message))
+      .not.toContain('Das angemeldete Konto hat sich geändert. Bitte erneut versuchen.');
     await initRevenueCat('other-user');
     expect(mockPurchases.logIn).toHaveBeenLastCalledWith('other-user');
     expect(mockPurchases.purchaseSubscriptionOption).not.toHaveBeenCalled();

@@ -10,7 +10,7 @@
     "ios": {
       "supportsTablet": true,
       "appleTeamId": "FWCPXYUKA2",
-      "buildNumber": "85",
+      "buildNumber": "86",
       "runtimeVersion": "1.0.28",
       "version": "1.0.28",
       "bundleIdentifier": "com.LottiBaby.app",
@@ -65,7 +65,7 @@
         "android.permission.WAKE_LOCK"
       ],
       "package": "com.LottiBaby.app",
-      "versionCode": 85
+      "versionCode": 86
     },
     "web": {
       "bundler": "metro",
