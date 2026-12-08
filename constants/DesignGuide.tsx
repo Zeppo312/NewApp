@@ -1,5 +1,6 @@
 import React from 'react';
 import { View, StyleSheet, TouchableOpacity } from 'react-native';
+import { splitLiquidGlassStyle } from '@/lib/liquidGlassStyle';
 import { ContentGlassMaterial } from '@/components/ui/content-glass-material';
 import { useAdaptiveColors } from '@/hooks/useAdaptiveColors';
 import { TYPOGRAPHY } from '@/constants/Typography';
@@ -129,6 +130,7 @@ export const LiquidGlassCard: React.FC<{
   const adaptiveColors = useAdaptiveColors();
   const CardComponent = onPress ? TouchableOpacity : View;
   const flattenedStyle = StyleSheet.flatten(style);
+  const { outerStyle, innerStyle } = splitLiquidGlassStyle(flattenedStyle);
   const resolvedRadius = radius ?? flattenedStyle?.borderRadius ?? RADIUS;
   const radiusStyle = { borderRadius: resolvedRadius };
 
@@ -139,11 +141,17 @@ export const LiquidGlassCard: React.FC<{
   return (
     <CardComponent
       // Defaults, dann externe Styles, der Radius liegt bewusst zuletzt
-      style={[styles.liquidGlassWrapper, style, radiusStyle]}
+      style={[styles.liquidGlassWrapper, outerStyle, radiusStyle]}
       onPress={onPress}
       activeOpacity={activeOpacity}
     >
-        <View style={[styles.liquidGlassContainer as any, { borderColor: resolvedBorderColor, borderRadius: resolvedRadius }]}>
+        <View
+          style={[
+            styles.liquidGlassContainer as any,
+            { borderColor: resolvedBorderColor, borderRadius: resolvedRadius },
+            innerStyle,
+          ]}
+        >
           <ContentGlassMaterial intensity={intensity} overlayColor={overlayColor} isDark={useDarkMode} radius={resolvedRadius} />
           {children}
         </View>
@@ -174,6 +182,9 @@ const styles = StyleSheet.create({
   },
   liquidGlassContainer: {
     position: 'relative',
+    // Füllt feste Höhen/minHeight/flex des Rahmens, damit Glas und
+    // justifyContent die ganze Karte nutzen. Bei automatischer Höhe wirkungslos.
+    flexGrow: 1,
     borderWidth: 1,
     borderRadius: RADIUS,
     overflow: 'hidden',
