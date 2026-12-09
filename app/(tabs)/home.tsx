@@ -3,7 +3,7 @@ import { CONTENT_LAYOUT, METRIC_TEXT, METRIC_TEXT_LARGE } from '@/constants/Desi
 import { useSleepOffline } from '@/contexts/SleepOfflineContext';
 import { saveErrorMessage } from '@/lib/saveErrorMessage';
 import { pendingSleepOverlay } from '@/lib/sleepOfflineActions';
-import { homeSleepMinutes, validHomeSleepRows } from '@/lib/homeSleepTotals';
+import { homeSleepMinutes, homeSleepReadSinceIso, validHomeSleepRows } from '@/lib/homeSleepTotals';
 import { SLEEP_OFFLINE_ENABLED, readSleepSyncSnapshot } from '@/lib/sleepSyncContract';
 import { AppState } from 'react-native';
 import { type ActivitySaveOutcome } from '@/lib/activityDrafts';
@@ -1263,24 +1263,28 @@ export default function HomeScreen() {
             await writeSnapshot(scope, 'home-care', data.map(({id,entry_type,start_time,end_time,feeding_type,feeding_volume_ml,feeding_side,diaper_type}) => ({id,entry_type,start_time,end_time,feeding_type,feeding_volume_ml,feeding_side,diaper_type})), at, generation, readRevision).catch(() => {});
           } catch { mark('care'); }
         })(),
-        (async () => {
-          try {
-            const result = await boundedRead(localScopeKey(scope) + ':home-sleep', signal => fetchTodaySleepMinutes(start, end, signal));
-            if (!current()) return;
-            const at = new Date().toISOString(); setTodaySleepMinutes(result.totalMinutes); timerParts.current.sleep = result.activeSleepTimer; mark('sleep', at);
-            if (result.serverEntries) setHomeSleepRows({scope:key,entries:result.serverEntries});
-            await writeSnapshot(scope, 'home-sleep', result.totalMinutes, at, generation, readRevision).catch(() => {});
-            if (result.serverEntries) await writeSnapshot(scope,'home-sleep-rows',result.serverEntries.map(({id,baby_id,start_time,end_time,duration_minutes})=>({id,baby_id,start_time,end_time,duration_minutes})),at,generation,readRevision).catch(()=>{});
-            return true;
-          } catch { mark('sleep'); return false; }
-        })().then(async sleepConfirmed => {
-          try {
-            const timer = await boundedRead(localScopeKey(scope) + ':home-timer', signal => loadActiveDailyTimer(signal));
-            if (!current()) return;
-            timerParts.current.care = timer;
-            if (sleepConfirmed) { setActiveHomeTimer(pickLatestHomeTimer(timerParts.current.sleep, timer)); mark('timer', new Date().toISOString()); }
-            else mark('timer');
-          } catch { mark('timer'); }
+        // Schlaf und offener Pflege-Timer laden parallel; der kombinierte Timer
+        // wird aber weiterhin nur gesetzt, wenn der Schlaf-Read bestätigt ist.
+        Promise.all([
+          (async () => {
+            try {
+              const result = await boundedRead(localScopeKey(scope) + ':home-sleep', signal => fetchTodaySleepMinutes(start, end, signal));
+              if (!current()) return false;
+              const at = new Date().toISOString(); setTodaySleepMinutes(result.totalMinutes); timerParts.current.sleep = result.activeSleepTimer; mark('sleep', at);
+              if (result.serverEntries) setHomeSleepRows({scope:key,entries:result.serverEntries});
+              await writeSnapshot(scope, 'home-sleep', result.totalMinutes, at, generation, readRevision).catch(() => {});
+              if (result.serverEntries) await writeSnapshot(scope,'home-sleep-rows',result.serverEntries.map(({id,baby_id,start_time,end_time,duration_minutes})=>({id,baby_id,start_time,end_time,duration_minutes})),at,generation,readRevision).catch(()=>{});
+              return true;
+            } catch { mark('sleep'); return false; }
+          })(),
+          boundedRead(localScopeKey(scope) + ':home-timer', signal => loadActiveDailyTimer(signal))
+            .then(timer => ({ ok: true as const, timer }), () => ({ ok: false as const, timer: null })),
+        ]).then(([sleepConfirmed, care]) => {
+          if (!current()) return;
+          if (!care.ok) { mark('timer'); return; }
+          timerParts.current.care = care.timer;
+          if (sleepConfirmed) { setActiveHomeTimer(pickLatestHomeTimer(timerParts.current.sleep, care.timer)); mark('timer', new Date().toISOString()); }
+          else mark('timer');
         }),
       ]);
     })().finally(() => { if (homeFlight.current?.promise === task) homeFlight.current = null; if (current()) setIsLoading(false); else if (homeScopeRef.current === key && localHealthAllowed(scope.userId, generation) && readRevision !== readSnapshotRevision()) void loadData(); });
@@ -1389,8 +1393,10 @@ export default function HomeScreen() {
       }
 
       const result = SLEEP_OFFLINE_ENABLED && activeBabyId ? await readSleepSyncSnapshot(user.id,activeBabyId,null,signal) : null;
+      // Home braucht nur Blöcke, die heute berühren: 48 h Vorlauf + alle offenen
+      // Einträge statt der kompletten Historie.
       const { success, entries:rawEntries, error } = result ? {success:result.status==='available',entries:result.status==='available'?result.entries:null,error:result.status}
-        : await loadAllVisibleSleepEntries(activeBabyId ?? undefined, signal);
+        : await loadAllVisibleSleepEntries(activeBabyId ?? undefined, signal, { sinceIso: homeSleepReadSinceIso(startOfDay) });
       if (!success || !rawEntries) {
         console.error('Error loading visible sleep entries for today:', error);
         throw new Error(error ?? 'Sleep read failed');
