@@ -1,4 +1,5 @@
 import { supabase } from './supabase';
+import { invalidateConnectedUsersCache } from './connectedUsersCache';
 
 /**
  * Verbesserte Funktion zum Einlösen von Einladungscodes
@@ -41,6 +42,8 @@ export const redeemInvitationCodeFixed = async (userId: string, invitationCode: 
         p_user_id: userId,
       },
     );
+    // Verknüpfung kann sich geändert haben (auch bei Teilfehlern) → Partnerliste neu laden.
+    invalidateConnectedUsersCache();
 
     if (rpcError) {
       console.error('Error redeeming invitation code via RPC:', rpcError);

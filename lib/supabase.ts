@@ -8,6 +8,7 @@ import { emitLottiMoment } from '@/lib/lottiMomentEvents';
 import { resolveBackendEnvironment } from './backendEnvironment';
 import { assertGoogleProviderEnabled, startGoogleSignIn, type GoogleAuthOptions } from './google-auth';
 import { consentAwareFetch, setConsentIdentity, getRuntimeDataConsents } from './dataConsentRuntime';
+import { invalidateConnectedUsersCache } from './connectedUsersCache';
 
 // Supabase-Konfiguration
 // Ersetzen Sie diese Werte mit Ihren eigenen Supabase-Projektdaten
@@ -174,6 +175,9 @@ supabase.auth.onAuthStateChange((event, session) => {
   setConsentIdentity(session?.user?.id ?? null);
   if (event === 'SIGNED_OUT' || event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED') {
     invalidateUserCache();
+  }
+  if (event === 'SIGNED_OUT' || event === 'SIGNED_IN') {
+    invalidateConnectedUsersCache();
   }
 });
 
@@ -1920,6 +1924,7 @@ export const deactivateAccountLink = async (linkId: string) => {
       .eq('id', linkId)
       .select()
       .maybeSingle();
+    invalidateConnectedUsersCache();
 
     if (error) {
       console.error('Error deactivating account link:', error);
