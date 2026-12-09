@@ -3,7 +3,9 @@ import { AppState } from 'react-native';
 import { act, create, type ReactTestRenderer } from 'react-test-renderer';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { TrackingSyncProvider, useTrackingSync } from '@/contexts/TrackingSyncContext';
+import * as outbox from '../trackingOutbox';
 import { queueTrackingCreate, readTrackingOutbox, runTrackingSync, trackingScope } from '../trackingOutbox';
+import { notifyServerContact } from '../serverContact';
 import { clearLocalHealthData } from '../localHealthStorage';
 let mockGeneration=0;let mockUUID=0;const mockRpc=jest.fn();
 jest.mock('../supabase',()=>({supabaseUrl:'https://fixture.supabase.co',supabase:{rpc:(...args:any[])=>({abortSignal:()=>mockRpc(...args)})}}));
@@ -30,4 +32,46 @@ it('removes the affected child from a mounted provider and keeps another child p
   await act(async()=>{await clearLocalHealthData('a','baby');});
   expect((await readTrackingOutbox('a')).map(op=>op.scope.babyId)).toEqual(['other']);
   expect(value.operations.some(op=>op.scope.babyId==='baby')).toBe(false);
+});
+
+describe('automatic sync without pending work',()=>{
+  const appStateListeners=()=>jest.mocked(AppState.addEventListener).mock.calls.map(call=>call[1] as (state:string)=>void);
+  it('does not start a sync for heartbeat, foreground or server contact while the outbox is empty, but a manual refresh does',async()=>{
+    const spy=jest.spyOn(outbox,'runTrackingSync');
+    jest.mocked(AppState.addEventListener).mockClear();
+    await act(async()=>{tree=create(<TrackingSyncProvider><Probe/></TrackingSyncProvider>);});
+    await act(async()=>{await jest.advanceTimersByTimeAsync(45000);});
+    await act(async()=>{for(const listener of appStateListeners()) listener('active');notifyServerContact();await jest.advanceTimersByTimeAsync(0);});
+    expect(spy).not.toHaveBeenCalled();
+    await act(async()=>{await value.refresh();});
+    expect(spy).toHaveBeenCalledTimes(1);
+    spy.mockRestore();
+  });
+  it('skips confirmed receipts but still syncs pending work on the heartbeat',async()=>{
+    const start=new Date().toISOString();
+    mockRpc.mockImplementation((_name,payload)=>Promise.resolve({data:{status:'applied',operationId:payload.p_operation_id,row:{id:payload.p_entry_id,baby_id:'baby',...payload.p_fields,updated_at:start},appliedUpdatedAt:start},error:null}));
+    await queueTrackingCreate('sleep',trackingScope('a','baby'),{start_time:start,end_time:null});await runTrackingSync('a');
+    expect((await readTrackingOutbox('a'))[0].state).toBe('confirmed');
+    const spy=jest.spyOn(outbox,'runTrackingSync');
+    await act(async()=>{tree=create(<TrackingSyncProvider><Probe/></TrackingSyncProvider>);});
+    await act(async()=>{await jest.advanceTimersByTimeAsync(30000);});
+    expect(spy).not.toHaveBeenCalled();
+    mockRpc.mockRejectedValue(new Error('offline'));
+    await act(async()=>{await queueTrackingCreate('care',trackingScope('a','baby'),{entry_type:'diaper',start_time:start,end_time:null});await runTrackingSync('a');});
+    spy.mockClear();
+    await act(async()=>{await jest.advanceTimersByTimeAsync(15000);});
+    expect(spy).toHaveBeenCalled();
+    spy.mockRestore();
+  });
+  it('keeps the context value stable across unrelated re-renders',async()=>{
+    const seen=new Set<unknown>();
+    function Recorder(){const current=useTrackingSync();seen.add(current);return null;}
+    let rerender!:()=>void;
+    function Host(){const [n,setN]=React.useState(0);rerender=()=>setN(n+1);return <TrackingSyncProvider><Recorder/></TrackingSyncProvider>;}
+    await act(async()=>{tree=create(<Host/>);});
+    await act(async()=>{await jest.advanceTimersByTimeAsync(0);});
+    const before=seen.size;
+    await act(async()=>{rerender();});
+    expect(seen.size).toBe(before);
+  });
 });

@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { AppState } from 'react-native';
 import { useAuth } from './AuthContext';
 import { localHealthAllowed, localHealthGeneration, subscribeLocalHealth } from '@/lib/localHealthStorage';
@@ -28,12 +28,18 @@ export function TrackingSyncProvider({ children }: { children: React.ReactNode }
       catch { if (current()) setValue(v => ({ ...v, ready: true, storageError: true })); }
       finally { reading = false; if (again && current()) { again = false; void read(); } }
     };
-    const sync = async () => {
+    // Automatic triggers fire often (heartbeat, foreground, every server
+    // contact); only a manual refresh runs the worker without unsent work.
+    const sync = async (manual = false) => {
       if (!current() || AppState.currentState !== 'active') return;
+      if (!manual) {
+        const operations = await readTrackingOutbox(userId).catch(() => null);
+        if (!current() || !operations?.some(op => op.state === 'pending' || op.state === 'sending')) return;
+      }
       await runTrackingSync(userId).catch(() => {}); await read();
     };
-    refreshRef.current = sync;
-    void read().then(sync);
+    refreshRef.current = () => sync(true);
+    void read().then(() => sync());
     const local = subscribeLocalHealth(() => {
       if (!current()) { setValue({ operations: [], ready: false, storageError: false }); if (alive) setRevision(v => v + 1); }
       else void read();
@@ -44,5 +50,7 @@ export function TrackingSyncProvider({ children }: { children: React.ReactNode }
     const contact = onServerContact(() => { void sync(); });
     return () => { alive = false; local(); contact(); state.remove(); clearInterval(heartbeat); };
   }, [user?.id, revision]);
-  return <Context.Provider value={{ ...value, refresh: () => refreshRef.current() }}>{children}</Context.Provider>;
+  const refresh = useCallback(() => refreshRef.current(), []);
+  const contextValue = useMemo(() => ({ ...value, refresh }), [value, refresh]);
+  return <Context.Provider value={contextValue}>{children}</Context.Provider>;
 }
