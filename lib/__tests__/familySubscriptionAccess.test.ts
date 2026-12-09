@@ -151,4 +151,43 @@ describe('family subscription server access', () => {
     respond(null, { code: 'PGRST202' });
     expect(await checkFamilyPurchaseAccess('partner')).toBe('unavailable');
   });
+  it('notifies listeners only when the access actually changes', async () => {
+    const notify = jest.fn();
+    const unsubscribe = subscribeToFamilyAccess(notify);
+    respond({ schemaVersion: 1, userId: 'partner', status: 'none' });
+    await refreshFamilyAccess('partner', { force: true });
+    expect(notify).toHaveBeenCalledTimes(1);
+    // A 60 s poll with the same answer must not start the refresh cascade again.
+    await refreshFamilyAccess('partner', { force: true });
+    await refreshFamilyAccess('partner', { force: true });
+    expect(notify).toHaveBeenCalledTimes(1);
+    respond(active('standard'));
+    await refreshFamilyAccess('partner', { force: true });
+    expect(notify).toHaveBeenCalledTimes(2);
+    await refreshFamilyAccess('partner', { force: true });
+    expect(notify).toHaveBeenCalledTimes(2);
+    respond(active('premium'));
+    await refreshFamilyAccess('partner', { force: true });
+    expect(notify).toHaveBeenCalledTimes(3);
+    respond({ ...active('premium'), validUntil: new Date(now + 240_000).toISOString() });
+    await refreshFamilyAccess('partner', { force: true });
+    expect(notify).toHaveBeenCalledTimes(4);
+    // The lease timer still announces the expiry without a further request.
+    await jest.advanceTimersByTimeAsync(240_000);
+    expect(getCachedFamilyAccess('partner').status).toBe('unavailable');
+    expect(notify).toHaveBeenCalledTimes(5);
+    unsubscribe();
+  });
+
+  it('announces a changed account even when the status is the same', async () => {
+    const notify = jest.fn();
+    const unsubscribe = subscribeToFamilyAccess(notify);
+    respond({ schemaVersion: 1, userId: 'partner', status: 'none' });
+    await refreshFamilyAccess('partner', { force: true });
+    jest.mocked(supabase.auth.getSession).mockResolvedValue({ data: { session: { user: { id: 'other' } } }, error: null } as any);
+    respond({ schemaVersion: 1, userId: 'other', status: 'none' });
+    await refreshFamilyAccess('other', { force: true });
+    expect(notify.mock.calls).toEqual([['partner'], ['other']]);
+    unsubscribe();
+  });
 });

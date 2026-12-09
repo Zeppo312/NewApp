@@ -18,6 +18,10 @@ const supportedUsers = new Set<string>();
 const expiryTimers = new Map<string, ReturnType<typeof setTimeout>>();
 const listeners = new Set<(userId: string) => void>();
 const unavailable = (userId: string): FamilyAccess => ({ status: 'unavailable', userId });
+// Listeners force a subscription refresh, so an unchanged poll result stays silent.
+const sameAccess = (a: FamilyAccess | undefined, b: FamilyAccess) => !!a && a.status === b.status && a.userId === b.userId
+  && (a.status !== 'active' || b.status !== 'active'
+    || (a.tier === b.tier && a.expiresAt === b.expiresAt && a.validUntil === b.validUntil));
 
 export function parseFamilyAccess(value: unknown, userId: string, now = Date.now()): FamilyAccess {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return unavailable(userId);
@@ -119,6 +123,7 @@ export async function refreshFamilyAccess(userId: string, options: { force?: boo
       const previous = getCachedFamilyAccess(userId);
       if (previous.status === 'active') result = previous;
     }
+    const changed = !sameAccess(entries.get(userId)?.value, result);
     entries.set(userId, { value: result, checkedAt: Date.now(), verifiedAt });
     clearTimeout(expiryTimers.get(userId));
     expiryTimers.delete(userId);
@@ -129,7 +134,7 @@ export async function refreshFamilyAccess(userId: string, options: { force?: boo
         listeners.forEach(listener => listener(userId));
       }, Math.max(0, result.validUntil - Date.now())));
     }
-    listeners.forEach(listener => listener(userId));
+    if (changed) listeners.forEach(listener => listener(userId));
     return result;
   })();
   requests.set(userId, request);
