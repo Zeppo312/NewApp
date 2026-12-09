@@ -175,7 +175,10 @@ async function sync(userId: string) {
       }, generation);
     } catch (error: any) {
       if (!localHealthAllowed(userId, generation)) return;
-      const rejected = error?.name === 'DataConsentRequiredError' || error?.code === '42501' || /^(22|23)/.test(error?.code ?? '') || error?.code === '55000';
+      // Server consent rejections arrive as 42501. A client-side consent stop is not
+      // a rejection: withdrawal already clears this journal, and anything else must
+      // keep retrying instead of waiting behind a manual retry as "forbidden".
+      const rejected = error?.code === '42501' || /^(22|23)/.test(error?.code ?? '') || error?.code === '55000';
       await changeJournal(userId, journal => {
         const current = journal.find(v => v.operationId === op.operationId)!;
         current.state = rejected ? 'blocked' : 'sending';

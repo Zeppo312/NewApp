@@ -85,3 +85,50 @@ it('keeps shared AI transport blocked despite personal consent and distinguishes
  runtime.setPendingConsentWithdrawal(['ai']);
  expect(new runtime.DataConsentRequiredError('ai').reason).toBe('personal');
 });
+describe('consent errors versus caller aborts',()=>{
+ const abortAware=()=>jest.spyOn(global,'fetch').mockImplementation((_input,init)=>new Promise((_resolve,reject)=>{
+  init?.signal?.addEventListener('abort',()=>{const e=new Error('Aborted');e.name='AbortError';reject(e);});
+ }));
+ it('names the error so catch sites can recognise it',()=>{
+  load();const error=new runtime.DataConsentRequiredError('health');
+  expect(error.name).toBe('DataConsentRequiredError');expect(runtime.isConsentRequiredError(error)).toBe(true);
+ });
+ it('recognises a server consent rejection wrapped by PostgREST, but not unrelated errors',()=>{
+  load();
+  expect(runtime.isConsentRequiredError({message:'health_consent_required',code:'42501'})).toBe(true);
+  expect(runtime.isConsentRequiredError({message:'ai_consent_required'})).toBe(true);
+  expect(runtime.isConsentRequiredError({name:'AbortError',message:'Aborted'})).toBe(false);
+  expect(runtime.isConsentRequiredError(new Error('Network request failed'))).toBe(false);
+  expect(runtime.isConsentRequiredError(null)).toBe(false);
+ });
+ it('a caller timeout stays an AbortError even when the response still arrives',async()=>{
+  load();runtime.setRuntimeDataConsents(makeSnapshot());let finish!:(r:Response)=>void;
+  jest.spyOn(global,'fetch').mockImplementation(()=>new Promise(resolve=>{finish=resolve;}));
+  const caller=new AbortController();
+  const request=runtime.consentAwareFetch('https://test.supabase.co/rest/v1/baby_info',{signal:caller.signal});
+  caller.abort();finish(new Response('{}'));
+  const error=await request.catch(e=>e);
+  expect(error.name).toBe('AbortError');expect(runtime.isConsentRequiredError(error)).toBe(false);
+ });
+ it('a caller timeout with an abort-aware fetch stays an AbortError',async()=>{
+  load();runtime.setRuntimeDataConsents(makeSnapshot());abortAware();
+  const caller=new AbortController();
+  const request=runtime.consentAwareFetch('https://test.supabase.co/rest/v1/baby_info',{signal:caller.signal});
+  caller.abort();
+  const error=await request.catch(e=>e);
+  expect(error.name).toBe('AbortError');
+ });
+ it('a withdrawal abort surfaces as a consent error even when fetch rejects with AbortError',async()=>{
+  load();runtime.setRuntimeDataConsents(makeSnapshot());abortAware();
+  const request=runtime.consentAwareFetch('https://test.supabase.co/rest/v1/baby_info');
+  runtime.setPendingConsentWithdrawal(['health']);
+  const error=await request.catch(e=>e);
+  expect(runtime.isConsentRequiredError(error)).toBe(true);expect(error.scope).toBe('health');
+ });
+ it('a foreground-session reset still surfaces as a consent error',async()=>{
+  load();runtime.setRuntimeDataConsents(makeSnapshot());abortAware();
+  const request=runtime.consentAwareFetch('https://test.supabase.co/rest/v1/baby_info');
+  runtime.invalidateConsentChecks();
+  expect(runtime.isConsentRequiredError(await request.catch(e=>e))).toBe(true);
+ });
+});
