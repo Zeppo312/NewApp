@@ -186,4 +186,40 @@ describe('createProtectedDataAsyncStorage', () => {
     expect(callback).toHaveBeenCalledTimes(1);
     expect(callback).toHaveBeenCalledWith(null, 'b');
   });
+  it('re-probes right away when the app becomes active while a background probe is still running', async () => {
+    const base = createFakeBase();
+    base.data.set('session', 'token');
+    const appState = createAppState('background');
+    const storage = createProtectedDataAsyncStorage(base, { appState });
+    const realGetItem = base.getItem.bind(base);
+    let holdProbe = false;
+    let failHeldProbe: (() => void) | null = null;
+    base.getItem = (async (key: string) => {
+      if (holdProbe && key === '@lotti/protected-data-probe') {
+        holdProbe = false;
+        // Issued while still locked; the answer arrives only after the unlock.
+        return new Promise<string | null>((_resolve, reject) => { failHeldProbe = () => reject(lockedError()); });
+      }
+      return realGetItem(key);
+    }) as typeof base.getItem;
+
+    const onResolve = jest.fn();
+    storage.getItem('session').then(onResolve);
+    await flush();
+    // Background back-off climbs to the long 30 s step (500+1000+2000+5000).
+    await jest.advanceTimersByTimeAsync(8_500);
+    holdProbe = true;
+    await jest.advanceTimersByTimeAsync(10_000); // the next probe starts and hangs
+    expect(failHeldProbe).not.toBeNull();
+
+    base.locked = false;
+    appState.set('active');
+    await flush();
+    failHeldProbe!();
+    await flush();
+    jest.advanceTimersByTime(1_000);
+    await flush();
+    expect(onResolve).toHaveBeenCalledWith('token');
+    expect(storage.isProtectedDataLocked()).toBe(false);
+  });
 });
