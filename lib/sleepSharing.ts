@@ -10,10 +10,42 @@ export interface SleepEntryShare {
   created_at: string;
 }
 
+export type LoadVisibleSleepOptions = {
+  /**
+   * Nur Einträge mit start_time >= sinceIso laden – plus alle offenen
+   * (end_time IS NULL), damit ein laufender Schlaf nie herausfällt.
+   */
+  sinceIso?: string;
+  /** Nur offene Einträge (end_time IS NULL) laden. Hat Vorrang vor sinceIso. */
+  onlyActive?: boolean;
+  /** Obergrenze der Zeilen (neueste zuerst). */
+  limit?: number;
+};
+
 /**
- * Lädt alle sichtbaren Schlafeinträge (eigene und geteilte)
+ * Lädt alle sichtbaren Schlafeinträge (eigene und geteilte) in EINER Abfrage.
+ *
+ * Früher liefen nacheinander drei Abfragen über die gesamte Historie
+ * (RPC get_all_visible_sleep_entries, Direktabfrage, Join über
+ * sleep_entry_shares), die danach dedupliziert wurden. Die SELECT-Policies
+ * auf sleep_entries decken inzwischen alle drei Wege ab (live geprüft
+ * 09.12.2026): user_id / partner_id / shared_with_user_id = auth.uid(),
+ * baby_id aus baby_members, id aus sleep_entry_shares und user_id aus
+ * akzeptierten account_links. Eine RLS-geschützte Abfrage liefert also
+ * dieselbe Menge – zusätzlich greifen dabei die Consent-Policies, die die
+ * SECURITY-DEFINER-RPC umgangen hat.
+ *
+ * Ohne babyId wird bewusst NICHT mehr per or(user/partner/shared) eingeengt:
+ * Diese Einschränkung galt nur für die alte Direktabfrage, die RPC lieferte
+ * zusätzlich Baby-Mitgliedschaften und sleep_entry_shares. Mit der
+ * Einschränkung würden z. B. neu verknüpfte Partnerkonten (partner_id zeigt
+ * auf ein anderes Konto) laufende Einträge verlieren.
  */
-export async function loadAllVisibleSleepEntries(babyId?: string, signal?: AbortSignal): Promise<{
+export async function loadAllVisibleSleepEntries(
+  babyId?: string,
+  signal?: AbortSignal,
+  options?: LoadVisibleSleepOptions,
+): Promise<{
   success: boolean;
   entries?: SleepEntry[];
   error?: string;
@@ -21,87 +53,40 @@ export async function loadAllVisibleSleepEntries(babyId?: string, signal?: Abort
   try {
     const { data: user } = await getCachedUser();
     if (!user || !user.user) {
-      console.log('loadAllVisibleSleepEntries: Kein Benutzer angemeldet');
       return { success: false, error: 'Nicht angemeldet' };
     }
 
-    console.log('loadAllVisibleSleepEntries: Lade Einträge für Benutzer', user.user.id);
-
-    const allEntries: SleepEntry[] = [];
-
-    // 1) RPC (explicit parameter to avoid overload ambiguity in PostgREST)
-    const rpcQuery = supabase.rpc(
-      'get_all_visible_sleep_entries',
-      { p_baby_id: babyId ?? null }
-    );
-    const { data: rpcEntries, error: rpcError } = await (signal ? rpcQuery.abortSignal(signal) : rpcQuery);
-    if (rpcError) {
-      console.error('loadAllVisibleSleepEntries: Fehler beim Laden per RPC:', rpcError);
-    } else if (rpcEntries) {
-      const scopedEntries = babyId
-        ? rpcEntries.filter((entry: SleepEntry) => entry.baby_id === babyId)
-        : rpcEntries;
-      allEntries.push(...scopedEntries);
+    const sinceIso = !options?.onlyActive && options?.sinceIso ? new Date(options.sinceIso) : null;
+    if (sinceIso && !Number.isFinite(sinceIso.getTime())) {
+      return { success: false, error: 'Ungültiges sinceIso' };
     }
 
-    // 2) Direkter Abruf, der auch partner_id und legacy shared_with_user_id berücksichtigt
-    //    Mit Baby: alle Einträge des Babys (RLS begrenzt auf Baby-Mitglieder),
-    //    damit auch neu verknüpfte Partnerkonten alles sehen.
-    let partnerQuery = supabase.from('sleep_entries').select('*');
+    let query = supabase.from('sleep_entries').select('*');
 
     if (babyId) {
-      partnerQuery = partnerQuery.eq('baby_id', babyId);
-    } else {
-      partnerQuery = partnerQuery.or(`user_id.eq.${user.user.id},partner_id.eq.${user.user.id},shared_with_user_id.eq.${user.user.id}`);
+      query = query.eq('baby_id', babyId);
     }
 
-    const partnerOrdered = partnerQuery.order('start_time', { ascending: false });
-    const { data: partnerVisible, error: partnerError } = await (signal ? partnerOrdered.abortSignal(signal) : partnerOrdered);
-
-    if (partnerError && !partnerError.message?.includes('does not exist')) {
-      console.error('loadAllVisibleSleepEntries: Fehler beim Laden von Partner-Einträgen:', partnerError);
-    } else if (partnerVisible) {
-      allEntries.push(...partnerVisible);
+    if (options?.onlyActive) {
+      query = query.is('end_time', null);
+    } else if (sinceIso) {
+      query = query.or(`end_time.is.null,start_time.gte.${sinceIso.toISOString()}`);
     }
 
-    // 3) Einträge, die über die neue Share-Tabelle geteilt wurden
-    let tableQuery = supabase
-      .from('sleep_entries')
-      .select('*, sleep_entry_shares!inner(shared_with_id)')
-      .eq('sleep_entry_shares.shared_with_id', user.user.id);
+    let ordered = query.order('start_time', { ascending: false });
 
-    if (babyId) {
-      tableQuery = tableQuery.eq('baby_id', babyId);
+    if (typeof options?.limit === 'number' && Number.isFinite(options.limit) && options.limit > 0) {
+      ordered = ordered.limit(Math.floor(options.limit));
     }
 
-    const sharedOrdered = tableQuery.order('start_time', { ascending: false });
-    const { data: tableShared, error: tableSharedError } = await (signal ? sharedOrdered.abortSignal(signal) : sharedOrdered);
-    const partialError = rpcError ?? partnerError ?? tableSharedError;
-    if (partialError) return { success: false, error: partialError.message };
+    const { data, error } = await (signal ? ordered.abortSignal(signal) : ordered);
     if (signal?.aborted) return { success: false, error: 'Read cancelled' };
-
-    if (tableSharedError && !tableSharedError.message?.includes('does not exist')) {
-      console.error('loadAllVisibleSleepEntries: Fehler beim Laden der über Tabelle geteilten Einträge:', tableSharedError);
-    } else if (tableShared) {
-      allEntries.push(...tableShared);
+    if (error) {
+      console.error('loadAllVisibleSleepEntries: Fehler beim Laden:', error);
+      return { success: false, error: error.message };
     }
 
-    // Deduplizieren nach ID und sortieren (neueste zuerst)
-    const deduped = Object.values(
-      allEntries.reduce((acc, entry) => {
-        if (entry.id && !acc[entry.id]) {
-          acc[entry.id] = entry;
-        }
-        return acc;
-      }, {} as Record<string, SleepEntry>)
-    ).sort((a, b) => {
-      const aTime = a.start_time ? new Date(a.start_time).getTime() : 0;
-      const bTime = b.start_time ? new Date(b.start_time).getTime() : 0;
-      return bTime - aTime;
-    });
-
-    console.log(`loadAllVisibleSleepEntries: ${deduped.length} Einträge geladen (inkl. Partner & Shares)`);
-    return { success: true, entries: deduped };
+    return { success: true, entries: (data ?? []) as SleepEntry[] };
   } catch (error) {
     console.error('loadAllVisibleSleepEntries: Unerwarteter Fehler:', error);
     return { success: false, error: String(error) };
