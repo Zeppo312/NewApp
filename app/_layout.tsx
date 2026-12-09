@@ -161,7 +161,10 @@ function RootLayoutNav() {
   const { isResolved: isBabyStatusResolved, refreshBabyDetails } = useBabyStatus();
   const { isResolved: isOnboardingStatusResolved, refresh: refreshOnboarding } = useOnboardingStatus();
   const { requestPermissions, expoPushToken } = useNotifications();
-  const { activeBabyId, isReady: isActiveBabyReady, refreshBabies } = useActiveBaby();
+  const { activeBabyId, activeBaby, isReady: isActiveBabyReady, refreshBabies } = useActiveBaby();
+  // Nur per Ref lesen: activeBaby ist bei jeder Aktualisierung der Babyliste ein
+  // neues Objekt und darf Live-Activity-Restore & Co. nicht neu starten.
+  const activeBabyRef = useRef(activeBaby); activeBabyRef.current = activeBaby;
   const { activeBackend } = useBackend();
   const [sleepPrediction, setSleepPrediction] = useState<SleepWindowPrediction | null>(null);
   const [hasActiveSleepEntry, setHasActiveSleepEntry] = useState(false);
@@ -505,21 +508,22 @@ function RootLayoutNav() {
     }
 
     if (SLEEP_OFFLINE_ENABLED) return; // The dedicated provider uses confirmed snapshots plus the journal for native surfaces.
+    let cancelled = false;
     const loadSleepPrediction = async () => {
       try {
-        // Baby-Info laden
-        const { data: babyInfo, error: babyError } = await getBabyInfo(activeBabyId);
+        // Baby-Info (frisch, wegen preferred_bedtime), sichtbare Einträge (inkl.
+        // Partner, derselbe Service wie im Sleep Tracker) und die Nachtfenster-
+        // Einstellungen (ein AsyncStorage-Lesevorgang) sind unabhängig → parallel.
+        const [{ data: babyInfo, error: babyError }, { data: entries, error }, nightWindowSettings] = await Promise.all([
+          getBabyInfo(activeBabyId),
+          sleepEntriesService.getEntries(activeBabyId ?? undefined),
+          loadNightWindowSettings(userId),
+        ]);
+        if (cancelled) return;
         if (babyError || !babyInfo?.birth_date) {
           setSleepPrediction(null);
           return;
         }
-
-        // Sichtbare Einträge (inkl. Partner) über denselben Service wie im Sleep Tracker laden
-        const { data: entries, error } = await sleepEntriesService.getEntries(activeBabyId ?? undefined);
-
-        // Nur ein AsyncStorage-Lesevorgang; entscheidet im Widget darüber, was
-        // als Schläfchen und was als Nachtschlaf zählt.
-        const nightWindowSettings = await loadNightWindowSettings(userId);
 
         if (error) {
           console.error('Fehler beim Laden der Schlafeinträge für Prediction:', error);
@@ -552,6 +556,7 @@ function RootLayoutNav() {
           entries: (entries || []) as SleepEntry[],
           anchorBedtime,
         });
+        if (cancelled) return;
 
         // Nur setzen, wenn Confidence ausreichend ist
         // Der Hook prüft confidence >= 0.6, gleiche Schwelle hier
@@ -568,6 +573,7 @@ function RootLayoutNav() {
           nightWindowSettings,
         });
       } catch (error) {
+        if (cancelled) return;
         console.error('Fehler beim Berechnen der Sleep Prediction:', error);
         setSleepPrediction(null);
       }
@@ -576,7 +582,11 @@ function RootLayoutNav() {
     loadSleepPrediction();
 
     // Gemeinsamer 5-Minuten-Takt mit dem Sleep Tracker, nur im Vordergrund.
-    return subscribeSleepPredictionTick(() => { void loadSleepPrediction(); });
+    const unsubscribe = subscribeSleepPredictionTick(() => { void loadSleepPrediction(); });
+    return () => {
+      cancelled = true;
+      unsubscribe();
+    };
   }, [userId, activeBabyId, locale, sleepEntriesService]);
 
   // Feeding Prediction für Benachrichtigungen berechnen
@@ -685,8 +695,11 @@ function RootLayoutNav() {
         const existing = await sleepActivityService.restoreCurrentActivity();
         if (cancelled) return;
 
-        // DB-Zustand laden
-        const { success, entries } = await loadAllVisibleSleepEntries();
+        // Nur offene Einträge laden statt der kompletten Historie. Ohne babyId wie
+        // bisher: ein laufender Schlaf jedes sichtbaren Babys zählt. Neueste
+        // zuerst; ein frischer offener Eintrag ist höchstens 24 h alt, 10 Zeilen
+        // reichen also auch neben vergessenen Alt-Einträgen.
+        const { success, entries } = await loadAllVisibleSleepEntries(undefined, undefined, { onlyActive: true, limit: 10 });
         if (cancelled || !success || !entries) return;
 
         const activeEntry = findFreshActiveSleepEntry(pendingSleepOverlay(entries, sleepOfflineActionsRef.current));
@@ -715,9 +728,12 @@ function RootLayoutNav() {
           if (cancelled) return;
         }
 
-        // Baby-Name für die Live Activity laden
-        let babyName: string | undefined;
-        if (activeBabyId) {
+        // Baby-Name für die Live Activity: aus dem bereits geladenen activeBaby,
+        // nur ohne Treffer per Abfrage.
+        const knownBaby = activeBabyRef.current;
+        let babyName: string | undefined =
+          knownBaby && knownBaby.id === activeBabyId ? (knownBaby.name || undefined) : undefined;
+        if (!babyName && activeBabyId) {
           try {
             const { data: babyInfo } = await getBabyInfo(activeBabyId);
             babyName = babyInfo?.name || undefined;
