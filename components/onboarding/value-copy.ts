@@ -1,0 +1,58 @@
+import type { OnboardingLocale } from '@/lib/onboardingTranslations';
+
+const de = {
+  welcomeTitle: 'Weniger im Kopf.\nMehr bei deinem Baby.',
+  welcomeBody: 'Schlaf und Mahlzeiten festhalten – und später wiederfinden. Schon in der Schwangerschaft begleitet dich deine Wochenübersicht.',
+  welcomeCta: 'Meinen Alltag leichter machen',
+  trialEyebrow: 'EINE WOCHE KOSTENLOS',
+  trialTitle: 'Erst ausprobieren.\nDann entscheiden.',
+  trialBody: 'Mit deinem Abo startet eine kostenlose Woche. Nutze Lotti in Ruhe in eurem Alltag – und entscheide danach, ob es zu euch passt.',
+  trialToday: 'Heute',
+  trialTodayText: 'Abo auswählen. Alles ist sofort freigeschaltet, du zahlst noch nichts.',
+  trialWeek: 'Die ganze Woche',
+  trialWeekText: 'Alles in Ruhe testen – gern auch zu zweit.',
+  trialAfter: 'Nach 7 Tagen',
+  trialAfterText: 'Erst jetzt wird dein Abo abgerechnet. Kündigst du vorher, zahlst du nichts.',
+  trialNoPayment: 'Heute keine Zahlung',
+  trialCancel: 'Jederzeit kündbar',
+  trialNote: 'Kündigen kannst du in deinen App-Store-Einstellungen. Die Testwoche gilt für dein erstes Abo, die Bedingungen zeigt dir der App Store vor dem Kauf.',
+  trialCta: 'Weiter zur kostenlosen Woche',
+};
+type Copy = { [K in keyof typeof de]: string };
+const en: Copy = {
+  welcomeTitle: 'Less to remember.\nMore time with your baby.',
+  welcomeBody: 'Record sleep and meals to find again later. During pregnancy, start with your weekly overview.',
+  welcomeCta: 'Make my days easier',
+  trialEyebrow: 'ONE WEEK FREE',
+  trialTitle: 'Try it first.\nThen decide.',
+  trialBody: 'Your subscription starts with a free week. Use Lotti calmly in your everyday life – and then decide whether it suits you.',
+  trialToday: 'Today',
+  trialTodayText: 'Choose a plan. Everything is unlocked right away, and you pay nothing yet.',
+  trialWeek: 'The whole week',
+  trialWeekText: 'Try everything at your own pace – together, if you like.',
+  trialAfter: 'After 7 days',
+  trialAfterText: 'Only now is your subscription charged. Cancel before then and you pay nothing.',
+  trialNoPayment: 'No payment today',
+  trialCancel: 'Cancel anytime',
+  trialNote: 'You can cancel in your App Store settings. The free week applies to your first subscription; the App Store shows the terms before you buy.',
+  trialCta: 'Continue to your free week',
+};
+const es: Copy = {
+  welcomeTitle: 'Menos que recordar.\nMás tiempo con tu bebé.',
+  welcomeBody: 'Registra el sueño y las comidas para volver a encontrarlos. Durante el embarazo, empieza con tu resumen semanal.',
+  welcomeCta: 'Hacer más fácil mi día',
+  trialEyebrow: 'UNA SEMANA GRATIS',
+  trialTitle: 'Primero pruébalo.\nLuego decide.',
+  trialBody: 'Tu suscripción empieza con una semana gratis. Usa Lotti con calma en tu día a día y decide después si encaja con vosotros.',
+  trialToday: 'Hoy',
+  trialTodayText: 'Elige un plan. Todo se desbloquea al instante y todavía no pagas nada.',
+  trialWeek: 'Toda la semana',
+  trialWeekText: 'Pruébalo todo con calma, también en pareja.',
+  trialAfter: 'A los 7 días',
+  trialAfterText: 'Solo entonces se cobra tu suscripción. Si cancelas antes, no pagas nada.',
+  trialNoPayment: 'Hoy no pagas',
+  trialCancel: 'Cancela cuando quieras',
+  trialNote: 'Puedes cancelar en los ajustes del App Store. La semana gratis se aplica a tu primera suscripción; el App Store te muestra las condiciones antes de comprar.',
+  trialCta: 'Continuar a tu semana gratis',
+};
+export const valueCopy = (locale: OnboardingLocale): Copy => ({ de, en, es })[locale];

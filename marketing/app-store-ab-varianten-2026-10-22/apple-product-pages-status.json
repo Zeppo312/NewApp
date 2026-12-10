@@ -1,0 +1,1667 @@
+{
+  "appId": "6745569710",
+  "createdAt": "2026-10-22T06:58:49.458Z",
+  "pages": [
+    {
+      "variant": "t1-gemeinsam",
+      "id": "2cc489c9-282c-4ed0-a233-c38e108340e5",
+      "name": "T1 Gemeinsam 2026-10-22",
+      "localizations": [
+        {
+          "locale": "de-DE",
+          "id": "0c305206-8cae-43e3-ac71-9271e132fefa",
+          "sets": [
+            {
+              "device": "APP_IPHONE_67",
+              "id": "51283833-d1f6-4fd3-bbae-e80ff31cee18",
+              "screenshots": [
+                {
+                  "id": "81000019-2113-89ae-800f-ca3d93cd2d0b",
+                  "fileName": "01-gemeinsam.png",
+                  "state": "COMPLETE",
+                  "checksum": "fade09f3bcf4fc50cea2e678631c09ab"
+                },
+                {
+                  "id": "81800019-2113-89ae-8004-dbf82180b178",
+                  "fileName": "02-mahlzeiten.png",
+                  "state": "COMPLETE",
+                  "checksum": "65f2c5c66c9fa6a67292f8fb524e8e63"
+                },
+                {
+                  "id": "89c00019-2113-89ae-8037-f940c9793b08",
+                  "fileName": "03-familienalltag.png",
+                  "state": "COMPLETE",
+                  "checksum": "b3d8965c721b34dff23e62f3db5a1b8f"
+                },
+                {
+                  "id": "93c00019-2113-89ae-8002-80803ca235c7",
+                  "fileName": "04-schlaf.png",
+                  "state": "COMPLETE",
+                  "checksum": "170f50f1efe3dee8f83de5e40ba93ca6"
+                },
+                {
+                  "id": "18400019-2113-89ae-8017-6070b0011304",
+                  "fileName": "05-schwangerschaft.png",
+                  "state": "COMPLETE",
+                  "checksum": "771e1fd44a6545222ccc8a1e2ac1aa7c"
+                },
+                {
+                  "id": "5f400019-2113-89ae-8018-339e3a3b10ba",
+                  "fileName": "06-erinnerungen.png",
+                  "state": "COMPLETE",
+                  "checksum": "4462461b42433af27bc5a44ea2a11a51"
+                },
+                {
+                  "id": "8e800019-2113-89ae-8018-27948f1a7c63",
+                  "fileName": "07-babywetter.png",
+                  "state": "COMPLETE",
+                  "checksum": "4a2da2bfb2df6ee5950a43bdd68f0fbc"
+                }
+              ]
+            },
+            {
+              "device": "APP_IPHONE_65",
+              "id": "4f549e0a-2585-4656-bf55-2154811ab6b1",
+              "screenshots": [
+                {
+                  "id": "d7000019-2113-89ae-802b-7683b0f9063e",
+                  "fileName": "01-gemeinsam.png",
+                  "state": "COMPLETE",
+                  "checksum": "6e9d34afec18a79faec4a9dd497c3aea"
+                },
+                {
+                  "id": "2e400019-2113-89ae-8014-38e0eaf15925",
+                  "fileName": "02-mahlzeiten.png",
+                  "state": "COMPLETE",
+                  "checksum": "9f67c5666cc3346248875d8b8522d922"
+                },
+                {
+                  "id": "d0400019-2113-89ae-8013-ca27b2f1bbca",
+                  "fileName": "03-familienalltag.png",
+                  "state": "COMPLETE",
+                  "checksum": "db246e1080a5b972e08fab70a35c89ec"
+                },
+                {
+                  "id": "89400019-2113-89ae-8012-ee1be4333436",
+                  "fileName": "04-schlaf.png",
+                  "state": "COMPLETE",
+                  "checksum": "93104977607ece6943573a8fd39b891d"
+                },
+                {
+                  "id": "c2800019-2113-89ae-8033-884231d038e8",
+                  "fileName": "05-schwangerschaft.png",
+                  "state": "COMPLETE",
+                  "checksum": "ca4ce6d61eb222cb62e65ea397c85ba7"
+                },
+                {
+                  "id": "72400019-2113-89ae-8026-7fa9151b09c0",
+                  "fileName": "06-erinnerungen.png",
+                  "state": "COMPLETE",
+                  "checksum": "190f52c0ab20b6598bd32ab2a74b54eb"
+                },
+                {
+                  "id": "16800019-2113-89ae-8014-6d3535087ff5",
+                  "fileName": "07-babywetter.png",
+                  "state": "COMPLETE",
+                  "checksum": "52f86c1cd9e4490b51b3dbf076a65e08"
+                }
+              ]
+            },
+            {
+              "device": "APP_IPAD_PRO_3GEN_129",
+              "id": "a5a3f30b-2253-444d-b095-cd413657f407",
+              "screenshots": [
+                {
+                  "id": "b8400019-2113-89ae-8026-d3aad0492659",
+                  "fileName": "01-gemeinsam.png",
+                  "state": "COMPLETE",
+                  "checksum": "bbcaba9e28722727b07e51fde20c7af2"
+                },
+                {
+                  "id": "b0800019-2113-89ae-8014-2ec658b7d5a6",
+                  "fileName": "02-mahlzeiten.png",
+                  "state": "COMPLETE",
+                  "checksum": "f5d805df0136c681cba020a5010be179"
+                },
+                {
+                  "id": "c8400019-2113-89ae-8032-0c5fd075a006",
+                  "fileName": "03-familienalltag.png",
+                  "state": "COMPLETE",
+                  "checksum": "8aac7224d9e45a2526200663d4c7d185"
+                },
+                {
+                  "id": "2f400019-2113-89ae-8018-3d0f3f1d7929",
+                  "fileName": "04-schlaf.png",
+                  "state": "COMPLETE",
+                  "checksum": "8035d56f70657d4d4ff6d7154b5f8c98"
+                },
+                {
+                  "id": "88000019-2113-89ae-8005-192acb9170ed",
+                  "fileName": "05-schwangerschaft.png",
+                  "state": "COMPLETE",
+                  "checksum": "f8c704f235c7f171599d59f026652452"
+                },
+                {
+                  "id": "1f400019-2113-89ae-8001-7c0a9b0883dc",
+                  "fileName": "06-erinnerungen.png",
+                  "state": "COMPLETE",
+                  "checksum": "922f852aa85d0d4b548dc1cc5bfe6e5f"
+                },
+                {
+                  "id": "b9800019-2113-89ae-8006-666961977d06",
+                  "fileName": "07-babywetter.png",
+                  "state": "COMPLETE",
+                  "checksum": "067b5667667598afb108620bc84c8edd"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "locale": "en-US",
+          "id": "aa3e5d7d-7357-4500-8bd2-1a3043b08895",
+          "sets": [
+            {
+              "device": "APP_IPHONE_67",
+              "id": "d4d14c94-7266-4709-996c-e262ea959bad",
+              "screenshots": [
+                {
+                  "id": "55800019-2113-89ae-8018-e51a2185802a",
+                  "fileName": "01-gemeinsam.png",
+                  "state": "COMPLETE",
+                  "checksum": "21eda70dafd41db3be26bbbb89d802fb"
+                },
+                {
+                  "id": "46800019-2113-89ae-802b-519ade12ef5c",
+                  "fileName": "02-mahlzeiten.png",
+                  "state": "COMPLETE",
+                  "checksum": "8119f45bb1171e7812ebf8c3605fbb24"
+                },
+                {
+                  "id": "5e800019-2113-89ae-8032-660f20adcac5",
+                  "fileName": "03-familienalltag.png",
+                  "state": "COMPLETE",
+                  "checksum": "49babf58dbd6de02f16701c2c24bb1d9"
+                },
+                {
+                  "id": "c6400019-2113-89ae-8002-1e9dda4a787a",
+                  "fileName": "04-schlaf.png",
+                  "state": "COMPLETE",
+                  "checksum": "6622581977a2ec9caa11302c7c21d44d"
+                },
+                {
+                  "id": "a1000019-2113-89ae-803f-07c6808397b6",
+                  "fileName": "05-schwangerschaft.png",
+                  "state": "COMPLETE",
+                  "checksum": "1439975780ed7cf4ee17ac228f5bff71"
+                },
+                {
+                  "id": "ddc00019-2113-89ae-8021-7d53998be321",
+                  "fileName": "06-erinnerungen.png",
+                  "state": "COMPLETE",
+                  "checksum": "22f1a6565ebcb8c4bf926b60b92b4b5a"
+                },
+                {
+                  "id": "7c400019-2113-89ae-8032-9d4fb067e7ec",
+                  "fileName": "07-babywetter.png",
+                  "state": "COMPLETE",
+                  "checksum": "6ddd1fd5ad554fd0acb38c895667637a"
+                }
+              ]
+            },
+            {
+              "device": "APP_IPHONE_65",
+              "id": "f47cfbe6-8277-4627-b40d-5f2a054bcb16",
+              "screenshots": [
+                {
+                  "id": "aac00019-2113-89ae-8018-da457563762c",
+                  "fileName": "01-gemeinsam.png",
+                  "state": "COMPLETE",
+                  "checksum": "725c18d67061511dbba250fd2fe20b96"
+                },
+                {
+                  "id": "83400019-2113-89ae-8011-a61ae482feb6",
+                  "fileName": "02-mahlzeiten.png",
+                  "state": "COMPLETE",
+                  "checksum": "a2fa8e2cadf4f36da5e6821765b02f42"
+                },
+                {
+                  "id": "0e000019-2113-89ae-803b-de7068017715",
+                  "fileName": "03-familienalltag.png",
+                  "state": "COMPLETE",
+                  "checksum": "a45be84dc40c67fbde125340695b723e"
+                },
+                {
+                  "id": "85c00019-2113-89ae-8024-8626111c7027",
+                  "fileName": "04-schlaf.png",
+                  "state": "COMPLETE",
+                  "checksum": "09faa793d4a0b7f432b4fb5efca5523e"
+                },
+                {
+                  "id": "17c00019-2113-89ae-8025-f58e3d8256e2",
+                  "fileName": "05-schwangerschaft.png",
+                  "state": "COMPLETE",
+                  "checksum": "85793b2a02148b7d4d773bf41781f3a7"
+                },
+                {
+                  "id": "6a800019-2113-89ae-801c-f07756a82b0e",
+                  "fileName": "06-erinnerungen.png",
+                  "state": "COMPLETE",
+                  "checksum": "2cfbe02d0ea059b8690326eaaa0b9ab8"
+                },
+                {
+                  "id": "dc400019-2113-89ae-8028-c185e7a0fa60",
+                  "fileName": "07-babywetter.png",
+                  "state": "COMPLETE",
+                  "checksum": "93b7fa383d2c1c5c3fba921d75905a93"
+                }
+              ]
+            },
+            {
+              "device": "APP_IPAD_PRO_3GEN_129",
+              "id": "f7a45dbd-1cc4-4d4a-a0a0-3bfa0f436314",
+              "screenshots": [
+                {
+                  "id": "40000019-2113-89ae-8010-363a8ee3d148",
+                  "fileName": "01-gemeinsam.png",
+                  "state": "COMPLETE",
+                  "checksum": "600b57e732b80ef923ad3defc46b30d5"
+                },
+                {
+                  "id": "dc800019-2113-89ae-8030-991f7558d713",
+                  "fileName": "02-mahlzeiten.png",
+                  "state": "COMPLETE",
+                  "checksum": "4134debe3dcfc007eebcf2d64bf6d768"
+                },
+                {
+                  "id": "7c000019-2113-89ae-8003-8461f0113bed",
+                  "fileName": "03-familienalltag.png",
+                  "state": "COMPLETE",
+                  "checksum": "ed7c12c4882e891f566fe9ac983a09a0"
+                },
+                {
+                  "id": "5c000019-2113-89ae-8009-a97be3625575",
+                  "fileName": "04-schlaf.png",
+                  "state": "COMPLETE",
+                  "checksum": "6bf8d5eccfb53fc067472e9d346cfdf7"
+                },
+                {
+                  "id": "8cc00019-2113-89ae-8032-434ea2c13605",
+                  "fileName": "05-schwangerschaft.png",
+                  "state": "COMPLETE",
+                  "checksum": "22f885883d92c03a24493ff9a77f1587"
+                },
+                {
+                  "id": "51000019-2113-89ae-801d-d828efcfa6a1",
+                  "fileName": "06-erinnerungen.png",
+                  "state": "COMPLETE",
+                  "checksum": "ed8bbc2b398b9c0720adac81830710a6"
+                },
+                {
+                  "id": "03c00019-2113-89ae-801c-27cbc6319fb8",
+                  "fileName": "07-babywetter.png",
+                  "state": "COMPLETE",
+                  "checksum": "6e03ab27d93f30030b5cff0cdb1d2b0b"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "locale": "es-ES",
+          "id": "79fd26f8-092e-4492-85d3-737dbc29b103",
+          "sets": [
+            {
+              "device": "APP_IPHONE_67",
+              "id": "cf5d3051-3662-4608-bce8-6f8e3c7a4241",
+              "screenshots": [
+                {
+                  "id": "02c00019-2113-89ae-800f-5821fb1dac72",
+                  "fileName": "01-gemeinsam.png",
+                  "state": "COMPLETE",
+                  "checksum": "384cbc3da81c1af4b0a66f85f7a12ff0"
+                },
+                {
+                  "id": "0c400019-2113-89ae-802a-884477d3ff64",
+                  "fileName": "02-mahlzeiten.png",
+                  "state": "COMPLETE",
+                  "checksum": "ddaf72651a083ff808d9f460d6e35ebd"
+                },
+                {
+                  "id": "60800019-2113-89ae-803c-b2931bd18ba4",
+                  "fileName": "03-familienalltag.png",
+                  "state": "COMPLETE",
+                  "checksum": "60bb996f2af4a8d0fee684b9af6f839a"
+                },
+                {
+                  "id": "2a000019-2113-89ae-8008-e536f2642441",
+                  "fileName": "04-schlaf.png",
+                  "state": "COMPLETE",
+                  "checksum": "d0ed56407d28fa00d93555377205388e"
+                },
+                {
+                  "id": "09400019-2113-89ae-8020-5e347732e794",
+                  "fileName": "05-schwangerschaft.png",
+                  "state": "COMPLETE",
+                  "checksum": "2981a5f3fb01b0307e848634014b8768"
+                },
+                {
+                  "id": "0b800019-2113-89ae-802c-c48ab0604e15",
+                  "fileName": "06-erinnerungen.png",
+                  "state": "COMPLETE",
+                  "checksum": "d509eb02f6a3c7e476fa9efa9acbc41f"
+                },
+                {
+                  "id": "a2400019-2113-89ae-802a-6e3f86fa9b0c",
+                  "fileName": "07-babywetter.png",
+                  "state": "COMPLETE",
+                  "checksum": "ec7efb8d75a40e6ce4d7f1127a9bf7e7"
+                }
+              ]
+            },
+            {
+              "device": "APP_IPHONE_65",
+              "id": "0b2b75bf-0fd1-480d-bdd7-bca220bf1a56",
+              "screenshots": [
+                {
+                  "id": "e3400019-2113-89ae-8033-917c5a03c38c",
+                  "fileName": "01-gemeinsam.png",
+                  "state": "COMPLETE",
+                  "checksum": "42941b42fa82f6899d3087626e8b1c61"
+                },
+                {
+                  "id": "d7c00019-2113-89ae-803a-2a83a7c8d206",
+                  "fileName": "02-mahlzeiten.png",
+                  "state": "COMPLETE",
+                  "checksum": "e735ba850ee205249bf93b2a8c14a99d"
+                },
+                {
+                  "id": "1fc00019-2113-89ae-8020-ddd109813867",
+                  "fileName": "03-familienalltag.png",
+                  "state": "COMPLETE",
+                  "checksum": "0b78b810fad195f7896ea7095105af4f"
+                },
+                {
+                  "id": "86c00019-2113-89ae-802f-f1e0e5efe2df",
+                  "fileName": "04-schlaf.png",
+                  "state": "COMPLETE",
+                  "checksum": "dc2c5761fff195837a5fc59082e3a326"
+                },
+                {
+                  "id": "f2800019-2113-89ae-8029-6517e372abf8",
+                  "fileName": "05-schwangerschaft.png",
+                  "state": "COMPLETE",
+                  "checksum": "5c7b995fcea9a386a264986a95ccb697"
+                },
+                {
+                  "id": "abc00019-2113-89ae-802a-5d9ac96a5e33",
+                  "fileName": "06-erinnerungen.png",
+                  "state": "COMPLETE",
+                  "checksum": "f17cb17d80b833050be176569692ca00"
+                },
+                {
+                  "id": "42800019-2113-89ae-8014-cadbd2f03ae8",
+                  "fileName": "07-babywetter.png",
+                  "state": "COMPLETE",
+                  "checksum": "39adefb143c5a785bde623c1babe70d5"
+                }
+              ]
+            },
+            {
+              "device": "APP_IPAD_PRO_3GEN_129",
+              "id": "7f0fb669-e5ff-45c9-b698-9791a4a6c563",
+              "screenshots": [
+                {
+                  "id": "13c00019-2113-89ae-8027-b6438956d0cc",
+                  "fileName": "01-gemeinsam.png",
+                  "state": "COMPLETE",
+                  "checksum": "d4156b29628d4d8f625eddd629352a52"
+                },
+                {
+                  "id": "17000019-2113-89ae-801a-748dadf68878",
+                  "fileName": "02-mahlzeiten.png",
+                  "state": "COMPLETE",
+                  "checksum": "dc38b0b18904f4ffbb581c34b4f924a2"
+                },
+                {
+                  "id": "47400019-2113-89ae-8011-d8648f1c40d6",
+                  "fileName": "03-familienalltag.png",
+                  "state": "COMPLETE",
+                  "checksum": "b30124060c619c76a44c7c1dba098e65"
+                },
+                {
+                  "id": "6a800019-2113-89ae-8004-468acc2477ca",
+                  "fileName": "04-schlaf.png",
+                  "state": "COMPLETE",
+                  "checksum": "3a645e55f36ef97db999fd1b9d2d1111"
+                },
+                {
+                  "id": "6e000019-2113-89ae-8012-404ab755af3b",
+                  "fileName": "05-schwangerschaft.png",
+                  "state": "COMPLETE",
+                  "checksum": "dba826dbeca306006505794e10598475"
+                },
+                {
+                  "id": "16000019-2113-89ae-802e-24cb0bed6a87",
+                  "fileName": "06-erinnerungen.png",
+                  "state": "COMPLETE",
+                  "checksum": "b9292418e96996a826c85db37aab7a62"
+                },
+                {
+                  "id": "fac00019-2113-89ae-8013-0d87860f65c3",
+                  "fileName": "07-babywetter.png",
+                  "state": "COMPLETE",
+                  "checksum": "d4abdaccddeb329867ead3cee50c0810"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "url": "https://apps.apple.com/us/app/lotti-baby-schlaf-stillen/id6745569710?ppid=2cc489c9-282c-4ed0-a233-c38e108340e5",
+      "versionId": "a4e0bce6-574e-43b7-b505-752e45d3e452",
+      "state": "WAITING_FOR_REVIEW"
+    },
+    {
+      "variant": "t4-kraeftig",
+      "id": "1346058a-9012-413e-b77d-df32c2964ca1",
+      "name": "T4 Kräftig 2026-10-22",
+      "localizations": [
+        {
+          "locale": "de-DE",
+          "id": "c8e28e5d-0e73-4254-828b-13a1358ae3d2",
+          "sets": [
+            {
+              "device": "APP_IPHONE_67",
+              "id": "b6f13243-443b-45dd-a4a4-3d3e2483e719",
+              "screenshots": [
+                {
+                  "id": "8e000019-2113-89ae-803a-b6570a16ba92",
+                  "fileName": "01-mahlzeiten.png",
+                  "state": "COMPLETE",
+                  "checksum": "0c688cc5d6bdb2ec0821d2e2b152728f"
+                },
+                {
+                  "id": "b8400019-2113-89ae-8020-ccde08131d98",
+                  "fileName": "02-gemeinsam.png",
+                  "state": "COMPLETE",
+                  "checksum": "4117700ae4a0645776c9344fcd3abd4a"
+                },
+                {
+                  "id": "7a400019-2113-89ae-8024-74722e5e3c76",
+                  "fileName": "03-schlaf.png",
+                  "state": "COMPLETE",
+                  "checksum": "ff7728ef0d44c2ac0a345b83d8fafe7b"
+                },
+                {
+                  "id": "77800019-2113-89ae-803e-c3683b9e52ac",
+                  "fileName": "04-schwangerschaft.png",
+                  "state": "COMPLETE",
+                  "checksum": "f42bf284bbbc1a54541f74475a53d0f2"
+                },
+                {
+                  "id": "86400019-2113-89ae-801d-a15418feefe2",
+                  "fileName": "05-erinnerungen.png",
+                  "state": "COMPLETE",
+                  "checksum": "6f542333072d8d6b806229302fb8b2e6"
+                },
+                {
+                  "id": "bbc00019-2113-89ae-8022-78a0cd848df7",
+                  "fileName": "06-familienalltag.png",
+                  "state": "COMPLETE",
+                  "checksum": "9b7a3f5af32421303d30b58be8e6d53a"
+                },
+                {
+                  "id": "bd000019-2113-89ae-8027-e1adfbcf0809",
+                  "fileName": "07-babywetter.png",
+                  "state": "COMPLETE",
+                  "checksum": "578924d4bfbacfc5798025cac664887c"
+                }
+              ]
+            },
+            {
+              "device": "APP_IPHONE_65",
+              "id": "8a67a7ce-eb5d-4e37-962c-cbcc2c47100e",
+              "screenshots": [
+                {
+                  "id": "01000019-2113-89ae-802e-015addfd9d8e",
+                  "fileName": "01-mahlzeiten.png",
+                  "state": "COMPLETE",
+                  "checksum": "7b49b42b130bf796dd1928c8a9c9de9c"
+                },
+                {
+                  "id": "15800019-2113-89ae-800b-1851d3ba6947",
+                  "fileName": "02-gemeinsam.png",
+                  "state": "COMPLETE",
+                  "checksum": "d9471ca9fbb9e078711eac49f9a8927f"
+                },
+                {
+                  "id": "47400019-2113-89ae-8007-a9718647ecf6",
+                  "fileName": "03-schlaf.png",
+                  "state": "COMPLETE",
+                  "checksum": "a71d8c6d3c705a128d45b1dd125e1a54"
+                },
+                {
+                  "id": "6e000019-2113-89ae-803d-c097d8b5115f",
+                  "fileName": "04-schwangerschaft.png",
+                  "state": "COMPLETE",
+                  "checksum": "4fad6c681b4578e8a16b08bee8f8f3b2"
+                },
+                {
+                  "id": "0c800019-2113-89ae-8039-274a1a9496ec",
+                  "fileName": "05-erinnerungen.png",
+                  "state": "COMPLETE",
+                  "checksum": "5b385fadec142bc886c335b2fa62e428"
+                },
+                {
+                  "id": "2b400019-2113-89ae-8005-0a44f69d12f1",
+                  "fileName": "06-familienalltag.png",
+                  "state": "COMPLETE",
+                  "checksum": "be54fe60dd60b160a933803c8904056c"
+                },
+                {
+                  "id": "9b800019-2113-89ae-8035-b56ab8326453",
+                  "fileName": "07-babywetter.png",
+                  "state": "COMPLETE",
+                  "checksum": "6bb29e51152145b3d2ab2cb2cb673cf9"
+                }
+              ]
+            },
+            {
+              "device": "APP_IPAD_PRO_3GEN_129",
+              "id": "f096b840-c8f2-45eb-b600-0cd6bd58e5a0",
+              "screenshots": [
+                {
+                  "id": "39c00019-2113-89ae-800a-5a80530e5979",
+                  "fileName": "01-mahlzeiten.png",
+                  "state": "COMPLETE",
+                  "checksum": "7bb76af6587533f57a1e8f434979c6c0"
+                },
+                {
+                  "id": "9b000019-2113-89ae-8027-553bf470676c",
+                  "fileName": "02-gemeinsam.png",
+                  "state": "COMPLETE",
+                  "checksum": "3776452038db73bfdf876617e1ed0949"
+                },
+                {
+                  "id": "c2000019-2113-89ae-8020-3043de27e977",
+                  "fileName": "03-schlaf.png",
+                  "state": "COMPLETE",
+                  "checksum": "dfbd465e7e6277962e48634ffc370249"
+                },
+                {
+                  "id": "d3400019-2113-89ae-8027-4d29c66955ad",
+                  "fileName": "04-schwangerschaft.png",
+                  "state": "COMPLETE",
+                  "checksum": "6509ce8256c0de76e3e91eb84a447efb"
+                },
+                {
+                  "id": "66800019-2113-89ae-8012-0eeb1bae956c",
+                  "fileName": "05-erinnerungen.png",
+                  "state": "COMPLETE",
+                  "checksum": "abb2c759c536b31b405a62a32a491531"
+                },
+                {
+                  "id": "adc00019-2113-89ae-802b-1ea86862b97a",
+                  "fileName": "06-familienalltag.png",
+                  "state": "COMPLETE",
+                  "checksum": "838a3a68f7d1241ac8e7b21e484333ae"
+                },
+                {
+                  "id": "0fc00019-2113-89ae-801f-ae3b62e8e227",
+                  "fileName": "07-babywetter.png",
+                  "state": "COMPLETE",
+                  "checksum": "f1b951c28c3875dabb20e20011d0b530"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "locale": "en-US",
+          "id": "10b08c6c-fbeb-4f31-8f28-c24c3e293c0a",
+          "sets": [
+            {
+              "device": "APP_IPHONE_67",
+              "id": "49eb861c-ba72-437a-8824-1e97769bd17f",
+              "screenshots": [
+                {
+                  "id": "e9400019-2113-89ae-8009-0bf956f1e72e",
+                  "fileName": "01-mahlzeiten.png",
+                  "state": "COMPLETE",
+                  "checksum": "2aedc9a17918d7104322239bdf2b7d83"
+                },
+                {
+                  "id": "58400019-2113-89ae-8014-37e1f48ddb8b",
+                  "fileName": "02-gemeinsam.png",
+                  "state": "COMPLETE",
+                  "checksum": "4c537815061464af7923750299f607e1"
+                },
+                {
+                  "id": "9cc00019-2113-89ae-800b-3cbd59f17989",
+                  "fileName": "03-schlaf.png",
+                  "state": "COMPLETE",
+                  "checksum": "33a2291682f6e7f469476b1fa0d93b97"
+                },
+                {
+                  "id": "d2000019-2113-89ae-8018-7b9a0131ac9e",
+                  "fileName": "04-schwangerschaft.png",
+                  "state": "COMPLETE",
+                  "checksum": "6599f29785f00d4c502f931c549aeeda"
+                },
+                {
+                  "id": "70c00019-2113-89ae-803b-dcd2d4bb1fb9",
+                  "fileName": "05-erinnerungen.png",
+                  "state": "COMPLETE",
+                  "checksum": "53b6b60d4a7ef1175ca91789aba8e679"
+                },
+                {
+                  "id": "4c800019-2113-89ae-8015-50d5440d7e77",
+                  "fileName": "06-familienalltag.png",
+                  "state": "COMPLETE",
+                  "checksum": "ff60749ebf94f45bf859a8295397a529"
+                },
+                {
+                  "id": "32400019-2113-89ae-800a-894b1b985d73",
+                  "fileName": "07-babywetter.png",
+                  "state": "COMPLETE",
+                  "checksum": "b47a7e187090baf35f0a6d99c057eee1"
+                }
+              ]
+            },
+            {
+              "device": "APP_IPHONE_65",
+              "id": "2b76307f-49ca-40ca-b18d-0bd55e40cc35",
+              "screenshots": [
+                {
+                  "id": "38000019-2113-89ae-8013-98aef0580267",
+                  "fileName": "01-mahlzeiten.png",
+                  "state": "COMPLETE",
+                  "checksum": "9cb2f6f35998d528d486caaa75b279cb"
+                },
+                {
+                  "id": "46000019-2113-89ae-8005-15eb041ee576",
+                  "fileName": "02-gemeinsam.png",
+                  "state": "COMPLETE",
+                  "checksum": "ea16ff22143229d0eaa5aa5c81ee6b90"
+                },
+                {
+                  "id": "a0400019-2113-89ae-8016-f3344cd7dc4d",
+                  "fileName": "03-schlaf.png",
+                  "state": "COMPLETE",
+                  "checksum": "c9ca40836fd85b3b45209a16269e7381"
+                },
+                {
+                  "id": "3f800019-2113-89ae-8020-cdf8b6380585",
+                  "fileName": "04-schwangerschaft.png",
+                  "state": "COMPLETE",
+                  "checksum": "9249069ab149632ea98b3f05116ef064"
+                },
+                {
+                  "id": "97c00019-2113-89ae-8037-9721272a4a49",
+                  "fileName": "05-erinnerungen.png",
+                  "state": "COMPLETE",
+                  "checksum": "9a7b7b69dfd42291ca03a551791f2812"
+                },
+                {
+                  "id": "7f000019-2113-89ae-8039-8f5120749890",
+                  "fileName": "06-familienalltag.png",
+                  "state": "COMPLETE",
+                  "checksum": "38199376c1c536bfe5dd04c9bccdf5b8"
+                },
+                {
+                  "id": "34000019-2113-89ae-802b-f561c072cb1f",
+                  "fileName": "07-babywetter.png",
+                  "state": "COMPLETE",
+                  "checksum": "b7b6ac719679dd84349ab968abee9410"
+                }
+              ]
+            },
+            {
+              "device": "APP_IPAD_PRO_3GEN_129",
+              "id": "4e7c2c0b-bd80-4bfc-9f17-ce1a8a401275",
+              "screenshots": [
+                {
+                  "id": "6b000019-2113-89ae-800c-e23c5de976a6",
+                  "fileName": "01-mahlzeiten.png",
+                  "state": "COMPLETE",
+                  "checksum": "e156c66e5c16f7d7092e56333bfba61e"
+                },
+                {
+                  "id": "9f800019-2113-89ae-8029-227457f1031c",
+                  "fileName": "02-gemeinsam.png",
+                  "state": "COMPLETE",
+                  "checksum": "3238f1c72500dfb869ec3e09d098bcee"
+                },
+                {
+                  "id": "e2000019-2113-89ae-801c-937e370ef128",
+                  "fileName": "03-schlaf.png",
+                  "state": "COMPLETE",
+                  "checksum": "be8fb6c375984ae56aa2310784e99191"
+                },
+                {
+                  "id": "fd800019-2113-89ae-801a-17d60607af91",
+                  "fileName": "04-schwangerschaft.png",
+                  "state": "COMPLETE",
+                  "checksum": "6c56f8e3318e5c4a597599c043ce78d0"
+                },
+                {
+                  "id": "34000019-2113-89ae-8005-1c6df1e84ac1",
+                  "fileName": "05-erinnerungen.png",
+                  "state": "COMPLETE",
+                  "checksum": "ee942b1c8c97670610314a86c3f41980"
+                },
+                {
+                  "id": "b9000019-2113-89ae-8029-2ed2104d9e2c",
+                  "fileName": "06-familienalltag.png",
+                  "state": "COMPLETE",
+                  "checksum": "747f3ed70b7806ecaf314a50d93c2135"
+                },
+                {
+                  "id": "b5400019-2113-89ae-802c-c6ac85de8d4a",
+                  "fileName": "07-babywetter.png",
+                  "state": "COMPLETE",
+                  "checksum": "6046444016995e2724248b2104df94df"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "locale": "es-ES",
+          "id": "3a3db2b0-ce5a-49c3-9138-e4b2e97ee1a8",
+          "sets": [
+            {
+              "device": "APP_IPHONE_67",
+              "id": "6e616f3f-0c32-426c-a308-132e4f3e9404",
+              "screenshots": [
+                {
+                  "id": "c5800019-2113-89ae-802f-6d23cd980e23",
+                  "fileName": "01-mahlzeiten.png",
+                  "state": "COMPLETE",
+                  "checksum": "3db653d4533ca2e787a4699efcedc42e"
+                },
+                {
+                  "id": "d5800019-2113-89ae-8014-0d12b6cccff3",
+                  "fileName": "02-gemeinsam.png",
+                  "state": "COMPLETE",
+                  "checksum": "e9310fc8e1d4cd2608645af4fe09f50e"
+                },
+                {
+                  "id": "fe000019-2113-89ae-8026-17ddc56c45b0",
+                  "fileName": "03-schlaf.png",
+                  "state": "COMPLETE",
+                  "checksum": "8b4a04a9518378a90958ecddeeb1cbcf"
+                },
+                {
+                  "id": "3cc00019-2113-89ae-803a-7bb0c325d1f5",
+                  "fileName": "04-schwangerschaft.png",
+                  "state": "COMPLETE",
+                  "checksum": "31f97e34552207c6a32c1f9a05e98e7b"
+                },
+                {
+                  "id": "c2800019-2113-89ae-802a-e9272d22d950",
+                  "fileName": "05-erinnerungen.png",
+                  "state": "COMPLETE",
+                  "checksum": "8123c39ee9e0f9c04c7b3bee6b9eb701"
+                },
+                {
+                  "id": "16c00019-2113-89ae-801b-efea966ab992",
+                  "fileName": "06-familienalltag.png",
+                  "state": "COMPLETE",
+                  "checksum": "80de614f7846c9c5c1c09773e2dab2e1"
+                },
+                {
+                  "id": "13000019-2113-89ae-802b-1a47720c9d18",
+                  "fileName": "07-babywetter.png",
+                  "state": "COMPLETE",
+                  "checksum": "a3e5c5a2a96b560f0d330b1f5de55a2f"
+                }
+              ]
+            },
+            {
+              "device": "APP_IPHONE_65",
+              "id": "51fef777-cc2d-4eff-99fc-7fa2dc172103",
+              "screenshots": [
+                {
+                  "id": "c6400019-2113-89ae-803b-4d914e2b6983",
+                  "fileName": "01-mahlzeiten.png",
+                  "state": "COMPLETE",
+                  "checksum": "1645642b4fa2dd1269d946a021a3fe2c"
+                },
+                {
+                  "id": "a6c00019-2113-89ae-8031-1b9b2a9c8e6f",
+                  "fileName": "02-gemeinsam.png",
+                  "state": "COMPLETE",
+                  "checksum": "75b9bca9037f119c52dc1960f4cd3148"
+                },
+                {
+                  "id": "98000019-2113-89ae-8024-b72ad2fa707d",
+                  "fileName": "03-schlaf.png",
+                  "state": "COMPLETE",
+                  "checksum": "a55ff7357fd0b0ebdb9641bf24cf3a97"
+                },
+                {
+                  "id": "fe400019-2113-89ae-8008-9e6280397cf8",
+                  "fileName": "04-schwangerschaft.png",
+                  "state": "COMPLETE",
+                  "checksum": "0293ac1dcb3d7821cbf0b461051e64c2"
+                },
+                {
+                  "id": "a6400019-2113-89ae-8007-e2a0c69a3ac3",
+                  "fileName": "05-erinnerungen.png",
+                  "state": "COMPLETE",
+                  "checksum": "10b5308f4aeeb88611c5c7a40ab71970"
+                },
+                {
+                  "id": "00400019-2113-89ae-8012-0981eee2e577",
+                  "fileName": "06-familienalltag.png",
+                  "state": "COMPLETE",
+                  "checksum": "361a8a36f7e47bac045b9af05a1ac59f"
+                },
+                {
+                  "id": "19400019-2113-89ae-8028-8d06842cd2b4",
+                  "fileName": "07-babywetter.png",
+                  "state": "COMPLETE",
+                  "checksum": "199f6ffe1f80fbc79eca52513e3b9158"
+                }
+              ]
+            },
+            {
+              "device": "APP_IPAD_PRO_3GEN_129",
+              "id": "a40ec9f0-cbba-49ac-8209-acd0892ebdf7",
+              "screenshots": [
+                {
+                  "id": "bc400019-2113-89ae-8017-29c9246304a0",
+                  "fileName": "01-mahlzeiten.png",
+                  "state": "COMPLETE",
+                  "checksum": "f3b909711c9e5856d83598601d7da769"
+                },
+                {
+                  "id": "e1000019-2113-89ae-8031-c0cb99a7a6c8",
+                  "fileName": "02-gemeinsam.png",
+                  "state": "COMPLETE",
+                  "checksum": "13170bf95a8044ca3f5e955a440946cd"
+                },
+                {
+                  "id": "c5400019-2113-89ae-8005-c4325c317297",
+                  "fileName": "03-schlaf.png",
+                  "state": "COMPLETE",
+                  "checksum": "bc6069dc0beff5129a8acc89b4bd2ca8"
+                },
+                {
+                  "id": "f7800019-2113-89ae-8031-a0d2316fa445",
+                  "fileName": "04-schwangerschaft.png",
+                  "state": "COMPLETE",
+                  "checksum": "03940139fee07fcd0db28ea3713de9e5"
+                },
+                {
+                  "id": "cb000019-2113-89ae-8020-40c9d5142514",
+                  "fileName": "05-erinnerungen.png",
+                  "state": "COMPLETE",
+                  "checksum": "1f8520547cc0129751f4594e1edcf357"
+                },
+                {
+                  "id": "e6c00019-2113-89ae-803c-4e67ff3f8c8f",
+                  "fileName": "06-familienalltag.png",
+                  "state": "COMPLETE",
+                  "checksum": "ffc35fed40c4ee6177b42e30643ec3ea"
+                },
+                {
+                  "id": "f6800019-2113-89ae-802b-bfa76d035481",
+                  "fileName": "07-babywetter.png",
+                  "state": "COMPLETE",
+                  "checksum": "f96c9f10c6e21da747441dfd00d7e40d"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "url": "https://apps.apple.com/us/app/lotti-baby-schlaf-stillen/id6745569710?ppid=1346058a-9012-413e-b77d-df32c2964ca1",
+      "versionId": "72d10d0b-72c7-4d6c-9069-fd3d142b5341",
+      "state": "WAITING_FOR_REVIEW"
+    },
+    {
+      "variant": "t6-emotion",
+      "id": "4dc6a094-913a-40ee-8050-cfa766453889",
+      "name": "T6 Emotion 2026-10-22",
+      "localizations": [
+        {
+          "locale": "de-DE",
+          "id": "c3d468d4-b687-4817-9a7c-094d5073f895",
+          "sets": [
+            {
+              "device": "APP_IPHONE_67",
+              "id": "e0509b14-8ca0-4a71-842a-181d9f7549a6",
+              "screenshots": [
+                {
+                  "id": "aec00019-2113-89ae-802d-5251bb26d143",
+                  "fileName": "01-mahlzeiten.png",
+                  "state": "COMPLETE",
+                  "checksum": "7b0e5dbfa284483eaa8ef091de81040d"
+                },
+                {
+                  "id": "0d000019-2113-89ae-8019-a782636ac9ba",
+                  "fileName": "02-gemeinsam.png",
+                  "state": "COMPLETE",
+                  "checksum": "224eb95eb4ff9544d26885c0f66d0a22"
+                },
+                {
+                  "id": "7dc00019-2113-89ae-8009-8ececdf0827a",
+                  "fileName": "03-schwangerschaft.png",
+                  "state": "COMPLETE",
+                  "checksum": "ee622b7a6d183a6e35071a9c8457addc"
+                },
+                {
+                  "id": "a0400019-2113-89ae-8036-4601d3431899",
+                  "fileName": "04-schlaf.png",
+                  "state": "COMPLETE",
+                  "checksum": "1e73af41a294e4c59a5f49edf125da9a"
+                },
+                {
+                  "id": "f8000019-2113-89ae-8028-1e6f67e59cfc",
+                  "fileName": "05-erinnerungen.png",
+                  "state": "COMPLETE",
+                  "checksum": "4462461b42433af27bc5a44ea2a11a51"
+                },
+                {
+                  "id": "ee800019-2113-89ae-8020-c4c72a480c64",
+                  "fileName": "06-familienalltag.png",
+                  "state": "COMPLETE",
+                  "checksum": "1fbea3783f88e09e15102f726c63abd3"
+                },
+                {
+                  "id": "6ec00019-2113-89ae-801e-41bc07e1e04f",
+                  "fileName": "07-babywetter.png",
+                  "state": "COMPLETE",
+                  "checksum": "4a2da2bfb2df6ee5950a43bdd68f0fbc"
+                }
+              ]
+            },
+            {
+              "device": "APP_IPHONE_65",
+              "id": "4a7a7529-5d55-4129-b5d0-d93156a178f7",
+              "screenshots": [
+                {
+                  "id": "71c00019-2113-89ae-803b-70b27c69c185",
+                  "fileName": "01-mahlzeiten.png",
+                  "state": "COMPLETE",
+                  "checksum": "100758425f53b96c89fc99c77dae10a9"
+                },
+                {
+                  "id": "94c00019-2113-89ae-8038-82c5e2c42d94",
+                  "fileName": "02-gemeinsam.png",
+                  "state": "COMPLETE",
+                  "checksum": "a48966e0830b10714e6ff115165b425a"
+                },
+                {
+                  "id": "72c00019-2113-89ae-801e-e7260d16273a",
+                  "fileName": "03-schwangerschaft.png",
+                  "state": "COMPLETE",
+                  "checksum": "d663ee114fe7f423a8935e097f42a77f"
+                },
+                {
+                  "id": "99400019-2113-89ae-8038-9a409857b4ee",
+                  "fileName": "04-schlaf.png",
+                  "state": "COMPLETE",
+                  "checksum": "9e18929dd601a76157c85454192f9af0"
+                },
+                {
+                  "id": "b2400019-2113-89ae-803d-47990e7fd4e5",
+                  "fileName": "05-erinnerungen.png",
+                  "state": "COMPLETE",
+                  "checksum": "190f52c0ab20b6598bd32ab2a74b54eb"
+                },
+                {
+                  "id": "f8c00019-2113-89ae-8003-4724db12d110",
+                  "fileName": "06-familienalltag.png",
+                  "state": "COMPLETE",
+                  "checksum": "0fbd37281f1278c64cce2756a7c71ac7"
+                },
+                {
+                  "id": "b8400019-2113-89ae-8020-beef7b445836",
+                  "fileName": "07-babywetter.png",
+                  "state": "COMPLETE",
+                  "checksum": "2619359030c9f529944a2e065213bf86"
+                }
+              ]
+            },
+            {
+              "device": "APP_IPAD_PRO_3GEN_129",
+              "id": "28a0bddd-792d-45b0-a037-da01115e8038",
+              "screenshots": [
+                {
+                  "id": "12000019-2113-89ae-8023-ba8cee2ba972",
+                  "fileName": "01-mahlzeiten.png",
+                  "state": "COMPLETE",
+                  "checksum": "734840b556d68a9cefe49a3dc21afaa2"
+                },
+                {
+                  "id": "e9400019-2113-89ae-8009-85a6fe9bf21d",
+                  "fileName": "02-gemeinsam.png",
+                  "state": "COMPLETE",
+                  "checksum": "b8b79084c9a10bed33127c27acf69268"
+                },
+                {
+                  "id": "67400019-2113-89ae-803c-59bc56039df5",
+                  "fileName": "03-schwangerschaft.png",
+                  "state": "COMPLETE",
+                  "checksum": "ce01ddbd7f0f1d78e4851f90ff9f4a3e"
+                },
+                {
+                  "id": "10000019-2113-89ae-801f-fd684e046ddc",
+                  "fileName": "04-schlaf.png",
+                  "state": "COMPLETE",
+                  "checksum": "bf6408b5f8d5aaa4b04309dc92693b28"
+                },
+                {
+                  "id": "e4800019-2113-89ae-802f-9d2102de0564",
+                  "fileName": "05-erinnerungen.png",
+                  "state": "COMPLETE",
+                  "checksum": "922f852aa85d0d4b548dc1cc5bfe6e5f"
+                },
+                {
+                  "id": "ae800019-2113-89ae-800e-3405fb034af0",
+                  "fileName": "06-familienalltag.png",
+                  "state": "COMPLETE",
+                  "checksum": "ec46dfee7f461bf412545df3084ae36c"
+                },
+                {
+                  "id": "48000019-2113-89ae-801c-b73bade48b6b",
+                  "fileName": "07-babywetter.png",
+                  "state": "COMPLETE",
+                  "checksum": "067b5667667598afb108620bc84c8edd"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "locale": "en-US",
+          "id": "0ae60f0c-118e-4f4a-94f2-719d462c2801",
+          "sets": [
+            {
+              "device": "APP_IPHONE_67",
+              "id": "0889a4c6-7378-4a74-b625-fd21e4b16696",
+              "screenshots": [
+                {
+                  "id": "c6800019-2113-89ae-8029-c718a9e436bc",
+                  "fileName": "01-mahlzeiten.png",
+                  "state": "COMPLETE",
+                  "checksum": "60793933da7f37383a3bfd6385168b4f"
+                },
+                {
+                  "id": "13000019-2113-89ae-8020-c3ec8ba716d7",
+                  "fileName": "02-gemeinsam.png",
+                  "state": "COMPLETE",
+                  "checksum": "c684b6062a6ea9c4703505cfbb2aba9e"
+                },
+                {
+                  "id": "28400019-2113-89ae-803c-b2626a42a135",
+                  "fileName": "03-schwangerschaft.png",
+                  "state": "COMPLETE",
+                  "checksum": "c6da7b4c6637283b83b056950cdf6a19"
+                },
+                {
+                  "id": "6a000019-2113-89ae-803c-cdf8ba850af7",
+                  "fileName": "04-schlaf.png",
+                  "state": "COMPLETE",
+                  "checksum": "d4e589ccdd2598f63e78daaf93d1c096"
+                },
+                {
+                  "id": "b5c00019-2113-89ae-8039-4b07eb9d0246",
+                  "fileName": "05-erinnerungen.png",
+                  "state": "COMPLETE",
+                  "checksum": "22f1a6565ebcb8c4bf926b60b92b4b5a"
+                },
+                {
+                  "id": "07000019-2113-89ae-801a-e6245d2af264",
+                  "fileName": "06-familienalltag.png",
+                  "state": "COMPLETE",
+                  "checksum": "0f9e41d22d0e380703f9b824827a708a"
+                },
+                {
+                  "id": "12800019-2113-89ae-8009-6b12db629794",
+                  "fileName": "07-babywetter.png",
+                  "state": "COMPLETE",
+                  "checksum": "6ddd1fd5ad554fd0acb38c895667637a"
+                }
+              ]
+            },
+            {
+              "device": "APP_IPHONE_65",
+              "id": "c973e5b0-b12d-4583-a791-ef44554c29be",
+              "screenshots": [
+                {
+                  "id": "62c00019-2113-89ae-8019-043b6b72cbeb",
+                  "fileName": "01-mahlzeiten.png",
+                  "state": "COMPLETE",
+                  "checksum": "cf22422efff94404ac15c83e0b7c6a7c"
+                },
+                {
+                  "id": "41c00019-2113-89ae-803d-a87cd2e8f814",
+                  "fileName": "02-gemeinsam.png",
+                  "state": "COMPLETE",
+                  "checksum": "d40cb009a7dad3a0a772f5a7a2d57037"
+                },
+                {
+                  "id": "51000019-2113-89ae-8026-d85717cf7b3f",
+                  "fileName": "03-schwangerschaft.png",
+                  "state": "COMPLETE",
+                  "checksum": "9a7594d0cd05f97bdb099d291a1d647d"
+                },
+                {
+                  "id": "4bc00019-2113-89ae-8020-2bdb43d8a0ce",
+                  "fileName": "04-schlaf.png",
+                  "state": "COMPLETE",
+                  "checksum": "f0970d42ff9203d1bbae8e01b4d633a6"
+                },
+                {
+                  "id": "ab400019-2113-89ae-800f-b18e589a0887",
+                  "fileName": "05-erinnerungen.png",
+                  "state": "COMPLETE",
+                  "checksum": "2cfbe02d0ea059b8690326eaaa0b9ab8"
+                },
+                {
+                  "id": "7c400019-2113-89ae-8035-fd3ae481b1b0",
+                  "fileName": "06-familienalltag.png",
+                  "state": "COMPLETE",
+                  "checksum": "417ef37d3cbe2dbfe9e3db42392c5a51"
+                },
+                {
+                  "id": "f2400019-2113-89ae-8032-a8b3d1b6f023",
+                  "fileName": "07-babywetter.png",
+                  "state": "COMPLETE",
+                  "checksum": "7ec6331e2a97982c183c6af035dfdc9b"
+                }
+              ]
+            },
+            {
+              "device": "APP_IPAD_PRO_3GEN_129",
+              "id": "e68d96fd-69e5-4a0e-9a58-b59eb6419fcc",
+              "screenshots": [
+                {
+                  "id": "4c000019-2113-89ae-8008-59db79ea198b",
+                  "fileName": "01-mahlzeiten.png",
+                  "state": "COMPLETE",
+                  "checksum": "16c059595b1f9b6ae7da9fd2a1da1985"
+                },
+                {
+                  "id": "68c00019-2113-89ae-8036-a1332254adf3",
+                  "fileName": "02-gemeinsam.png",
+                  "state": "COMPLETE",
+                  "checksum": "180ce42cf488b79a8e6efe0b7a76d615"
+                },
+                {
+                  "id": "e4400019-2113-89ae-8025-ce20890fdc9f",
+                  "fileName": "03-schwangerschaft.png",
+                  "state": "COMPLETE",
+                  "checksum": "ec4e4abda9c53cb30531880b70dff4ae"
+                },
+                {
+                  "id": "49000019-2113-89ae-8007-17fbe625c264",
+                  "fileName": "04-schlaf.png",
+                  "state": "COMPLETE",
+                  "checksum": "f5cc02435f0b06818946d5abaff670cd"
+                },
+                {
+                  "id": "b2c00019-2113-89ae-8026-23c57e1b3c4a",
+                  "fileName": "05-erinnerungen.png",
+                  "state": "COMPLETE",
+                  "checksum": "ed8bbc2b398b9c0720adac81830710a6"
+                },
+                {
+                  "id": "a7400019-2113-89ae-8026-1da454140fff",
+                  "fileName": "06-familienalltag.png",
+                  "state": "COMPLETE",
+                  "checksum": "eb5ccb7860fb069329bb78cb375a6d7c"
+                },
+                {
+                  "id": "9fc00019-2113-89ae-800b-8aac7d997c12",
+                  "fileName": "07-babywetter.png",
+                  "state": "COMPLETE",
+                  "checksum": "6e03ab27d93f30030b5cff0cdb1d2b0b"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "locale": "es-ES",
+          "id": "c72d3f8b-9dfc-4b5b-9e3e-f60231c41455",
+          "sets": [
+            {
+              "device": "APP_IPHONE_67",
+              "id": "e7cc3ed7-b001-4c31-b787-70159622f42c",
+              "screenshots": [
+                {
+                  "id": "58000019-2113-89ae-803e-6f5de5b8ecb7",
+                  "fileName": "01-mahlzeiten.png",
+                  "state": "COMPLETE",
+                  "checksum": "e6b8fe431a32dc3bc1303c8a848d0d6f"
+                },
+                {
+                  "id": "4b400019-2113-89ae-8036-93ae0177ef07",
+                  "fileName": "02-gemeinsam.png",
+                  "state": "COMPLETE",
+                  "checksum": "7deea714b61ed584a0f4e53efd70315d"
+                },
+                {
+                  "id": "59800019-2113-89ae-800a-7fca9e557b38",
+                  "fileName": "03-schwangerschaft.png",
+                  "state": "COMPLETE",
+                  "checksum": "ae68f92669c38cb0abd7129a76b56d34"
+                },
+                {
+                  "id": "ce000019-2113-89ae-8029-0e61320e6041",
+                  "fileName": "04-schlaf.png",
+                  "state": "COMPLETE",
+                  "checksum": "e26887639a0f897c9d937047b5f46bd0"
+                },
+                {
+                  "id": "18000019-2113-89ae-800f-fb47f7b98343",
+                  "fileName": "05-erinnerungen.png",
+                  "state": "COMPLETE",
+                  "checksum": "d509eb02f6a3c7e476fa9efa9acbc41f"
+                },
+                {
+                  "id": "db400019-2113-89ae-8026-fe5baa644d72",
+                  "fileName": "06-familienalltag.png",
+                  "state": "COMPLETE",
+                  "checksum": "fe5fe8c0640463f06c3ea713931c9c06"
+                },
+                {
+                  "id": "9ac00019-2113-89ae-8005-c40dd159bf37",
+                  "fileName": "07-babywetter.png",
+                  "state": "COMPLETE",
+                  "checksum": "ec7efb8d75a40e6ce4d7f1127a9bf7e7"
+                }
+              ]
+            },
+            {
+              "device": "APP_IPHONE_65",
+              "id": "be3fd482-38e7-4539-a3ba-69f32b51c40e",
+              "screenshots": [
+                {
+                  "id": "bf800019-2113-89ae-802d-e12c1f09b571",
+                  "fileName": "01-mahlzeiten.png",
+                  "state": "COMPLETE",
+                  "checksum": "ea00d411378d193d910f82d2818141e0"
+                },
+                {
+                  "id": "77000019-2113-89ae-8005-73bf533dd435",
+                  "fileName": "02-gemeinsam.png",
+                  "state": "COMPLETE",
+                  "checksum": "683e1064f9256e0ed45d37dc81c13ec1"
+                },
+                {
+                  "id": "7dc00019-2113-89ae-803b-19f3dca43367",
+                  "fileName": "03-schwangerschaft.png",
+                  "state": "COMPLETE",
+                  "checksum": "494f0cebb29220553a64e8ee2710ed16"
+                },
+                {
+                  "id": "2a000019-2113-89ae-8018-b4552dd442b5",
+                  "fileName": "04-schlaf.png",
+                  "state": "COMPLETE",
+                  "checksum": "e02cfa95e025e379a7ff002d534e479a"
+                },
+                {
+                  "id": "64000019-2113-89ae-8009-d6f249fbc80a",
+                  "fileName": "05-erinnerungen.png",
+                  "state": "COMPLETE",
+                  "checksum": "02047fc0e299a1eeada9e029701cfaf9"
+                },
+                {
+                  "id": "9f400019-2113-89ae-8025-d323308d2103",
+                  "fileName": "06-familienalltag.png",
+                  "state": "COMPLETE",
+                  "checksum": "dfd9ba5ec2c9b5d537bbaa64ed007720"
+                },
+                {
+                  "id": "86400019-2113-89ae-8022-0a3d0d827423",
+                  "fileName": "07-babywetter.png",
+                  "state": "COMPLETE",
+                  "checksum": "39adefb143c5a785bde623c1babe70d5"
+                }
+              ]
+            },
+            {
+              "device": "APP_IPAD_PRO_3GEN_129",
+              "id": "776635bb-c4f6-4807-8cc6-eb70febcecdc",
+              "screenshots": [
+                {
+                  "id": "f4c00019-2113-89ae-8019-bed51f298947",
+                  "fileName": "01-mahlzeiten.png",
+                  "state": "COMPLETE",
+                  "checksum": "2fe376e08d1b3483d972f60bd97a3604"
+                },
+                {
+                  "id": "67400019-2113-89ae-8039-3be9c1f1b6f7",
+                  "fileName": "02-gemeinsam.png",
+                  "state": "COMPLETE",
+                  "checksum": "9e967794068c4b6b1d27de0b016ae55c"
+                },
+                {
+                  "id": "7f800019-2113-89ae-8015-3871358bb63e",
+                  "fileName": "03-schwangerschaft.png",
+                  "state": "COMPLETE",
+                  "checksum": "45443c458b3a70ce680e2abbc81f21d1"
+                },
+                {
+                  "id": "d6400019-2113-89ae-8010-92ea036847ad",
+                  "fileName": "04-schlaf.png",
+                  "state": "COMPLETE",
+                  "checksum": "ffead5c998d98212cef8a4a00398e88c"
+                },
+                {
+                  "id": "dac00019-2113-89ae-8029-29b9b0b80ddc",
+                  "fileName": "05-erinnerungen.png",
+                  "state": "COMPLETE",
+                  "checksum": "b9292418e96996a826c85db37aab7a62"
+                },
+                {
+                  "id": "74c00019-2113-89ae-8022-61cf78e64410",
+                  "fileName": "06-familienalltag.png",
+                  "state": "COMPLETE",
+                  "checksum": "e5e4f9bba9fea06d3656e8902bb5122f"
+                },
+                {
+                  "id": "cf800019-2113-89ae-8009-c9c8990010c4",
+                  "fileName": "07-babywetter.png",
+                  "state": "COMPLETE",
+                  "checksum": "d4abdaccddeb329867ead3cee50c0810"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "url": "https://apps.apple.com/us/app/lotti-baby-schlaf-stillen/id6745569710?ppid=4dc6a094-913a-40ee-8050-cfa766453889",
+      "versionId": "c6182d34-9385-4a1d-9f76-b0e74b5dad84",
+      "state": "WAITING_FOR_REVIEW"
+    }
+  ],
+  "checkedAt": "2026-10-22T08:18:24.182Z",
+  "initializedSets": [
+    "51283833-d1f6-4fd3-bbae-e80ff31cee18",
+    "4f549e0a-2585-4656-bf55-2154811ab6b1",
+    "a5a3f30b-2253-444d-b095-cd413657f407",
+    "d4d14c94-7266-4709-996c-e262ea959bad",
+    "f47cfbe6-8277-4627-b40d-5f2a054bcb16",
+    "f7a45dbd-1cc4-4d4a-a0a0-3bfa0f436314",
+    "cf5d3051-3662-4608-bce8-6f8e3c7a4241",
+    "0b2b75bf-0fd1-480d-bdd7-bca220bf1a56",
+    "7f0fb669-e5ff-45c9-b698-9791a4a6c563",
+    "b6f13243-443b-45dd-a4a4-3d3e2483e719",
+    "8a67a7ce-eb5d-4e37-962c-cbcc2c47100e",
+    "f096b840-c8f2-45eb-b600-0cd6bd58e5a0",
+    "49eb861c-ba72-437a-8824-1e97769bd17f",
+    "2b76307f-49ca-40ca-b18d-0bd55e40cc35",
+    "4e7c2c0b-bd80-4bfc-9f17-ce1a8a401275",
+    "6e616f3f-0c32-426c-a308-132e4f3e9404",
+    "51fef777-cc2d-4eff-99fc-7fa2dc172103",
+    "a40ec9f0-cbba-49ac-8209-acd0892ebdf7",
+    "e0509b14-8ca0-4a71-842a-181d9f7549a6",
+    "4a7a7529-5d55-4129-b5d0-d93156a178f7",
+    "28a0bddd-792d-45b0-a037-da01115e8038",
+    "0889a4c6-7378-4a74-b625-fd21e4b16696",
+    "c973e5b0-b12d-4583-a791-ef44554c29be",
+    "e68d96fd-69e5-4a0e-9a58-b59eb6419fcc",
+    "e7cc3ed7-b001-4c31-b787-70159622f42c",
+    "be3fd482-38e7-4539-a3ba-69f32b51c40e",
+    "776635bb-c4f6-4807-8cc6-eb70febcecdc"
+  ],
+  "verification": {
+    "checkedAt": "2026-10-22T08:17:43.394Z",
+    "screenshots": 189,
+    "sets": 27,
+    "passed": true,
+    "checks": [
+      {
+        "variant": "t1-gemeinsam",
+        "locale": "de-DE",
+        "device": "APP_IPHONE_67",
+        "count": 7,
+        "complete": true,
+        "order": true,
+        "checksum": true
+      },
+      {
+        "variant": "t1-gemeinsam",
+        "locale": "de-DE",
+        "device": "APP_IPHONE_65",
+        "count": 7,
+        "complete": true,
+        "order": true,
+        "checksum": true
+      },
+      {
+        "variant": "t1-gemeinsam",
+        "locale": "de-DE",
+        "device": "APP_IPAD_PRO_3GEN_129",
+        "count": 7,
+        "complete": true,
+        "order": true,
+        "checksum": true
+      },
+      {
+        "variant": "t1-gemeinsam",
+        "locale": "en-US",
+        "device": "APP_IPHONE_67",
+        "count": 7,
+        "complete": true,
+        "order": true,
+        "checksum": true
+      },
+      {
+        "variant": "t1-gemeinsam",
+        "locale": "en-US",
+        "device": "APP_IPHONE_65",
+        "count": 7,
+        "complete": true,
+        "order": true,
+        "checksum": true
+      },
+      {
+        "variant": "t1-gemeinsam",
+        "locale": "en-US",
+        "device": "APP_IPAD_PRO_3GEN_129",
+        "count": 7,
+        "complete": true,
+        "order": true,
+        "checksum": true
+      },
+      {
+        "variant": "t1-gemeinsam",
+        "locale": "es-ES",
+        "device": "APP_IPHONE_67",
+        "count": 7,
+        "complete": true,
+        "order": true,
+        "checksum": true
+      },
+      {
+        "variant": "t1-gemeinsam",
+        "locale": "es-ES",
+        "device": "APP_IPHONE_65",
+        "count": 7,
+        "complete": true,
+        "order": true,
+        "checksum": true
+      },
+      {
+        "variant": "t1-gemeinsam",
+        "locale": "es-ES",
+        "device": "APP_IPAD_PRO_3GEN_129",
+        "count": 7,
+        "complete": true,
+        "order": true,
+        "checksum": true
+      },
+      {
+        "variant": "t4-kraeftig",
+        "locale": "de-DE",
+        "device": "APP_IPHONE_67",
+        "count": 7,
+        "complete": true,
+        "order": true,
+        "checksum": true
+      },
+      {
+        "variant": "t4-kraeftig",
+        "locale": "de-DE",
+        "device": "APP_IPHONE_65",
+        "count": 7,
+        "complete": true,
+        "order": true,
+        "checksum": true
+      },
+      {
+        "variant": "t4-kraeftig",
+        "locale": "de-DE",
+        "device": "APP_IPAD_PRO_3GEN_129",
+        "count": 7,
+        "complete": true,
+        "order": true,
+        "checksum": true
+      },
+      {
+        "variant": "t4-kraeftig",
+        "locale": "en-US",
+        "device": "APP_IPHONE_67",
+        "count": 7,
+        "complete": true,
+        "order": true,
+        "checksum": true
+      },
+      {
+        "variant": "t4-kraeftig",
+        "locale": "en-US",
+        "device": "APP_IPHONE_65",
+        "count": 7,
+        "complete": true,
+        "order": true,
+        "checksum": true
+      },
+      {
+        "variant": "t4-kraeftig",
+        "locale": "en-US",
+        "device": "APP_IPAD_PRO_3GEN_129",
+        "count": 7,
+        "complete": true,
+        "order": true,
+        "checksum": true
+      },
+      {
+        "variant": "t4-kraeftig",
+        "locale": "es-ES",
+        "device": "APP_IPHONE_67",
+        "count": 7,
+        "complete": true,
+        "order": true,
+        "checksum": true
+      },
+      {
+        "variant": "t4-kraeftig",
+        "locale": "es-ES",
+        "device": "APP_IPHONE_65",
+        "count": 7,
+        "complete": true,
+        "order": true,
+        "checksum": true
+      },
+      {
+        "variant": "t4-kraeftig",
+        "locale": "es-ES",
+        "device": "APP_IPAD_PRO_3GEN_129",
+        "count": 7,
+        "complete": true,
+        "order": true,
+        "checksum": true
+      },
+      {
+        "variant": "t6-emotion",
+        "locale": "de-DE",
+        "device": "APP_IPHONE_67",
+        "count": 7,
+        "complete": true,
+        "order": true,
+        "checksum": true
+      },
+      {
+        "variant": "t6-emotion",
+        "locale": "de-DE",
+        "device": "APP_IPHONE_65",
+        "count": 7,
+        "complete": true,
+        "order": true,
+        "checksum": true
+      },
+      {
+        "variant": "t6-emotion",
+        "locale": "de-DE",
+        "device": "APP_IPAD_PRO_3GEN_129",
+        "count": 7,
+        "complete": true,
+        "order": true,
+        "checksum": true
+      },
+      {
+        "variant": "t6-emotion",
+        "locale": "en-US",
+        "device": "APP_IPHONE_67",
+        "count": 7,
+        "complete": true,
+        "order": true,
+        "checksum": true
+      },
+      {
+        "variant": "t6-emotion",
+        "locale": "en-US",
+        "device": "APP_IPHONE_65",
+        "count": 7,
+        "complete": true,
+        "order": true,
+        "checksum": true
+      },
+      {
+        "variant": "t6-emotion",
+        "locale": "en-US",
+        "device": "APP_IPAD_PRO_3GEN_129",
+        "count": 7,
+        "complete": true,
+        "order": true,
+        "checksum": true
+      },
+      {
+        "variant": "t6-emotion",
+        "locale": "es-ES",
+        "device": "APP_IPHONE_67",
+        "count": 7,
+        "complete": true,
+        "order": true,
+        "checksum": true
+      },
+      {
+        "variant": "t6-emotion",
+        "locale": "es-ES",
+        "device": "APP_IPHONE_65",
+        "count": 7,
+        "complete": true,
+        "order": true,
+        "checksum": true
+      },
+      {
+        "variant": "t6-emotion",
+        "locale": "es-ES",
+        "device": "APP_IPAD_PRO_3GEN_129",
+        "count": 7,
+        "complete": true,
+        "order": true,
+        "checksum": true
+      }
+    ]
+  }
+}

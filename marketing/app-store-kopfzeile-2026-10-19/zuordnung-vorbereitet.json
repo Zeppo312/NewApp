@@ -1,0 +1,48 @@
+{
+  "version": "1.0.25",
+  "requiresApprovedAssets": true,
+  "assignments": [
+    {
+      "locale": "es-ES",
+      "type": "PRODUCT_PAGE_HEADER_ASSET",
+      "imageId": "c2800019-2113-89ae-8039-8e801784f9bc",
+      "localizationId": "a1c83b79-ad80-4697-8b72-47c89a9217b9",
+      "placementGroup": "DEFAULT_PROFILE"
+    },
+    {
+      "locale": "es-ES",
+      "type": "APP_STORE_SEARCH_RESULTS_ASSET",
+      "imageId": "3d000019-2113-89ae-801d-102a332ba5b9",
+      "localizationId": "a1c83b79-ad80-4697-8b72-47c89a9217b9",
+      "placementGroup": "DEFAULT_PROFILE"
+    },
+    {
+      "locale": "en-US",
+      "type": "PRODUCT_PAGE_HEADER_ASSET",
+      "imageId": "c2800019-2113-89ae-8039-8e801784f9bc",
+      "localizationId": "c9e69824-f2ec-44bc-bac7-22412d3848b6",
+      "placementGroup": "DEFAULT_PROFILE"
+    },
+    {
+      "locale": "en-US",
+      "type": "APP_STORE_SEARCH_RESULTS_ASSET",
+      "imageId": "fa000019-2113-89ae-8003-44bbe47c6c79",
+      "localizationId": "c9e69824-f2ec-44bc-bac7-22412d3848b6",
+      "placementGroup": "DEFAULT_PROFILE"
+    },
+    {
+      "locale": "de-DE",
+      "type": "PRODUCT_PAGE_HEADER_ASSET",
+      "imageId": "c2800019-2113-89ae-8039-8e801784f9bc",
+      "localizationId": "1b66211a-4aef-4536-a8ac-4de3ffba853d",
+      "placementGroup": "DEFAULT_PROFILE"
+    },
+    {
+      "locale": "de-DE",
+      "type": "APP_STORE_SEARCH_RESULTS_ASSET",
+      "imageId": "18400019-2113-89ae-800f-1f155794e201",
+      "localizationId": "1b66211a-4aef-4536-a8ac-4de3ffba853d",
+      "placementGroup": "DEFAULT_PROFILE"
+    }
+  ]
+}

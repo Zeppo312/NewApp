@@ -1,4 +1,4 @@
-import { supabase } from "./supabase";
+import { supabase, getCachedUser } from "./supabase";
 import type { SleepEntry, ConnectedUser } from "./sleepData";
 
 // Interface für geteilte Einträge
@@ -10,90 +10,83 @@ export interface SleepEntryShare {
   created_at: string;
 }
 
+export type LoadVisibleSleepOptions = {
+  /**
+   * Nur Einträge mit start_time >= sinceIso laden – plus alle offenen
+   * (end_time IS NULL), damit ein laufender Schlaf nie herausfällt.
+   */
+  sinceIso?: string;
+  /** Nur offene Einträge (end_time IS NULL) laden. Hat Vorrang vor sinceIso. */
+  onlyActive?: boolean;
+  /** Obergrenze der Zeilen (neueste zuerst). */
+  limit?: number;
+};
+
 /**
- * Lädt alle sichtbaren Schlafeinträge (eigene und geteilte)
+ * Lädt alle sichtbaren Schlafeinträge (eigene und geteilte) in EINER Abfrage.
+ *
+ * Früher liefen nacheinander drei Abfragen über die gesamte Historie
+ * (RPC get_all_visible_sleep_entries, Direktabfrage, Join über
+ * sleep_entry_shares), die danach dedupliziert wurden. Die SELECT-Policies
+ * auf sleep_entries decken inzwischen alle drei Wege ab (live geprüft
+ * 09.12.2026): user_id / partner_id / shared_with_user_id = auth.uid(),
+ * baby_id aus baby_members, id aus sleep_entry_shares und user_id aus
+ * akzeptierten account_links. Eine RLS-geschützte Abfrage liefert also
+ * dieselbe Menge – zusätzlich greifen dabei die Consent-Policies, die die
+ * SECURITY-DEFINER-RPC umgangen hat.
+ *
+ * Ohne babyId wird bewusst NICHT mehr per or(user/partner/shared) eingeengt:
+ * Diese Einschränkung galt nur für die alte Direktabfrage, die RPC lieferte
+ * zusätzlich Baby-Mitgliedschaften und sleep_entry_shares. Mit der
+ * Einschränkung würden z. B. neu verknüpfte Partnerkonten (partner_id zeigt
+ * auf ein anderes Konto) laufende Einträge verlieren.
  */
-export async function loadAllVisibleSleepEntries(): Promise<{
+export async function loadAllVisibleSleepEntries(
+  babyId?: string,
+  signal?: AbortSignal,
+  options?: LoadVisibleSleepOptions,
+): Promise<{
   success: boolean;
   entries?: SleepEntry[];
   error?: string;
 }> {
   try {
-    const { data: user } = await supabase.auth.getUser();
+    const { data: user } = await getCachedUser();
     if (!user || !user.user) {
-      console.log('loadAllVisibleSleepEntries: Kein Benutzer angemeldet');
       return { success: false, error: 'Nicht angemeldet' };
     }
 
-    console.log('loadAllVisibleSleepEntries: Lade Einträge für Benutzer', user.user.id);
-    
-    // Neue Funktion nutzen, die alles in einem Rutsch lädt
-    const { data, error } = await supabase.rpc('get_all_visible_sleep_entries');
-
-    if (error) {
-      console.error('loadAllVisibleSleepEntries: Fehler beim Laden der Einträge:', error);
-      
-      // Fallback: Direkte Abfrage
-      console.log('loadAllVisibleSleepEntries: Fallback - Direktabfrage');
-      
-      // Eigene Einträge
-      const { data: ownEntries, error: ownError } = await supabase
-        .from('sleep_entries')
-        .select('*')
-        .eq('user_id', user.user.id);
-        
-      if (ownError) {
-        console.error('loadAllVisibleSleepEntries: Fehler beim Laden eigener Einträge:', ownError);
-        return { success: false, error: ownError.message };
-      }
-      
-      // Mit dem Benutzer geteilte Einträge
-      const { data: sharedEntries, error: sharedError } = await supabase
-        .from('sleep_entries')
-        .select('*')
-        .eq('shared_with_user_id', user.user.id);
-        
-      if (sharedError && !sharedError.message.includes('does not exist')) {
-        console.error('loadAllVisibleSleepEntries: Fehler beim Laden geteilter Einträge:', sharedError);
-        // Ignoriere Fehler wegen nicht existierender Spalte
-      }
-      
-      // Alternative Methode über die neue Verknüpfungstabelle
-      const { data: linkedEntries, error: linkedError } = await supabase
-        .from('sleep_entries')
-        .select(`
-          *,
-          sleep_entry_shares!inner (
-            id
-          )
-        `)
-        .eq('sleep_entry_shares.shared_with_id', user.user.id);
-        
-      if (linkedError && !linkedError.message.includes('does not exist')) {
-        console.error('loadAllVisibleSleepEntries: Fehler beim Laden verknüpfter Einträge:', linkedError);
-        // Ignoriere Fehler wegen nicht existierender Tabelle
-      }
-      
-      // Kombiniere alle Einträge und entferne Duplikate
-      const allEntries = [
-        ...(ownEntries || []),
-        ...(sharedEntries || []),
-        ...(linkedEntries || [])
-      ];
-      
-      // Deduplizieren nach ID
-      const uniqueEntries = allEntries.reduce((acc, entry) => {
-        if (!acc.some((e: SleepEntry) => e.id === entry.id)) {
-          acc.push(entry);
-        }
-        return acc;
-      }, [] as SleepEntry[]);
-      
-      return { success: true, entries: uniqueEntries };
+    const sinceIso = !options?.onlyActive && options?.sinceIso ? new Date(options.sinceIso) : null;
+    if (sinceIso && !Number.isFinite(sinceIso.getTime())) {
+      return { success: false, error: 'Ungültiges sinceIso' };
     }
 
-    console.log(`loadAllVisibleSleepEntries: ${data?.length || 0} Einträge geladen`);
-    return { success: true, entries: data || [] };
+    let query = supabase.from('sleep_entries').select('*');
+
+    if (babyId) {
+      query = query.eq('baby_id', babyId);
+    }
+
+    if (options?.onlyActive) {
+      query = query.is('end_time', null);
+    } else if (sinceIso) {
+      query = query.or(`end_time.is.null,start_time.gte.${sinceIso.toISOString()}`);
+    }
+
+    let ordered = query.order('start_time', { ascending: false });
+
+    if (typeof options?.limit === 'number' && Number.isFinite(options.limit) && options.limit > 0) {
+      ordered = ordered.limit(Math.floor(options.limit));
+    }
+
+    const { data, error } = await (signal ? ordered.abortSignal(signal) : ordered);
+    if (signal?.aborted) return { success: false, error: 'Read cancelled' };
+    if (error) {
+      console.error('loadAllVisibleSleepEntries: Fehler beim Laden:', error);
+      return { success: false, error: error.message };
+    }
+
+    return { success: true, entries: (data ?? []) as SleepEntry[] };
   } catch (error) {
     console.error('loadAllVisibleSleepEntries: Unerwarteter Fehler:', error);
     return { success: false, error: String(error) };
@@ -112,7 +105,7 @@ export async function shareEntryWithPartner(
   error?: string;
 }> {
   try {
-    const { data: user } = await supabase.auth.getUser();
+    const { data: user } = await getCachedUser();
     if (!user || !user.user) {
       console.log('shareEntryWithPartner: Kein Benutzer angemeldet');
       return { success: false, error: 'Nicht angemeldet' };
@@ -177,7 +170,7 @@ export async function unshareEntry(
   error?: string;
 }> {
   try {
-    const { data: user } = await supabase.auth.getUser();
+    const { data: user } = await getCachedUser();
     if (!user || !user.user) {
       console.log('unshareEntry: Kein Benutzer angemeldet');
       return { success: false, error: 'Nicht angemeldet' };
@@ -234,7 +227,7 @@ export async function migrateSharedEntries(): Promise<{
   error?: string;
 }> {
   try {
-    const { data: user } = await supabase.auth.getUser();
+    const { data: user } = await getCachedUser();
     if (!user || !user.user) {
       console.log('migrateSharedEntries: Kein Benutzer angemeldet');
       return { success: false, error: 'Nicht angemeldet' };

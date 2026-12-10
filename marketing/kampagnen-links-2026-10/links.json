@@ -1,0 +1,940 @@
+{
+  "$comment": "Quelle für erzeuge-links.cjs. Store-Links entstehen aus base + ppid + pt + ct. Platzhalter (PT_FEHLT, PPID_*_FEHLT) vor Verwendung ersetzen.",
+  "stand": "2026-10-22",
+  "app": {
+    "id": "6745569710",
+    "name": "Lotti Baby",
+    "urlTemplate": "https://apps.apple.com/{country}/app/id6745569710"
+  },
+  "providerToken": {
+    "pt": null,
+    "placeholder": "PT_FEHLT",
+    "note": "Kein pt in den Repo-Dateien gefunden. Aus App Store Connect übernehmen (App Analytics → Kampagnenlink erstellen) und hier eintragen oder per --pt übergeben."
+  },
+  "ctRules": {
+    "maxLength": 40,
+    "pattern": "^[a-z0-9-]+$",
+    "schema": "{kanal}-{seite}[-{spot}]-{land}"
+  },
+  "countries": [
+    {
+      "key": "de",
+      "storefront": "Deutschland",
+      "language": "de-DE",
+      "active": true
+    },
+    {
+      "key": "us",
+      "storefront": "USA",
+      "language": "en-US",
+      "active": true
+    },
+    {
+      "key": "es",
+      "storefront": "Spanien",
+      "language": "es-ES",
+      "active": true
+    },
+    {
+      "key": "at",
+      "storefront": "Österreich",
+      "language": "de-DE",
+      "active": false,
+      "note": "optional, gleiche Seiten; Links bei Bedarf ergänzen"
+    },
+    {
+      "key": "ch",
+      "storefront": "Schweiz",
+      "language": "de-DE",
+      "active": false,
+      "note": "optional, gleiche Seiten; Links bei Bedarf ergänzen"
+    }
+  ],
+  "roles": {
+    "primär": "so im Seitenplan vorgesehen",
+    "ergänzend": "thematisch passend, nicht im Seitenplan – Entscheidung offen",
+    "vortest": "Seitenplan-Vortest: Spot alles-in-einer-app abwechselnd auf Kräftig/Emotion/Gemeinsam",
+    "nicht-vorgesehen": "nur der Vollständigkeit halber; nicht ausspielen"
+  },
+  "spots": {
+    "nachts": "werbespots-2026-10-22 · nachts (de)",
+    "gemeinsam": "werbespots-2026-10-22 · gemeinsam (de)",
+    "alles": "werbespots-2026-10-22 · alles-in-einer-app (de/en/es)",
+    "schwangerschaft": "werbespots-2026-10-22 · schwangerschaft (de/en/es)",
+    "schlaf": "werbespots-2026-10-22 · schlaf (de)"
+  },
+  "pages": [
+    {
+      "key": "standard",
+      "name": "Standard",
+      "ppid": null,
+      "status": "live (Standardseite, kein ppid)",
+      "source": "SEITENPLAN-APP-STORE.md",
+      "spot": null
+    },
+    {
+      "key": "gemeinsam",
+      "name": "Gemeinsam (T1-Seite)",
+      "ppid": "2cc489c9-282c-4ed0-a233-c38e108340e5",
+      "status": "WAITING_FOR_REVIEW (eingereicht 22.10.2026)",
+      "source": "app-store-ab-varianten-2026-10-22/apple-product-pages-status.json",
+      "spot": "gemeinsam"
+    },
+    {
+      "key": "schwangerschaft",
+      "name": "Schwangerschaft („Schwangere“)",
+      "ppid": "98163514-3af2-4af7-8837-7a1fa34232d6",
+      "status": "live laut Seitenplan; Aktualisierung mit 1.0.25 eingereicht",
+      "source": "app-store-optimierung-2026-10-17/produktseite-schwangerschaft.de-DE.json",
+      "spot": "schwangerschaft"
+    },
+    {
+      "key": "stillen",
+      "name": "Stillen",
+      "ppid": null,
+      "ppidPlaceholder": "PPID_STILLEN_FEHLT",
+      "status": "lokal fertig, nicht hochgeladen",
+      "source": null,
+      "spot": "nachts"
+    },
+    {
+      "key": "schlaf",
+      "name": "Schlaf",
+      "ppid": null,
+      "ppidPlaceholder": "PPID_SCHLAF_FEHLT",
+      "status": "lokal fertig, nicht hochgeladen",
+      "source": null,
+      "spot": "schlaf"
+    },
+    {
+      "key": "kraeftig",
+      "name": "Kräftig (T4-Seite)",
+      "ppid": "1346058a-9012-413e-b77d-df32c2964ca1",
+      "status": "WAITING_FOR_REVIEW (eingereicht 22.10.2026)",
+      "source": "app-store-ab-varianten-2026-10-22/apple-product-pages-status.json",
+      "spot": "alles"
+    },
+    {
+      "key": "emotion",
+      "name": "Emotion (T6-Seite)",
+      "ppid": "4dc6a094-913a-40ee-8050-cfa766453889",
+      "status": "WAITING_FOR_REVIEW (eingereicht 22.10.2026)",
+      "source": "app-store-ab-varianten-2026-10-22/apple-product-pages-status.json",
+      "spot": null
+    }
+  ],
+  "channels": [
+    {
+      "key": "meta",
+      "name": "Meta (Instagram/Facebook)",
+      "paid": true
+    },
+    {
+      "key": "tiktok",
+      "name": "TikTok",
+      "paid": true
+    },
+    {
+      "key": "pin",
+      "name": "Pinterest",
+      "paid": true
+    },
+    {
+      "key": "web",
+      "name": "Website-SEO-Seiten",
+      "paid": false
+    },
+    {
+      "key": "app",
+      "name": "In-App-Partner-Einladung",
+      "paid": false
+    },
+    {
+      "key": "print",
+      "name": "Prints-Shop-QR-Karte",
+      "paid": false
+    },
+    {
+      "key": "infl",
+      "name": "Influencer",
+      "paid": false
+    },
+    {
+      "key": "heb",
+      "name": "Hebammen",
+      "paid": false
+    }
+  ],
+  "links": [
+    {
+      "id": "meta-standard-de",
+      "channel": "meta",
+      "page": "standard",
+      "country": "de",
+      "role": "nicht-vorgesehen",
+      "spot": null,
+      "placement": null,
+      "ct": "meta-standard-de",
+      "qr": true
+    },
+    {
+      "id": "meta-gemeinsam-de",
+      "channel": "meta",
+      "page": "gemeinsam",
+      "country": "de",
+      "role": "primär",
+      "spot": "gemeinsam",
+      "placement": null,
+      "ct": "meta-gemeinsam-de",
+      "qr": true
+    },
+    {
+      "id": "meta-schwangerschaft-de",
+      "channel": "meta",
+      "page": "schwangerschaft",
+      "country": "de",
+      "role": "primär",
+      "spot": "schwangerschaft",
+      "placement": null,
+      "ct": "meta-schwangerschaft-de",
+      "qr": true
+    },
+    {
+      "id": "meta-stillen-nachts-de",
+      "channel": "meta",
+      "page": "stillen",
+      "country": "de",
+      "role": "primär",
+      "spot": "nachts",
+      "placement": null,
+      "ct": "meta-stillen-nachts-de",
+      "qr": true
+    },
+    {
+      "id": "meta-schlaf-de",
+      "channel": "meta",
+      "page": "schlaf",
+      "country": "de",
+      "role": "primär",
+      "spot": "schlaf",
+      "placement": null,
+      "ct": "meta-schlaf-de",
+      "qr": true
+    },
+    {
+      "id": "meta-kraeftig-alles-de",
+      "channel": "meta",
+      "page": "kraeftig",
+      "country": "de",
+      "role": "primär",
+      "spot": "alles",
+      "placement": null,
+      "ct": "meta-kraeftig-alles-de",
+      "qr": true
+    },
+    {
+      "id": "meta-emotion-alles-de",
+      "channel": "meta",
+      "page": "emotion",
+      "country": "de",
+      "role": "vortest",
+      "spot": "alles",
+      "placement": null,
+      "ct": "meta-emotion-alles-de",
+      "qr": true
+    },
+    {
+      "id": "tiktok-standard-de",
+      "channel": "tiktok",
+      "page": "standard",
+      "country": "de",
+      "role": "nicht-vorgesehen",
+      "spot": null,
+      "placement": null,
+      "ct": "tiktok-standard-de",
+      "qr": true
+    },
+    {
+      "id": "tiktok-gemeinsam-de",
+      "channel": "tiktok",
+      "page": "gemeinsam",
+      "country": "de",
+      "role": "primär",
+      "spot": "gemeinsam",
+      "placement": null,
+      "ct": "tiktok-gemeinsam-de",
+      "qr": true
+    },
+    {
+      "id": "tiktok-schwangerschaft-de",
+      "channel": "tiktok",
+      "page": "schwangerschaft",
+      "country": "de",
+      "role": "primär",
+      "spot": "schwangerschaft",
+      "placement": null,
+      "ct": "tiktok-schwangerschaft-de",
+      "qr": true
+    },
+    {
+      "id": "tiktok-stillen-nachts-de",
+      "channel": "tiktok",
+      "page": "stillen",
+      "country": "de",
+      "role": "primär",
+      "spot": "nachts",
+      "placement": null,
+      "ct": "tiktok-stillen-nachts-de",
+      "qr": true
+    },
+    {
+      "id": "tiktok-schlaf-de",
+      "channel": "tiktok",
+      "page": "schlaf",
+      "country": "de",
+      "role": "primär",
+      "spot": "schlaf",
+      "placement": null,
+      "ct": "tiktok-schlaf-de",
+      "qr": true
+    },
+    {
+      "id": "tiktok-kraeftig-alles-de",
+      "channel": "tiktok",
+      "page": "kraeftig",
+      "country": "de",
+      "role": "primär",
+      "spot": "alles",
+      "placement": null,
+      "ct": "tiktok-kraeftig-alles-de",
+      "qr": true
+    },
+    {
+      "id": "tiktok-emotion-alles-de",
+      "channel": "tiktok",
+      "page": "emotion",
+      "country": "de",
+      "role": "vortest",
+      "spot": "alles",
+      "placement": null,
+      "ct": "tiktok-emotion-alles-de",
+      "qr": true
+    },
+    {
+      "id": "pin-standard-de",
+      "channel": "pin",
+      "page": "standard",
+      "country": "de",
+      "role": "nicht-vorgesehen",
+      "spot": null,
+      "placement": null,
+      "ct": "pin-standard-de",
+      "qr": true
+    },
+    {
+      "id": "pin-gemeinsam-de",
+      "channel": "pin",
+      "page": "gemeinsam",
+      "country": "de",
+      "role": "ergänzend",
+      "spot": "gemeinsam",
+      "placement": null,
+      "ct": "pin-gemeinsam-de",
+      "qr": true
+    },
+    {
+      "id": "pin-schwangerschaft-de",
+      "channel": "pin",
+      "page": "schwangerschaft",
+      "country": "de",
+      "role": "ergänzend",
+      "spot": "schwangerschaft",
+      "placement": null,
+      "ct": "pin-schwangerschaft-de",
+      "qr": true
+    },
+    {
+      "id": "pin-stillen-nachts-de",
+      "channel": "pin",
+      "page": "stillen",
+      "country": "de",
+      "role": "ergänzend",
+      "spot": "nachts",
+      "placement": null,
+      "ct": "pin-stillen-nachts-de",
+      "qr": true
+    },
+    {
+      "id": "pin-schlaf-de",
+      "channel": "pin",
+      "page": "schlaf",
+      "country": "de",
+      "role": "ergänzend",
+      "spot": "schlaf",
+      "placement": null,
+      "ct": "pin-schlaf-de",
+      "qr": true
+    },
+    {
+      "id": "pin-kraeftig-alles-de",
+      "channel": "pin",
+      "page": "kraeftig",
+      "country": "de",
+      "role": "ergänzend",
+      "spot": "alles",
+      "placement": null,
+      "ct": "pin-kraeftig-alles-de",
+      "qr": true
+    },
+    {
+      "id": "pin-emotion-de",
+      "channel": "pin",
+      "page": "emotion",
+      "country": "de",
+      "role": "ergänzend",
+      "spot": null,
+      "placement": null,
+      "ct": "pin-emotion-de",
+      "qr": true
+    },
+    {
+      "id": "web-standard-de",
+      "channel": "web",
+      "page": "standard",
+      "country": "de",
+      "role": "primär",
+      "spot": null,
+      "placement": "Startseite, /app, Links-Seite",
+      "ct": "web-standard-de",
+      "qr": true
+    },
+    {
+      "id": "web-gemeinsam-de",
+      "channel": "web",
+      "page": "gemeinsam",
+      "country": "de",
+      "role": "primär",
+      "spot": null,
+      "placement": "künftige Partner-Landingpage",
+      "ct": "web-gemeinsam-de",
+      "qr": true
+    },
+    {
+      "id": "web-schwangerschaft-de",
+      "channel": "web",
+      "page": "schwangerschaft",
+      "country": "de",
+      "role": "primär",
+      "spot": null,
+      "placement": "/wehen-timer/",
+      "ct": "web-schwangerschaft-de",
+      "qr": true
+    },
+    {
+      "id": "web-stillen-de",
+      "channel": "web",
+      "page": "stillen",
+      "country": "de",
+      "role": "primär",
+      "spot": null,
+      "placement": "/stillprotokoll/",
+      "ct": "web-stillen-de",
+      "qr": true
+    },
+    {
+      "id": "web-schlaf-de",
+      "channel": "web",
+      "page": "schlaf",
+      "country": "de",
+      "role": "primär",
+      "spot": null,
+      "placement": "/babyschlaf/",
+      "ct": "web-schlaf-de",
+      "qr": true
+    },
+    {
+      "id": "web-kraeftig-de",
+      "channel": "web",
+      "page": "kraeftig",
+      "country": "de",
+      "role": "nicht-vorgesehen",
+      "spot": null,
+      "placement": null,
+      "ct": "web-kraeftig-de",
+      "qr": true
+    },
+    {
+      "id": "web-emotion-de",
+      "channel": "web",
+      "page": "emotion",
+      "country": "de",
+      "role": "primär",
+      "spot": null,
+      "placement": "/ueber-uns",
+      "ct": "web-emotion-de",
+      "qr": true
+    },
+    {
+      "id": "app-standard-de",
+      "channel": "app",
+      "page": "standard",
+      "country": "de",
+      "role": "nicht-vorgesehen",
+      "spot": null,
+      "placement": null,
+      "ct": "app-standard-de",
+      "qr": true
+    },
+    {
+      "id": "app-gemeinsam-de",
+      "channel": "app",
+      "page": "gemeinsam",
+      "country": "de",
+      "role": "primär",
+      "spot": null,
+      "placement": "Teilen-Text der Partner-Einladung (app/invite.tsx, app/(tabs)/account-linking.tsx)",
+      "ct": "app-gemeinsam-de",
+      "qr": true
+    },
+    {
+      "id": "app-schwangerschaft-de",
+      "channel": "app",
+      "page": "schwangerschaft",
+      "country": "de",
+      "role": "nicht-vorgesehen",
+      "spot": null,
+      "placement": null,
+      "ct": "app-schwangerschaft-de",
+      "qr": true
+    },
+    {
+      "id": "app-stillen-de",
+      "channel": "app",
+      "page": "stillen",
+      "country": "de",
+      "role": "nicht-vorgesehen",
+      "spot": null,
+      "placement": null,
+      "ct": "app-stillen-de",
+      "qr": true
+    },
+    {
+      "id": "app-schlaf-de",
+      "channel": "app",
+      "page": "schlaf",
+      "country": "de",
+      "role": "nicht-vorgesehen",
+      "spot": null,
+      "placement": null,
+      "ct": "app-schlaf-de",
+      "qr": true
+    },
+    {
+      "id": "app-kraeftig-de",
+      "channel": "app",
+      "page": "kraeftig",
+      "country": "de",
+      "role": "nicht-vorgesehen",
+      "spot": null,
+      "placement": null,
+      "ct": "app-kraeftig-de",
+      "qr": true
+    },
+    {
+      "id": "app-emotion-de",
+      "channel": "app",
+      "page": "emotion",
+      "country": "de",
+      "role": "nicht-vorgesehen",
+      "spot": null,
+      "placement": null,
+      "ct": "app-emotion-de",
+      "qr": true
+    },
+    {
+      "id": "print-standard-de",
+      "channel": "print",
+      "page": "standard",
+      "country": "de",
+      "role": "nicht-vorgesehen",
+      "spot": null,
+      "placement": null,
+      "ct": "print-standard-de",
+      "qr": true
+    },
+    {
+      "id": "print-gemeinsam-de",
+      "channel": "print",
+      "page": "gemeinsam",
+      "country": "de",
+      "role": "nicht-vorgesehen",
+      "spot": null,
+      "placement": null,
+      "ct": "print-gemeinsam-de",
+      "qr": true
+    },
+    {
+      "id": "print-schwangerschaft-de",
+      "channel": "print",
+      "page": "schwangerschaft",
+      "country": "de",
+      "role": "nicht-vorgesehen",
+      "spot": null,
+      "placement": null,
+      "ct": "print-schwangerschaft-de",
+      "qr": true
+    },
+    {
+      "id": "print-stillen-de",
+      "channel": "print",
+      "page": "stillen",
+      "country": "de",
+      "role": "nicht-vorgesehen",
+      "spot": null,
+      "placement": null,
+      "ct": "print-stillen-de",
+      "qr": true
+    },
+    {
+      "id": "print-schlaf-de",
+      "channel": "print",
+      "page": "schlaf",
+      "country": "de",
+      "role": "nicht-vorgesehen",
+      "spot": null,
+      "placement": null,
+      "ct": "print-schlaf-de",
+      "qr": true
+    },
+    {
+      "id": "print-kraeftig-de",
+      "channel": "print",
+      "page": "kraeftig",
+      "country": "de",
+      "role": "nicht-vorgesehen",
+      "spot": null,
+      "placement": null,
+      "ct": "print-kraeftig-de",
+      "qr": true
+    },
+    {
+      "id": "print-emotion-de",
+      "channel": "print",
+      "page": "emotion",
+      "country": "de",
+      "role": "primär",
+      "spot": null,
+      "placement": "QR-Karte im Prints-Shop",
+      "ct": "print-emotion-de",
+      "qr": true
+    },
+    {
+      "id": "infl-standard-de",
+      "channel": "infl",
+      "page": "standard",
+      "country": "de",
+      "role": "nicht-vorgesehen",
+      "spot": null,
+      "placement": null,
+      "ct": "infl-standard-de",
+      "qr": true
+    },
+    {
+      "id": "infl-gemeinsam-de",
+      "channel": "infl",
+      "page": "gemeinsam",
+      "country": "de",
+      "role": "ergänzend",
+      "spot": null,
+      "placement": null,
+      "ct": "infl-gemeinsam-de",
+      "qr": true
+    },
+    {
+      "id": "infl-schwangerschaft-de",
+      "channel": "infl",
+      "page": "schwangerschaft",
+      "country": "de",
+      "role": "ergänzend",
+      "spot": null,
+      "placement": null,
+      "ct": "infl-schwangerschaft-de",
+      "qr": true
+    },
+    {
+      "id": "infl-stillen-de",
+      "channel": "infl",
+      "page": "stillen",
+      "country": "de",
+      "role": "ergänzend",
+      "spot": null,
+      "placement": null,
+      "ct": "infl-stillen-de",
+      "qr": true
+    },
+    {
+      "id": "infl-schlaf-de",
+      "channel": "infl",
+      "page": "schlaf",
+      "country": "de",
+      "role": "ergänzend",
+      "spot": null,
+      "placement": null,
+      "ct": "infl-schlaf-de",
+      "qr": true
+    },
+    {
+      "id": "infl-kraeftig-de",
+      "channel": "infl",
+      "page": "kraeftig",
+      "country": "de",
+      "role": "nicht-vorgesehen",
+      "spot": null,
+      "placement": null,
+      "ct": "infl-kraeftig-de",
+      "qr": true
+    },
+    {
+      "id": "infl-emotion-de",
+      "channel": "infl",
+      "page": "emotion",
+      "country": "de",
+      "role": "primär",
+      "spot": null,
+      "placement": null,
+      "ct": "infl-emotion-de",
+      "qr": true
+    },
+    {
+      "id": "heb-standard-de",
+      "channel": "heb",
+      "page": "standard",
+      "country": "de",
+      "role": "nicht-vorgesehen",
+      "spot": null,
+      "placement": null,
+      "ct": "heb-standard-de",
+      "qr": true
+    },
+    {
+      "id": "heb-gemeinsam-de",
+      "channel": "heb",
+      "page": "gemeinsam",
+      "country": "de",
+      "role": "nicht-vorgesehen",
+      "spot": null,
+      "placement": null,
+      "ct": "heb-gemeinsam-de",
+      "qr": true
+    },
+    {
+      "id": "heb-schwangerschaft-de",
+      "channel": "heb",
+      "page": "schwangerschaft",
+      "country": "de",
+      "role": "ergänzend",
+      "spot": null,
+      "placement": null,
+      "ct": "heb-schwangerschaft-de",
+      "qr": true
+    },
+    {
+      "id": "heb-stillen-de",
+      "channel": "heb",
+      "page": "stillen",
+      "country": "de",
+      "role": "ergänzend",
+      "spot": null,
+      "placement": null,
+      "ct": "heb-stillen-de",
+      "qr": true
+    },
+    {
+      "id": "heb-schlaf-de",
+      "channel": "heb",
+      "page": "schlaf",
+      "country": "de",
+      "role": "nicht-vorgesehen",
+      "spot": null,
+      "placement": null,
+      "ct": "heb-schlaf-de",
+      "qr": true
+    },
+    {
+      "id": "heb-kraeftig-de",
+      "channel": "heb",
+      "page": "kraeftig",
+      "country": "de",
+      "role": "nicht-vorgesehen",
+      "spot": null,
+      "placement": null,
+      "ct": "heb-kraeftig-de",
+      "qr": true
+    },
+    {
+      "id": "heb-emotion-de",
+      "channel": "heb",
+      "page": "emotion",
+      "country": "de",
+      "role": "primär",
+      "spot": null,
+      "placement": null,
+      "ct": "heb-emotion-de",
+      "qr": true
+    },
+    {
+      "id": "meta-gemeinsam-alles-de",
+      "channel": "meta",
+      "page": "gemeinsam",
+      "country": "de",
+      "role": "vortest",
+      "spot": "alles",
+      "placement": null,
+      "ct": "meta-gemeinsam-alles-de",
+      "qr": true
+    },
+    {
+      "id": "tiktok-gemeinsam-alles-de",
+      "channel": "tiktok",
+      "page": "gemeinsam",
+      "country": "de",
+      "role": "vortest",
+      "spot": "alles",
+      "placement": null,
+      "ct": "tiktok-gemeinsam-alles-de",
+      "qr": true
+    },
+    {
+      "id": "meta-schwangerschaft-us",
+      "channel": "meta",
+      "page": "schwangerschaft",
+      "country": "us",
+      "role": "primär",
+      "spot": "schwangerschaft",
+      "placement": null,
+      "ct": "meta-schwangerschaft-us",
+      "qr": true
+    },
+    {
+      "id": "meta-kraeftig-alles-us",
+      "channel": "meta",
+      "page": "kraeftig",
+      "country": "us",
+      "role": "primär",
+      "spot": "alles",
+      "placement": null,
+      "ct": "meta-kraeftig-alles-us",
+      "qr": true
+    },
+    {
+      "id": "tiktok-schwangerschaft-us",
+      "channel": "tiktok",
+      "page": "schwangerschaft",
+      "country": "us",
+      "role": "primär",
+      "spot": "schwangerschaft",
+      "placement": null,
+      "ct": "tiktok-schwangerschaft-us",
+      "qr": true
+    },
+    {
+      "id": "tiktok-kraeftig-alles-us",
+      "channel": "tiktok",
+      "page": "kraeftig",
+      "country": "us",
+      "role": "primär",
+      "spot": "alles",
+      "placement": null,
+      "ct": "tiktok-kraeftig-alles-us",
+      "qr": true
+    },
+    {
+      "id": "pin-schwangerschaft-us",
+      "channel": "pin",
+      "page": "schwangerschaft",
+      "country": "us",
+      "role": "ergänzend",
+      "spot": "schwangerschaft",
+      "placement": null,
+      "ct": "pin-schwangerschaft-us",
+      "qr": true
+    },
+    {
+      "id": "pin-kraeftig-alles-us",
+      "channel": "pin",
+      "page": "kraeftig",
+      "country": "us",
+      "role": "ergänzend",
+      "spot": "alles",
+      "placement": null,
+      "ct": "pin-kraeftig-alles-us",
+      "qr": true
+    },
+    {
+      "id": "meta-schwangerschaft-es",
+      "channel": "meta",
+      "page": "schwangerschaft",
+      "country": "es",
+      "role": "primär",
+      "spot": "schwangerschaft",
+      "placement": null,
+      "ct": "meta-schwangerschaft-es",
+      "qr": true
+    },
+    {
+      "id": "meta-kraeftig-alles-es",
+      "channel": "meta",
+      "page": "kraeftig",
+      "country": "es",
+      "role": "primär",
+      "spot": "alles",
+      "placement": null,
+      "ct": "meta-kraeftig-alles-es",
+      "qr": true
+    },
+    {
+      "id": "tiktok-schwangerschaft-es",
+      "channel": "tiktok",
+      "page": "schwangerschaft",
+      "country": "es",
+      "role": "primär",
+      "spot": "schwangerschaft",
+      "placement": null,
+      "ct": "tiktok-schwangerschaft-es",
+      "qr": true
+    },
+    {
+      "id": "tiktok-kraeftig-alles-es",
+      "channel": "tiktok",
+      "page": "kraeftig",
+      "country": "es",
+      "role": "primär",
+      "spot": "alles",
+      "placement": null,
+      "ct": "tiktok-kraeftig-alles-es",
+      "qr": true
+    },
+    {
+      "id": "pin-schwangerschaft-es",
+      "channel": "pin",
+      "page": "schwangerschaft",
+      "country": "es",
+      "role": "ergänzend",
+      "spot": "schwangerschaft",
+      "placement": null,
+      "ct": "pin-schwangerschaft-es",
+      "qr": true
+    },
+    {
+      "id": "pin-kraeftig-alles-es",
+      "channel": "pin",
+      "page": "kraeftig",
+      "country": "es",
+      "role": "ergänzend",
+      "spot": "alles",
+      "placement": null,
+      "ct": "pin-kraeftig-alles-es",
+      "qr": true
+    }
+  ]
+}

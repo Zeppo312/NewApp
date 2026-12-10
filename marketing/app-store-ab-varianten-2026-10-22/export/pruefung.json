@@ -1,0 +1,3157 @@
+{
+  "generated": "2026-10-22T09:11:02.364Z",
+  "files": [
+    {
+      "file": "export/p-schlaf/de-DE/APP_IPAD_PRO_3GEN_129/01-schlaf.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1759808,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/ipad/03-schlaf.png",
+      "captureSha256": "d8e1217e64da26b0c4d0da1fb576936b8248078b9880723abf141d4d64a96314"
+    },
+    {
+      "file": "export/p-schlaf/de-DE/APP_IPAD_PRO_3GEN_129/02-gemeinsam.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 2045146,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/ipad/02-gemeinsam.png",
+      "captureSha256": "467009b80ad927c1ea73ba42cf65c15b30d0712bdd085b1df3d964030418c9af"
+    },
+    {
+      "file": "export/p-schlaf/de-DE/APP_IPAD_PRO_3GEN_129/03-mahlzeiten.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1486553,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/ipad/01-mahlzeiten.png",
+      "captureSha256": "9dde10138ee12cf4a4499c8ef96cad0dce5ec203c658b73bcf5f8e8314c30962"
+    },
+    {
+      "file": "export/p-schlaf/de-DE/APP_IPAD_PRO_3GEN_129/04-familienalltag.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 2426155,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/ipad/06-familienalltag.png",
+      "captureSha256": "81020859b74746247571db0d537296036f29d3c8e01b94398729749002a94fb9"
+    },
+    {
+      "file": "export/p-schlaf/de-DE/APP_IPAD_PRO_3GEN_129/05-erinnerungen.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1775193,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/ipad/05-erinnerungen.png",
+      "captureSha256": "3cb1b82d06f0894a163916fdbd735752f154b8764a50591f38ce0fa5bf132089"
+    },
+    {
+      "file": "export/p-schlaf/de-DE/APP_IPAD_PRO_3GEN_129/06-schwangerschaft.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1781488,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/ipad/04-schwangerschaft.png",
+      "captureSha256": "d08078cb56c0c375708f5223238bfd40c32336d691e48fa54ce85d6bfecf83c6"
+    },
+    {
+      "file": "export/p-schlaf/de-DE/APP_IPAD_PRO_3GEN_129/07-babywetter.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1549335,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/ipad/07-babywetter.png",
+      "captureSha256": "72eca36d93060b7128fd2c8177ca84e98ef90dcb80d998b3ca986fcf9b10bea7"
+    },
+    {
+      "file": "export/p-schlaf/de-DE/APP_IPHONE_65/01-schlaf.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1287512,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/03-schlaf.png",
+      "captureSha256": "a2f28a2f457e1cc0929572661a32c55c5614e8187603a344a6b6c3e7c967d19c"
+    },
+    {
+      "file": "export/p-schlaf/de-DE/APP_IPHONE_65/02-gemeinsam.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1495084,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/02-gemeinsam.png",
+      "captureSha256": "e5f9575ba0b029db34b77d12b2025abe59017bb96c0fdb19562157a6d28a7ddb"
+    },
+    {
+      "file": "export/p-schlaf/de-DE/APP_IPHONE_65/03-mahlzeiten.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1005129,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/01-mahlzeiten.png",
+      "captureSha256": "5f169c99f1351ab773340acec7b4601a0c914f26c55ec4fea23cf0666019e41f"
+    },
+    {
+      "file": "export/p-schlaf/de-DE/APP_IPHONE_65/04-familienalltag.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1424968,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/06-familienalltag.png",
+      "captureSha256": "d85fb3a8bed942f5b177323a2057fcbae7b62289f50422edd052c52fd7c388f7"
+    },
+    {
+      "file": "export/p-schlaf/de-DE/APP_IPHONE_65/05-erinnerungen.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1250682,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/05-erinnerungen.png",
+      "captureSha256": "cb5e32362ad747733e7d943e0cf63a55cdebd16f350a0801c779f3f572745dc5"
+    },
+    {
+      "file": "export/p-schlaf/de-DE/APP_IPHONE_65/06-schwangerschaft.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1084343,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/04-schwangerschaft.png",
+      "captureSha256": "b605a6136307fb32de896faa549e6991464c8df0df2a8d2143c480dc4ce7510a"
+    },
+    {
+      "file": "export/p-schlaf/de-DE/APP_IPHONE_65/07-babywetter.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1220101,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/07-babywetter.png",
+      "captureSha256": "9fba8838d9a9a05be5cf96f85adfcf49e39485dfdb3ac5b3625442009d4441b9"
+    },
+    {
+      "file": "export/p-schlaf/de-DE/APP_IPHONE_67/01-schlaf.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1341502,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/03-schlaf.png",
+      "captureSha256": "a2f28a2f457e1cc0929572661a32c55c5614e8187603a344a6b6c3e7c967d19c"
+    },
+    {
+      "file": "export/p-schlaf/de-DE/APP_IPHONE_67/02-gemeinsam.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1559445,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/02-gemeinsam.png",
+      "captureSha256": "e5f9575ba0b029db34b77d12b2025abe59017bb96c0fdb19562157a6d28a7ddb"
+    },
+    {
+      "file": "export/p-schlaf/de-DE/APP_IPHONE_67/03-mahlzeiten.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1046961,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/01-mahlzeiten.png",
+      "captureSha256": "5f169c99f1351ab773340acec7b4601a0c914f26c55ec4fea23cf0666019e41f"
+    },
+    {
+      "file": "export/p-schlaf/de-DE/APP_IPHONE_67/04-familienalltag.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1487016,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/06-familienalltag.png",
+      "captureSha256": "d85fb3a8bed942f5b177323a2057fcbae7b62289f50422edd052c52fd7c388f7"
+    },
+    {
+      "file": "export/p-schlaf/de-DE/APP_IPHONE_67/05-erinnerungen.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1302772,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/05-erinnerungen.png",
+      "captureSha256": "cb5e32362ad747733e7d943e0cf63a55cdebd16f350a0801c779f3f572745dc5"
+    },
+    {
+      "file": "export/p-schlaf/de-DE/APP_IPHONE_67/06-schwangerschaft.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1126342,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/04-schwangerschaft.png",
+      "captureSha256": "b605a6136307fb32de896faa549e6991464c8df0df2a8d2143c480dc4ce7510a"
+    },
+    {
+      "file": "export/p-schlaf/de-DE/APP_IPHONE_67/07-babywetter.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1272708,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/07-babywetter.png",
+      "captureSha256": "9fba8838d9a9a05be5cf96f85adfcf49e39485dfdb3ac5b3625442009d4441b9"
+    },
+    {
+      "file": "export/p-schlaf/en-US/APP_IPAD_PRO_3GEN_129/01-schlaf.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1753830,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/ipad/03-schlaf.png",
+      "captureSha256": "0c3656f4f5891a4f93ca7b1cb8a791054f756a01c80245e6725634cfe86eca91"
+    },
+    {
+      "file": "export/p-schlaf/en-US/APP_IPAD_PRO_3GEN_129/02-gemeinsam.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 2042733,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/ipad/02-gemeinsam.png",
+      "captureSha256": "03cb9dba020d5f937c7489fdaa856e52150b47f1e33e3a9bdd19f403c54b4d03"
+    },
+    {
+      "file": "export/p-schlaf/en-US/APP_IPAD_PRO_3GEN_129/03-mahlzeiten.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1471759,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/ipad/01-mahlzeiten.png",
+      "captureSha256": "f3ca7c80a132a6f1cbe848f45ffb6603975bd668c721404fb83388c19b11e977"
+    },
+    {
+      "file": "export/p-schlaf/en-US/APP_IPAD_PRO_3GEN_129/04-familienalltag.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 2419684,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/ipad/06-familienalltag.png",
+      "captureSha256": "33efeaa7b3197219aa4b5e7dda3b17bb6e8450686a716e513c6f4250692c9ec5"
+    },
+    {
+      "file": "export/p-schlaf/en-US/APP_IPAD_PRO_3GEN_129/05-erinnerungen.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1762591,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/ipad/05-erinnerungen.png",
+      "captureSha256": "58eb7c5a0440de70a0d4628cc8b85cb59393accbe1a9e1946fda92009912068d"
+    },
+    {
+      "file": "export/p-schlaf/en-US/APP_IPAD_PRO_3GEN_129/06-schwangerschaft.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1767145,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/ipad/04-schwangerschaft.png",
+      "captureSha256": "b2d6bb505462400c518ee9f19c528c1fc6ee2e12c6d5b0405095759d2da8a1ba"
+    },
+    {
+      "file": "export/p-schlaf/en-US/APP_IPAD_PRO_3GEN_129/07-babywetter.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1373878,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/ipad/07-babywetter.png",
+      "captureSha256": "67b4a5589605f158f6fc9a4a1c66bdfae0fa7181bcca60de0e72972b15daf795"
+    },
+    {
+      "file": "export/p-schlaf/en-US/APP_IPHONE_65/01-schlaf.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1301100,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/03-schlaf.png",
+      "captureSha256": "13d38e07bcf7de572e9eec190f2fa773deb3695a637efd520b40e7ca3faf402d"
+    },
+    {
+      "file": "export/p-schlaf/en-US/APP_IPHONE_65/02-gemeinsam.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1492245,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/02-gemeinsam.png",
+      "captureSha256": "d5c1fa545351dfaa8ba6e854bbab8fc85d6ff4a545a2b7386623c111da51b52e"
+    },
+    {
+      "file": "export/p-schlaf/en-US/APP_IPHONE_65/03-mahlzeiten.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 995832,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/01-mahlzeiten.png",
+      "captureSha256": "6772c9e9bfff7871384b8d0f6c13df1ed9b5d146a4e075296b101019d93b905c"
+    },
+    {
+      "file": "export/p-schlaf/en-US/APP_IPHONE_65/04-familienalltag.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1441132,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/06-familienalltag.png",
+      "captureSha256": "5d469735f7eb74a8c42568cbf767158831b5e8514276858e230d664f0bbee42a"
+    },
+    {
+      "file": "export/p-schlaf/en-US/APP_IPHONE_65/05-erinnerungen.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1242910,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/05-erinnerungen.png",
+      "captureSha256": "eecc7656cadf6533e3e8b603a3008ee3a26e4313b1d79892045881c068e1fa03"
+    },
+    {
+      "file": "export/p-schlaf/en-US/APP_IPHONE_65/06-schwangerschaft.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1078313,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/04-schwangerschaft.png",
+      "captureSha256": "a31a8f5ae2215814b250a82a0fe8d0173644315760c6338dc72a9bb8ea443fb6"
+    },
+    {
+      "file": "export/p-schlaf/en-US/APP_IPHONE_65/07-babywetter.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1163445,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/07-babywetter.png",
+      "captureSha256": "55676a904cfe9a0a1d011a7a1ef0ae8b2af002512f09c4f0298f646d72714c5f"
+    },
+    {
+      "file": "export/p-schlaf/en-US/APP_IPHONE_67/01-schlaf.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1357221,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/03-schlaf.png",
+      "captureSha256": "13d38e07bcf7de572e9eec190f2fa773deb3695a637efd520b40e7ca3faf402d"
+    },
+    {
+      "file": "export/p-schlaf/en-US/APP_IPHONE_67/02-gemeinsam.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1558030,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/02-gemeinsam.png",
+      "captureSha256": "d5c1fa545351dfaa8ba6e854bbab8fc85d6ff4a545a2b7386623c111da51b52e"
+    },
+    {
+      "file": "export/p-schlaf/en-US/APP_IPHONE_67/03-mahlzeiten.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1038253,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/01-mahlzeiten.png",
+      "captureSha256": "6772c9e9bfff7871384b8d0f6c13df1ed9b5d146a4e075296b101019d93b905c"
+    },
+    {
+      "file": "export/p-schlaf/en-US/APP_IPHONE_67/04-familienalltag.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1501191,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/06-familienalltag.png",
+      "captureSha256": "5d469735f7eb74a8c42568cbf767158831b5e8514276858e230d664f0bbee42a"
+    },
+    {
+      "file": "export/p-schlaf/en-US/APP_IPHONE_67/05-erinnerungen.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1295926,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/05-erinnerungen.png",
+      "captureSha256": "eecc7656cadf6533e3e8b603a3008ee3a26e4313b1d79892045881c068e1fa03"
+    },
+    {
+      "file": "export/p-schlaf/en-US/APP_IPHONE_67/06-schwangerschaft.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1121425,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/04-schwangerschaft.png",
+      "captureSha256": "a31a8f5ae2215814b250a82a0fe8d0173644315760c6338dc72a9bb8ea443fb6"
+    },
+    {
+      "file": "export/p-schlaf/en-US/APP_IPHONE_67/07-babywetter.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1212902,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/07-babywetter.png",
+      "captureSha256": "55676a904cfe9a0a1d011a7a1ef0ae8b2af002512f09c4f0298f646d72714c5f"
+    },
+    {
+      "file": "export/p-schlaf/es-ES/APP_IPAD_PRO_3GEN_129/01-schlaf.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1960371,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/ipad/03-schlaf.png",
+      "captureSha256": "a187256ea06dd3fc5f86ca7bce16efcfb297a1e3ae62a64d3972f0e60b017156"
+    },
+    {
+      "file": "export/p-schlaf/es-ES/APP_IPAD_PRO_3GEN_129/02-gemeinsam.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 2047919,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/ipad/02-gemeinsam.png",
+      "captureSha256": "3f06a1f4a87ecc3895e6488c52a308f22c07fbcff72acc4f490bc3462d317ac3"
+    },
+    {
+      "file": "export/p-schlaf/es-ES/APP_IPAD_PRO_3GEN_129/03-mahlzeiten.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1489553,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/ipad/01-mahlzeiten.png",
+      "captureSha256": "baa0d09dc4e963a0f3cfea3540212d3402ae6373d8c7d1431ce33f192729fc8f"
+    },
+    {
+      "file": "export/p-schlaf/es-ES/APP_IPAD_PRO_3GEN_129/04-familienalltag.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 2423481,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/ipad/06-familienalltag.png",
+      "captureSha256": "73665468804fd062617fa24e50eba198ebe299490bca5f59641988fbc62d7810"
+    },
+    {
+      "file": "export/p-schlaf/es-ES/APP_IPAD_PRO_3GEN_129/05-erinnerungen.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1775738,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/ipad/05-erinnerungen.png",
+      "captureSha256": "2db6d114c8970e1670f20b8b1fb411e391458668cb5580a72f2a8978a1ffb1c5"
+    },
+    {
+      "file": "export/p-schlaf/es-ES/APP_IPAD_PRO_3GEN_129/06-schwangerschaft.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1776163,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/ipad/04-schwangerschaft.png",
+      "captureSha256": "ab4c1461c05f618dfd36cdb987d363b5d4fd52f025601fd8d953c4177b9fb48c"
+    },
+    {
+      "file": "export/p-schlaf/es-ES/APP_IPAD_PRO_3GEN_129/07-babywetter.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1560516,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/ipad/07-babywetter.png",
+      "captureSha256": "279a66274acbe1cdebfee2a24c63b8808aea7e940ed6d5c39afb3e647099bad2"
+    },
+    {
+      "file": "export/p-schlaf/es-ES/APP_IPHONE_65/01-schlaf.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1269320,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/03-schlaf.png",
+      "captureSha256": "08e85f031709f69a5939abaee7724acac2dd40452622c73d42ee96103053ef6d"
+    },
+    {
+      "file": "export/p-schlaf/es-ES/APP_IPHONE_65/02-gemeinsam.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1495852,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/02-gemeinsam.png",
+      "captureSha256": "a024a0dc1b28d724377741dcb34111e017c14724c464dacb7e73ac9786d1fc92"
+    },
+    {
+      "file": "export/p-schlaf/es-ES/APP_IPHONE_65/03-mahlzeiten.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 994365,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/01-mahlzeiten.png",
+      "captureSha256": "13975fb1e30b37e9f007f4d8a057fd06a823ebd249dad216dfcebe34d09afc50"
+    },
+    {
+      "file": "export/p-schlaf/es-ES/APP_IPHONE_65/04-familienalltag.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1419845,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/06-familienalltag.png",
+      "captureSha256": "ab7160b10195afda7bdcdceb2a4e7d95f486020f76d69aed66c3a383f71c6103"
+    },
+    {
+      "file": "export/p-schlaf/es-ES/APP_IPHONE_65/05-erinnerungen.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1265838,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/05-erinnerungen.png",
+      "captureSha256": "8c0db3a430af244b1f484d3ddab20106c6adb470cf81aeb99ba4c400918ad024"
+    },
+    {
+      "file": "export/p-schlaf/es-ES/APP_IPHONE_65/06-schwangerschaft.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1186511,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/04-schwangerschaft.png",
+      "captureSha256": "284d70ec58e50b765f187bfce614ce76f2cba777ef4cb8eb9137365e88973e2d"
+    },
+    {
+      "file": "export/p-schlaf/es-ES/APP_IPHONE_65/07-babywetter.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1123432,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/07-babywetter.png",
+      "captureSha256": "1bd85f50e2871aafd8c31398d5f890e029ff0e489091a6ceda984098edbd05c5"
+    },
+    {
+      "file": "export/p-schlaf/es-ES/APP_IPHONE_67/01-schlaf.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1324148,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/03-schlaf.png",
+      "captureSha256": "08e85f031709f69a5939abaee7724acac2dd40452622c73d42ee96103053ef6d"
+    },
+    {
+      "file": "export/p-schlaf/es-ES/APP_IPHONE_67/02-gemeinsam.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1561554,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/02-gemeinsam.png",
+      "captureSha256": "a024a0dc1b28d724377741dcb34111e017c14724c464dacb7e73ac9786d1fc92"
+    },
+    {
+      "file": "export/p-schlaf/es-ES/APP_IPHONE_67/03-mahlzeiten.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1035586,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/01-mahlzeiten.png",
+      "captureSha256": "13975fb1e30b37e9f007f4d8a057fd06a823ebd249dad216dfcebe34d09afc50"
+    },
+    {
+      "file": "export/p-schlaf/es-ES/APP_IPHONE_67/04-familienalltag.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1480795,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/06-familienalltag.png",
+      "captureSha256": "ab7160b10195afda7bdcdceb2a4e7d95f486020f76d69aed66c3a383f71c6103"
+    },
+    {
+      "file": "export/p-schlaf/es-ES/APP_IPHONE_67/05-erinnerungen.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1321889,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/05-erinnerungen.png",
+      "captureSha256": "8c0db3a430af244b1f484d3ddab20106c6adb470cf81aeb99ba4c400918ad024"
+    },
+    {
+      "file": "export/p-schlaf/es-ES/APP_IPHONE_67/06-schwangerschaft.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1235677,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/04-schwangerschaft.png",
+      "captureSha256": "284d70ec58e50b765f187bfce614ce76f2cba777ef4cb8eb9137365e88973e2d"
+    },
+    {
+      "file": "export/p-schlaf/es-ES/APP_IPHONE_67/07-babywetter.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1174181,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/07-babywetter.png",
+      "captureSha256": "1bd85f50e2871aafd8c31398d5f890e029ff0e489091a6ceda984098edbd05c5"
+    },
+    {
+      "file": "export/p-stillen/de-DE/APP_IPAD_PRO_3GEN_129/01-mahlzeiten.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1488550,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/ipad/01-mahlzeiten.png",
+      "captureSha256": "9dde10138ee12cf4a4499c8ef96cad0dce5ec203c658b73bcf5f8e8314c30962"
+    },
+    {
+      "file": "export/p-stillen/de-DE/APP_IPAD_PRO_3GEN_129/02-gemeinsam.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 2052224,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/ipad/02-gemeinsam.png",
+      "captureSha256": "467009b80ad927c1ea73ba42cf65c15b30d0712bdd085b1df3d964030418c9af"
+    },
+    {
+      "file": "export/p-stillen/de-DE/APP_IPAD_PRO_3GEN_129/03-schlaf.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1771542,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/ipad/03-schlaf.png",
+      "captureSha256": "d8e1217e64da26b0c4d0da1fb576936b8248078b9880723abf141d4d64a96314"
+    },
+    {
+      "file": "export/p-stillen/de-DE/APP_IPAD_PRO_3GEN_129/04-familienalltag.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 2426155,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/ipad/06-familienalltag.png",
+      "captureSha256": "81020859b74746247571db0d537296036f29d3c8e01b94398729749002a94fb9"
+    },
+    {
+      "file": "export/p-stillen/de-DE/APP_IPAD_PRO_3GEN_129/05-erinnerungen.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1775193,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/ipad/05-erinnerungen.png",
+      "captureSha256": "3cb1b82d06f0894a163916fdbd735752f154b8764a50591f38ce0fa5bf132089"
+    },
+    {
+      "file": "export/p-stillen/de-DE/APP_IPAD_PRO_3GEN_129/06-schwangerschaft.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1781488,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/ipad/04-schwangerschaft.png",
+      "captureSha256": "d08078cb56c0c375708f5223238bfd40c32336d691e48fa54ce85d6bfecf83c6"
+    },
+    {
+      "file": "export/p-stillen/de-DE/APP_IPAD_PRO_3GEN_129/07-babywetter.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1549335,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/ipad/07-babywetter.png",
+      "captureSha256": "72eca36d93060b7128fd2c8177ca84e98ef90dcb80d998b3ca986fcf9b10bea7"
+    },
+    {
+      "file": "export/p-stillen/de-DE/APP_IPHONE_65/01-mahlzeiten.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1004455,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/01-mahlzeiten.png",
+      "captureSha256": "5f169c99f1351ab773340acec7b4601a0c914f26c55ec4fea23cf0666019e41f"
+    },
+    {
+      "file": "export/p-stillen/de-DE/APP_IPHONE_65/02-gemeinsam.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1498619,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/02-gemeinsam.png",
+      "captureSha256": "e5f9575ba0b029db34b77d12b2025abe59017bb96c0fdb19562157a6d28a7ddb"
+    },
+    {
+      "file": "export/p-stillen/de-DE/APP_IPHONE_65/03-schlaf.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1293399,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/03-schlaf.png",
+      "captureSha256": "a2f28a2f457e1cc0929572661a32c55c5614e8187603a344a6b6c3e7c967d19c"
+    },
+    {
+      "file": "export/p-stillen/de-DE/APP_IPHONE_65/04-familienalltag.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1424094,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/06-familienalltag.png",
+      "captureSha256": "d85fb3a8bed942f5b177323a2057fcbae7b62289f50422edd052c52fd7c388f7"
+    },
+    {
+      "file": "export/p-stillen/de-DE/APP_IPHONE_65/05-erinnerungen.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1250682,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/05-erinnerungen.png",
+      "captureSha256": "cb5e32362ad747733e7d943e0cf63a55cdebd16f350a0801c779f3f572745dc5"
+    },
+    {
+      "file": "export/p-stillen/de-DE/APP_IPHONE_65/06-schwangerschaft.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1083546,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/04-schwangerschaft.png",
+      "captureSha256": "b605a6136307fb32de896faa549e6991464c8df0df2a8d2143c480dc4ce7510a"
+    },
+    {
+      "file": "export/p-stillen/de-DE/APP_IPHONE_65/07-babywetter.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1219194,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/07-babywetter.png",
+      "captureSha256": "9fba8838d9a9a05be5cf96f85adfcf49e39485dfdb3ac5b3625442009d4441b9"
+    },
+    {
+      "file": "export/p-stillen/de-DE/APP_IPHONE_67/01-mahlzeiten.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1046232,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/01-mahlzeiten.png",
+      "captureSha256": "5f169c99f1351ab773340acec7b4601a0c914f26c55ec4fea23cf0666019e41f"
+    },
+    {
+      "file": "export/p-stillen/de-DE/APP_IPHONE_67/02-gemeinsam.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1564695,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/02-gemeinsam.png",
+      "captureSha256": "e5f9575ba0b029db34b77d12b2025abe59017bb96c0fdb19562157a6d28a7ddb"
+    },
+    {
+      "file": "export/p-stillen/de-DE/APP_IPHONE_67/03-schlaf.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1348957,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/03-schlaf.png",
+      "captureSha256": "a2f28a2f457e1cc0929572661a32c55c5614e8187603a344a6b6c3e7c967d19c"
+    },
+    {
+      "file": "export/p-stillen/de-DE/APP_IPHONE_67/04-familienalltag.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1487016,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/06-familienalltag.png",
+      "captureSha256": "d85fb3a8bed942f5b177323a2057fcbae7b62289f50422edd052c52fd7c388f7"
+    },
+    {
+      "file": "export/p-stillen/de-DE/APP_IPHONE_67/05-erinnerungen.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1302772,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/05-erinnerungen.png",
+      "captureSha256": "cb5e32362ad747733e7d943e0cf63a55cdebd16f350a0801c779f3f572745dc5"
+    },
+    {
+      "file": "export/p-stillen/de-DE/APP_IPHONE_67/06-schwangerschaft.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1126342,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/04-schwangerschaft.png",
+      "captureSha256": "b605a6136307fb32de896faa549e6991464c8df0df2a8d2143c480dc4ce7510a"
+    },
+    {
+      "file": "export/p-stillen/de-DE/APP_IPHONE_67/07-babywetter.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1272708,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/07-babywetter.png",
+      "captureSha256": "9fba8838d9a9a05be5cf96f85adfcf49e39485dfdb3ac5b3625442009d4441b9"
+    },
+    {
+      "file": "export/p-stillen/en-US/APP_IPAD_PRO_3GEN_129/01-mahlzeiten.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1466387,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/ipad/01-mahlzeiten.png",
+      "captureSha256": "f3ca7c80a132a6f1cbe848f45ffb6603975bd668c721404fb83388c19b11e977"
+    },
+    {
+      "file": "export/p-stillen/en-US/APP_IPAD_PRO_3GEN_129/02-gemeinsam.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 2043675,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/ipad/02-gemeinsam.png",
+      "captureSha256": "03cb9dba020d5f937c7489fdaa856e52150b47f1e33e3a9bdd19f403c54b4d03"
+    },
+    {
+      "file": "export/p-stillen/en-US/APP_IPAD_PRO_3GEN_129/03-schlaf.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1763470,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/ipad/03-schlaf.png",
+      "captureSha256": "0c3656f4f5891a4f93ca7b1cb8a791054f756a01c80245e6725634cfe86eca91"
+    },
+    {
+      "file": "export/p-stillen/en-US/APP_IPAD_PRO_3GEN_129/04-familienalltag.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 2419684,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/ipad/06-familienalltag.png",
+      "captureSha256": "33efeaa7b3197219aa4b5e7dda3b17bb6e8450686a716e513c6f4250692c9ec5"
+    },
+    {
+      "file": "export/p-stillen/en-US/APP_IPAD_PRO_3GEN_129/05-erinnerungen.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1762591,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/ipad/05-erinnerungen.png",
+      "captureSha256": "58eb7c5a0440de70a0d4628cc8b85cb59393accbe1a9e1946fda92009912068d"
+    },
+    {
+      "file": "export/p-stillen/en-US/APP_IPAD_PRO_3GEN_129/06-schwangerschaft.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1767145,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/ipad/04-schwangerschaft.png",
+      "captureSha256": "b2d6bb505462400c518ee9f19c528c1fc6ee2e12c6d5b0405095759d2da8a1ba"
+    },
+    {
+      "file": "export/p-stillen/en-US/APP_IPAD_PRO_3GEN_129/07-babywetter.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1373878,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/ipad/07-babywetter.png",
+      "captureSha256": "67b4a5589605f158f6fc9a4a1c66bdfae0fa7181bcca60de0e72972b15daf795"
+    },
+    {
+      "file": "export/p-stillen/en-US/APP_IPHONE_65/01-mahlzeiten.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 989798,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/01-mahlzeiten.png",
+      "captureSha256": "6772c9e9bfff7871384b8d0f6c13df1ed9b5d146a4e075296b101019d93b905c"
+    },
+    {
+      "file": "export/p-stillen/en-US/APP_IPHONE_65/02-gemeinsam.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1492970,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/02-gemeinsam.png",
+      "captureSha256": "d5c1fa545351dfaa8ba6e854bbab8fc85d6ff4a545a2b7386623c111da51b52e"
+    },
+    {
+      "file": "export/p-stillen/en-US/APP_IPHONE_65/03-schlaf.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1307256,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/03-schlaf.png",
+      "captureSha256": "13d38e07bcf7de572e9eec190f2fa773deb3695a637efd520b40e7ca3faf402d"
+    },
+    {
+      "file": "export/p-stillen/en-US/APP_IPHONE_65/04-familienalltag.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1440071,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/06-familienalltag.png",
+      "captureSha256": "5d469735f7eb74a8c42568cbf767158831b5e8514276858e230d664f0bbee42a"
+    },
+    {
+      "file": "export/p-stillen/en-US/APP_IPHONE_65/05-erinnerungen.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1242903,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/05-erinnerungen.png",
+      "captureSha256": "eecc7656cadf6533e3e8b603a3008ee3a26e4313b1d79892045881c068e1fa03"
+    },
+    {
+      "file": "export/p-stillen/en-US/APP_IPHONE_65/06-schwangerschaft.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1078313,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/04-schwangerschaft.png",
+      "captureSha256": "a31a8f5ae2215814b250a82a0fe8d0173644315760c6338dc72a9bb8ea443fb6"
+    },
+    {
+      "file": "export/p-stillen/en-US/APP_IPHONE_65/07-babywetter.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1162509,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/07-babywetter.png",
+      "captureSha256": "55676a904cfe9a0a1d011a7a1ef0ae8b2af002512f09c4f0298f646d72714c5f"
+    },
+    {
+      "file": "export/p-stillen/en-US/APP_IPHONE_67/01-mahlzeiten.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1033907,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/01-mahlzeiten.png",
+      "captureSha256": "6772c9e9bfff7871384b8d0f6c13df1ed9b5d146a4e075296b101019d93b905c"
+    },
+    {
+      "file": "export/p-stillen/en-US/APP_IPHONE_67/02-gemeinsam.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1558338,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/02-gemeinsam.png",
+      "captureSha256": "d5c1fa545351dfaa8ba6e854bbab8fc85d6ff4a545a2b7386623c111da51b52e"
+    },
+    {
+      "file": "export/p-stillen/en-US/APP_IPHONE_67/03-schlaf.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1364815,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/03-schlaf.png",
+      "captureSha256": "13d38e07bcf7de572e9eec190f2fa773deb3695a637efd520b40e7ca3faf402d"
+    },
+    {
+      "file": "export/p-stillen/en-US/APP_IPHONE_67/04-familienalltag.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1501191,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/06-familienalltag.png",
+      "captureSha256": "5d469735f7eb74a8c42568cbf767158831b5e8514276858e230d664f0bbee42a"
+    },
+    {
+      "file": "export/p-stillen/en-US/APP_IPHONE_67/05-erinnerungen.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1295926,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/05-erinnerungen.png",
+      "captureSha256": "eecc7656cadf6533e3e8b603a3008ee3a26e4313b1d79892045881c068e1fa03"
+    },
+    {
+      "file": "export/p-stillen/en-US/APP_IPHONE_67/06-schwangerschaft.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1121425,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/04-schwangerschaft.png",
+      "captureSha256": "a31a8f5ae2215814b250a82a0fe8d0173644315760c6338dc72a9bb8ea443fb6"
+    },
+    {
+      "file": "export/p-stillen/en-US/APP_IPHONE_67/07-babywetter.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1212846,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/07-babywetter.png",
+      "captureSha256": "55676a904cfe9a0a1d011a7a1ef0ae8b2af002512f09c4f0298f646d72714c5f"
+    },
+    {
+      "file": "export/p-stillen/es-ES/APP_IPAD_PRO_3GEN_129/01-mahlzeiten.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1490298,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/ipad/01-mahlzeiten.png",
+      "captureSha256": "baa0d09dc4e963a0f3cfea3540212d3402ae6373d8c7d1431ce33f192729fc8f"
+    },
+    {
+      "file": "export/p-stillen/es-ES/APP_IPAD_PRO_3GEN_129/02-gemeinsam.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 2053502,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/ipad/02-gemeinsam.png",
+      "captureSha256": "3f06a1f4a87ecc3895e6488c52a308f22c07fbcff72acc4f490bc3462d317ac3"
+    },
+    {
+      "file": "export/p-stillen/es-ES/APP_IPAD_PRO_3GEN_129/03-schlaf.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1975280,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/ipad/03-schlaf.png",
+      "captureSha256": "a187256ea06dd3fc5f86ca7bce16efcfb297a1e3ae62a64d3972f0e60b017156"
+    },
+    {
+      "file": "export/p-stillen/es-ES/APP_IPAD_PRO_3GEN_129/04-familienalltag.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 2423481,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/ipad/06-familienalltag.png",
+      "captureSha256": "73665468804fd062617fa24e50eba198ebe299490bca5f59641988fbc62d7810"
+    },
+    {
+      "file": "export/p-stillen/es-ES/APP_IPAD_PRO_3GEN_129/05-erinnerungen.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1775738,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/ipad/05-erinnerungen.png",
+      "captureSha256": "2db6d114c8970e1670f20b8b1fb411e391458668cb5580a72f2a8978a1ffb1c5"
+    },
+    {
+      "file": "export/p-stillen/es-ES/APP_IPAD_PRO_3GEN_129/06-schwangerschaft.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1776163,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/ipad/04-schwangerschaft.png",
+      "captureSha256": "ab4c1461c05f618dfd36cdb987d363b5d4fd52f025601fd8d953c4177b9fb48c"
+    },
+    {
+      "file": "export/p-stillen/es-ES/APP_IPAD_PRO_3GEN_129/07-babywetter.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1560516,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/ipad/07-babywetter.png",
+      "captureSha256": "279a66274acbe1cdebfee2a24c63b8808aea7e940ed6d5c39afb3e647099bad2"
+    },
+    {
+      "file": "export/p-stillen/es-ES/APP_IPHONE_65/01-mahlzeiten.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 993278,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/01-mahlzeiten.png",
+      "captureSha256": "13975fb1e30b37e9f007f4d8a057fd06a823ebd249dad216dfcebe34d09afc50"
+    },
+    {
+      "file": "export/p-stillen/es-ES/APP_IPHONE_65/02-gemeinsam.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1499142,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/02-gemeinsam.png",
+      "captureSha256": "a024a0dc1b28d724377741dcb34111e017c14724c464dacb7e73ac9786d1fc92"
+    },
+    {
+      "file": "export/p-stillen/es-ES/APP_IPHONE_65/03-schlaf.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1278828,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/03-schlaf.png",
+      "captureSha256": "08e85f031709f69a5939abaee7724acac2dd40452622c73d42ee96103053ef6d"
+    },
+    {
+      "file": "export/p-stillen/es-ES/APP_IPHONE_65/04-familienalltag.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1418895,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/06-familienalltag.png",
+      "captureSha256": "ab7160b10195afda7bdcdceb2a4e7d95f486020f76d69aed66c3a383f71c6103"
+    },
+    {
+      "file": "export/p-stillen/es-ES/APP_IPHONE_65/05-erinnerungen.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1265838,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/05-erinnerungen.png",
+      "captureSha256": "8c0db3a430af244b1f484d3ddab20106c6adb470cf81aeb99ba4c400918ad024"
+    },
+    {
+      "file": "export/p-stillen/es-ES/APP_IPHONE_65/06-schwangerschaft.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1185281,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/04-schwangerschaft.png",
+      "captureSha256": "284d70ec58e50b765f187bfce614ce76f2cba777ef4cb8eb9137365e88973e2d"
+    },
+    {
+      "file": "export/p-stillen/es-ES/APP_IPHONE_65/07-babywetter.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1122530,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/07-babywetter.png",
+      "captureSha256": "1bd85f50e2871aafd8c31398d5f890e029ff0e489091a6ceda984098edbd05c5"
+    },
+    {
+      "file": "export/p-stillen/es-ES/APP_IPHONE_67/01-mahlzeiten.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1035432,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/01-mahlzeiten.png",
+      "captureSha256": "13975fb1e30b37e9f007f4d8a057fd06a823ebd249dad216dfcebe34d09afc50"
+    },
+    {
+      "file": "export/p-stillen/es-ES/APP_IPHONE_67/02-gemeinsam.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1565545,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/02-gemeinsam.png",
+      "captureSha256": "a024a0dc1b28d724377741dcb34111e017c14724c464dacb7e73ac9786d1fc92"
+    },
+    {
+      "file": "export/p-stillen/es-ES/APP_IPHONE_67/03-schlaf.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1331761,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/03-schlaf.png",
+      "captureSha256": "08e85f031709f69a5939abaee7724acac2dd40452622c73d42ee96103053ef6d"
+    },
+    {
+      "file": "export/p-stillen/es-ES/APP_IPHONE_67/04-familienalltag.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1480795,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/06-familienalltag.png",
+      "captureSha256": "ab7160b10195afda7bdcdceb2a4e7d95f486020f76d69aed66c3a383f71c6103"
+    },
+    {
+      "file": "export/p-stillen/es-ES/APP_IPHONE_67/05-erinnerungen.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1321889,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/05-erinnerungen.png",
+      "captureSha256": "8c0db3a430af244b1f484d3ddab20106c6adb470cf81aeb99ba4c400918ad024"
+    },
+    {
+      "file": "export/p-stillen/es-ES/APP_IPHONE_67/06-schwangerschaft.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1235677,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/04-schwangerschaft.png",
+      "captureSha256": "284d70ec58e50b765f187bfce614ce76f2cba777ef4cb8eb9137365e88973e2d"
+    },
+    {
+      "file": "export/p-stillen/es-ES/APP_IPHONE_67/07-babywetter.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1174181,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/07-babywetter.png",
+      "captureSha256": "1bd85f50e2871aafd8c31398d5f890e029ff0e489091a6ceda984098edbd05c5"
+    },
+    {
+      "file": "export/t1-gemeinsam/de-DE/APP_IPAD_PRO_3GEN_129/01-gemeinsam.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 2042562,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/ipad/02-gemeinsam.png",
+      "captureSha256": "467009b80ad927c1ea73ba42cf65c15b30d0712bdd085b1df3d964030418c9af"
+    },
+    {
+      "file": "export/t1-gemeinsam/de-DE/APP_IPAD_PRO_3GEN_129/02-mahlzeiten.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1487294,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/ipad/01-mahlzeiten.png",
+      "captureSha256": "9dde10138ee12cf4a4499c8ef96cad0dce5ec203c658b73bcf5f8e8314c30962"
+    },
+    {
+      "file": "export/t1-gemeinsam/de-DE/APP_IPAD_PRO_3GEN_129/03-familienalltag.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 2436567,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/ipad/06-familienalltag.png",
+      "captureSha256": "81020859b74746247571db0d537296036f29d3c8e01b94398729749002a94fb9"
+    },
+    {
+      "file": "export/t1-gemeinsam/de-DE/APP_IPAD_PRO_3GEN_129/04-schlaf.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1772254,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/ipad/03-schlaf.png",
+      "captureSha256": "d8e1217e64da26b0c4d0da1fb576936b8248078b9880723abf141d4d64a96314"
+    },
+    {
+      "file": "export/t1-gemeinsam/de-DE/APP_IPAD_PRO_3GEN_129/05-schwangerschaft.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1781488,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/ipad/04-schwangerschaft.png",
+      "captureSha256": "d08078cb56c0c375708f5223238bfd40c32336d691e48fa54ce85d6bfecf83c6"
+    },
+    {
+      "file": "export/t1-gemeinsam/de-DE/APP_IPAD_PRO_3GEN_129/06-erinnerungen.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1775193,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/ipad/05-erinnerungen.png",
+      "captureSha256": "3cb1b82d06f0894a163916fdbd735752f154b8764a50591f38ce0fa5bf132089"
+    },
+    {
+      "file": "export/t1-gemeinsam/de-DE/APP_IPAD_PRO_3GEN_129/07-babywetter.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1549335,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/ipad/07-babywetter.png",
+      "captureSha256": "72eca36d93060b7128fd2c8177ca84e98ef90dcb80d998b3ca986fcf9b10bea7"
+    },
+    {
+      "file": "export/t1-gemeinsam/de-DE/APP_IPHONE_65/01-gemeinsam.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1492329,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/02-gemeinsam.png",
+      "captureSha256": "e5f9575ba0b029db34b77d12b2025abe59017bb96c0fdb19562157a6d28a7ddb"
+    },
+    {
+      "file": "export/t1-gemeinsam/de-DE/APP_IPHONE_65/02-mahlzeiten.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1004836,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/01-mahlzeiten.png",
+      "captureSha256": "5f169c99f1351ab773340acec7b4601a0c914f26c55ec4fea23cf0666019e41f"
+    },
+    {
+      "file": "export/t1-gemeinsam/de-DE/APP_IPHONE_65/03-familienalltag.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1433176,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/06-familienalltag.png",
+      "captureSha256": "d85fb3a8bed942f5b177323a2057fcbae7b62289f50422edd052c52fd7c388f7"
+    },
+    {
+      "file": "export/t1-gemeinsam/de-DE/APP_IPHONE_65/04-schlaf.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1296461,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/03-schlaf.png",
+      "captureSha256": "a2f28a2f457e1cc0929572661a32c55c5614e8187603a344a6b6c3e7c967d19c"
+    },
+    {
+      "file": "export/t1-gemeinsam/de-DE/APP_IPHONE_65/05-schwangerschaft.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1084350,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/04-schwangerschaft.png",
+      "captureSha256": "b605a6136307fb32de896faa549e6991464c8df0df2a8d2143c480dc4ce7510a"
+    },
+    {
+      "file": "export/t1-gemeinsam/de-DE/APP_IPHONE_65/06-erinnerungen.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1249657,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/05-erinnerungen.png",
+      "captureSha256": "cb5e32362ad747733e7d943e0cf63a55cdebd16f350a0801c779f3f572745dc5"
+    },
+    {
+      "file": "export/t1-gemeinsam/de-DE/APP_IPHONE_65/07-babywetter.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1220151,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/07-babywetter.png",
+      "captureSha256": "9fba8838d9a9a05be5cf96f85adfcf49e39485dfdb3ac5b3625442009d4441b9"
+    },
+    {
+      "file": "export/t1-gemeinsam/de-DE/APP_IPHONE_67/01-gemeinsam.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1557833,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/02-gemeinsam.png",
+      "captureSha256": "e5f9575ba0b029db34b77d12b2025abe59017bb96c0fdb19562157a6d28a7ddb"
+    },
+    {
+      "file": "export/t1-gemeinsam/de-DE/APP_IPHONE_67/02-mahlzeiten.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1047359,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/01-mahlzeiten.png",
+      "captureSha256": "5f169c99f1351ab773340acec7b4601a0c914f26c55ec4fea23cf0666019e41f"
+    },
+    {
+      "file": "export/t1-gemeinsam/de-DE/APP_IPHONE_67/03-familienalltag.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1493101,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/06-familienalltag.png",
+      "captureSha256": "d85fb3a8bed942f5b177323a2057fcbae7b62289f50422edd052c52fd7c388f7"
+    },
+    {
+      "file": "export/t1-gemeinsam/de-DE/APP_IPHONE_67/04-schlaf.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1351518,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/03-schlaf.png",
+      "captureSha256": "a2f28a2f457e1cc0929572661a32c55c5614e8187603a344a6b6c3e7c967d19c"
+    },
+    {
+      "file": "export/t1-gemeinsam/de-DE/APP_IPHONE_67/05-schwangerschaft.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1126342,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/04-schwangerschaft.png",
+      "captureSha256": "b605a6136307fb32de896faa549e6991464c8df0df2a8d2143c480dc4ce7510a"
+    },
+    {
+      "file": "export/t1-gemeinsam/de-DE/APP_IPHONE_67/06-erinnerungen.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1302772,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/05-erinnerungen.png",
+      "captureSha256": "cb5e32362ad747733e7d943e0cf63a55cdebd16f350a0801c779f3f572745dc5"
+    },
+    {
+      "file": "export/t1-gemeinsam/de-DE/APP_IPHONE_67/07-babywetter.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1272708,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/07-babywetter.png",
+      "captureSha256": "9fba8838d9a9a05be5cf96f85adfcf49e39485dfdb3ac5b3625442009d4441b9"
+    },
+    {
+      "file": "export/t1-gemeinsam/en-US/APP_IPAD_PRO_3GEN_129/01-gemeinsam.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 2043628,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/ipad/02-gemeinsam.png",
+      "captureSha256": "03cb9dba020d5f937c7489fdaa856e52150b47f1e33e3a9bdd19f403c54b4d03"
+    },
+    {
+      "file": "export/t1-gemeinsam/en-US/APP_IPAD_PRO_3GEN_129/02-mahlzeiten.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1470263,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/ipad/01-mahlzeiten.png",
+      "captureSha256": "f3ca7c80a132a6f1cbe848f45ffb6603975bd668c721404fb83388c19b11e977"
+    },
+    {
+      "file": "export/t1-gemeinsam/en-US/APP_IPAD_PRO_3GEN_129/03-familienalltag.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 2427370,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/ipad/06-familienalltag.png",
+      "captureSha256": "33efeaa7b3197219aa4b5e7dda3b17bb6e8450686a716e513c6f4250692c9ec5"
+    },
+    {
+      "file": "export/t1-gemeinsam/en-US/APP_IPAD_PRO_3GEN_129/04-schlaf.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1768541,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/ipad/03-schlaf.png",
+      "captureSha256": "0c3656f4f5891a4f93ca7b1cb8a791054f756a01c80245e6725634cfe86eca91"
+    },
+    {
+      "file": "export/t1-gemeinsam/en-US/APP_IPAD_PRO_3GEN_129/05-schwangerschaft.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1767145,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/ipad/04-schwangerschaft.png",
+      "captureSha256": "b2d6bb505462400c518ee9f19c528c1fc6ee2e12c6d5b0405095759d2da8a1ba"
+    },
+    {
+      "file": "export/t1-gemeinsam/en-US/APP_IPAD_PRO_3GEN_129/06-erinnerungen.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1762591,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/ipad/05-erinnerungen.png",
+      "captureSha256": "58eb7c5a0440de70a0d4628cc8b85cb59393accbe1a9e1946fda92009912068d"
+    },
+    {
+      "file": "export/t1-gemeinsam/en-US/APP_IPAD_PRO_3GEN_129/07-babywetter.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1373878,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/ipad/07-babywetter.png",
+      "captureSha256": "67b4a5589605f158f6fc9a4a1c66bdfae0fa7181bcca60de0e72972b15daf795"
+    },
+    {
+      "file": "export/t1-gemeinsam/en-US/APP_IPHONE_65/01-gemeinsam.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1494308,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/02-gemeinsam.png",
+      "captureSha256": "d5c1fa545351dfaa8ba6e854bbab8fc85d6ff4a545a2b7386623c111da51b52e"
+    },
+    {
+      "file": "export/t1-gemeinsam/en-US/APP_IPHONE_65/02-mahlzeiten.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 993529,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/01-mahlzeiten.png",
+      "captureSha256": "6772c9e9bfff7871384b8d0f6c13df1ed9b5d146a4e075296b101019d93b905c"
+    },
+    {
+      "file": "export/t1-gemeinsam/en-US/APP_IPHONE_65/03-familienalltag.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1445755,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/06-familienalltag.png",
+      "captureSha256": "5d469735f7eb74a8c42568cbf767158831b5e8514276858e230d664f0bbee42a"
+    },
+    {
+      "file": "export/t1-gemeinsam/en-US/APP_IPHONE_65/04-schlaf.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1312280,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/03-schlaf.png",
+      "captureSha256": "13d38e07bcf7de572e9eec190f2fa773deb3695a637efd520b40e7ca3faf402d"
+    },
+    {
+      "file": "export/t1-gemeinsam/en-US/APP_IPHONE_65/05-schwangerschaft.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1077466,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/04-schwangerschaft.png",
+      "captureSha256": "a31a8f5ae2215814b250a82a0fe8d0173644315760c6338dc72a9bb8ea443fb6"
+    },
+    {
+      "file": "export/t1-gemeinsam/en-US/APP_IPHONE_65/06-erinnerungen.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1242910,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/05-erinnerungen.png",
+      "captureSha256": "eecc7656cadf6533e3e8b603a3008ee3a26e4313b1d79892045881c068e1fa03"
+    },
+    {
+      "file": "export/t1-gemeinsam/en-US/APP_IPHONE_65/07-babywetter.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1163472,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/07-babywetter.png",
+      "captureSha256": "55676a904cfe9a0a1d011a7a1ef0ae8b2af002512f09c4f0298f646d72714c5f"
+    },
+    {
+      "file": "export/t1-gemeinsam/en-US/APP_IPHONE_67/01-gemeinsam.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1558733,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/02-gemeinsam.png",
+      "captureSha256": "d5c1fa545351dfaa8ba6e854bbab8fc85d6ff4a545a2b7386623c111da51b52e"
+    },
+    {
+      "file": "export/t1-gemeinsam/en-US/APP_IPHONE_67/02-mahlzeiten.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1036589,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/01-mahlzeiten.png",
+      "captureSha256": "6772c9e9bfff7871384b8d0f6c13df1ed9b5d146a4e075296b101019d93b905c"
+    },
+    {
+      "file": "export/t1-gemeinsam/en-US/APP_IPHONE_67/03-familienalltag.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1505387,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/06-familienalltag.png",
+      "captureSha256": "5d469735f7eb74a8c42568cbf767158831b5e8514276858e230d664f0bbee42a"
+    },
+    {
+      "file": "export/t1-gemeinsam/en-US/APP_IPHONE_67/04-schlaf.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1368280,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/03-schlaf.png",
+      "captureSha256": "13d38e07bcf7de572e9eec190f2fa773deb3695a637efd520b40e7ca3faf402d"
+    },
+    {
+      "file": "export/t1-gemeinsam/en-US/APP_IPHONE_67/05-schwangerschaft.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1121425,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/04-schwangerschaft.png",
+      "captureSha256": "a31a8f5ae2215814b250a82a0fe8d0173644315760c6338dc72a9bb8ea443fb6"
+    },
+    {
+      "file": "export/t1-gemeinsam/en-US/APP_IPHONE_67/06-erinnerungen.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1295926,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/05-erinnerungen.png",
+      "captureSha256": "eecc7656cadf6533e3e8b603a3008ee3a26e4313b1d79892045881c068e1fa03"
+    },
+    {
+      "file": "export/t1-gemeinsam/en-US/APP_IPHONE_67/07-babywetter.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1212846,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/07-babywetter.png",
+      "captureSha256": "55676a904cfe9a0a1d011a7a1ef0ae8b2af002512f09c4f0298f646d72714c5f"
+    },
+    {
+      "file": "export/t1-gemeinsam/es-ES/APP_IPAD_PRO_3GEN_129/01-gemeinsam.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 2047612,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/ipad/02-gemeinsam.png",
+      "captureSha256": "3f06a1f4a87ecc3895e6488c52a308f22c07fbcff72acc4f490bc3462d317ac3"
+    },
+    {
+      "file": "export/t1-gemeinsam/es-ES/APP_IPAD_PRO_3GEN_129/02-mahlzeiten.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1495029,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/ipad/01-mahlzeiten.png",
+      "captureSha256": "baa0d09dc4e963a0f3cfea3540212d3402ae6373d8c7d1431ce33f192729fc8f"
+    },
+    {
+      "file": "export/t1-gemeinsam/es-ES/APP_IPAD_PRO_3GEN_129/03-familienalltag.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 2428777,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/ipad/06-familienalltag.png",
+      "captureSha256": "73665468804fd062617fa24e50eba198ebe299490bca5f59641988fbc62d7810"
+    },
+    {
+      "file": "export/t1-gemeinsam/es-ES/APP_IPAD_PRO_3GEN_129/04-schlaf.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1972581,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/ipad/03-schlaf.png",
+      "captureSha256": "a187256ea06dd3fc5f86ca7bce16efcfb297a1e3ae62a64d3972f0e60b017156"
+    },
+    {
+      "file": "export/t1-gemeinsam/es-ES/APP_IPAD_PRO_3GEN_129/05-schwangerschaft.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1776163,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/ipad/04-schwangerschaft.png",
+      "captureSha256": "ab4c1461c05f618dfd36cdb987d363b5d4fd52f025601fd8d953c4177b9fb48c"
+    },
+    {
+      "file": "export/t1-gemeinsam/es-ES/APP_IPAD_PRO_3GEN_129/06-erinnerungen.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1775738,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/ipad/05-erinnerungen.png",
+      "captureSha256": "2db6d114c8970e1670f20b8b1fb411e391458668cb5580a72f2a8978a1ffb1c5"
+    },
+    {
+      "file": "export/t1-gemeinsam/es-ES/APP_IPAD_PRO_3GEN_129/07-babywetter.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1560516,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/ipad/07-babywetter.png",
+      "captureSha256": "279a66274acbe1cdebfee2a24c63b8808aea7e940ed6d5c39afb3e647099bad2"
+    },
+    {
+      "file": "export/t1-gemeinsam/es-ES/APP_IPHONE_65/01-gemeinsam.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1494772,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/02-gemeinsam.png",
+      "captureSha256": "a024a0dc1b28d724377741dcb34111e017c14724c464dacb7e73ac9786d1fc92"
+    },
+    {
+      "file": "export/t1-gemeinsam/es-ES/APP_IPHONE_65/02-mahlzeiten.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 996265,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/01-mahlzeiten.png",
+      "captureSha256": "13975fb1e30b37e9f007f4d8a057fd06a823ebd249dad216dfcebe34d09afc50"
+    },
+    {
+      "file": "export/t1-gemeinsam/es-ES/APP_IPHONE_65/03-familienalltag.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1422986,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/06-familienalltag.png",
+      "captureSha256": "ab7160b10195afda7bdcdceb2a4e7d95f486020f76d69aed66c3a383f71c6103"
+    },
+    {
+      "file": "export/t1-gemeinsam/es-ES/APP_IPHONE_65/04-schlaf.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1278200,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/03-schlaf.png",
+      "captureSha256": "08e85f031709f69a5939abaee7724acac2dd40452622c73d42ee96103053ef6d"
+    },
+    {
+      "file": "export/t1-gemeinsam/es-ES/APP_IPHONE_65/05-schwangerschaft.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1186574,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/04-schwangerschaft.png",
+      "captureSha256": "284d70ec58e50b765f187bfce614ce76f2cba777ef4cb8eb9137365e88973e2d"
+    },
+    {
+      "file": "export/t1-gemeinsam/es-ES/APP_IPHONE_65/06-erinnerungen.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1265838,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/05-erinnerungen.png",
+      "captureSha256": "8c0db3a430af244b1f484d3ddab20106c6adb470cf81aeb99ba4c400918ad024"
+    },
+    {
+      "file": "export/t1-gemeinsam/es-ES/APP_IPHONE_65/07-babywetter.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1122530,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/07-babywetter.png",
+      "captureSha256": "1bd85f50e2871aafd8c31398d5f890e029ff0e489091a6ceda984098edbd05c5"
+    },
+    {
+      "file": "export/t1-gemeinsam/es-ES/APP_IPHONE_67/01-gemeinsam.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1561535,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/02-gemeinsam.png",
+      "captureSha256": "a024a0dc1b28d724377741dcb34111e017c14724c464dacb7e73ac9786d1fc92"
+    },
+    {
+      "file": "export/t1-gemeinsam/es-ES/APP_IPHONE_67/02-mahlzeiten.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1038421,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/01-mahlzeiten.png",
+      "captureSha256": "13975fb1e30b37e9f007f4d8a057fd06a823ebd249dad216dfcebe34d09afc50"
+    },
+    {
+      "file": "export/t1-gemeinsam/es-ES/APP_IPHONE_67/03-familienalltag.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1483233,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/06-familienalltag.png",
+      "captureSha256": "ab7160b10195afda7bdcdceb2a4e7d95f486020f76d69aed66c3a383f71c6103"
+    },
+    {
+      "file": "export/t1-gemeinsam/es-ES/APP_IPHONE_67/04-schlaf.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1331654,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/03-schlaf.png",
+      "captureSha256": "08e85f031709f69a5939abaee7724acac2dd40452622c73d42ee96103053ef6d"
+    },
+    {
+      "file": "export/t1-gemeinsam/es-ES/APP_IPHONE_67/05-schwangerschaft.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1235677,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/04-schwangerschaft.png",
+      "captureSha256": "284d70ec58e50b765f187bfce614ce76f2cba777ef4cb8eb9137365e88973e2d"
+    },
+    {
+      "file": "export/t1-gemeinsam/es-ES/APP_IPHONE_67/06-erinnerungen.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1321889,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/05-erinnerungen.png",
+      "captureSha256": "8c0db3a430af244b1f484d3ddab20106c6adb470cf81aeb99ba4c400918ad024"
+    },
+    {
+      "file": "export/t1-gemeinsam/es-ES/APP_IPHONE_67/07-babywetter.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1174181,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/07-babywetter.png",
+      "captureSha256": "1bd85f50e2871aafd8c31398d5f890e029ff0e489091a6ceda984098edbd05c5"
+    },
+    {
+      "file": "export/t4-kraeftig/de-DE/APP_IPAD_PRO_3GEN_129/01-mahlzeiten.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1468647,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/ipad/01-mahlzeiten.png",
+      "captureSha256": "9dde10138ee12cf4a4499c8ef96cad0dce5ec203c658b73bcf5f8e8314c30962"
+    },
+    {
+      "file": "export/t4-kraeftig/de-DE/APP_IPAD_PRO_3GEN_129/02-gemeinsam.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 2035257,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/ipad/02-gemeinsam.png",
+      "captureSha256": "467009b80ad927c1ea73ba42cf65c15b30d0712bdd085b1df3d964030418c9af"
+    },
+    {
+      "file": "export/t4-kraeftig/de-DE/APP_IPAD_PRO_3GEN_129/03-schlaf.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1763111,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/ipad/03-schlaf.png",
+      "captureSha256": "d8e1217e64da26b0c4d0da1fb576936b8248078b9880723abf141d4d64a96314"
+    },
+    {
+      "file": "export/t4-kraeftig/de-DE/APP_IPAD_PRO_3GEN_129/04-schwangerschaft.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1770408,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/ipad/04-schwangerschaft.png",
+      "captureSha256": "d08078cb56c0c375708f5223238bfd40c32336d691e48fa54ce85d6bfecf83c6"
+    },
+    {
+      "file": "export/t4-kraeftig/de-DE/APP_IPAD_PRO_3GEN_129/05-erinnerungen.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1763300,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/ipad/05-erinnerungen.png",
+      "captureSha256": "3cb1b82d06f0894a163916fdbd735752f154b8764a50591f38ce0fa5bf132089"
+    },
+    {
+      "file": "export/t4-kraeftig/de-DE/APP_IPAD_PRO_3GEN_129/06-familienalltag.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 2422913,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/ipad/06-familienalltag.png",
+      "captureSha256": "81020859b74746247571db0d537296036f29d3c8e01b94398729749002a94fb9"
+    },
+    {
+      "file": "export/t4-kraeftig/de-DE/APP_IPAD_PRO_3GEN_129/07-babywetter.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1540368,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/ipad/07-babywetter.png",
+      "captureSha256": "72eca36d93060b7128fd2c8177ca84e98ef90dcb80d998b3ca986fcf9b10bea7"
+    },
+    {
+      "file": "export/t4-kraeftig/de-DE/APP_IPHONE_65/01-mahlzeiten.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 966827,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/01-mahlzeiten.png",
+      "captureSha256": "5f169c99f1351ab773340acec7b4601a0c914f26c55ec4fea23cf0666019e41f"
+    },
+    {
+      "file": "export/t4-kraeftig/de-DE/APP_IPHONE_65/02-gemeinsam.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1462605,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/02-gemeinsam.png",
+      "captureSha256": "e5f9575ba0b029db34b77d12b2025abe59017bb96c0fdb19562157a6d28a7ddb"
+    },
+    {
+      "file": "export/t4-kraeftig/de-DE/APP_IPHONE_65/03-schlaf.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1260986,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/03-schlaf.png",
+      "captureSha256": "a2f28a2f457e1cc0929572661a32c55c5614e8187603a344a6b6c3e7c967d19c"
+    },
+    {
+      "file": "export/t4-kraeftig/de-DE/APP_IPHONE_65/04-schwangerschaft.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1051266,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/04-schwangerschaft.png",
+      "captureSha256": "b605a6136307fb32de896faa549e6991464c8df0df2a8d2143c480dc4ce7510a"
+    },
+    {
+      "file": "export/t4-kraeftig/de-DE/APP_IPHONE_65/05-erinnerungen.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1218766,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/05-erinnerungen.png",
+      "captureSha256": "cb5e32362ad747733e7d943e0cf63a55cdebd16f350a0801c779f3f572745dc5"
+    },
+    {
+      "file": "export/t4-kraeftig/de-DE/APP_IPHONE_65/06-familienalltag.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1393236,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/06-familienalltag.png",
+      "captureSha256": "d85fb3a8bed942f5b177323a2057fcbae7b62289f50422edd052c52fd7c388f7"
+    },
+    {
+      "file": "export/t4-kraeftig/de-DE/APP_IPHONE_65/07-babywetter.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1186792,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/07-babywetter.png",
+      "captureSha256": "9fba8838d9a9a05be5cf96f85adfcf49e39485dfdb3ac5b3625442009d4441b9"
+    },
+    {
+      "file": "export/t4-kraeftig/de-DE/APP_IPHONE_67/01-mahlzeiten.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1001803,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/01-mahlzeiten.png",
+      "captureSha256": "5f169c99f1351ab773340acec7b4601a0c914f26c55ec4fea23cf0666019e41f"
+    },
+    {
+      "file": "export/t4-kraeftig/de-DE/APP_IPHONE_67/02-gemeinsam.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1519798,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/02-gemeinsam.png",
+      "captureSha256": "e5f9575ba0b029db34b77d12b2025abe59017bb96c0fdb19562157a6d28a7ddb"
+    },
+    {
+      "file": "export/t4-kraeftig/de-DE/APP_IPHONE_67/03-schlaf.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1309628,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/03-schlaf.png",
+      "captureSha256": "a2f28a2f457e1cc0929572661a32c55c5614e8187603a344a6b6c3e7c967d19c"
+    },
+    {
+      "file": "export/t4-kraeftig/de-DE/APP_IPHONE_67/04-schwangerschaft.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1085341,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/04-schwangerschaft.png",
+      "captureSha256": "b605a6136307fb32de896faa549e6991464c8df0df2a8d2143c480dc4ce7510a"
+    },
+    {
+      "file": "export/t4-kraeftig/de-DE/APP_IPHONE_67/05-erinnerungen.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1263253,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/05-erinnerungen.png",
+      "captureSha256": "cb5e32362ad747733e7d943e0cf63a55cdebd16f350a0801c779f3f572745dc5"
+    },
+    {
+      "file": "export/t4-kraeftig/de-DE/APP_IPHONE_67/06-familienalltag.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1447728,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/06-familienalltag.png",
+      "captureSha256": "d85fb3a8bed942f5b177323a2057fcbae7b62289f50422edd052c52fd7c388f7"
+    },
+    {
+      "file": "export/t4-kraeftig/de-DE/APP_IPHONE_67/07-babywetter.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1231865,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/07-babywetter.png",
+      "captureSha256": "9fba8838d9a9a05be5cf96f85adfcf49e39485dfdb3ac5b3625442009d4441b9"
+    },
+    {
+      "file": "export/t4-kraeftig/en-US/APP_IPAD_PRO_3GEN_129/01-mahlzeiten.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1454385,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/ipad/01-mahlzeiten.png",
+      "captureSha256": "f3ca7c80a132a6f1cbe848f45ffb6603975bd668c721404fb83388c19b11e977"
+    },
+    {
+      "file": "export/t4-kraeftig/en-US/APP_IPAD_PRO_3GEN_129/02-gemeinsam.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 2032440,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/ipad/02-gemeinsam.png",
+      "captureSha256": "03cb9dba020d5f937c7489fdaa856e52150b47f1e33e3a9bdd19f403c54b4d03"
+    },
+    {
+      "file": "export/t4-kraeftig/en-US/APP_IPAD_PRO_3GEN_129/03-schlaf.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1755933,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/ipad/03-schlaf.png",
+      "captureSha256": "0c3656f4f5891a4f93ca7b1cb8a791054f756a01c80245e6725634cfe86eca91"
+    },
+    {
+      "file": "export/t4-kraeftig/en-US/APP_IPAD_PRO_3GEN_129/04-schwangerschaft.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1755906,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/ipad/04-schwangerschaft.png",
+      "captureSha256": "b2d6bb505462400c518ee9f19c528c1fc6ee2e12c6d5b0405095759d2da8a1ba"
+    },
+    {
+      "file": "export/t4-kraeftig/en-US/APP_IPAD_PRO_3GEN_129/05-erinnerungen.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1751236,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/ipad/05-erinnerungen.png",
+      "captureSha256": "58eb7c5a0440de70a0d4628cc8b85cb59393accbe1a9e1946fda92009912068d"
+    },
+    {
+      "file": "export/t4-kraeftig/en-US/APP_IPAD_PRO_3GEN_129/06-familienalltag.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 2416031,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/ipad/06-familienalltag.png",
+      "captureSha256": "33efeaa7b3197219aa4b5e7dda3b17bb6e8450686a716e513c6f4250692c9ec5"
+    },
+    {
+      "file": "export/t4-kraeftig/en-US/APP_IPAD_PRO_3GEN_129/07-babywetter.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1361068,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/ipad/07-babywetter.png",
+      "captureSha256": "67b4a5589605f158f6fc9a4a1c66bdfae0fa7181bcca60de0e72972b15daf795"
+    },
+    {
+      "file": "export/t4-kraeftig/en-US/APP_IPHONE_65/01-mahlzeiten.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 957258,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/01-mahlzeiten.png",
+      "captureSha256": "6772c9e9bfff7871384b8d0f6c13df1ed9b5d146a4e075296b101019d93b905c"
+    },
+    {
+      "file": "export/t4-kraeftig/en-US/APP_IPHONE_65/02-gemeinsam.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1462442,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/02-gemeinsam.png",
+      "captureSha256": "d5c1fa545351dfaa8ba6e854bbab8fc85d6ff4a545a2b7386623c111da51b52e"
+    },
+    {
+      "file": "export/t4-kraeftig/en-US/APP_IPHONE_65/03-schlaf.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1276126,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/03-schlaf.png",
+      "captureSha256": "13d38e07bcf7de572e9eec190f2fa773deb3695a637efd520b40e7ca3faf402d"
+    },
+    {
+      "file": "export/t4-kraeftig/en-US/APP_IPHONE_65/04-schwangerschaft.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1044718,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/04-schwangerschaft.png",
+      "captureSha256": "a31a8f5ae2215814b250a82a0fe8d0173644315760c6338dc72a9bb8ea443fb6"
+    },
+    {
+      "file": "export/t4-kraeftig/en-US/APP_IPHONE_65/05-erinnerungen.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1209682,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/05-erinnerungen.png",
+      "captureSha256": "eecc7656cadf6533e3e8b603a3008ee3a26e4313b1d79892045881c068e1fa03"
+    },
+    {
+      "file": "export/t4-kraeftig/en-US/APP_IPHONE_65/06-familienalltag.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1410442,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/06-familienalltag.png",
+      "captureSha256": "5d469735f7eb74a8c42568cbf767158831b5e8514276858e230d664f0bbee42a"
+    },
+    {
+      "file": "export/t4-kraeftig/en-US/APP_IPHONE_65/07-babywetter.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1130852,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/07-babywetter.png",
+      "captureSha256": "55676a904cfe9a0a1d011a7a1ef0ae8b2af002512f09c4f0298f646d72714c5f"
+    },
+    {
+      "file": "export/t4-kraeftig/en-US/APP_IPHONE_67/01-mahlzeiten.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 994210,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/01-mahlzeiten.png",
+      "captureSha256": "6772c9e9bfff7871384b8d0f6c13df1ed9b5d146a4e075296b101019d93b905c"
+    },
+    {
+      "file": "export/t4-kraeftig/en-US/APP_IPHONE_67/02-gemeinsam.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1518003,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/02-gemeinsam.png",
+      "captureSha256": "d5c1fa545351dfaa8ba6e854bbab8fc85d6ff4a545a2b7386623c111da51b52e"
+    },
+    {
+      "file": "export/t4-kraeftig/en-US/APP_IPHONE_67/03-schlaf.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1325560,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/03-schlaf.png",
+      "captureSha256": "13d38e07bcf7de572e9eec190f2fa773deb3695a637efd520b40e7ca3faf402d"
+    },
+    {
+      "file": "export/t4-kraeftig/en-US/APP_IPHONE_67/04-schwangerschaft.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1080313,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/04-schwangerschaft.png",
+      "captureSha256": "a31a8f5ae2215814b250a82a0fe8d0173644315760c6338dc72a9bb8ea443fb6"
+    },
+    {
+      "file": "export/t4-kraeftig/en-US/APP_IPHONE_67/05-erinnerungen.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1257076,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/05-erinnerungen.png",
+      "captureSha256": "eecc7656cadf6533e3e8b603a3008ee3a26e4313b1d79892045881c068e1fa03"
+    },
+    {
+      "file": "export/t4-kraeftig/en-US/APP_IPHONE_67/06-familienalltag.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1462691,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/06-familienalltag.png",
+      "captureSha256": "5d469735f7eb74a8c42568cbf767158831b5e8514276858e230d664f0bbee42a"
+    },
+    {
+      "file": "export/t4-kraeftig/en-US/APP_IPHONE_67/07-babywetter.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1173071,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/07-babywetter.png",
+      "captureSha256": "55676a904cfe9a0a1d011a7a1ef0ae8b2af002512f09c4f0298f646d72714c5f"
+    },
+    {
+      "file": "export/t4-kraeftig/es-ES/APP_IPAD_PRO_3GEN_129/01-mahlzeiten.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1470981,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/ipad/01-mahlzeiten.png",
+      "captureSha256": "baa0d09dc4e963a0f3cfea3540212d3402ae6373d8c7d1431ce33f192729fc8f"
+    },
+    {
+      "file": "export/t4-kraeftig/es-ES/APP_IPAD_PRO_3GEN_129/02-gemeinsam.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 2039709,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/ipad/02-gemeinsam.png",
+      "captureSha256": "3f06a1f4a87ecc3895e6488c52a308f22c07fbcff72acc4f490bc3462d317ac3"
+    },
+    {
+      "file": "export/t4-kraeftig/es-ES/APP_IPAD_PRO_3GEN_129/03-schlaf.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1966774,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/ipad/03-schlaf.png",
+      "captureSha256": "a187256ea06dd3fc5f86ca7bce16efcfb297a1e3ae62a64d3972f0e60b017156"
+    },
+    {
+      "file": "export/t4-kraeftig/es-ES/APP_IPAD_PRO_3GEN_129/04-schwangerschaft.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1764627,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/ipad/04-schwangerschaft.png",
+      "captureSha256": "ab4c1461c05f618dfd36cdb987d363b5d4fd52f025601fd8d953c4177b9fb48c"
+    },
+    {
+      "file": "export/t4-kraeftig/es-ES/APP_IPAD_PRO_3GEN_129/05-erinnerungen.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1763204,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/ipad/05-erinnerungen.png",
+      "captureSha256": "2db6d114c8970e1670f20b8b1fb411e391458668cb5580a72f2a8978a1ffb1c5"
+    },
+    {
+      "file": "export/t4-kraeftig/es-ES/APP_IPAD_PRO_3GEN_129/06-familienalltag.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 2420006,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/ipad/06-familienalltag.png",
+      "captureSha256": "73665468804fd062617fa24e50eba198ebe299490bca5f59641988fbc62d7810"
+    },
+    {
+      "file": "export/t4-kraeftig/es-ES/APP_IPAD_PRO_3GEN_129/07-babywetter.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1549812,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/ipad/07-babywetter.png",
+      "captureSha256": "279a66274acbe1cdebfee2a24c63b8808aea7e940ed6d5c39afb3e647099bad2"
+    },
+    {
+      "file": "export/t4-kraeftig/es-ES/APP_IPHONE_65/01-mahlzeiten.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 955941,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/01-mahlzeiten.png",
+      "captureSha256": "13975fb1e30b37e9f007f4d8a057fd06a823ebd249dad216dfcebe34d09afc50"
+    },
+    {
+      "file": "export/t4-kraeftig/es-ES/APP_IPHONE_65/02-gemeinsam.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1464970,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/02-gemeinsam.png",
+      "captureSha256": "a024a0dc1b28d724377741dcb34111e017c14724c464dacb7e73ac9786d1fc92"
+    },
+    {
+      "file": "export/t4-kraeftig/es-ES/APP_IPHONE_65/03-schlaf.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1247303,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/03-schlaf.png",
+      "captureSha256": "08e85f031709f69a5939abaee7724acac2dd40452622c73d42ee96103053ef6d"
+    },
+    {
+      "file": "export/t4-kraeftig/es-ES/APP_IPHONE_65/04-schwangerschaft.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1152107,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/04-schwangerschaft.png",
+      "captureSha256": "284d70ec58e50b765f187bfce614ce76f2cba777ef4cb8eb9137365e88973e2d"
+    },
+    {
+      "file": "export/t4-kraeftig/es-ES/APP_IPHONE_65/05-erinnerungen.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1233211,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/05-erinnerungen.png",
+      "captureSha256": "8c0db3a430af244b1f484d3ddab20106c6adb470cf81aeb99ba4c400918ad024"
+    },
+    {
+      "file": "export/t4-kraeftig/es-ES/APP_IPHONE_65/06-familienalltag.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1388200,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/06-familienalltag.png",
+      "captureSha256": "ab7160b10195afda7bdcdceb2a4e7d95f486020f76d69aed66c3a383f71c6103"
+    },
+    {
+      "file": "export/t4-kraeftig/es-ES/APP_IPHONE_65/07-babywetter.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1091287,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/07-babywetter.png",
+      "captureSha256": "1bd85f50e2871aafd8c31398d5f890e029ff0e489091a6ceda984098edbd05c5"
+    },
+    {
+      "file": "export/t4-kraeftig/es-ES/APP_IPHONE_67/01-mahlzeiten.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 990661,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/01-mahlzeiten.png",
+      "captureSha256": "13975fb1e30b37e9f007f4d8a057fd06a823ebd249dad216dfcebe34d09afc50"
+    },
+    {
+      "file": "export/t4-kraeftig/es-ES/APP_IPHONE_67/02-gemeinsam.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1523619,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/02-gemeinsam.png",
+      "captureSha256": "a024a0dc1b28d724377741dcb34111e017c14724c464dacb7e73ac9786d1fc92"
+    },
+    {
+      "file": "export/t4-kraeftig/es-ES/APP_IPHONE_67/03-schlaf.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1292787,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/03-schlaf.png",
+      "captureSha256": "08e85f031709f69a5939abaee7724acac2dd40452622c73d42ee96103053ef6d"
+    },
+    {
+      "file": "export/t4-kraeftig/es-ES/APP_IPHONE_67/04-schwangerschaft.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1194353,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/04-schwangerschaft.png",
+      "captureSha256": "284d70ec58e50b765f187bfce614ce76f2cba777ef4cb8eb9137365e88973e2d"
+    },
+    {
+      "file": "export/t4-kraeftig/es-ES/APP_IPHONE_67/05-erinnerungen.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1282208,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/05-erinnerungen.png",
+      "captureSha256": "8c0db3a430af244b1f484d3ddab20106c6adb470cf81aeb99ba4c400918ad024"
+    },
+    {
+      "file": "export/t4-kraeftig/es-ES/APP_IPHONE_67/06-familienalltag.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1441403,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/06-familienalltag.png",
+      "captureSha256": "ab7160b10195afda7bdcdceb2a4e7d95f486020f76d69aed66c3a383f71c6103"
+    },
+    {
+      "file": "export/t4-kraeftig/es-ES/APP_IPHONE_67/07-babywetter.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1132538,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/07-babywetter.png",
+      "captureSha256": "1bd85f50e2871aafd8c31398d5f890e029ff0e489091a6ceda984098edbd05c5"
+    },
+    {
+      "file": "export/t6-emotion/de-DE/APP_IPAD_PRO_3GEN_129/01-mahlzeiten.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1486663,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/ipad/01-mahlzeiten.png",
+      "captureSha256": "9dde10138ee12cf4a4499c8ef96cad0dce5ec203c658b73bcf5f8e8314c30962"
+    },
+    {
+      "file": "export/t6-emotion/de-DE/APP_IPAD_PRO_3GEN_129/02-gemeinsam.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 2047689,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/ipad/02-gemeinsam.png",
+      "captureSha256": "467009b80ad927c1ea73ba42cf65c15b30d0712bdd085b1df3d964030418c9af"
+    },
+    {
+      "file": "export/t6-emotion/de-DE/APP_IPAD_PRO_3GEN_129/03-schwangerschaft.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1788221,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/ipad/04-schwangerschaft.png",
+      "captureSha256": "d08078cb56c0c375708f5223238bfd40c32336d691e48fa54ce85d6bfecf83c6"
+    },
+    {
+      "file": "export/t6-emotion/de-DE/APP_IPAD_PRO_3GEN_129/04-schlaf.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1766889,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/ipad/03-schlaf.png",
+      "captureSha256": "d8e1217e64da26b0c4d0da1fb576936b8248078b9880723abf141d4d64a96314"
+    },
+    {
+      "file": "export/t6-emotion/de-DE/APP_IPAD_PRO_3GEN_129/05-erinnerungen.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1775193,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/ipad/05-erinnerungen.png",
+      "captureSha256": "3cb1b82d06f0894a163916fdbd735752f154b8764a50591f38ce0fa5bf132089"
+    },
+    {
+      "file": "export/t6-emotion/de-DE/APP_IPAD_PRO_3GEN_129/06-familienalltag.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 2423797,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/ipad/06-familienalltag.png",
+      "captureSha256": "81020859b74746247571db0d537296036f29d3c8e01b94398729749002a94fb9"
+    },
+    {
+      "file": "export/t6-emotion/de-DE/APP_IPAD_PRO_3GEN_129/07-babywetter.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1549335,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/ipad/07-babywetter.png",
+      "captureSha256": "72eca36d93060b7128fd2c8177ca84e98ef90dcb80d998b3ca986fcf9b10bea7"
+    },
+    {
+      "file": "export/t6-emotion/de-DE/APP_IPHONE_65/01-mahlzeiten.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1004073,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/01-mahlzeiten.png",
+      "captureSha256": "5f169c99f1351ab773340acec7b4601a0c914f26c55ec4fea23cf0666019e41f"
+    },
+    {
+      "file": "export/t6-emotion/de-DE/APP_IPHONE_65/02-gemeinsam.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1495504,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/02-gemeinsam.png",
+      "captureSha256": "e5f9575ba0b029db34b77d12b2025abe59017bb96c0fdb19562157a6d28a7ddb"
+    },
+    {
+      "file": "export/t6-emotion/de-DE/APP_IPHONE_65/03-schwangerschaft.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1088261,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/04-schwangerschaft.png",
+      "captureSha256": "b605a6136307fb32de896faa549e6991464c8df0df2a8d2143c480dc4ce7510a"
+    },
+    {
+      "file": "export/t6-emotion/de-DE/APP_IPHONE_65/04-schlaf.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1290470,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/03-schlaf.png",
+      "captureSha256": "a2f28a2f457e1cc0929572661a32c55c5614e8187603a344a6b6c3e7c967d19c"
+    },
+    {
+      "file": "export/t6-emotion/de-DE/APP_IPHONE_65/05-erinnerungen.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1249657,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/05-erinnerungen.png",
+      "captureSha256": "cb5e32362ad747733e7d943e0cf63a55cdebd16f350a0801c779f3f572745dc5"
+    },
+    {
+      "file": "export/t6-emotion/de-DE/APP_IPHONE_65/06-familienalltag.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1425509,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/06-familienalltag.png",
+      "captureSha256": "d85fb3a8bed942f5b177323a2057fcbae7b62289f50422edd052c52fd7c388f7"
+    },
+    {
+      "file": "export/t6-emotion/de-DE/APP_IPHONE_65/07-babywetter.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1219194,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/07-babywetter.png",
+      "captureSha256": "9fba8838d9a9a05be5cf96f85adfcf49e39485dfdb3ac5b3625442009d4441b9"
+    },
+    {
+      "file": "export/t6-emotion/de-DE/APP_IPHONE_67/01-mahlzeiten.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1045286,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/01-mahlzeiten.png",
+      "captureSha256": "5f169c99f1351ab773340acec7b4601a0c914f26c55ec4fea23cf0666019e41f"
+    },
+    {
+      "file": "export/t6-emotion/de-DE/APP_IPHONE_67/02-gemeinsam.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1561414,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/02-gemeinsam.png",
+      "captureSha256": "e5f9575ba0b029db34b77d12b2025abe59017bb96c0fdb19562157a6d28a7ddb"
+    },
+    {
+      "file": "export/t6-emotion/de-DE/APP_IPHONE_67/03-schwangerschaft.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1132674,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/04-schwangerschaft.png",
+      "captureSha256": "b605a6136307fb32de896faa549e6991464c8df0df2a8d2143c480dc4ce7510a"
+    },
+    {
+      "file": "export/t6-emotion/de-DE/APP_IPHONE_67/04-schlaf.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1345420,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/03-schlaf.png",
+      "captureSha256": "a2f28a2f457e1cc0929572661a32c55c5614e8187603a344a6b6c3e7c967d19c"
+    },
+    {
+      "file": "export/t6-emotion/de-DE/APP_IPHONE_67/05-erinnerungen.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1302772,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/05-erinnerungen.png",
+      "captureSha256": "cb5e32362ad747733e7d943e0cf63a55cdebd16f350a0801c779f3f572745dc5"
+    },
+    {
+      "file": "export/t6-emotion/de-DE/APP_IPHONE_67/06-familienalltag.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1486630,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/06-familienalltag.png",
+      "captureSha256": "d85fb3a8bed942f5b177323a2057fcbae7b62289f50422edd052c52fd7c388f7"
+    },
+    {
+      "file": "export/t6-emotion/de-DE/APP_IPHONE_67/07-babywetter.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1272708,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/07-babywetter.png",
+      "captureSha256": "9fba8838d9a9a05be5cf96f85adfcf49e39485dfdb3ac5b3625442009d4441b9"
+    },
+    {
+      "file": "export/t6-emotion/en-US/APP_IPAD_PRO_3GEN_129/01-mahlzeiten.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1470664,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/ipad/01-mahlzeiten.png",
+      "captureSha256": "f3ca7c80a132a6f1cbe848f45ffb6603975bd668c721404fb83388c19b11e977"
+    },
+    {
+      "file": "export/t6-emotion/en-US/APP_IPAD_PRO_3GEN_129/02-gemeinsam.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 2047120,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/ipad/02-gemeinsam.png",
+      "captureSha256": "03cb9dba020d5f937c7489fdaa856e52150b47f1e33e3a9bdd19f403c54b4d03"
+    },
+    {
+      "file": "export/t6-emotion/en-US/APP_IPAD_PRO_3GEN_129/03-schwangerschaft.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1772343,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/ipad/04-schwangerschaft.png",
+      "captureSha256": "b2d6bb505462400c518ee9f19c528c1fc6ee2e12c6d5b0405095759d2da8a1ba"
+    },
+    {
+      "file": "export/t6-emotion/en-US/APP_IPAD_PRO_3GEN_129/04-schlaf.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1761442,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/ipad/03-schlaf.png",
+      "captureSha256": "0c3656f4f5891a4f93ca7b1cb8a791054f756a01c80245e6725634cfe86eca91"
+    },
+    {
+      "file": "export/t6-emotion/en-US/APP_IPAD_PRO_3GEN_129/05-erinnerungen.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1762591,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/ipad/05-erinnerungen.png",
+      "captureSha256": "58eb7c5a0440de70a0d4628cc8b85cb59393accbe1a9e1946fda92009912068d"
+    },
+    {
+      "file": "export/t6-emotion/en-US/APP_IPAD_PRO_3GEN_129/06-familienalltag.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 2426322,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/ipad/06-familienalltag.png",
+      "captureSha256": "33efeaa7b3197219aa4b5e7dda3b17bb6e8450686a716e513c6f4250692c9ec5"
+    },
+    {
+      "file": "export/t6-emotion/en-US/APP_IPAD_PRO_3GEN_129/07-babywetter.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1373878,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/ipad/07-babywetter.png",
+      "captureSha256": "67b4a5589605f158f6fc9a4a1c66bdfae0fa7181bcca60de0e72972b15daf795"
+    },
+    {
+      "file": "export/t6-emotion/en-US/APP_IPHONE_65/01-mahlzeiten.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 995449,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/01-mahlzeiten.png",
+      "captureSha256": "6772c9e9bfff7871384b8d0f6c13df1ed9b5d146a4e075296b101019d93b905c"
+    },
+    {
+      "file": "export/t6-emotion/en-US/APP_IPHONE_65/02-gemeinsam.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1495231,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/02-gemeinsam.png",
+      "captureSha256": "d5c1fa545351dfaa8ba6e854bbab8fc85d6ff4a545a2b7386623c111da51b52e"
+    },
+    {
+      "file": "export/t6-emotion/en-US/APP_IPHONE_65/03-schwangerschaft.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1079846,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/04-schwangerschaft.png",
+      "captureSha256": "a31a8f5ae2215814b250a82a0fe8d0173644315760c6338dc72a9bb8ea443fb6"
+    },
+    {
+      "file": "export/t6-emotion/en-US/APP_IPHONE_65/04-schlaf.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1306070,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/03-schlaf.png",
+      "captureSha256": "13d38e07bcf7de572e9eec190f2fa773deb3695a637efd520b40e7ca3faf402d"
+    },
+    {
+      "file": "export/t6-emotion/en-US/APP_IPHONE_65/05-erinnerungen.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1242910,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/05-erinnerungen.png",
+      "captureSha256": "eecc7656cadf6533e3e8b603a3008ee3a26e4313b1d79892045881c068e1fa03"
+    },
+    {
+      "file": "export/t6-emotion/en-US/APP_IPHONE_65/06-familienalltag.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1444766,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/06-familienalltag.png",
+      "captureSha256": "5d469735f7eb74a8c42568cbf767158831b5e8514276858e230d664f0bbee42a"
+    },
+    {
+      "file": "export/t6-emotion/en-US/APP_IPHONE_65/07-babywetter.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1162509,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/07-babywetter.png",
+      "captureSha256": "55676a904cfe9a0a1d011a7a1ef0ae8b2af002512f09c4f0298f646d72714c5f"
+    },
+    {
+      "file": "export/t6-emotion/en-US/APP_IPHONE_67/01-mahlzeiten.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1037086,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/01-mahlzeiten.png",
+      "captureSha256": "6772c9e9bfff7871384b8d0f6c13df1ed9b5d146a4e075296b101019d93b905c"
+    },
+    {
+      "file": "export/t6-emotion/en-US/APP_IPHONE_67/02-gemeinsam.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1560624,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/02-gemeinsam.png",
+      "captureSha256": "d5c1fa545351dfaa8ba6e854bbab8fc85d6ff4a545a2b7386623c111da51b52e"
+    },
+    {
+      "file": "export/t6-emotion/en-US/APP_IPHONE_67/03-schwangerschaft.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1123855,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/04-schwangerschaft.png",
+      "captureSha256": "a31a8f5ae2215814b250a82a0fe8d0173644315760c6338dc72a9bb8ea443fb6"
+    },
+    {
+      "file": "export/t6-emotion/en-US/APP_IPHONE_67/04-schlaf.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1364348,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/03-schlaf.png",
+      "captureSha256": "13d38e07bcf7de572e9eec190f2fa773deb3695a637efd520b40e7ca3faf402d"
+    },
+    {
+      "file": "export/t6-emotion/en-US/APP_IPHONE_67/05-erinnerungen.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1295926,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/05-erinnerungen.png",
+      "captureSha256": "eecc7656cadf6533e3e8b603a3008ee3a26e4313b1d79892045881c068e1fa03"
+    },
+    {
+      "file": "export/t6-emotion/en-US/APP_IPHONE_67/06-familienalltag.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1505755,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/06-familienalltag.png",
+      "captureSha256": "5d469735f7eb74a8c42568cbf767158831b5e8514276858e230d664f0bbee42a"
+    },
+    {
+      "file": "export/t6-emotion/en-US/APP_IPHONE_67/07-babywetter.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1212846,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/07-babywetter.png",
+      "captureSha256": "55676a904cfe9a0a1d011a7a1ef0ae8b2af002512f09c4f0298f646d72714c5f"
+    },
+    {
+      "file": "export/t6-emotion/es-ES/APP_IPAD_PRO_3GEN_129/01-mahlzeiten.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1487739,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/ipad/01-mahlzeiten.png",
+      "captureSha256": "baa0d09dc4e963a0f3cfea3540212d3402ae6373d8c7d1431ce33f192729fc8f"
+    },
+    {
+      "file": "export/t6-emotion/es-ES/APP_IPAD_PRO_3GEN_129/02-gemeinsam.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 2048255,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/ipad/02-gemeinsam.png",
+      "captureSha256": "3f06a1f4a87ecc3895e6488c52a308f22c07fbcff72acc4f490bc3462d317ac3"
+    },
+    {
+      "file": "export/t6-emotion/es-ES/APP_IPAD_PRO_3GEN_129/03-schwangerschaft.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1780809,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/ipad/04-schwangerschaft.png",
+      "captureSha256": "ab4c1461c05f618dfd36cdb987d363b5d4fd52f025601fd8d953c4177b9fb48c"
+    },
+    {
+      "file": "export/t6-emotion/es-ES/APP_IPAD_PRO_3GEN_129/04-schlaf.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1974178,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/ipad/03-schlaf.png",
+      "captureSha256": "a187256ea06dd3fc5f86ca7bce16efcfb297a1e3ae62a64d3972f0e60b017156"
+    },
+    {
+      "file": "export/t6-emotion/es-ES/APP_IPAD_PRO_3GEN_129/05-erinnerungen.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1775738,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/ipad/05-erinnerungen.png",
+      "captureSha256": "2db6d114c8970e1670f20b8b1fb411e391458668cb5580a72f2a8978a1ffb1c5"
+    },
+    {
+      "file": "export/t6-emotion/es-ES/APP_IPAD_PRO_3GEN_129/06-familienalltag.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 2423756,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/ipad/06-familienalltag.png",
+      "captureSha256": "73665468804fd062617fa24e50eba198ebe299490bca5f59641988fbc62d7810"
+    },
+    {
+      "file": "export/t6-emotion/es-ES/APP_IPAD_PRO_3GEN_129/07-babywetter.png",
+      "width": 2064,
+      "height": 2752,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1560516,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/ipad/07-babywetter.png",
+      "captureSha256": "279a66274acbe1cdebfee2a24c63b8808aea7e940ed6d5c39afb3e647099bad2"
+    },
+    {
+      "file": "export/t6-emotion/es-ES/APP_IPHONE_65/01-mahlzeiten.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 991984,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/01-mahlzeiten.png",
+      "captureSha256": "13975fb1e30b37e9f007f4d8a057fd06a823ebd249dad216dfcebe34d09afc50"
+    },
+    {
+      "file": "export/t6-emotion/es-ES/APP_IPHONE_65/02-gemeinsam.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1494192,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/02-gemeinsam.png",
+      "captureSha256": "a024a0dc1b28d724377741dcb34111e017c14724c464dacb7e73ac9786d1fc92"
+    },
+    {
+      "file": "export/t6-emotion/es-ES/APP_IPHONE_65/03-schwangerschaft.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1189532,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/04-schwangerschaft.png",
+      "captureSha256": "284d70ec58e50b765f187bfce614ce76f2cba777ef4cb8eb9137365e88973e2d"
+    },
+    {
+      "file": "export/t6-emotion/es-ES/APP_IPHONE_65/04-schlaf.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1279612,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/03-schlaf.png",
+      "captureSha256": "08e85f031709f69a5939abaee7724acac2dd40452622c73d42ee96103053ef6d"
+    },
+    {
+      "file": "export/t6-emotion/es-ES/APP_IPHONE_65/05-erinnerungen.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1265784,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/05-erinnerungen.png",
+      "captureSha256": "8c0db3a430af244b1f484d3ddab20106c6adb470cf81aeb99ba4c400918ad024"
+    },
+    {
+      "file": "export/t6-emotion/es-ES/APP_IPHONE_65/06-familienalltag.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1422441,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/06-familienalltag.png",
+      "captureSha256": "ab7160b10195afda7bdcdceb2a4e7d95f486020f76d69aed66c3a383f71c6103"
+    },
+    {
+      "file": "export/t6-emotion/es-ES/APP_IPHONE_65/07-babywetter.png",
+      "width": 1284,
+      "height": 2778,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1122530,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/07-babywetter.png",
+      "captureSha256": "1bd85f50e2871aafd8c31398d5f890e029ff0e489091a6ceda984098edbd05c5"
+    },
+    {
+      "file": "export/t6-emotion/es-ES/APP_IPHONE_67/01-mahlzeiten.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1034341,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/01-mahlzeiten.png",
+      "captureSha256": "13975fb1e30b37e9f007f4d8a057fd06a823ebd249dad216dfcebe34d09afc50"
+    },
+    {
+      "file": "export/t6-emotion/es-ES/APP_IPHONE_67/02-gemeinsam.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1561677,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/02-gemeinsam.png",
+      "captureSha256": "a024a0dc1b28d724377741dcb34111e017c14724c464dacb7e73ac9786d1fc92"
+    },
+    {
+      "file": "export/t6-emotion/es-ES/APP_IPHONE_67/03-schwangerschaft.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1240093,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/04-schwangerschaft.png",
+      "captureSha256": "284d70ec58e50b765f187bfce614ce76f2cba777ef4cb8eb9137365e88973e2d"
+    },
+    {
+      "file": "export/t6-emotion/es-ES/APP_IPHONE_67/04-schlaf.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1331793,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/03-schlaf.png",
+      "captureSha256": "08e85f031709f69a5939abaee7724acac2dd40452622c73d42ee96103053ef6d"
+    },
+    {
+      "file": "export/t6-emotion/es-ES/APP_IPHONE_67/05-erinnerungen.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1321889,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/05-erinnerungen.png",
+      "captureSha256": "8c0db3a430af244b1f484d3ddab20106c6adb470cf81aeb99ba4c400918ad024"
+    },
+    {
+      "file": "export/t6-emotion/es-ES/APP_IPHONE_67/06-familienalltag.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1482778,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/06-familienalltag.png",
+      "captureSha256": "ab7160b10195afda7bdcdceb2a4e7d95f486020f76d69aed66c3a383f71c6103"
+    },
+    {
+      "file": "export/t6-emotion/es-ES/APP_IPHONE_67/07-babywetter.png",
+      "width": 1320,
+      "height": 2868,
+      "hasAlpha": false,
+      "space": "srgb",
+      "bytes": 1174181,
+      "capture": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/07-babywetter.png",
+      "captureSha256": "1bd85f50e2871aafd8c31398d5f890e029ff0e489091a6ceda984098edbd05c5"
+    }
+  ],
+  "missingCaptures": [],
+  "problems": []
+}

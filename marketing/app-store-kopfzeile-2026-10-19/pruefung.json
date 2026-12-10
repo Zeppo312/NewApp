@@ -1,0 +1,72 @@
+{
+  "generatedAt": "2026-10-19T08:17:58.185Z",
+  "files": [
+    {
+      "file": "lotti-baby-suchergebnisse-de-DE-3840x2560.png",
+      "width": 3840,
+      "height": 2560,
+      "channels": 3,
+      "hasAlpha": false,
+      "space": "srgb",
+      "sha256": "e34514c7e4b4d8f502b1a3c9c6c2444c99731f6b29e7ea78cbfe7dacd21c9ca1"
+    },
+    {
+      "file": "lotti-baby-suchergebnisse-en-US-3840x2560.png",
+      "width": 3840,
+      "height": 2560,
+      "channels": 3,
+      "hasAlpha": false,
+      "space": "srgb",
+      "sha256": "26e6ef1e36a8d738a7e7018a5d5e96cec103e96366112c09b7ff8cb7cc9c6984"
+    },
+    {
+      "file": "lotti-baby-suchergebnisse-es-ES-3840x2560.png",
+      "width": 3840,
+      "height": 2560,
+      "channels": 3,
+      "hasAlpha": false,
+      "space": "srgb",
+      "sha256": "eacb916acd47e26a520b6eeb929404584f486522657c95c48e9261d5cab43e41"
+    },
+    {
+      "file": "lotti-baby-kopfzeile-3840x1646.png",
+      "width": 3840,
+      "height": 1646,
+      "channels": 3,
+      "hasAlpha": false,
+      "space": "srgb",
+      "sha256": "4ca6f01aae4a3b07937d754eb729c397a2647d5b1a09b373b55815abfb1f3bf5"
+    }
+  ],
+  "sources": [
+    {
+      "locale": "de-DE",
+      "source": "../app-store-neugestaltung-2026-10-14/serie/captures/de-DE/iphone/02-gemeinsam.png",
+      "sha256": "e5f9575ba0b029db34b77d12b2025abe59017bb96c0fdb19562157a6d28a7ddb"
+    },
+    {
+      "locale": "en-US",
+      "source": "../app-store-neugestaltung-2026-10-14/serie/captures/en-US/iphone/02-gemeinsam.png",
+      "sha256": "d5c1fa545351dfaa8ba6e854bbab8fc85d6ff4a545a2b7386623c111da51b52e"
+    },
+    {
+      "locale": "es-ES",
+      "source": "../app-store-neugestaltung-2026-10-14/serie/captures/es-ES/iphone/02-gemeinsam.png",
+      "sha256": "a024a0dc1b28d724377741dcb34111e017c14724c464dacb7e73ac9786d1fc92"
+    }
+  ],
+  "checks": [
+    "Search copy width checked; real localized captures used; opaque sRGB exports."
+  ],
+  "visualInspection": {
+    "inspectedAt": "2026-10-19T08:21:20.389Z",
+    "headerCentralCrop": "Baby and cushion remain visible",
+    "searchCentralCrops": [
+      "de-DE",
+      "en-US",
+      "es-ES"
+    ],
+    "result": "Text legible, no overlap, localized real app capture visible",
+    "appleDevicePreview": "Not verified; native Safari upload dialog timed out. Apple API upload and review states verified."
+  }
+}

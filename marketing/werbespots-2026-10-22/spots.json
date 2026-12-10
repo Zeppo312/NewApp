@@ -1,0 +1,962 @@
+{
+  "note": "Szenen laufen nacheinander. Zeiten in Sekunden. Medien: clip = echte Bildschirmaufnahme (assets/clips), shot = echte Aufnahme als Standbild (assets/shots/<locale>). from = Zeit in der Aufnahme. tap.x/y im Bildschirmraster 640 × 1392, tap.t relativ zum Szenenbeginn. Texte als [Zeile, Akzent?] oder je Sprache.",
+  "common": {
+    "cta": {
+      "de-DE": "Jetzt im App Store",
+      "en-US": "Get it on the App Store",
+      "es-ES": "Disponible en la App Store"
+    },
+    "note": {
+      "de-DE": [
+        "Anmeldung erforderlich.",
+        "Funktionen je nach Abo."
+      ],
+      "en-US": [
+        "Sign-in required.",
+        "Features depend on plan."
+      ],
+      "es-ES": [
+        "Requiere registro.",
+        "Funciones según suscripción."
+      ]
+    }
+  },
+  "spots": [
+    {
+      "id": "nachts",
+      "format": "ad",
+      "locales": [
+        "de-DE"
+      ],
+      "idea": "Hook aus dem echten Nachtmoment, dann Antwort in zwei Bildern.",
+      "scenes": [
+        {
+          "kind": "hook",
+          "dur": 1.3,
+          "theme": "dunkel",
+          "lines": [
+            [
+              "Mitten in"
+            ],
+            [
+              "der Nacht.",
+              true
+            ]
+          ]
+        },
+        {
+          "kind": "hook",
+          "dur": 1.3,
+          "theme": "dunkel",
+          "lines": [
+            [
+              "Wann war das"
+            ],
+            [
+              "letzte Fläschchen?",
+              true
+            ]
+          ]
+        },
+        {
+          "kind": "app",
+          "dur": 2.3,
+          "lines": [
+            [
+              "Ein Blick."
+            ],
+            [
+              "Und ihr wisst es.",
+              true
+            ]
+          ],
+          "media": [
+            {
+              "clip": "v1-mahlzeiten.mp4",
+              "from": 1.0
+            }
+          ]
+        },
+        {
+          "kind": "app",
+          "dur": 2.1,
+          "lines": [
+            [
+              "Ein Tippen."
+            ],
+            [
+              "Gespeichert.",
+              true
+            ]
+          ],
+          "media": [
+            {
+              "clip": "v2-eintrag.mp4",
+              "from": 4.6,
+              "len": 1.4
+            },
+            {
+              "clip": "v2-eintrag.mp4",
+              "from": 7.1
+            }
+          ],
+          "taps": [
+            {
+              "x": 457,
+              "y": 1276,
+              "t": 1.2
+            }
+          ]
+        },
+        {
+          "kind": "end",
+          "dur": 2.3,
+          "tag": {
+            "de-DE": "Euer Babyalltag an einem Ort."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gemeinsam",
+      "format": "ad",
+      "locales": [
+        "de-DE"
+      ],
+      "idea": "Alltagsdialog zwischen Eltern, Auflösung über Unser Tag und die echte Account-Verknüpfung.",
+      "scenes": [
+        {
+          "kind": "hook",
+          "dur": 1.2,
+          "theme": "dunkel",
+          "lines": [
+            [
+              "Hast du"
+            ],
+            [
+              "gewickelt?",
+              true
+            ]
+          ]
+        },
+        {
+          "kind": "hook",
+          "dur": 1.1,
+          "theme": "hell",
+          "lines": [
+            [
+              "Ich dachte,"
+            ],
+            [
+              "du?",
+              true
+            ]
+          ]
+        },
+        {
+          "kind": "app",
+          "dur": 2.5,
+          "lines": [
+            [
+              "Jetzt wisst"
+            ],
+            [
+              "ihr es beide.",
+              true
+            ]
+          ],
+          "media": [
+            {
+              "clip": "v3-gemeinsam.mp4",
+              "from": 44.3
+            }
+          ]
+        },
+        {
+          "kind": "app",
+          "dur": 2.3,
+          "lines": [
+            [
+              "Accounts"
+            ],
+            [
+              "verknüpfen.",
+              true
+            ]
+          ],
+          "media": [
+            {
+              "clip": "v-partner.mp4",
+              "from": 1.0
+            }
+          ]
+        },
+        {
+          "kind": "end",
+          "dur": 2.4,
+          "tag": {
+            "de-DE": "Gemeinsam durch den Babyalltag."
+          }
+        }
+      ]
+    },
+    {
+      "id": "alles-in-einer-app",
+      "format": "ad",
+      "locales": [
+        "de-DE",
+        "en-US",
+        "es-ES"
+      ],
+      "idea": "Schneller Funktionsblitz: sieben echte Ansichten in gut acht Sekunden.",
+      "scenes": [
+        {
+          "kind": "hook",
+          "dur": 1.2,
+          "theme": "dunkel",
+          "lines": {
+            "de-DE": [
+              [
+                "Babyalltag?"
+              ],
+              [
+                "Eine App.",
+                true
+              ]
+            ],
+            "en-US": [
+              [
+                "Baby life?"
+              ],
+              [
+                "One app.",
+                true
+              ]
+            ],
+            "es-ES": [
+              [
+                "¿Día a día"
+              ],
+              [
+                "con bebé?"
+              ],
+              [
+                "Una app.",
+                true
+              ]
+            ]
+          }
+        },
+        {
+          "kind": "app",
+          "dur": 1.15,
+          "kicker": "01",
+          "lines": {
+            "de-DE": [
+              [
+                "Stillen & Fläschchen",
+                true
+              ]
+            ],
+            "en-US": [
+              [
+                "Feeds & bottles",
+                true
+              ]
+            ],
+            "es-ES": [
+              [
+                "Tomas y biberones",
+                true
+              ]
+            ]
+          },
+          "media": [
+            {
+              "shot": "01-mahlzeiten.png"
+            }
+          ]
+        },
+        {
+          "kind": "app",
+          "dur": 1.15,
+          "kicker": "02",
+          "lines": {
+            "de-DE": [
+              [
+                "Schlaf",
+                true
+              ]
+            ],
+            "en-US": [
+              [
+                "Sleep",
+                true
+              ]
+            ],
+            "es-ES": [
+              [
+                "Sueño",
+                true
+              ]
+            ]
+          },
+          "media": [
+            {
+              "shot": "03-schlaf.png"
+            }
+          ]
+        },
+        {
+          "kind": "app",
+          "dur": 1.15,
+          "kicker": "03",
+          "lines": {
+            "de-DE": [
+              [
+                "Euer Tag",
+                true
+              ]
+            ],
+            "en-US": [
+              [
+                "Your day",
+                true
+              ]
+            ],
+            "es-ES": [
+              [
+                "Vuestro día",
+                true
+              ]
+            ]
+          },
+          "media": [
+            {
+              "shot": "02-gemeinsam.png"
+            }
+          ]
+        },
+        {
+          "kind": "app",
+          "dur": 1.15,
+          "kicker": "04",
+          "lines": {
+            "de-DE": [
+              [
+                "Schwangerschaft",
+                true
+              ]
+            ],
+            "en-US": [
+              [
+                "Pregnancy",
+                true
+              ]
+            ],
+            "es-ES": [
+              [
+                "Embarazo",
+                true
+              ]
+            ]
+          },
+          "media": [
+            {
+              "shot": "04-schwangerschaft.png"
+            }
+          ]
+        },
+        {
+          "kind": "app",
+          "dur": 1.15,
+          "kicker": "05",
+          "lines": {
+            "de-DE": [
+              [
+                "Meilensteine",
+                true
+              ]
+            ],
+            "en-US": [
+              [
+                "Milestones",
+                true
+              ]
+            ],
+            "es-ES": [
+              [
+                "Hitos",
+                true
+              ]
+            ]
+          },
+          "media": [
+            {
+              "shot": "05-erinnerungen.png"
+            }
+          ]
+        },
+        {
+          "kind": "app",
+          "dur": 1.15,
+          "kicker": "06",
+          "lines": {
+            "de-DE": [
+              [
+                "Familienplaner",
+                true
+              ]
+            ],
+            "en-US": [
+              [
+                "Family planner",
+                true
+              ]
+            ],
+            "es-ES": [
+              [
+                "Planificador",
+                true
+              ]
+            ]
+          },
+          "media": [
+            {
+              "shot": "06-familienalltag.png"
+            }
+          ]
+        },
+        {
+          "kind": "app",
+          "dur": 1.15,
+          "kicker": "07",
+          "lines": {
+            "de-DE": [
+              [
+                "Babywetter",
+                true
+              ]
+            ],
+            "en-US": [
+              [
+                "Baby weather",
+                true
+              ]
+            ],
+            "es-ES": [
+              [
+                "Tiempo para bebé",
+                true
+              ]
+            ]
+          },
+          "media": [
+            {
+              "shot": "07-babywetter.png"
+            }
+          ]
+        },
+        {
+          "kind": "end",
+          "dur": 2.4,
+          "tag": {
+            "de-DE": "Euer Babyalltag an einem Ort.",
+            "en-US": "Your baby days in one place.",
+            "es-ES": "Vuestro día a día en un solo lugar."
+          }
+        }
+      ]
+    },
+    {
+      "id": "schwangerschaft",
+      "format": "ad",
+      "locales": [
+        "de-DE",
+        "en-US",
+        "es-ES"
+      ],
+      "idea": "Countdown als Aufhänger, dann drei Vorbereitungsfunktionen als Wortblitze.",
+      "scenes": [
+        {
+          "kind": "hook",
+          "dur": 1.3,
+          "theme": "dunkel",
+          "lines": {
+            "de-DE": [
+              [
+                "Noch 98 Tage"
+              ],
+              [
+                "bis zur Geburt?",
+                true
+              ]
+            ],
+            "en-US": [
+              [
+                "98 days"
+              ],
+              [
+                "until baby?",
+                true
+              ]
+            ],
+            "es-ES": [
+              [
+                "¿Faltan 98 días"
+              ],
+              [
+                "para el parto?",
+                true
+              ]
+            ]
+          }
+        },
+        {
+          "kind": "app",
+          "dur": 2.4,
+          "lines": {
+            "de-DE": [
+              [
+                "Countdown,"
+              ],
+              [
+                "Woche für Woche.",
+                true
+              ]
+            ],
+            "en-US": [
+              [
+                "Countdown,"
+              ],
+              [
+                "week by week.",
+                true
+              ]
+            ],
+            "es-ES": [
+              [
+                "Cuenta atrás,"
+              ],
+              [
+                "semana a semana.",
+                true
+              ]
+            ]
+          },
+          "media": [
+            {
+              "shot": "04-schwangerschaft.png"
+            }
+          ]
+        },
+        {
+          "kind": "hook",
+          "dur": 0.75,
+          "theme": "dunkel",
+          "lines": {
+            "de-DE": [
+              [
+                "Wehen-Timer.",
+                true
+              ]
+            ],
+            "en-US": [
+              [
+                "Contraction timer.",
+                true
+              ]
+            ],
+            "es-ES": [
+              [
+                "Contracciones.",
+                true
+              ]
+            ]
+          }
+        },
+        {
+          "kind": "hook",
+          "dur": 0.75,
+          "theme": "dunkel",
+          "lines": {
+            "de-DE": [
+              [
+                "Geburtsplan.",
+                true
+              ]
+            ],
+            "en-US": [
+              [
+                "Birth plan.",
+                true
+              ]
+            ],
+            "es-ES": [
+              [
+                "Plan de parto.",
+                true
+              ]
+            ]
+          }
+        },
+        {
+          "kind": "hook",
+          "dur": 0.85,
+          "theme": "dunkel",
+          "lines": {
+            "de-DE": [
+              [
+                "Klinik-Checkliste.",
+                true
+              ]
+            ],
+            "en-US": [
+              [
+                "Hospital checklist.",
+                true
+              ]
+            ],
+            "es-ES": [
+              [
+                "Lista para el hospital.",
+                true
+              ]
+            ]
+          }
+        },
+        {
+          "kind": "end",
+          "dur": 2.4,
+          "tag": {
+            "de-DE": "Schon vor der Geburt an eurer Seite.",
+            "en-US": "By your side before birth.",
+            "es-ES": "A vuestro lado antes del parto."
+          }
+        }
+      ]
+    },
+    {
+      "id": "schlaf",
+      "format": "ad",
+      "locales": [
+        "de-DE"
+      ],
+      "idea": "Sechs-Sekunden-Bumper: Hook, echter Tipp auf Schlaf starten, Marke.",
+      "scenes": [
+        {
+          "kind": "hook",
+          "dur": 1.1,
+          "theme": "dunkel",
+          "lines": [
+            [
+              "Endlich"
+            ],
+            [
+              "eingeschlafen?",
+              true
+            ]
+          ]
+        },
+        {
+          "kind": "app",
+          "dur": 3.0,
+          "lines": [
+            [
+              "Ein Tippen."
+            ],
+            [
+              "Schlaf läuft.",
+              true
+            ]
+          ],
+          "media": [
+            {
+              "clip": "v4-schlaf-raw.mp4",
+              "from": 6.6,
+              "len": 1.0
+            },
+            {
+              "clip": "v4-schlaf-raw.mp4",
+              "from": 11.0
+            }
+          ],
+          "taps": [
+            {
+              "x": 168,
+              "y": 1030,
+              "t": 0.85
+            }
+          ]
+        },
+        {
+          "kind": "end",
+          "dur": 2.2,
+          "tag": {
+            "de-DE": "Euer Babyalltag an einem Ort."
+          }
+        }
+      ]
+    },
+    {
+      "id": "store-schnell",
+      "format": "store",
+      "locales": [
+        "de-DE"
+      ],
+      "idea": "Schnellere App-Store-Vorschau: 15 s, nur echte Aufnahmen, kein Zoom, App ab dem ersten Bild.",
+      "scenes": [
+        {
+          "kind": "app",
+          "dur": 2.4,
+          "lines": [
+            [
+              "Wann war das"
+            ],
+            [
+              "letzte Fläschchen?",
+              true
+            ]
+          ],
+          "media": [
+            {
+              "clip": "v1-mahlzeiten.mp4",
+              "from": 1.0
+            }
+          ]
+        },
+        {
+          "kind": "app",
+          "dur": 2.6,
+          "lines": [
+            [
+              "Gewickelt?"
+            ],
+            [
+              "Ein Tippen.",
+              true
+            ]
+          ],
+          "media": [
+            {
+              "clip": "v2-eintrag.mp4",
+              "from": 4.4,
+              "len": 1.6
+            },
+            {
+              "clip": "v2-eintrag.mp4",
+              "from": 6.95
+            }
+          ],
+          "taps": [
+            {
+              "x": 457,
+              "y": 1276,
+              "t": 1.4
+            }
+          ]
+        },
+        {
+          "kind": "app",
+          "dur": 2.4,
+          "lines": [
+            [
+              "Euer Tag."
+            ],
+            [
+              "Auf einen Blick.",
+              true
+            ]
+          ],
+          "media": [
+            {
+              "clip": "v3-gemeinsam.mp4",
+              "from": 44.3
+            }
+          ]
+        },
+        {
+          "kind": "app",
+          "dur": 3.0,
+          "lines": [
+            [
+              "Schlaf starten."
+            ],
+            [
+              "Timer läuft.",
+              true
+            ]
+          ],
+          "media": [
+            {
+              "clip": "v4-schlaf-raw.mp4",
+              "from": 6.6,
+              "len": 1.0
+            },
+            {
+              "clip": "v4-schlaf-raw.mp4",
+              "from": 11.0
+            }
+          ],
+          "taps": [
+            {
+              "x": 168,
+              "y": 1030,
+              "t": 0.85
+            }
+          ]
+        },
+        {
+          "kind": "app",
+          "dur": 2.4,
+          "lines": [
+            [
+              "Gemeinsam"
+            ],
+            [
+              "für euch beide.",
+              true
+            ]
+          ],
+          "media": [
+            {
+              "clip": "v-partner.mp4",
+              "from": 1.0
+            }
+          ]
+        },
+        {
+          "kind": "end",
+          "dur": 2.6,
+          "tag": {
+            "de-DE": "Euer Babyalltag an einem Ort."
+          }
+        }
+      ]
+    },
+    {
+      "id": "store-schlaf",
+      "format": "store",
+      "locales": [
+        "de-DE"
+      ],
+      "idea": "App-Store-Vorschau für die Schlaf-Produktseite: beginnt mit dem Schlaf-Tracker, nur echte Aufnahmen, kein Zoom.",
+      "scenes": [
+        {
+          "kind": "app",
+          "dur": 2.8,
+          "lines": [
+            [
+              "Endlich"
+            ],
+            [
+              "eingeschlafen?",
+              true
+            ]
+          ],
+          "media": [
+            {
+              "clip": "v4-schlaf-raw.mp4",
+              "from": 6.6,
+              "len": 1.0
+            },
+            {
+              "clip": "v4-schlaf-raw.mp4",
+              "from": 11.0
+            }
+          ],
+          "taps": [
+            {
+              "x": 168,
+              "y": 1030,
+              "t": 0.85
+            }
+          ]
+        },
+        {
+          "kind": "app",
+          "dur": 2.4,
+          "lines": [
+            [
+              "Schlaf beendet."
+            ],
+            [
+              "Gespeichert.",
+              true
+            ]
+          ],
+          "media": [
+            {
+              "clip": "v4-schlaf-raw.mp4",
+              "from": 33.4
+            }
+          ]
+        },
+        {
+          "kind": "app",
+          "dur": 2.6,
+          "lines": [
+            [
+              "Schlaffenster"
+            ],
+            [
+              "im Blick.",
+              true
+            ]
+          ],
+          "media": [
+            {
+              "clip": "v-schlaffenster.mp4",
+              "from": 0.5
+            }
+          ]
+        },
+        {
+          "kind": "app",
+          "dur": 2.4,
+          "lines": [
+            [
+              "Euer Tag."
+            ],
+            [
+              "Auf einen Blick.",
+              true
+            ]
+          ],
+          "media": [
+            {
+              "clip": "v3-gemeinsam.mp4",
+              "from": 44.3
+            }
+          ]
+        },
+        {
+          "kind": "app",
+          "dur": 2.3,
+          "lines": [
+            [
+              "Gemeinsam"
+            ],
+            [
+              "für euch beide.",
+              true
+            ]
+          ],
+          "media": [
+            {
+              "clip": "v-partner.mp4",
+              "from": 1.0
+            }
+          ]
+        },
+        {
+          "kind": "end",
+          "dur": 2.6,
+          "tag": {
+            "de-DE": "Euer Babyalltag an einem Ort."
+          }
+        }
+      ]
+    }
+  ]
+}

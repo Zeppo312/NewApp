@@ -1,0 +1,132 @@
+{
+  "version": 1,
+  "historyId": "ff1a2a39-b1a6-4202-aa40-4e88f1664039",
+  "currentRevision": null,
+  "pendingChanges": false,
+  "files": {
+    "AGENTS.md": {
+      "hash": "1d4f0c8ca2507b94fd7c9df709fff01416adbd51a0f922b9d6ed2f40129147d5",
+      "content": "/Users/janzeppenfeld/.cache/hyperframes/history/ff1a2a39-b1a6-4202-aa40-4e88f1664039/blobs/1d/1d4f0c8ca2507b94fd7c9df709fff01416adbd51a0f922b9d6ed2f40129147d5"
+    },
+    "CLAUDE.md": {
+      "hash": "1d4f0c8ca2507b94fd7c9df709fff01416adbd51a0f922b9d6ed2f40129147d5",
+      "content": "/Users/janzeppenfeld/.cache/hyperframes/history/ff1a2a39-b1a6-4202-aa40-4e88f1664039/blobs/1d/1d4f0c8ca2507b94fd7c9df709fff01416adbd51a0f922b9d6ed2f40129147d5"
+    },
+    "assets/brand/app-icon.png": {
+      "hash": "4398f481086c729fd84ec83312bc8ff80d15567ab1422028752354546bf72d8a",
+      "content": "/Users/janzeppenfeld/.cache/hyperframes/history/ff1a2a39-b1a6-4202-aa40-4e88f1664039/blobs/43/4398f481086c729fd84ec83312bc8ff80d15567ab1422028752354546bf72d8a"
+    },
+    "assets/clips/quellen.sha256": {
+      "hash": "ba31694a6168e50c33604c76e0d7018f9d16ef70cc8972f3801ead1567d61dd7",
+      "content": "/Users/janzeppenfeld/.cache/hyperframes/history/ff1a2a39-b1a6-4202-aa40-4e88f1664039/blobs/ba/ba31694a6168e50c33604c76e0d7018f9d16ef70cc8972f3801ead1567d61dd7"
+    },
+    "assets/fonts/OFL-Inter.txt": {
+      "hash": "3b0a5fca3d17942cde889069889dedbbbd075e9b599968c82a95f4d944e9b345",
+      "content": "/Users/janzeppenfeld/.cache/hyperframes/history/ff1a2a39-b1a6-4202-aa40-4e88f1664039/blobs/3b/3b0a5fca3d17942cde889069889dedbbbd075e9b599968c82a95f4d944e9b345"
+    },
+    "assets/fonts/inter-latin-ext-wght-normal.woff2": {
+      "hash": "34b9c504cab7a73e37b746343a449132e56cf7b5481af2cb81dc74dcff25c956",
+      "content": "/Users/janzeppenfeld/.cache/hyperframes/history/ff1a2a39-b1a6-4202-aa40-4e88f1664039/blobs/34/34b9c504cab7a73e37b746343a449132e56cf7b5481af2cb81dc74dcff25c956"
+    },
+    "assets/fonts/inter-latin-wght-normal.woff2": {
+      "hash": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62",
+      "content": "/Users/janzeppenfeld/.cache/hyperframes/history/ff1a2a39-b1a6-4202-aa40-4e88f1664039/blobs/31/3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62"
+    },
+    "assets/vendor/gsap.min.js": {
+      "hash": "c174bfce53a729418d57a8ad8625e7247c793a22fef8e2851e3cfa3de9cd8280",
+      "content": "/Users/janzeppenfeld/.cache/hyperframes/history/ff1a2a39-b1a6-4202-aa40-4e88f1664039/blobs/c1/c174bfce53a729418d57a8ad8625e7247c793a22fef8e2851e3cfa3de9cd8280"
+    },
+    "hyperframes.json": {
+      "hash": "53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50",
+      "content": "/Users/janzeppenfeld/.cache/hyperframes/history/ff1a2a39-b1a6-4202-aa40-4e88f1664039/blobs/53/53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50"
+    },
+    "index.html": {
+      "hash": "7933561487f2af0b390aba54ceb6f80f6de189f180380f862dfd6419d25ae801",
+      "content": "/Users/janzeppenfeld/.cache/hyperframes/history/ff1a2a39-b1a6-4202-aa40-4e88f1664039/blobs/79/7933561487f2af0b390aba54ceb6f80f6de189f180380f862dfd6419d25ae801"
+    },
+    "meta.json": {
+      "hash": "a0b26bf5d877ad57083991bc37ef7309655720c8ced7b884e740bc5cb40ad1ec",
+      "content": "/Users/janzeppenfeld/.cache/hyperframes/history/ff1a2a39-b1a6-4202-aa40-4e88f1664039/blobs/a0/a0b26bf5d877ad57083991bc37ef7309655720c8ced7b884e740bc5cb40ad1ec"
+    },
+    "package.json": {
+      "hash": "bfc795d28bca3f8824fef0cf38b38e5048d6ca2f5c710986514e544d32e6b69e",
+      "content": "/Users/janzeppenfeld/.cache/hyperframes/history/ff1a2a39-b1a6-4202-aa40-4e88f1664039/blobs/bf/bfc795d28bca3f8824fef0cf38b38e5048d6ca2f5c710986514e544d32e6b69e"
+    },
+    "assets/audio/lotti-score.wav": {
+      "hash": "075f7a0e070a308f033372ba8310437a728599b2fb32532de78834a0da916f98",
+      "content": "/Users/janzeppenfeld/.cache/hyperframes/history/ff1a2a39-b1a6-4202-aa40-4e88f1664039/blobs/07/075f7a0e070a308f033372ba8310437a728599b2fb32532de78834a0da916f98"
+    },
+    "assets/clips/v1-mahlzeiten.mp4": {
+      "hash": "51ebdf2a781543b7ecc2ca0877967f5818e1ba368f53ae8c655490db51d3ab69",
+      "content": "/Users/janzeppenfeld/.cache/hyperframes/history/ff1a2a39-b1a6-4202-aa40-4e88f1664039/blobs/51/51ebdf2a781543b7ecc2ca0877967f5818e1ba368f53ae8c655490db51d3ab69"
+    },
+    "assets/clips/v2-eintrag.mp4": {
+      "hash": "30c5a8d5385d5346318c53c964eaacf6f968fa0757fe94c4d5c4a26a487521ee",
+      "content": "/Users/janzeppenfeld/.cache/hyperframes/history/ff1a2a39-b1a6-4202-aa40-4e88f1664039/blobs/30/30c5a8d5385d5346318c53c964eaacf6f968fa0757fe94c4d5c4a26a487521ee"
+    },
+    "assets/clips/v3-gemeinsam.mp4": {
+      "hash": "a5b53faa43658b44eaac06d366ab0a812ec28c5b953e68824ee84e0d5119e5f7",
+      "content": "/Users/janzeppenfeld/.cache/hyperframes/history/ff1a2a39-b1a6-4202-aa40-4e88f1664039/blobs/a5/a5b53faa43658b44eaac06d366ab0a812ec28c5b953e68824ee84e0d5119e5f7"
+    },
+    "assets/clips/v4-schlaf-raw.mp4": {
+      "hash": "a11397c9c33388fd24bafa2c2cdcd4af9af41cec3b773f998a549905c04ecdf7",
+      "content": "/Users/janzeppenfeld/.cache/hyperframes/history/ff1a2a39-b1a6-4202-aa40-4e88f1664039/blobs/a1/a11397c9c33388fd24bafa2c2cdcd4af9af41cec3b773f998a549905c04ecdf7"
+    }
+  },
+  "revisions": {},
+  "checks": {
+    "latest": {
+      "revision": null,
+      "id": "bca9fe2d-77ff-4032-9f53-a9f094f30a55"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "id": "bca9fe2d-77ff-4032-9f53-a9f094f30a55",
+        "scope": "project",
+        "report": "/Users/janzeppenfeld/Developer/LottiBaby/marketing/app-store-video-gemeinsam-2026-10-22/projekt/.hyperframes/artifacts/checks/bca9fe2d-77ff-4032-9f53-a9f094f30a55.json",
+        "metadata": {
+          "ok": true,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 3000,
+            "contrast": true,
+            "strict": false,
+            "snapshots": false,
+            "browserGpuMode": "auto"
+          }
+        },
+        "createdAt": 1792650862393,
+        "contentHash": "6a5830b6669489c8a07b4e86b1f54b5472352889ad6a3c202be071e329becc7b",
+        "revision": null,
+        "inputFingerprint": "a04ca5b5bcc8830848d812616d3335f2e3ba436b0cf90fba77acd1e0feffe528",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "dd953236-4168-4d9c-b61a-ef3865af4153",
+      "completedAt": 1792650896526,
+      "output": "/Users/janzeppenfeld/Developer/LottiBaby/marketing/app-store-video-gemeinsam-2026-10-22/export/arbeit/render-master.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": [
+      "a390e8fe-2d93-450a-9b1f-1ab29a4ab9a8",
+      "118c9b73-389a-429c-997c-821b0daa20ca"
+    ]
+  },
+  "pendingArtifactCleanup": []
+}
