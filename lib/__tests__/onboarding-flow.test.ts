@@ -5,63 +5,114 @@ import {
   getOnboardingSteps,
   getNextOnboardingIndex,
   getPreviousOnboardingIndex,
+  ONBOARDING_FLOW_VERSION,
 } from '../onboarding-flow';
+import { getPersonalizedStart } from '../onboarding-personalization';
 
 describe('onboarding flow', () => {
-  it('reaches a product moment without asking for a surname, photo, or background', () => {
-    expect(getOnboardingSteps(true, false)).toEqual([
-      'welcome', 'firstName', 'role', 'invitation', 'babyStatus', 'dates', 'mood', 'energy', 'needs', 'challenge', 'support', 'sharedValue', 'productMoment', 'feedback', 'habit', 'plan',
+  it('is versioned so funnel data of the shorter flow stays separable', () => {
+    expect(ONBOARDING_FLOW_VERSION).toBe('v2');
+  });
+
+  it('asks only the questions that change the app, in at most nine steps', () => {
+    expect(getOnboardingSteps(false, false)).toEqual([
+      'welcome', 'profile', 'babyStatus', 'dates', 'needs', 'productMoment',
     ]);
+    // Longest regular path: health consent and the iOS free week.
+    expect(getOnboardingSteps(false, false, true, true)).toEqual([
+      'welcome', 'profile', 'healthConsent', 'babyStatus', 'dates', 'needs', 'productMoment', 'trial',
+    ]);
+    // The removed survey and info screens do not come back on any path.
+    const paths: [boolean, boolean, boolean, boolean][] = [
+      [false, false, false, false], [true, false, false, false], [true, true, false, false],
+      [false, false, true, true], [true, false, true, true], [true, true, true, true],
+    ];
+    for (const [invitation, linked, trial, consent] of paths) {
+      const steps: string[] = getOnboardingSteps(invitation, linked, trial, consent);
+      expect(steps.length).toBeLessThanOrEqual(9);
+      for (const removed of ['firstName', 'role', 'mood', 'energy', 'challenge', 'support', 'sharedValue', 'feedback', 'habit', 'plan']) {
+        expect(steps).not.toContain(removed);
+      }
+    }
+  });
+
+  it('uses the same steps for pregnancy and a born baby; only the dates screen adapts', () => {
+    // The baby status is answered inside the flow, so the list does not depend on it.
+    const steps = getOnboardingSteps(false, false, true, true);
+    expect(steps.indexOf('babyStatus') + 1).toBe(steps.indexOf('dates'));
+    expect(steps.indexOf('dates') + 1).toBe(steps.indexOf('needs'));
   });
 
   it('explains the free week right before the paywall only where the store grants it', () => {
-    const steps = getOnboardingSteps(false, false, true);
-    expect(steps.at(-1)).toBe('trial');
-    expect(steps.at(-2)).toBe('plan');
+    const ios = getOnboardingSteps(false, false, true);
+    expect(ios.at(-1)).toBe('trial');
+    expect(ios.at(-2)).toBe('productMoment');
+    expect(getOnboardingSteps(false, false, false).at(-1)).toBe('productMoment');
     expect(getOnboardingSteps(false, true, true)).not.toContain('trial');
-    expect(getOnboardingChapters(steps, steps.indexOf('trial')).active).toBe('start');
+    expect(getOnboardingChapters(ios, ios.indexOf('trial')).active).toBe('start');
   });
 
   it('asks for the health consent right before the first step with health data', () => {
     const steps = getOnboardingSteps(false, false, false, true);
-    expect(steps.slice(0, 5)).toEqual(['welcome', 'firstName', 'role', 'healthConsent', 'babyStatus']);
+    expect(steps.slice(0, 4)).toEqual(['welcome', 'profile', 'healthConsent', 'babyStatus']);
     // Redeeming an invitation syncs the due date, so the consent comes before it.
-    expect(getOnboardingSteps(true, false, false, true).slice(3, 5)).toEqual(['healthConsent', 'invitation']);
-    expect(getOnboardingSteps(true, true, false, true)).toEqual(['welcome', 'firstName', 'role', 'healthConsent', 'invitation']);
+    expect(getOnboardingSteps(true, false, false, true).slice(2, 4)).toEqual(['healthConsent', 'invitation']);
+    expect(getOnboardingSteps(true, true, false, true)).toEqual(['welcome', 'profile', 'healthConsent', 'invitation']);
     expect(getOnboardingSteps(true, false)).not.toContain('healthConsent');
     expect(getOnboardingChapters(steps, steps.indexOf('healthConsent')).active).toBe('about');
   });
 
+  it('keeps the invitation optional and in front of the baby questions', () => {
+    expect(getOnboardingSteps(true, false, true)).toEqual([
+      'welcome', 'profile', 'invitation', 'babyStatus', 'dates', 'needs', 'productMoment', 'trial',
+    ]);
+  });
+
   it('uses the linked baby instead of asking an invited parent to enter baby details again', () => {
-    expect(getOnboardingSteps(true, true)).toEqual(['welcome', 'firstName', 'role', 'invitation']);
-    expect(getOnboardingSteps(false, true)).toEqual(['welcome', 'firstName', 'role', 'invitation']);
+    expect(getOnboardingSteps(true, true)).toEqual(['welcome', 'profile', 'invitation']);
+    expect(getOnboardingSteps(false, true)).toEqual(['welcome', 'profile', 'invitation']);
   });
 
-  it('skips demo feedback in both directions when no action was completed', () => {
-    const steps = getOnboardingSteps(false, false);
+  it('moves one step at a time in both directions', () => {
+    const steps = getOnboardingSteps(false, false, true);
     const demo = steps.indexOf('productMoment');
-    const habit = steps.indexOf('habit');
-    expect(steps[getNextOnboardingIndex(steps, demo, false)]).toBe('habit');
-    expect(steps[getPreviousOnboardingIndex(steps, habit, false)]).toBe('productMoment');
-    expect(steps[getNextOnboardingIndex(steps, demo, true)]).toBe('feedback');
-    expect(steps[getPreviousOnboardingIndex(steps, habit, true)]).toBe('feedback');
+    expect(steps[getNextOnboardingIndex(steps, demo)]).toBe('trial');
+    expect(steps[getPreviousOnboardingIndex(steps, demo)]).toBe('needs');
+    expect(getPreviousOnboardingIndex(steps, 0)).toBe(0);
   });
 
-  it('groups progress into chapters that fill one after another', () => {
-    const steps = getOnboardingSteps(false, false);
+  it('groups progress into three chapters that fill one after another', () => {
+    const steps = getOnboardingSteps(false, false, true, true);
     expect(getOnboardingChapters(steps, 0)).toMatchObject({ active: null, activeIndex: -1 });
-    expect(getOnboardingChapters(steps, 0).chapters.map(chapter => chapter.key)).toEqual(['about', 'baby', 'feeling', 'everyday', 'start']);
+    expect(getOnboardingChapters(steps, 0).chapters.map(chapter => chapter.key)).toEqual(['about', 'baby', 'start']);
     const atDates = getOnboardingChapters(steps, steps.indexOf('dates'));
     expect(atDates.active).toBe('baby');
-    expect(atDates.chapters.map(chapter => chapter.fill)).toEqual([1, 1, 0, 0, 0]);
-    expect(getOnboardingChapters(steps, steps.indexOf('challenge')).chapters[3].fill).toBe(0.5);
-    expect(getOnboardingChapters(steps, steps.indexOf('support')).chapters[3].fill).toBe(0.75);
+    expect(atDates.chapters.map(chapter => chapter.fill)).toEqual([1, 1, 0]);
+    expect(getOnboardingChapters(steps, steps.indexOf('productMoment')).chapters[2].fill).toBeCloseTo(2 / 3);
+    expect(getOnboardingChapters(steps, steps.indexOf('trial')).chapters.map(chapter => chapter.fill)).toEqual([1, 1, 1]);
   });
 
   it('shows a single chapter for an invited parent', () => {
     const steps = getOnboardingSteps(false, true);
-    const progress = getOnboardingChapters(steps, steps.indexOf('role'));
-    expect(progress.chapters).toEqual([{ key: 'about', fill: 2 / 3 }]);
+    const progress = getOnboardingChapters(steps, steps.indexOf('profile'));
+    expect(progress.chapters).toEqual([{ key: 'about', fill: 1 / 2 }]);
+  });
+
+  it('opens the start tab chosen in the needs step', () => {
+    const cases = [
+      [true, 'sleep', '/(tabs)/sleep-tracker'],
+      [true, 'daily', '/(tabs)/daily_old'],
+      [true, null, '/(tabs)/daily_old'],
+      [false, 'overview', '/(tabs)/pregnancy-home'],
+      [false, 'checklist', '/(tabs)/explore'],
+      [false, null, '/(tabs)/pregnancy-home'],
+      // A need from the other stage falls back instead of opening an unrelated tab.
+      [true, 'checklist', '/(tabs)/daily_old'],
+      [false, 'sleep', '/(tabs)/pregnancy-home'],
+    ] as const;
+    for (const [born, need, route] of cases) {
+      expect(getOnboardingDestination(born, getPersonalizedStart(born, need))).toBe(route);
+    }
   });
 
   it('continues to the corresponding home after access is resolved', () => {

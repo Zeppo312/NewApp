@@ -25,15 +25,13 @@ import { useFocusEffect } from '@/lib/navigation/useFocusEffect';
 import DateTimePicker from '@/components/ui/DateTimePicker';
 import { shouldRedirectToPaywallForState, shouldShowPaywall } from '@/lib/paywall';
 import { redeemInvitationCodeFixed } from '@/lib/redeemInvitationCodeFixed';
-import { SurveyStep, ProductTryout } from '@/components/onboarding/personalized-steps';
-import { getPersonalizedStart, getOnboardingNeeds, type OnboardingNeed, type OnboardingChallenge, type OnboardingSupport, type OnboardingHabit } from '@/lib/onboarding-personalization';
-import { ValueStep, FeedbackStep, HabitStep, TrialStep } from '@/components/onboarding/value-steps';
-import { WellbeingStep, wellbeingCopy } from '@/components/onboarding/wellbeing-step';
+import { NeedsStep, ProductTryout } from '@/components/onboarding/personalized-steps';
+import { getPersonalizedStart, getOnboardingNeeds, type OnboardingAnswers, type OnboardingNeed } from '@/lib/onboarding-personalization';
+import { WelcomeStep, TrialStep } from '@/components/onboarding/value-steps';
 import { HealthConsentStep, healthConsentCopy } from '@/components/onboarding/health-consent-step';
 import { useDataConsents } from '@/contexts/DataConsentContext';
 import { activeDataConsentCopy } from '@/lib/dataConsentCopy';
 import { valueCopy } from '@/components/onboarding/value-copy';
-import { OnboardingProductMoment } from '@/components/onboarding/product-moment';
 import { getOnboardingSteps, getOnboardingDestination, getNextOnboardingIndex, getPreviousOnboardingIndex, getOnboardingChapters } from '@/lib/onboarding-flow';
 import IOSBottomDatePicker from '@/components/modals/IOSBottomDatePicker';
 import { LinkedBabySelectionModal } from '@/components/LinkedBabySelectionModal';
@@ -143,11 +141,7 @@ export default function GetUserInfoScreen() {
   const redemptionInFlight = useRef(false);
   const saveInFlight = useRef(false);
   const [need, setNeed] = useState<OnboardingNeed | null>(null);
-  const [challenge, setChallenge] = useState<OnboardingChallenge | null>(null);
   const [demoCompleted, setDemoCompleted] = useState(false);
-  const [wellbeing, setWellbeing] = useState<{ mood: number | null; energy: number | null }>({ mood: null, energy: null });
-  const [habit, setHabit] = useState<OnboardingHabit | null>(null);
-  const [support, setSupport] = useState<OnboardingSupport | null>(null);
   const [invitationStatus, setInvitationStatus] = useState<'idle' | 'accepted' | 'skipped'>('idle');
   const [isRedeemingInvitation, setIsRedeemingInvitation] = useState(false);
   const autoRedeemAttemptedRef = useRef(false);
@@ -181,7 +175,6 @@ export default function GetUserInfoScreen() {
     [invitationStatus, shouldShowInvitationStep, askHealthConsent],
   );
   const [currentStep, setCurrentStep] = useState(0);
-  const [helpful, setHelpful] = useState(false);
   const boundedCurrentStep = Math.min(currentStep, Math.max(0, onboardingSteps.length - 1));
   const totalSteps = onboardingSteps.length;
   const currentStepKey = onboardingSteps[boundedCurrentStep];
@@ -191,7 +184,7 @@ export default function GetUserInfoScreen() {
     : isBabyBorn === true;
 
   const selectedStart = getPersonalizedStart(momentBabyBorn, need);
-  useEffect(() => { setHabit(null); setDemoCompleted(false); setHelpful(false); }, [selectedStart]);
+  useEffect(() => { setDemoCompleted(false); }, [selectedStart]);
   useEffect(() => {
     if (need && !getOnboardingNeeds(momentBabyBorn).includes(need)) setNeed(null);
   }, [momentBabyBorn, need]);
@@ -367,9 +360,9 @@ export default function GetUserInfoScreen() {
       }
 
       const partnerFlow = invitationStatus === 'accepted';
-      if (!firstName.trim() || !userRole || (!partnerFlow && (!need || !challenge || !support))) {
+      if (!firstName.trim() || !userRole || (!partnerFlow && !need)) {
         Alert.alert(t('common.notice'), t('survey.choose'));
-        setCurrentStep(onboardingSteps.indexOf(!firstName.trim() ? 'firstName' : !userRole ? 'role' : !need ? 'needs' : !challenge ? 'challenge' : 'support'));
+        setCurrentStep(onboardingSteps.indexOf(!firstName.trim() || !userRole ? 'profile' : 'needs'));
         return;
       }
       saveInFlight.current = true;
@@ -452,9 +445,11 @@ export default function GetUserInfoScreen() {
         throw new Error(t('save.settingsFailed'));
       }
 
-      if (!partnerFlow) {
+      if (!partnerFlow && need) {
+        // Same shape as before (version 1); the removed survey answers are simply omitted.
+        const onboardingPreferences: OnboardingAnswers = { version: 1, need };
         const { error: answersError } = await supabase.auth.updateUser({
-          data: { onboarding_preferences: { version: 1, need, challenge, support, habit, wellbeing } },
+          data: { onboarding_preferences: onboardingPreferences },
         });
         if (answersError) throw new Error(t('save.profileFailed'));
       }
@@ -565,20 +560,18 @@ export default function GetUserInfoScreen() {
           return;
         }
         break;
-      case 'firstName':
+      case 'profile':
         if (!firstName.trim()) {
           Alert.alert(t('common.notice'), t('validation.firstName'));
           return;
         }
-        break;
-      case 'role':
         if (!userRole) {
           Alert.alert(t('common.notice'), t('validation.role'));
           return;
         }
         break;
       case 'invitation':
-        if (!firstName.trim() || !userRole) { setCurrentStep(onboardingSteps.indexOf(!firstName.trim() ? 'firstName' : 'role')); return; }
+        if (!firstName.trim() || !userRole) { setCurrentStep(onboardingSteps.indexOf('profile')); return; }
         break;
       case 'babyStatus':
         if (isBabyBorn === null) {
@@ -601,9 +594,7 @@ export default function GetUserInfoScreen() {
         }
         break;
       case 'needs':
-      case 'challenge':
-      case 'support':
-        if ((currentStepKey === 'needs' && !need) || (currentStepKey === 'challenge' && !challenge) || (currentStepKey === 'support' && !support)) {
+        if (!need) {
           Alert.alert(t('common.notice'), t('survey.choose')); return;
         }
         break;
@@ -612,7 +603,7 @@ export default function GetUserInfoScreen() {
     }
 
     Keyboard.dismiss();
-    const nextStep = getNextOnboardingIndex(onboardingSteps, boundedCurrentStep, demoCompleted);
+    const nextStep = getNextOnboardingIndex(onboardingSteps, boundedCurrentStep);
 
     if (nextStep >= totalSteps) {
       saveUserData();
@@ -631,8 +622,8 @@ export default function GetUserInfoScreen() {
     }
 
     // Zum vorherigen Schritt
-    setCurrentStep(getPreviousOnboardingIndex(onboardingSteps, boundedCurrentStep, demoCompleted));
-  }, [boundedCurrentStep, onboardingSteps, demoCompleted, showScanner]);
+    setCurrentStep(getPreviousOnboardingIndex(onboardingSteps, boundedCurrentStep));
+  }, [boundedCurrentStep, onboardingSteps, showScanner]);
 
   useFocusEffect(useCallback(() => {
     if (Platform.OS !== 'android') return;
@@ -649,28 +640,22 @@ export default function GetUserInfoScreen() {
   const renderCurrentStep = () => {
     switch (currentStepKey) {
       case 'welcome':
-      case 'sharedValue':
-        return <ValueStep kind={currentStepKey} locale={ACTIVE_ONBOARDING_LOCALE} need={selectedStart}
-          dueDate={isPartnerFlow ? parseSafeDate(invitationInfo?.dueDate) : dueDate}
-          babyName={isPartnerFlow ? activeBaby?.name : babyName} challenge={challenge ?? 'remember'} support={support ?? 'solo'} />;
-      case 'firstName':
+        return <WelcomeStep locale={ACTIVE_ONBOARDING_LOCALE} />;
+      case 'profile': // Vorname und Rolle auf einem Screen
         return <View style={styles.stepContainer}>
           <ThemedText style={styles.stepTitle}>{t('flow.nameLabel')}</ThemedText>
           <ThemedText style={styles.description}>{t('flow.youBody')}</ThemedText>
-          <View style={styles.questionArea}><LottiMedallion pose="thinking" float style={styles.medallion} /><OnboardingSurface style={{ padding: 20 }}>
-            <TextInput style={styles.input} value={firstName} onChangeText={setFirstName}
-              placeholder={t('firstName.placeholder')} placeholderTextColor={brand.muted}
-              accessibilityLabel={t('flow.nameLabel')} textContentType="givenName" autoComplete="given-name"
-              autoCapitalize="words" returnKeyType="done" onSubmitEditing={Keyboard.dismiss} />
-          </OnboardingSurface></View>
-        </View>;
-      case 'role':
-        return <View style={styles.stepContainer}>
-          <ThemedText style={styles.stepTitle}>{t('flow.roleLabel')}</ThemedText>
-          <View style={styles.questionArea}>
+          <View style={styles.profileArea}>
             <LottiMedallion pose="waving" float style={styles.medallion} />
+            <OnboardingSurface style={{ padding: 20 }}>
+              <TextInput style={styles.input} value={firstName} onChangeText={setFirstName}
+                placeholder={t('firstName.placeholder')} placeholderTextColor={brand.muted}
+                accessibilityLabel={t('flow.nameLabel')} textContentType="givenName" autoComplete="given-name"
+                autoCapitalize="words" returnKeyType="done" onSubmitEditing={Keyboard.dismiss} />
+            </OnboardingSurface>
+            <ThemedText style={styles.fieldLabel}>{t('flow.roleLabel')}</ThemedText>
             {(['mama', 'papa'] as const).map(role => <OnboardingChoice key={role} selected={userRole === role}
-              accessibilityLabel={t(`role.${role}`)} onPress={() => setUserRole(role)} contentStyle={styles.roleChoice}>
+              accessibilityLabel={t(`role.${role}`)} onPress={() => { Keyboard.dismiss(); setUserRole(role); }} contentStyle={styles.roleChoice}>
               <View style={styles.roleIcon}><IconSymbol name="person.fill" size={22} color={brand.accentText} /></View>
               <ThemedText style={[styles.roleButtonText, userRole === role && styles.roleButtonTextActive]}>{t(`role.${role}`)}</ThemedText>
               <View style={{ flex: 1 }} /><IconSymbol name={userRole === role ? 'checkmark.circle.fill' : 'circle'} size={24} color={brand.accentText} />
@@ -679,6 +664,7 @@ export default function GetUserInfoScreen() {
               onPress={() => {
                 Keyboard.dismiss();
                 setShowInvitation(true);
+                if (!firstName.trim()) { Alert.alert(t('common.notice'), t('validation.firstName')); return; }
                 if (!userRole) { Alert.alert(t('common.notice'), t('validation.role')); return; }
                 // Das Einlösen synchronisiert Gesundheitsdaten: erst die Einwilligung.
                 setCurrentStep(getOnboardingSteps(true, false, false, askHealthConsent).indexOf(askHealthConsent ? 'healthConsent' : 'invitation'));
@@ -801,7 +787,7 @@ export default function GetUserInfoScreen() {
                     setInvitationStatus('skipped');
                     setInvitationError(null);
                     setShowInvitation(false);
-                    setCurrentStep(getOnboardingSteps(false, false).indexOf(!firstName.trim() ? 'firstName' : !userRole ? 'role' : 'babyStatus'));
+                    setCurrentStep(getOnboardingSteps(false, false, false, askHealthConsent).indexOf(!firstName.trim() || !userRole ? 'profile' : 'babyStatus'));
                   }}
                   disabled={isRedeemingInvitation}
                 >
@@ -937,34 +923,10 @@ export default function GetUserInfoScreen() {
         );
       }
 
-      case 'mood':
-      case 'energy':
-        return <WellbeingStep key={currentStepKey} locale={ACTIVE_ONBOARDING_LOCALE} kind={currentStepKey} value={wellbeing[currentStepKey]} onChange={value => setWellbeing(previous => ({ ...previous, [currentStepKey]: value }))} />;
       case 'needs':
-        return <SurveyStep locale={ACTIVE_ONBOARDING_LOCALE} kind="needs" isBabyBorn={momentBabyBorn} value={need} onSelect={value => setNeed(value as OnboardingNeed)} />;
-      case 'challenge':
-        return <SurveyStep locale={ACTIVE_ONBOARDING_LOCALE} kind="challenge" isBabyBorn={momentBabyBorn} value={challenge} onSelect={value => setChallenge(value as OnboardingChallenge)} />;
-      case 'support':
-        return <SurveyStep locale={ACTIVE_ONBOARDING_LOCALE} kind="support" isBabyBorn={momentBabyBorn} value={support} onSelect={value => setSupport(value as OnboardingSupport)} />;
+        return <NeedsStep locale={ACTIVE_ONBOARDING_LOCALE} isBabyBorn={momentBabyBorn} value={need} onSelect={setNeed} />;
       case 'productMoment':
         return <ProductTryout onCompletionChange={setDemoCompleted} key={selectedStart} locale={ACTIVE_ONBOARDING_LOCALE} need={selectedStart} dueDate={isPartnerFlow ? parseSafeDate(invitationInfo?.dueDate) : dueDate} />;
-      case 'feedback':
-        return <FeedbackStep locale={ACTIVE_ONBOARDING_LOCALE} helpful={helpful} onHelpful={() => setHelpful(true)} onChooseAnother={() => { setHelpful(false); setCurrentStep(onboardingSteps.indexOf('needs')); }} />;
-      case 'habit':
-        return <HabitStep locale={ACTIVE_ONBOARDING_LOCALE} need={selectedStart} habit={habit} onSelect={setHabit} />;
-      case 'plan':
-        return (
-          <OnboardingProductMoment wellbeing={wellbeing} habit={habit}
-            selectedStart={selectedStart}
-            support={support ?? 'later'}
-            locale={ACTIVE_ONBOARDING_LOCALE}
-            isBabyBorn={momentBabyBorn}
-            isPartner={isPartnerFlow}
-            babyName={isPartnerFlow ? activeBaby?.name : babyName}
-            partnerName={invitationInfo?.partnerName}
-            dueDate={isPartnerFlow ? parseSafeDate(invitationInfo?.dueDate) : dueDate}
-          />
-        );
       case 'trial':
         return <TrialStep locale={ACTIVE_ONBOARDING_LOCALE} />;
 
@@ -973,14 +935,11 @@ export default function GetUserInfoScreen() {
     }
   };
 
-  const answerMissing = currentStepKey === 'firstName' ? !firstName.trim()
-    : currentStepKey === 'role' ? !userRole
+  const answerMissing = currentStepKey === 'profile' ? !firstName.trim() || !userRole
     : currentStepKey === 'healthConsent' ? !consent.healthAllowed && !consentChecked
     : currentStepKey === 'babyStatus' ? isBabyBorn === null
     : currentStepKey === 'dates' ? !(isBabyBorn ? birthDate : dueDate)
     : currentStepKey === 'needs' ? !need
-    : currentStepKey === 'challenge' ? !challenge
-    : currentStepKey === 'support' ? !support
     : false;
   const chapterProgress = getOnboardingChapters(onboardingSteps, boundedCurrentStep);
   const continueDisabled = answerMissing || isSaving || isSavingConsent || isRedeemingInvitation || Boolean(pendingBabySelection)
@@ -1051,7 +1010,7 @@ export default function GetUserInfoScreen() {
                       {boundedCurrentStep === totalSteps - 1
                         ? (isSaving ? t('common.saving') : currentStepKey === 'trial' ? valueCopy(ACTIVE_ONBOARDING_LOCALE).trialCta : isPartnerFlow ? t('invitation.openApp') : t(momentBabyBorn ? (selectedStart === 'sleep' ? 'flow.startSleep' : 'flow.startDaily') : (selectedStart === 'checklist' ? 'flow.startChecklist' : 'flow.startPregnancy')))
                         : currentStepKey === 'healthConsent' && !consent.healthAllowed ? (isSavingConsent ? activeDataConsentCopy[ACTIVE_ONBOARDING_LOCALE].saving : healthConsentCopy(ACTIVE_ONBOARDING_LOCALE).cta)
-                        : (currentStepKey === 'mood' || currentStepKey === 'energy') && wellbeing[currentStepKey] === null ? wellbeingCopy(ACTIVE_ONBOARDING_LOCALE).skip : currentStepKey === 'welcome' ? valueCopy(ACTIVE_ONBOARDING_LOCALE).welcomeCta : t(currentStepKey === 'productMoment' && !demoCompleted ? 'survey.skipDemo' : 'common.next')}
+                        : currentStepKey === 'welcome' ? valueCopy(ACTIVE_ONBOARDING_LOCALE).welcomeCta : t(currentStepKey === 'productMoment' && !demoCompleted ? 'survey.skipDemo' : 'common.next')}
                     </ThemedText>
                     {isSaving && boundedCurrentStep === totalSteps - 1 && <ActivityIndicator color={brand.white} />}
                     {boundedCurrentStep < totalSteps - 1 && (
@@ -1106,7 +1065,7 @@ const styles = StyleSheet.create({
   backButton: { width: 44, height: 44, borderRadius: 22, backgroundColor: 'rgba(255,255,255,0.45)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.85)', alignItems: 'center', justifyContent: 'center' },
   content: { flexGrow: 1, flexShrink: 0, paddingHorizontal: 24, width: '100%', maxWidth: 540, alignSelf: 'center' },
   stepContainer: { flexGrow: 1, flexShrink: 0, paddingVertical: 14 },
-  questionArea: { flexGrow: 1, flexShrink: 0, justifyContent: 'center', gap: 16, paddingVertical: 36 },
+  profileArea: { flexGrow: 1, flexShrink: 0, justifyContent: 'center', gap: 12, paddingVertical: 12 },
   roleChoice: { flexDirection: 'row', gap: 14, alignItems: 'center', padding: 18, minHeight: 80 },
   stepTitle: { fontSize: 32, lineHeight: 39, letterSpacing: -0.5, fontWeight: '700', color: brand.text, marginBottom: 14 },
   description: { color: brand.secondary, fontSize: 17, lineHeight: 25, marginBottom: 24 },

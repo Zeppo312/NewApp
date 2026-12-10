@@ -1,12 +1,12 @@
 import React from 'react';
-import { Alert, Text, TextInput, TouchableOpacity } from 'react-native';
+import { Alert, Platform, Text, TextInput, TouchableOpacity } from 'react-native';
 import { act, create, type ReactTestRenderer } from 'react-test-renderer';
 import GetUserInfoScreen from '../../app/(auth)/getUserInfo';
 import IOSBottomDatePicker from '@/components/modals/IOSBottomDatePicker';
-import { SurveyStep, ProductTryout } from '@/components/onboarding/personalized-steps';
-import { FeedbackStep, HabitStep, TrialStep } from '@/components/onboarding/value-steps';
+import DateTimePicker from '@/components/ui/DateTimePicker';
+import { NeedsStep, ProductTryout } from '@/components/onboarding/personalized-steps';
+import { TrialStep } from '@/components/onboarding/value-steps';
 import { valueCopy } from '@/components/onboarding/value-copy';
-import { OnboardingProductMoment } from '@/components/onboarding/product-moment';
 import { getOnboardingDestination } from '../onboarding-flow';
 import { getOnboardingNeeds, getPersonalizedStart, type OnboardingAnswers, type OnboardingNeed } from '../onboarding-personalization';
 import { translateOnboardingText, type OnboardingLocale, type OnboardingTranslationKey } from '../onboardingTranslations';
@@ -28,10 +28,11 @@ const mockRefresh = jest.fn().mockResolvedValue(true);
 const mockProfile = jest.fn();
 const mockSettingsRead = jest.fn();
 const mockSettingsWrite = jest.fn();
+const mockSettingsUpdate = jest.fn();
 const mockPaywall = jest.fn();
 
 // Only external services and native rendering surfaces are replaced. The screen,
-// personalization, flow, copy, survey, demos and plan are the real product modules.
+// personalization, flow, copy, needs question and demos are the real product modules.
 jest.mock('@/contexts/AuthContext', () => ({ useAuth: () => ({ user: mockUser }) }));
 jest.mock('@/contexts/LocaleContext', () => ({ useLocale: () => ({ locale: mockLocale }) }));
 jest.mock('@/contexts/ActiveBabyContext', () => ({ useActiveBaby: () => ({ refreshBabies: mockRefresh, activeBaby: null }) }));
@@ -51,7 +52,7 @@ jest.mock('@/lib/supabase', () => ({
     auth: { updateUser: (...args: unknown[]) => mockUpdateUser(...args) },
     from: (table: string) => table === 'profiles' ? { upsert: mockProfile } : {
       select: () => ({ eq: () => ({ maybeSingle: mockSettingsRead }) }),
-      insert: mockSettingsWrite, update: () => ({ eq: mockSettingsWrite }),
+      insert: mockSettingsWrite, update: (payload: unknown) => { mockSettingsUpdate(payload); return { eq: mockSettingsWrite }; },
     },
   },
 }));
@@ -96,25 +97,24 @@ const press = async (label: string) => {
 const openNeeds = async (born: boolean) => {
   await act(async () => { tree = create(<GetUserInfoScreen />); });
   await next();
+  // Name and role share one screen.
   act(() => tree.root.findByType(TextInput).props.onChangeText('F04 QA'));
-  await next();
   await press(t('role.papa'));
   await next();
   await press(t(born ? 'flow.born' : 'flow.expecting'));
   await next();
-  act(() => tree.root.findByType(IOSBottomDatePicker).props.onConfirm(new Date(born ? 2026 : 2027, 0, 1)));
+  const date = new Date(born ? 2026 : 2027, 0, 1);
+  if (Platform.OS === 'ios') act(() => tree.root.findByType(IOSBottomDatePicker).props.onConfirm(date));
+  else {
+    await press(t(born ? 'dates.chooseBirth' : 'dates.chooseDue'));
+    act(() => tree.root.findByType(DateTimePicker).props.onChange({ type: 'set' }, date));
+  }
   await next();
-  await next(); // Optional mood.
-  await next(); // Optional energy.
-  expect(tree.root.findByType(SurveyStep).props.kind).toBe('needs');
+  // No mood, energy, challenge or support questions in between.
+  expect(tree.root.findAllByType(NeedsStep)).toHaveLength(1);
 };
 const openDemo = async (need: OnboardingNeed) => {
   await press(t(`flow.${need}`));
-  await next();
-  await press(t('survey.remember'));
-  await next();
-  await press(t('survey.solo'));
-  await next(); // Shared value.
   await next();
   expect(tree.root.findByType(ProductTryout).props.need).toBe(need);
 };
@@ -176,25 +176,21 @@ describe.each(['de', 'en', 'es'] as const)('%s actual onboarding wiring', locale
     expect(labels).not.toContain(t('flow.memories'));
     expect(labels).toContain(t(born ? 'flow.sleep' : 'flow.overview'));
     expect(labels).toContain(t(born ? 'flow.daily' : 'flow.checklist'));
-    expect(tree.root.findByType(SurveyStep).props.value).toBeNull();
+    expect(tree.root.findByType(NeedsStep).props.value).toBeNull();
     expect(mockUpdateUser).not.toHaveBeenCalled();
     await openDemo(need);
-    await next(); // Skip the demo: no feedback about an unused feature.
-    expect(tree.root.findAllByType(FeedbackStep)).toHaveLength(0);
-    expect(tree.root.findByType(HabitStep).props.need).toBe(need);
-    await next();
-    expect(tree.root.findByType(OnboardingProductMoment).props.selectedStart).toBe(need);
-    expect(text()).not.toContain(t('flow.startMemories'));
-    await next();
+    expect(footer().findAllByType(Text).map(node => node.props.children)).toContain(t('survey.skipDemo'));
+    await next(); // Skipping the demo goes straight to the free week.
     expect(tree.root.findAllByType(TrialStep)).toHaveLength(1);
     expect(footer().findAllByType(Text).map(node => node.props.children)).toContain(valueCopy(locale).trialCta);
     expect(mockReplace).not.toHaveBeenCalled();
     await next();
     expect(mockReplace).toHaveBeenCalledTimes(1);
     expect(mockReplace).toHaveBeenCalledWith(route);
-    expect(mockUpdateUser).toHaveBeenCalledWith({ data: { onboarding_preferences: {
-      version: 1, need, challenge: 'remember', support: 'solo', habit: null, wellbeing: { mood: null, energy: null },
-    } } });
+    // Same shape as before (version 1, need); only the removed answers are left out.
+    expect(mockUpdateUser).toHaveBeenCalledWith({ data: { onboarding_preferences: { version: 1, need } } });
+    expect(mockProfile).toHaveBeenCalledWith(expect.objectContaining({ id: mockUser.id, first_name: 'F04 QA', user_role: 'papa' }));
+    expect(mockSettingsUpdate).toHaveBeenCalledWith(expect.objectContaining({ is_baby_born: born, due_date: born ? null : expect.any(String) }));
     expect(mockSaveBaby).toHaveBeenCalledTimes(1);
     expect(Alert.alert).not.toHaveBeenCalled();
   });
@@ -204,38 +200,26 @@ it.each([true, false])('clears a stale in-memory memories answer and shows the f
   mockUser.user_metadata = { onboarding_preferences: mockLegacyAnswers };
   await openNeeds(born);
   // Saved preferences are not rehydrated by this screen. Also simulate a stale
-  // answer from a previously mounted screen through its real survey callback.
-  expect(tree.root.findByType(SurveyStep).props.value).toBeNull();
-  act(() => tree.root.findByType(SurveyStep).props.onSelect(mockLegacyAnswers.need));
-  expect(tree.root.findByType(SurveyStep).props.value).toBeNull();
+  // answer from a previously mounted screen through its real callback.
+  expect(tree.root.findByType(NeedsStep).props.value).toBeNull();
+  act(() => tree.root.findByType(NeedsStep).props.onSelect(mockLegacyAnswers.need));
+  expect(tree.root.findByType(NeedsStep).props.value).toBeNull();
   expect(footer().props.disabled).toBe(true);
   await openDemo(born ? 'daily' : 'overview');
-  expect(text()).not.toMatch(/Tagebuch|erste.*Geschichte/);
-  await next();
-  await next();
-  expect(tree.root.findByType(OnboardingProductMoment).props.selectedStart).toBe(born ? 'daily' : 'overview');
   expect(text()).not.toMatch(/Tagebuch|erste.*Geschichte/);
   await next(); // Free week.
   await next();
   expect(mockReplace).toHaveBeenCalledWith(born ? '/(tabs)/daily_old' : '/(tabs)/pregnancy-home');
 });
 
-it('preserves back/next, completed-demo feedback, changing goals and the paywall destination', async () => {
+it('preserves back/next, changing goals and the paywall destination', async () => {
   await openNeeds(true);
   await openDemo('daily');
-  await next();
-  await press(t('common.back'));
-  expect(tree.root.findByType(ProductTryout).props.need).toBe('daily');
   await press(t('survey.feedingAction'));
-  await next();
-  expect(tree.root.findAllByType(FeedbackStep)).toHaveLength(1);
-  act(() => tree.root.findByType(FeedbackStep).props.onChooseAnother());
-  expect(tree.root.findByType(SurveyStep).props.kind).toBe('needs');
+  expect(footer().findAllByType(Text).map(node => node.props.children)).toContain(t('common.next'));
+  await press(t('common.back'));
+  expect(tree.root.findByType(NeedsStep).props.value).toBe('daily');
   await openDemo('sleep');
-  await next();
-  act(() => tree.root.findByType(HabitStep).props.onSelect('quiet_moment'));
-  await next();
-  expect(tree.root.findByType(OnboardingProductMoment).props.habit).toBe('quiet_moment');
   mockPaywall.mockResolvedValue({ state: { subscriptionStatus: 'inactive', accessReason: 'none' } });
   await next();
   expect(tree.root.findAllByType(TrialStep)).toHaveLength(1);
@@ -243,4 +227,22 @@ it('preserves back/next, completed-demo feedback, changing goals and the paywall
   expect(mockReplace).toHaveBeenCalledWith({ pathname: '/paywall', params: {
     next: '/(tabs)/sleep-tracker', origin: 'onboarding', trialExpired: '1',
   } });
+  expect(mockUpdateUser).toHaveBeenCalledWith({ data: { onboarding_preferences: { version: 1, need: 'sleep' } } });
+});
+
+describe('without the store free week (Android)', () => {
+  const originalOS = Platform.OS;
+  beforeEach(() => { Object.defineProperty(Platform, 'OS', { configurable: true, get: () => 'android' }); });
+  afterEach(() => { Object.defineProperty(Platform, 'OS', { configurable: true, get: () => originalOS }); });
+
+  it.each(goals)('finishes on the demo and opens the matching route for $need (baby=$born)', async ({ born, need, route }) => {
+    await openNeeds(born);
+    await openDemo(need);
+    const startLabel = t(born ? (need === 'sleep' ? 'flow.startSleep' : 'flow.startDaily') : (need === 'checklist' ? 'flow.startChecklist' : 'flow.startPregnancy'));
+    expect(footer().findAllByType(Text).map(node => node.props.children)).toContain(startLabel);
+    await next();
+    expect(tree.root.findAllByType(TrialStep)).toHaveLength(0);
+    expect(mockReplace).toHaveBeenCalledWith(route);
+    expect(mockUpdateUser).toHaveBeenCalledWith({ data: { onboarding_preferences: { version: 1, need } } });
+  });
 });

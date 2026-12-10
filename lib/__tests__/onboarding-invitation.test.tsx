@@ -68,10 +68,8 @@ jest.mock('@/components/onboarding/surfaces', () => ({
   OnboardingTransition: jest.requireActual('react-native').View,
   OnboardingChoice: jest.requireActual('react-native').TouchableOpacity,
 }));
-jest.mock('@/components/onboarding/personalized-steps', () => ({ SurveyStep: () => null, ProductTryout: () => null }));
-jest.mock('@/components/onboarding/value-steps', () => ({ ValueStep: () => null, FeedbackStep: () => null, HabitStep: () => null }));
-jest.mock('@/components/onboarding/wellbeing-step', () => ({ WellbeingStep: () => null, wellbeingCopy: () => ({ skip: 'Überspringen' }) }));
-jest.mock('@/components/onboarding/product-moment', () => ({ OnboardingProductMoment: () => null }));
+jest.mock('@/components/onboarding/personalized-steps', () => ({ NeedsStep: () => null, ProductTryout: () => null }));
+jest.mock('@/components/onboarding/value-steps', () => ({ WelcomeStep: () => null, TrialStep: () => null }));
 jest.mock('@/components/onboarding/lotti-medallion', () => ({ LottiMedallion: () => null }));
 jest.mock('@/components/onboarding/chapter-progress', () => ({ ChapterProgress: () => null }));
 jest.mock('@/components/modals/IOSBottomDatePicker', () => () => null);
@@ -96,11 +94,11 @@ const next = async () => {
   expect(button!.props.disabled).not.toBe(true);
   await act(async () => { await button!.props.onPress(); });
 };
+// Name and role share one screen; the invitation entry sits right below them.
 const basics = async () => {
   await act(async () => { tree = create(<GetUserInfoScreen />); });
   await next();
   act(() => tree.root.findByType(TextInput).props.onChangeText('  Alex  '));
-  await next();
   await press('Papa');
 };
 const invitation = async () => { await basics(); await press('Ich habe einen Einladungscode'); };
@@ -204,6 +202,24 @@ it('returns from the scanner to manual entry without redeeming anything', async 
   expect(mockRedeem).not.toHaveBeenCalled();
 });
 
+it('asks for name and role before opening the invitation entry', async () => {
+  await act(async () => { tree = create(<GetUserInfoScreen />); });
+  await next();
+  const footer = () => tree.root.findAllByType(TouchableOpacity).find(node => node.props.accessibilityState && node.props.accessibilityRole === 'button')!;
+  expect(footer().props.disabled).toBe(true);
+  await press('Ich habe einen Einladungscode');
+  expect(Alert.alert).toHaveBeenCalledWith('Hinweis', translateOnboardingText('de', 'validation.firstName'));
+  act(() => tree.root.findByType(TextInput).props.onChangeText('Alex'));
+  expect(footer().props.disabled).toBe(true);
+  await press('Ich habe einen Einladungscode');
+  expect(Alert.alert).toHaveBeenLastCalledWith('Hinweis', translateOnboardingText('de', 'validation.role'));
+  expect(tree.root.findAllByType(Text).some(node => node.props.children === translateOnboardingText('de', 'invitation.title'))).toBe(false);
+  await press('Papa');
+  expect(footer().props.disabled).not.toBe(true);
+  await press('Ich habe einen Einladungscode');
+  expect(tree.root.findAllByType(Text).some(node => node.props.children === translateOnboardingText('de', 'invitation.title'))).toBe(true);
+});
+
 it('still asks for baby details when continuing without a code', async () => {
   await invitation(); await press('Ohne Code weiter');
   expect(tree.root.findAllByType(Text).some(node => node.props.children === translateOnboardingText('de', 'flow.stageTitle'))).toBe(true);
@@ -284,6 +300,15 @@ describe('health consent inside onboarding', () => {
     await scan();
     expect(mockConsent.decide.mock.invocationCallOrder[0]).toBeLessThan(mockRedeem.mock.invocationCallOrder[0]);
     expect(mockReplace).toHaveBeenCalledWith('/(tabs)/home');
+  });
+
+  it('goes straight to the baby questions when continuing without a code after agreeing', async () => {
+    await invitation();
+    act(() => consentStep()[0].props.onToggle());
+    await next();
+    await press('Ohne Code weiter');
+    expect(consentStep()).toHaveLength(0);
+    expect(tree.root.findAllByType(Text).some(node => node.props.children === translateOnboardingText('de', 'flow.stageTitle'))).toBe(true);
   });
 
   it('asks before redeeming an invitation link', async () => {
