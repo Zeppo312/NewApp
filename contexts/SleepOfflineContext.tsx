@@ -142,8 +142,10 @@ export function SleepOfflineProvider({ children }: { children: React.ReactNode }
     const contact = onServerContact(() => { if (current() && actionsRef.current.some(a => ['pending','checking','sending','confirmation_unknown'].includes(a.state))) void runSleepRecovery(userId).catch(() => {}); });
     const foreground = AppState.addEventListener('change', state => { if (state === 'active') void start().catch(() => {}); });
     const channel = supabase.channel(`sleep-journal-${userId}-${generation}-${activeBabyId}`);
-    // Payloads trigger reads only. Membership/share changes also re-check access.
-    for (const [table, column] of [['baby_members','user_id'],['sleep_entry_shares','shared_with_id']] as const) channel.on('postgres_changes', { event:'*', schema:'public', table, filter:`${column}=eq.${userId}` }, () => { void start().catch(() => {}); });
+    // Payloads trigger reads only. Bind only tables in supabase_realtime
+    // (lib/realtimePublication): one unpublished table (baby_members,
+    // sleep_entry_shares) makes the server drop every binding of this channel.
+    // Membership/share changes are re-checked on foreground and join.
     for (const column of ['creator_id','invited_id']) channel.on('postgres_changes', { event:'*', schema:'public', table:'account_links', filter:`${column}=eq.${userId}` }, () => { void start().catch(() => {}); });
     if (activeBabyId) channel.on('postgres_changes', { event:'*', schema:'public', table:'sleep_entries', filter:`baby_id=eq.${activeBabyId}` }, () => { void start().catch(() => {}); });
     for (const column of ['user_id','partner_id','shared_with_user_id']) channel.on('postgres_changes', { event:'*', schema:'public', table:'sleep_entries', filter:`${column}=eq.${userId}` }, () => { void start().catch(() => {}); });
