@@ -36,6 +36,7 @@ import { valueCopy } from '@/components/onboarding/value-copy';
 import { OnboardingProductMoment } from '@/components/onboarding/product-moment';
 import { getOnboardingSteps, getOnboardingDestination, getNextOnboardingIndex, getPreviousOnboardingIndex, getOnboardingChapters } from '@/lib/onboarding-flow';
 import IOSBottomDatePicker from '@/components/modals/IOSBottomDatePicker';
+import { useOnboardingFunnel } from '@/lib/onboardingAnalytics';
 import { LinkedBabySelectionModal } from '@/components/LinkedBabySelectionModal';
 import {
   DEFAULT_ONBOARDING_LOCALE,
@@ -185,6 +186,7 @@ export default function GetUserInfoScreen() {
   const boundedCurrentStep = Math.min(currentStep, Math.max(0, onboardingSteps.length - 1));
   const totalSteps = onboardingSteps.length;
   const currentStepKey = onboardingSteps[boundedCurrentStep];
+  const funnel = useOnboardingFunnel(currentStepKey, boundedCurrentStep, totalSteps);
   const isPartnerFlow = invitationStatus === 'accepted';
   const momentBabyBorn = isPartnerFlow
     ? (activeBaby ? Boolean(activeBaby.birth_date) : Boolean(invitationInfo?.isBabyBorn ?? isBabyBorn))
@@ -256,6 +258,7 @@ export default function GetUserInfoScreen() {
           setIsBabyBorn(result.syncedData.isBabyBorn);
         }
 
+        funnel.completed('redeem');
         setInvitationStatus('accepted');
         setInvitationInfo({
           partnerName: partnerName || undefined,
@@ -302,7 +305,7 @@ export default function GetUserInfoScreen() {
       redemptionInFlight.current = false;
       setIsRedeemingInvitation(false);
     }
-  }, [user?.id]);
+  }, [user?.id, funnel]);
 
   useEffect(() => {
     if (!hasPrefilledInvitationCode || autoRedeemAttemptedRef.current || !user?.id
@@ -506,6 +509,7 @@ export default function GetUserInfoScreen() {
       // Unknown access is handled by the root recovery gate at nextRoute.
       // A connection error must never send an existing subscriber to checkout.
       if (requiresSubscription) {
+        funnel.finished('paywall');
         router.replace({
           pathname: '/paywall',
           params: { next: nextRoute, origin: 'onboarding', trialExpired: '1' },
@@ -513,9 +517,11 @@ export default function GetUserInfoScreen() {
         return;
       }
 
+      funnel.finished('app');
       router.replace(nextRoute);
     } catch (err) {
       console.error('Failed to save user data:', err);
+      funnel.saveFailed();
       Alert.alert(t('common.error'), err instanceof Error ? err.message : t('save.allFailed'));
     } finally {
       saveInFlight.current = false;
@@ -539,6 +545,7 @@ export default function GetUserInfoScreen() {
     setIsSavingConsent(true);
     try {
       await consent.decide('health', 'granted', ACTIVE_ONBOARDING_LOCALE);
+      funnel.completed('consent');
       setCurrentStep(boundedCurrentStep + 1);
     } catch (error) {
       console.error('Failed to save health consent:', error);
@@ -612,6 +619,7 @@ export default function GetUserInfoScreen() {
     }
 
     Keyboard.dismiss();
+    funnel.completed(((currentStepKey === 'mood' || currentStepKey === 'energy') && wellbeing[currentStepKey] === null) || (currentStepKey === 'productMoment' && !demoCompleted) ? 'skip' : 'next');
     const nextStep = getNextOnboardingIndex(onboardingSteps, boundedCurrentStep, demoCompleted);
 
     if (nextStep >= totalSteps) {
@@ -631,8 +639,9 @@ export default function GetUserInfoScreen() {
     }
 
     // Zum vorherigen Schritt
+    funnel.back();
     setCurrentStep(getPreviousOnboardingIndex(onboardingSteps, boundedCurrentStep, demoCompleted));
-  }, [boundedCurrentStep, onboardingSteps, demoCompleted, showScanner]);
+  }, [boundedCurrentStep, onboardingSteps, demoCompleted, showScanner, funnel]);
 
   useFocusEffect(useCallback(() => {
     if (Platform.OS !== 'android') return;
@@ -680,6 +689,7 @@ export default function GetUserInfoScreen() {
                 Keyboard.dismiss();
                 setShowInvitation(true);
                 if (!userRole) { Alert.alert(t('common.notice'), t('validation.role')); return; }
+                funnel.completed('invitation_link');
                 // Das Einlösen synchronisiert Gesundheitsdaten: erst die Einwilligung.
                 setCurrentStep(getOnboardingSteps(true, false, false, askHealthConsent).indexOf(askHealthConsent ? 'healthConsent' : 'invitation'));
               }}>
@@ -798,6 +808,7 @@ export default function GetUserInfoScreen() {
                   accessibilityRole="button"
                   style={styles.textLink}
                   onPress={() => {
+                    funnel.completed('continue_solo');
                     setInvitationStatus('skipped');
                     setInvitationError(null);
                     setShowInvitation(false);
