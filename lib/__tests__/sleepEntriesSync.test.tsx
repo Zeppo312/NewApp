@@ -3,6 +3,7 @@ import { AppState, type AppStateStatus } from 'react-native';
 import { act, create, type ReactTestRenderer } from 'react-test-renderer';
 import { supabase } from '@/lib/supabase';
 import { useSleepEntriesSync, type SleepEntriesSyncOptions } from '@/hooks/useSleepEntriesSync';
+import { REALTIME_PUBLISHED_TABLES } from '@/lib/realtimePublication';
 
 const mockScreenFocusContext = React.createContext(true);
 jest.mock('expo-router', () => ({
@@ -19,12 +20,15 @@ type ChangePayload = {
   old: Record<string, unknown>;
 };
 type ChangeBinding = {
+  type?: string;
   filter: { event: '*' | 'DELETE'; schema: string; table: string; filter?: string };
   callback: (payload: ChangePayload) => void;
 };
+type SystemPayload = { extension: string; status: string; message?: string };
 type MockChannel = {
   topic: string;
   bindings: ChangeBinding[];
+  system: Array<(payload: SystemPayload) => void>;
   status?: (status: string) => void;
   on: jest.Mock;
   subscribe: jest.Mock;
@@ -47,8 +51,10 @@ jest.mock('@/lib/supabase', () => ({
       const channel: MockChannel = {
         topic,
         bindings: [],
-        on: jest.fn((_type: string, filter: ChangeBinding['filter'], callback: ChangeBinding['callback']) => {
-          channel.bindings.push({ filter, callback });
+        system: [],
+        on: jest.fn((type: string, filter: ChangeBinding['filter'], callback: ChangeBinding['callback']) => {
+          if (type === 'system') { channel.system.push(callback as unknown as MockChannel["system"][number]); return channel; }
+          channel.bindings.push({ type, filter, callback });
           return channel;
         }),
         subscribe: jest.fn((callback: (status: string) => void) => {
@@ -109,8 +115,14 @@ afterEach(() => {
   Object.defineProperty(AppState, 'currentState', { configurable: true, value: originalAppState });
 });
 
-async function mount(focused = true) {
+async function mount(focused = true, confirm = true) {
   await act(async () => { tree = create(<Harness {...options} focused={focused} />); });
+  // A healthy server confirms the postgres_changes bindings right after join.
+  if (focused && confirm) serverStatus('ok');
+}
+
+function serverStatus(status: 'ok' | 'error', channel = mockChannels.at(-1)) {
+  act(() => { channel?.system.forEach(listener => listener({ extension: 'postgres_changes', status })); });
 }
 
 async function update(next: Partial<SleepEntriesSyncOptions> & { focused?: boolean }) {
@@ -153,8 +165,6 @@ it('loads on focus and subscribes with separate supported identity filters plus 
     { event: '*', schema: 'public', table: 'sleep_entries', filter: 'shared_with_user_id=eq.parent-a' },
     { event: 'DELETE', schema: 'public', table: 'sleep_entries' },
     { event:'*',schema:'public',table:'sleep_entries',filter:'baby_id=eq.baby-a' },
-    { event:'*',schema:'public',table:'baby_members',filter:'user_id=eq.parent-a' },
-    { event:'*',schema:'public',table:'sleep_entry_shares',filter:'shared_with_id=eq.parent-a' },
     { event:'*',schema:'public',table:'account_links',filter:'creator_id=eq.parent-a' },
     { event:'*',schema:'public',table:'account_links',filter:'invited_id=eq.parent-a' },
   ]);
@@ -200,21 +210,25 @@ it('coalesces update bursts and preserves a change received during the running r
   expect(refresh).toHaveBeenCalledTimes(2);
 });
 
-it('refreshes on each successful join, including reconnect, without polling on channel errors', async () => {
+it('refreshes on each successful join, polls while disconnected, and stops after a confirmed rejoin', async () => {
   await mount();
   refresh.mockClear();
   act(() => { mockChannels[0].status?.('SUBSCRIBED'); });
+  serverStatus('ok');
   await tick();
   expect(refresh).toHaveBeenCalledTimes(1);
   act(() => {
     mockChannels[0].status?.('CHANNEL_ERROR');
     mockChannels[0].status?.('TIMED_OUT');
   });
-  await tick(60000);
-  expect(refresh).toHaveBeenCalledTimes(1);
+  for (let i = 0; i < 4; i += 1) { await tick(15000); await tick(); }
+  expect(refresh).toHaveBeenCalledTimes(5);
   act(() => { mockChannels[0].status?.('SUBSCRIBED'); });
+  serverStatus('ok');
   await tick();
-  expect(refresh).toHaveBeenCalledTimes(2);
+  expect(refresh).toHaveBeenCalledTimes(6);
+  await tick(60000);
+  expect(refresh).toHaveBeenCalledTimes(6);
 });
 
 it('waits while backgrounded and refreshes immediately on a real foreground transition', async () => {
@@ -464,4 +478,45 @@ it('does not overlap probes or interrupt an ongoing snapshot, and ignores a time
   mockActiveRead.mockResolvedValueOnce({ data: null, error: null });
   await tick(15000); await tick();
   expect(refresh).toHaveBeenCalledTimes(2);
+});
+
+it('binds only tables in the supabase_realtime publication, so the server accepts the channel', async () => {
+  await mount();
+  const tables = mockChannels[0].bindings.map(binding => binding.filter.table);
+  expect(tables).toContain('sleep_entries');
+  expect(tables.filter(table => !REALTIME_PUBLISHED_TABLES.has(table))).toEqual([]);
+});
+
+it('polls the snapshot until the server confirms postgres_changes, then stops polling', async () => {
+  await mount(true, false);
+  refresh.mockClear();
+  act(() => { mockChannels[0].status?.('SUBSCRIBED'); });
+  await tick();
+  expect(refresh).toHaveBeenCalledTimes(1);
+  // A partner's new timer has no visible entry to probe: only a reload finds it.
+  await tick(15000); await tick();
+  expect(refresh).toHaveBeenCalledTimes(2);
+  serverStatus('ok');
+  await tick(60000);
+  expect(refresh).toHaveBeenCalledTimes(2);
+});
+
+it('falls back to polling when the server rejects the bindings despite SUBSCRIBED', async () => {
+  const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
+  await mount();
+  act(() => { mockChannels[0].status?.('SUBSCRIBED'); });
+  await tick();
+  refresh.mockClear();
+  serverStatus('error');
+  expect(warn).toHaveBeenCalled();
+  await tick();
+  expect(refresh).toHaveBeenCalledTimes(1);
+  await tick(15000); await tick();
+  expect(refresh).toHaveBeenCalledTimes(2);
+  await tick(15000); await tick();
+  expect(refresh).toHaveBeenCalledTimes(3);
+  // Not while backgrounded.
+  appState('background');
+  await tick(60000);
+  expect(refresh).toHaveBeenCalledTimes(3);
 });

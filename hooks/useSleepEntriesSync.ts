@@ -3,6 +3,7 @@ import { AppState } from 'react-native';
 import { useFocusEffect } from '@/lib/navigation/useFocusEffect';
 import type { RealtimePostgresChangesPayload } from '@supabase/supabase-js';
 import { supabase } from '@/lib/supabase';
+import { postgresChangesStatus, type RealtimeSystemPayload } from '@/lib/realtimePublication';
 
 type SleepChangeRecord = {
   id?: string;
@@ -60,6 +61,9 @@ export function useSleepEntriesSync({
     let refreshing = false;
     let refreshPending = false;
     let activeCheck: AbortController | null = null;
+    // Only the server's postgres_changes confirmation proves that events will
+    // arrive: SUBSCRIBED is also reported when the server rejected the bindings.
+    let realtimeConfirmed = false;
 
     const cancelTimer = () => {
       if (timer !== null) clearTimeout(timer);
@@ -122,7 +126,12 @@ export function useSleepEntriesSync({
         if (activeCheck === abort) activeCheck = null;
       }
     };
-    const activeCheckInterval = setInterval(() => { void checkActiveSleep(); }, ACTIVE_CHECK_INTERVAL_MS);
+    // Without confirmed realtime a partner's new timer has nothing to probe, so
+    // read the snapshot instead until the server confirms the bindings.
+    const activeCheckInterval = setInterval(() => {
+      if (realtimeConfirmed) void checkActiveSleep();
+      else if (appState === 'active') requestRefresh();
+    }, ACTIVE_CHECK_INTERVAL_MS);
 
     const onDelete = (payload: SleepChange) => {
       const id = (payload.old as Partial<SleepChangeRecord>).id;
@@ -168,11 +177,26 @@ export function useSleepEntriesSync({
       table: 'sleep_entries',
     }, onDelete);
     if (babyId) channel.on('postgres_changes', { event:'*', schema:'public', table:'sleep_entries', filter:`baby_id=eq.${babyId}` }, () => requestRefresh());
-    for (const [table,column] of [['baby_members','user_id'],['sleep_entry_shares','shared_with_id'],['account_links','creator_id'],['account_links','invited_id']] as const) channel.on('postgres_changes', {event:'*',schema:'public',table,filter:`${column}=eq.${userId}`}, () => requestRefresh());
+    // Only tables in the supabase_realtime publication (see realtimePublication):
+    // one unpublished table makes the server drop every binding of this channel.
+    // baby_members/sleep_entry_shares are not published; their changes are read
+    // on focus, foreground and join.
+    for (const column of ['creator_id', 'invited_id']) channel.on('postgres_changes', {event:'*',schema:'public',table:'account_links',filter:`${column}=eq.${userId}`}, () => requestRefresh());
+    channel.on('system', {}, (payload: RealtimeSystemPayload) => {
+      const status = postgresChangesStatus(payload);
+      if (status === 'ok') realtimeConfirmed = true;
+      if (status === 'error') {
+        realtimeConfirmed = false;
+        console.warn('[SleepEntriesSync] Realtime rejected sleep subscription, polling instead:', payload.message);
+        requestRefresh();
+      }
+    });
     channel.subscribe((status) => {
       // The SDK rejoins automatically. Read the snapshot after every join,
-      // since events missed while disconnected are not replayed.
+      // since events missed while disconnected are not replayed. Each join
+      // needs a new server confirmation before polling stops.
       if (status === 'SUBSCRIBED') requestRefresh();
+      if (status !== 'SUBSCRIBED') realtimeConfirmed = false;
     });
 
     const appStateSubscription = AppState.addEventListener('change', (nextState) => {
