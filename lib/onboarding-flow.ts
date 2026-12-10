@@ -1,12 +1,11 @@
 import { differenceInCalendarDays } from 'date-fns';
 
-/** Recorded with every funnel event; bump whenever steps are added, removed or reordered. */
-export const ONBOARDING_FLOW_VERSION = 'v1';
+/** Bumped whenever the step list changes, so funnel data from different flows stays separable. */
+export const ONBOARDING_FLOW_VERSION = 'v2';
 
 export type OnboardingStep =
-  | 'welcome' | 'firstName' | 'role' | 'healthConsent' | 'invitation' | 'babyStatus' | 'dates'
-  | 'mood' | 'energy' | 'needs' | 'challenge' | 'support'
-  | 'sharedValue' | 'productMoment' | 'feedback' | 'habit' | 'plan' | 'trial';
+  | 'welcome' | 'profile' | 'healthConsent' | 'invitation' | 'babyStatus' | 'dates'
+  | 'needs' | 'productMoment' | 'trial';
 
 /**
  * The trial explanation is only shown where the store actually grants the free week (iOS intro offer).
@@ -15,29 +14,25 @@ export type OnboardingStep =
  */
 export function getOnboardingSteps(showInvitation: boolean, isLinked: boolean, showTrial = false, askHealthConsent = false): OnboardingStep[] {
   const consent = askHealthConsent ? ['healthConsent' as const] : [];
-  if (isLinked) return ['welcome', 'firstName', 'role', ...consent, 'invitation'];
+  if (isLinked) return ['welcome', 'profile', ...consent, 'invitation'];
   return [
-    'welcome', 'firstName', 'role', ...consent,
+    'welcome', 'profile', ...consent,
     ...(showInvitation ? ['invitation' as const] : []),
-    'babyStatus', 'dates',
-    'mood', 'energy', 'needs', 'challenge', 'support',
-    'sharedValue', 'productMoment', 'feedback', 'habit', 'plan',
+    'babyStatus', 'dates', 'needs', 'productMoment',
     ...(showTrial ? ['trial' as const] : []),
   ];
 }
 
-export type OnboardingChapter = 'about' | 'baby' | 'feeling' | 'everyday' | 'start';
+export type OnboardingChapter = 'about' | 'baby' | 'start';
 
 const chapterOfStep: Record<OnboardingStep, OnboardingChapter | null> = {
   welcome: null,
-  firstName: 'about', role: 'about', healthConsent: 'about', invitation: 'about',
+  profile: 'about', healthConsent: 'about', invitation: 'about',
   babyStatus: 'baby', dates: 'baby',
-  mood: 'feeling', energy: 'feeling',
-  needs: 'everyday', challenge: 'everyday', support: 'everyday', sharedValue: 'everyday',
-  productMoment: 'start', feedback: 'start', habit: 'start', plan: 'start', trial: 'start',
+  needs: 'start', productMoment: 'start', trial: 'start',
 };
 
-/** Groups the long flow into a few chapters, each with its own fill, so progress stays readable. */
+/** Groups the flow into a few chapters, each with its own fill, so progress stays readable. */
 export function getOnboardingChapters(steps: OnboardingStep[], current: number) {
   const chapters: { key: OnboardingChapter; fill: number }[] = [];
   for (const key of steps.map(step => chapterOfStep[step])) {
@@ -53,13 +48,12 @@ export function getOnboardingChapters(steps: OnboardingStep[], current: number) 
   return { chapters, active, activeIndex };
 }
 
-/** Unused demos do not lead to a question about an experience the parent did not have. */
-export function getNextOnboardingIndex(steps: OnboardingStep[], current: number, demoCompleted: boolean) {
-  return steps[current] === 'productMoment' && !demoCompleted ? steps.indexOf('habit') : current + 1;
+export function getNextOnboardingIndex(_steps: OnboardingStep[], current: number) {
+  return current + 1;
 }
 
-export function getPreviousOnboardingIndex(steps: OnboardingStep[], current: number, demoCompleted: boolean) {
-  return steps[current] === 'habit' && !demoCompleted ? steps.indexOf('productMoment') : Math.max(0, current - 1);
+export function getPreviousOnboardingIndex(_steps: OnboardingStep[], current: number) {
+  return Math.max(0, current - 1);
 }
 
 export type OnboardingStart = 'daily' | 'sleep' | 'overview' | 'checklist' | 'memories';
