@@ -1,5 +1,7 @@
 import { supabase, getCachedUser } from "./supabase";
 import { RealtimeChannel } from '@supabase/supabase-js';
+import { readThroughConnectedUsers } from './connectedUsersCache';
+export { invalidateConnectedUsersCache } from './connectedUsersCache';
 
 // Sleep Quality type
 export type SleepQuality = 'good' | 'medium' | 'bad' | null;
@@ -46,11 +48,8 @@ export async function getLinkedUsersWithDetails(): Promise<{
   try {
     const { data: user } = await getCachedUser();
     if (!user || !user.user) {
-      console.log('getLinkedUsersWithDetails: Kein Benutzer angemeldet');
       return { success: false, error: 'Kein Benutzer angemeldet' };
     }
-
-    console.log('getLinkedUsersWithDetails: Suche verknüpfte Benutzer für', user.user.id);
 
     // Verwende die stabilere Info-RPC als Primärquelle. Die gleichnamige
     // *_with_details-Funktion wurde im Repo mehrfach mit unterschiedlichem
@@ -58,8 +57,6 @@ export async function getLinkedUsersWithDetails(): Promise<{
     const { data, error } = await supabase.rpc('get_linked_users_with_info', {
       p_user_id: user.user.id,
     });
-
-    console.log('getLinkedUsersWithDetails: Ergebnis', JSON.stringify(data), 'Fehler:', error);
 
     if (error) {
       console.warn('getLinkedUsersWithDetails: RPC fehlgeschlagen, Fallback auf Direktabfrage');
@@ -108,11 +105,8 @@ export async function getLinkedUsersAlternative(): Promise<{
   try {
     const { data: user } = await getCachedUser();
     if (!user || !user.user) {
-      console.log('getLinkedUsersAlternative: Kein Benutzer angemeldet');
       return { success: false, error: 'Kein Benutzer angemeldet' };
     }
-
-    console.log('getLinkedUsersAlternative: Suche Verknüpfungen für', user.user.id);
 
     // Direkte Abfrage der account_links Tabelle ohne RPC.
     // Profile werden separat geladen, damit wir nicht von impliziten FK-Relation-Hints
@@ -123,8 +117,6 @@ export async function getLinkedUsersAlternative(): Promise<{
       .or(`creator_id.eq.${user.user.id},invited_id.eq.${user.user.id}`)
       .eq('status', 'accepted');
 
-    console.log('getLinkedUsersAlternative: Raw results', JSON.stringify(links), 'Error:', linksError);
-
     if (linksError) {
       console.error('Fehler beim Laden der account_links:', linksError);
       return { success: false, error: linksError.message };
@@ -132,7 +124,6 @@ export async function getLinkedUsersAlternative(): Promise<{
 
     // Keine Links gefunden
     if (!links || links.length === 0) {
-      console.log('getLinkedUsersAlternative: Keine Verknüpfungen gefunden');
       return { success: true, linkedUsers: [] };
     }
 
@@ -180,8 +171,6 @@ export async function getLinkedUsersAlternative(): Promise<{
     })
       .filter((entry): entry is ConnectedUser => Boolean(entry));
 
-    console.log('getLinkedUsersAlternative: Verarbeitete Benutzer', JSON.stringify(linkedUsers));
-    
     return { success: true, linkedUsers };
   } catch (error) {
     console.error('Fehler beim Laden der verknüpften Benutzer (Alternative):', error);
@@ -348,10 +337,13 @@ export async function startSleepTracking(
       return { success: false, error: 'Nicht angemeldet' };
     }
 
-    console.log('startSleepTracking: Start for user', targetUserId || userData.user.id);
-    
-    // Lade verbundene Benutzer um einen Partner zu ermitteln
-    const { success: loadSuccess, linkedUsers, error: loadError } = await loadConnectedUsers();
+    // Verbundene Benutzer (für die Partner-ID) und die Prüfung auf eine laufende
+    // Aufzeichnung sind unabhängig → parallel. checkForActiveSleepEntry lädt die
+    // verbundenen Benutzer selbst; loadConnectedUsers teilt die laufende Anfrage.
+    const [{ success: loadSuccess, linkedUsers, error: loadError }, activeCheck] = await Promise.all([
+      loadConnectedUsers(),
+      checkForActiveSleepEntry(babyId),
+    ]);
     
     if (!loadSuccess) {
       console.error('startSleepTracking: Error loading connected users:', loadError);
@@ -360,16 +352,6 @@ export async function startSleepTracking(
     
     // Partnerinformationen aus account_links-Beziehungen
     let partnerId: string | null = partnerOverride ?? null;
-    
-    // Log verbundene Benutzer
-    if (linkedUsers && linkedUsers.length > 0) {
-      console.log(`startSleepTracking: Gefundene Partner aus account_links: ${linkedUsers.length}`);
-      linkedUsers.forEach(user => {
-        console.log(`startSleepTracking: Partner gefunden - ID: ${user.userId}, Name: ${user.displayName}`);
-      });
-    } else {
-      console.log('startSleepTracking: Keine Partner in account_links gefunden');
-    }
     
     // Prüfe, ob Zielbenutzer = aktueller Benutzer oder ein verbundener Nutzer
     if (targetUserId && targetUserId !== userData.user.id) {
@@ -380,24 +362,18 @@ export async function startSleepTracking(
         return { success: false, error: 'Keine Berechtigung zum Starten für diesen Benutzer (nicht in account_links gefunden)' };
       }
       
-      console.log(`startSleepTracking: Erstelle Eintrag für Partner ${matchingPartner.displayName}`);
       partnerId = partnerOverride ?? userData.user.id; // Wenn wir für den Partner aufzeichnen, sind wir selbst der Partner
     } else {
       // Wenn wir für uns selbst aufzeichnen, verwenden wir den ersten Partner aus account_links
-      if (partnerId) {
-        console.log(`startSleepTracking: Partner-ID via Override: ${partnerId}`);
-      } else if (linkedUsers && linkedUsers.length > 0) {
+      if (!partnerId && linkedUsers && linkedUsers.length > 0) {
         partnerId = linkedUsers[0].userId;
-        console.log(`startSleepTracking: Setze Partner-ID auf ${partnerId} (${linkedUsers[0].displayName})`);
-      } else {
-        console.log('startSleepTracking: Kein Partner in account_links gefunden');
       }
     }
     
     const effectiveUserId = targetUserId || userData.user.id;
     
-    // Prüfe zuerst, ob bereits eine aktive Aufzeichnung vorhanden ist
-    const { success: checkSuccess, activeEntry, partnerHasActiveEntry, partnerName } = await checkForActiveSleepEntry(babyId);
+    // Ergebnis der (parallel gestarteten) Prüfung auf eine aktive Aufzeichnung
+    const { success: checkSuccess, activeEntry, partnerHasActiveEntry, partnerName } = activeCheck;
     
     if (checkSuccess && activeEntry) {
       return { 
@@ -476,10 +452,7 @@ export async function stopSleepTracking(
 
     console.log('stopSleepTracking: Stop entry', entryId, 'with quality', quality);
     
-    // Lade verbundene Benutzer für spätere Rückgabe
-    const { linkedUsers } = await loadConnectedUsers();
-    
-    // Prüfe Berechtigungen mit FOR UPDATE Lock für Atomarität
+    // Eintrag für die Berechtigungsprüfung laden
     let fetchQuery = supabase
       .from('sleep_entries')
       .select('*')
@@ -489,7 +462,11 @@ export async function stopSleepTracking(
       fetchQuery = fetchQuery.eq('baby_id', babyId);
     }
 
-    const { data: entryData, error: fetchError } = await fetchQuery.single();
+    // Verbundene Benutzer (nur für die Rückgabe) parallel zum Eintrag laden
+    const [{ linkedUsers }, { data: entryData, error: fetchError }] = await Promise.all([
+      loadConnectedUsers(),
+      fetchQuery.single(),
+    ]);
       
     if (fetchError || !entryData) {
       console.error('stopSleepTracking: Error fetching entry:', fetchError);
@@ -715,18 +692,7 @@ export async function checkForActiveSleepEntry(babyId?: string): Promise<{
       return { success: false, error: 'Nicht angemeldet' };
     }
     
-    // Lade verbundene Benutzer (Partner)
-    const { success: loadSuccess, linkedUsers, error: loadError } = await loadConnectedUsers();
-    
-    if (!loadSuccess || !linkedUsers) {
-      console.error('checkForActiveSleepEntry: Fehler beim Laden der verbundenen Benutzer:', loadError);
-      // Wir setzen den Vorgang fort, aber ohne Partner-Check
-    }
-    
-    // Partner-IDs für die Abfrage
-    const partnerIds: string[] = linkedUsers?.map(user => user.userId) || [];
-    
-    // Überprüfe, ob es einen aktiven Eintrag vom aktuellen Benutzer gibt
+    // Eigener aktiver Eintrag und verbundene Benutzer (Partner) sind unabhängig → parallel
     let activeQuery = supabase
       .from('sleep_entries')
       .select('*')
@@ -737,7 +703,18 @@ export async function checkForActiveSleepEntry(babyId?: string): Promise<{
       activeQuery = activeQuery.eq('baby_id', babyId);
     }
 
-    const { data, error } = await activeQuery.order('start_time', { ascending: false }).limit(1);
+    const [{ success: loadSuccess, linkedUsers, error: loadError }, { data, error }] = await Promise.all([
+      loadConnectedUsers(),
+      activeQuery.order('start_time', { ascending: false }).limit(1),
+    ]);
+    
+    if (!loadSuccess || !linkedUsers) {
+      console.error('checkForActiveSleepEntry: Fehler beim Laden der verbundenen Benutzer:', loadError);
+      // Wir setzen den Vorgang fort, aber ohne Partner-Check
+    }
+    
+    // Partner-IDs für die Abfrage
+    const partnerIds: string[] = linkedUsers?.map(user => user.userId) || [];
 
     if (error) {
       console.error('checkForActiveSleepEntry: Error getting active entry:', error);
@@ -1003,15 +980,11 @@ export async function debugCompareLinkedUserMethods(): Promise<{
       return { success: false };
     }
 
-    console.log('debugCompareLinkedUserMethods: Starte Vergleich für Benutzer', user.user.id);
-
-    // Methode 1: RPC-Funktion
-    const rpcResult = await getLinkedUsersWithDetails();
-    console.log('RPC Methode:', JSON.stringify(rpcResult, null, 2));
-
-    // Methode 2: Alternative Implementierung
-    const alternativeResult = await getLinkedUsersAlternative();
-    console.log('Alternative Methode:', JSON.stringify(alternativeResult, null, 2));
+    // Beide Methoden sind unabhängig → parallel abfragen.
+    const [rpcResult, alternativeResult] = await Promise.all([
+      getLinkedUsersWithDetails(),
+      getLinkedUsersAlternative(),
+    ]);
 
     // Vergleiche die Ergebnisse
     const rpcUserIds = rpcResult.linkedUsers ? rpcResult.linkedUsers.map(u => u.userId) : [];
@@ -1041,70 +1014,78 @@ export async function debugCompareLinkedUserMethods(): Promise<{
   }
 }
 
-/**
- * Verbesserte Funktion zum Laden verbundener Benutzer
- * Verwendet automatisch die besser funktionierende Methode
- */
-export async function loadConnectedUsers(preferAlternative = false): Promise<{
+type LoadConnectedUsersResult = {
   success: boolean;
   linkedUsers?: ConnectedUser[];
   error?: string;
   methodUsed?: string;
-}> {
+};
+
+/**
+ * Bisherige Auswahl aus debugCompareLinkedUserMethods: RPC, wenn sie
+ * erfolgreich ist und mindestens so viele Nutzer liefert wie die Direktabfrage,
+ * sonst die Direktabfrage (auch deren Fehler). Die RPC kann weniger Partner
+ * liefern (siehe neu verknüpfte Konten) – deshalb kein „nur RPC“.
+ */
+export function pickConnectedUsersResult(
+  rpcResult: { success: boolean; linkedUsers?: ConnectedUser[]; error?: string },
+  alternativeResult: { success: boolean; linkedUsers?: ConnectedUser[]; error?: string },
+): LoadConnectedUsersResult {
+  const rpcCount = rpcResult.linkedUsers?.length ?? 0;
+  const altCount = alternativeResult.linkedUsers?.length ?? 0;
+  if (rpcCount >= altCount && rpcResult.success) {
+    return { success: rpcResult.success, linkedUsers: rpcResult.linkedUsers, error: rpcResult.error, methodUsed: 'rpc' };
+  }
+  return {
+    success: alternativeResult.success,
+    linkedUsers: alternativeResult.linkedUsers,
+    error: alternativeResult.error,
+    methodUsed: 'alternative',
+  };
+}
+
+const copyConnectedUsersResult = (result: LoadConnectedUsersResult): LoadConnectedUsersResult => ({
+  ...result,
+  linkedUsers: result.linkedUsers?.map((user) => ({ ...user })),
+});
+
+/**
+ * Lädt verbundene Benutzer. RPC und Direktabfrage laufen parallel, die Auswahl
+ * entspricht pickConnectedUsersResult. Erfolgreiche Ergebnisse werden 60 s pro
+ * Benutzer im Speicher gehalten, eine laufende Anfrage wird geteilt; geleert
+ * wird bei Logout/Login und bei Verknüpfungsänderungen
+ * (invalidateConnectedUsersCache).
+ */
+export async function loadConnectedUsers(preferAlternative = false): Promise<LoadConnectedUsersResult> {
   try {
-    // Wenn eine Methode explizit bevorzugt wird
-    if (preferAlternative) {
-      console.log('loadConnectedUsers: Verwende direkt die alternative Methode');
+    const { data: user } = await getCachedUser();
+    const userId = user?.user?.id;
+    if (!userId) {
+      // Wie bisher: ohne Benutzer liefert die Alternative den Fehler.
       const result = await getLinkedUsersAlternative();
-      return {
-        success: result.success,
-        linkedUsers: result.linkedUsers,
-        error: result.error,
-        methodUsed: 'alternative'
-      };
+      return { ...result, methodUsed: preferAlternative ? 'alternative' : 'alternative (fallback)' };
     }
 
-    // Beide Methoden testen und vergleichen
-    const compareResult = await debugCompareLinkedUserMethods();
-    
-    if (!compareResult.success) {
-      console.log('loadConnectedUsers: Vergleich fehlgeschlagen, Fallback auf alternative Methode');
-      const result = await getLinkedUsersAlternative();
-      return {
-        success: result.success,
-        linkedUsers: result.linkedUsers,
-        error: result.error,
-        methodUsed: 'alternative (fallback)'
-      };
-    }
-    
-    // Entscheiden, welche Methode mehr Benutzer zurückgibt
-    const rpcCount = compareResult.comparison?.rpcUserCount || 0;
-    const altCount = compareResult.comparison?.alternativeUserCount || 0;
-    
-    if (rpcCount >= altCount && compareResult.rpcMethod?.success) {
-      console.log(`loadConnectedUsers: RPC-Methode liefert ${rpcCount} Benutzer (Alternative: ${altCount})`);
-      const rpcMethod = compareResult.rpcMethod;
-      return {
-        success: rpcMethod.success,
-        linkedUsers: rpcMethod.linkedUsers,
-        error: rpcMethod.error,
-        methodUsed: 'rpc'
-      };
-    } else {
-      console.log(`loadConnectedUsers: Alternative Methode liefert ${altCount} Benutzer (RPC: ${rpcCount})`);
-      const altMethod = compareResult.alternativeMethod || { success: false };
-      return {
-        success: altMethod.success,
-        linkedUsers: altMethod.linkedUsers,
-        error: altMethod.error,
-        methodUsed: 'alternative'
-      };
-    }
+    const result = await readThroughConnectedUsers<LoadConnectedUsersResult>(
+      `${userId}:${preferAlternative ? 'alternative' : 'auto'}`,
+      async () => {
+        if (preferAlternative) {
+          const alternative = await getLinkedUsersAlternative();
+          return { ...alternative, methodUsed: 'alternative' };
+        }
+        const [rpcResult, alternativeResult] = await Promise.all([
+          getLinkedUsersWithDetails(),
+          getLinkedUsersAlternative(),
+        ]);
+        return pickConnectedUsersResult(rpcResult, alternativeResult);
+      },
+      (value) => value.success && Array.isArray(value.linkedUsers),
+    );
+    return copyConnectedUsersResult(result);
   } catch (error) {
     console.error('loadConnectedUsers: Unbehandelter Fehler:', error);
-    return { 
-      success: false, 
+    return {
+      success: false,
       error: String(error),
       methodUsed: 'error'
     };

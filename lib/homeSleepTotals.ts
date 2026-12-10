@@ -11,3 +11,10 @@ export function homeSleepMinutes(entries: SleepEntry[], day: Date, now = new Dat
 export function validHomeSleepRows(value:unknown): value is SleepEntry[] {
   return Array.isArray(value) && value.every(e=>e&&typeof e.id==='string'&&typeof e.baby_id==='string'&&Number.isFinite(Date.parse(e.start_time))&&(e.end_time===null||Number.isFinite(Date.parse(e.end_time))));
 }
+/** Home zählt nur Blöcke, die heute berühren. 48 h Vorlauf decken jeden
+ * abgeschlossenen Block ab, der vor Mitternacht begann; offene Einträge lädt
+ * loadAllVisibleSleepEntries bei sinceIso unabhängig von der Startzeit. */
+export const HOME_SLEEP_LOOKBACK_MS = 48 * 60 * 60 * 1000;
+export function homeSleepReadSinceIso(startOfDay: Date) {
+  return new Date(startOfDay.getTime() - HOME_SLEEP_LOOKBACK_MS).toISOString();
+}
