@@ -16,7 +16,7 @@ import { ConsentCard, ConsentPage, ConsentScopeIcon, consentStyles as s, useCons
 // by Expo Router to the reduced navigator. The route inventory is tested.
 export const protectedConsentRoutes = ['index','(tabs)','(auth)','auth/callback','auth/google-callback','auth/reset-password',
   'admin-dashboard','baby-names','baby-size','caregiver','caregiver-join','debug-notifications',
-  'doctor-questions','dsgvo','feature-requests','frag-lotti','invite','lottis-empfehlungen','lottis-fuersorge',
+  'doctor-questions','dsgvo','feature-requests','frag-lotti','health','invite','lottis-empfehlungen','lottis-fuersorge',
   'loyalty-cards','milestones','moderation-admin','my-recipes','paywall','paywall-access-admin','paywall-content-admin',
   'planner/index','pregnancy-briefing','pregnancy-setup','pregnancy-stats','prints-shop','profil','recipe-generator',
   'startup-message-admin','subscription-features-admin','tooth-tracker','wochenmoment'];

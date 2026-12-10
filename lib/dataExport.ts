@@ -52,6 +52,9 @@ const EXPORT_TABLES: TableExportConfig[] = [
   { key: 'baby_milestone_progress', table: 'baby_milestone_progress' },
   { key: 'baby_current_phase', table: 'baby_current_phase', single: true },
   { key: 'baby_recipes', table: 'baby_recipes', orderBy: { column: 'created_at', ascending: true } },
+  { key: 'baby_illness_episodes', table: 'baby_illness_episodes', orderBy: { column: 'started_at', ascending: true } },
+  { key: 'baby_health_entries', table: 'baby_health_entries', orderBy: { column: 'measured_at', ascending: true } },
+  { key: 'baby_checkups', table: 'baby_checkups', orderBy: { column: 'created_at', ascending: true } },
   {
     key: 'account_links',
     table: 'account_links',

@@ -32,6 +32,7 @@ import { useBabyStatus } from '@/contexts/BabyStatusContext';
 import { IconSymbol } from '@/components/ui/IconSymbol';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useActiveBaby } from '@/contexts/ActiveBabyContext';
+import { HomeIllnessBanner } from '@/components/health/HomeIllnessBanner';
 import { supabase, addBabyCareEntry, getBabyCareEntriesForDate } from '@/lib/supabase';
 import { useAdvisorAccess } from '@/lib/advisor/access';
 import { useVoiceLogAccess } from '@/lib/voiceLog/access';
@@ -110,6 +111,7 @@ type HomeQuickAccessCardId =
   | 'weight-tracker'
   | 'size-tracker'
   | 'tooth-tracker'
+  | 'health'
   | 'period-tracker'
   | 'milestones';
 
@@ -236,6 +238,15 @@ const HOME_QUICK_ACCESS_CARD_DEFINITIONS: HomeQuickAccessCardDefinition[] = [
     destination: '/tooth-tracker',
     cardBackgroundColor: 'rgba(200, 220, 255, 0.6)',
     iconBackgroundColor: 'rgba(150, 180, 240, 0.9)',
+  },
+  {
+    id: 'health',
+    titleKey: 'card.health.title',
+    descriptionKey: 'card.health.description',
+    iconName: 'cross.case.fill',
+    destination: '/health',
+    cardBackgroundColor: 'rgba(255, 205, 205, 0.6)',
+    iconBackgroundColor: 'rgba(240, 130, 130, 0.9)',
   },
   // Period-Tracker-Kachel vorerst ausgeblendet (Screen bleibt erhalten).
   {
@@ -2339,6 +2350,10 @@ export default function HomeScreen() {
             }
           >
             {renderGreetingSection()}
+            <HomeIllnessBanner
+              babyId={activeBabyId}
+              onPress={(add) => handleNavigate(add ? { pathname: '/health', params: { add } } : '/health')}
+            />
             {renderOverviewSection()}
             {renderPremiumSection()}
             {renderQuickAccessCards()}

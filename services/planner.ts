@@ -433,10 +433,21 @@ export async function createPlannerTodoForUser(
   if (error) throw error;
 }
 
-/** Termin ohne Hook anlegen (z. B. aus dem Sprach-Logging). */
+/**
+ * Termin ohne Hook anlegen (z. B. aus dem Sprach-Logging oder für eine
+ * U-Untersuchung). Mit babyId wird der Termin dem Kind zugeordnet.
+ */
 export async function createPlannerEventForUser(
   userId: string,
-  input: { title: string; start: string; end: string | null; location?: string | null; isAllDay?: boolean },
+  input: {
+    title: string;
+    start: string;
+    end: string | null;
+    location?: string | null;
+    isAllDay?: boolean;
+    babyId?: string | null;
+    notes?: string | null;
+  },
 ): Promise<void> {
   const start = parseISO(input.start);
   if (!start) throw new Error('Ungültige Startzeit');
@@ -451,8 +462,9 @@ export async function createPlannerEventForUser(
     start_at: start.toISOString(),
     end_at: end.toISOString(),
     location: input.location ?? null,
-    assignee: 'me',
-    baby_id: null,
+    assignee: input.babyId ? 'child' : 'me',
+    baby_id: input.babyId ?? null,
+    notes: input.notes ?? null,
     is_all_day: input.isAllDay ?? false,
     reminder_minutes: 15,
     color: null,

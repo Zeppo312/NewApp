@@ -878,6 +878,7 @@ function RootLayoutNav() {
         <Stack.Screen name="prints-shop" />
         <Stack.Screen name="pregnancy-setup" />
         <Stack.Screen name="milestones" />
+        <Stack.Screen name="health" />
         <Stack.Screen name="wochenmoment" />
         <Stack.Screen name="admin-dashboard" />
         <Stack.Screen name="moderation-admin" />

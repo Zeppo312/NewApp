@@ -25,6 +25,10 @@ const WEATHER_MAPPING: Record<string, MaterialCommunityIconName> = {
 // Symbols without a fitting MaterialIcons glyph.
 const COMMUNITY_MAPPING: Record<string, MaterialCommunityIconName> = {
   'mouth.fill': 'tooth',
+  'cross.case.fill': 'medical-bag',
+  'pills.fill': 'pill',
+  'bandage.fill': 'bandage',
+  'stethoscope': 'stethoscope',
   'drop.circle.fill': 'water-circle',
   'tshirt': 'tshirt-crew-outline',
   'tshirt.fill': 'tshirt-crew',
