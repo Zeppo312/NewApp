@@ -32,6 +32,7 @@ import {
   type SubscriptionTier,
 } from '@/lib/revenuecat';
 import { localizePaywallPlansContent, translatePaywall } from '@/lib/paywallTranslations';
+import { trackEvent } from '@/lib/onboardingAnalytics';
 
 const APPLE_EULA_URL =
   'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/';
@@ -179,6 +180,7 @@ export default function PaywallScreen() {
   useEffect(() => {
     if (isAdminPreview) return;
     // Die Erfassung darf weder die Navigation blockieren noch Zugang gewähren.
+    trackEvent('paywall_viewed', { origin: origin || 'unknown' });
     void markPaywallShown(origin).catch((error) => {
       console.error('Failed to record paywall view:', error);
     });
@@ -225,10 +227,12 @@ export default function PaywallScreen() {
     const actionUserId = user.id;
     setPurchaseError(null);
     setPendingAction('purchase');
+    trackEvent('paywall_purchase_started', { plan: key, origin });
 
     try {
       const hasAccess = await purchaseSubscriptionPlan(user.id, tier, interval, price);
       if (currentUserId.current !== actionUserId) return;
+      if (hasAccess) trackEvent('paywall_purchase_completed', { plan: key, origin });
 
       if (!hasAccess) {
         setPurchaseError(
@@ -241,6 +245,7 @@ export default function PaywallScreen() {
       await invalidatePremiumStatusCache();
       if (currentUserId.current === actionUserId) router.replace(nextRoute as any);
     } catch (err: any) {
+      if (isRevenueCatPurchaseCancelled(err)) trackEvent('paywall_purchase_cancelled', { plan: key, origin });
       if (currentUserId.current !== actionUserId || isRevenueCatPurchaseCancelled(err)) return;
       // Installed SDK: PAYMENT_PENDING_ERROR = '20'; no access until confirmed.
       if (String(err?.code) === '20') {

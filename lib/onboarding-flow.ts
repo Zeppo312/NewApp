@@ -1,5 +1,8 @@
 import { differenceInCalendarDays } from 'date-fns';
 
+/** Recorded with every funnel event; bump whenever steps are added, removed or reordered. */
+export const ONBOARDING_FLOW_VERSION = 'v1';
+
 export type OnboardingStep =
   | 'welcome' | 'firstName' | 'role' | 'healthConsent' | 'invitation' | 'babyStatus' | 'dates'
   | 'mood' | 'energy' | 'needs' | 'challenge' | 'support'

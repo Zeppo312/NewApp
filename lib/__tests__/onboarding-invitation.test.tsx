@@ -25,6 +25,9 @@ const mockInvalidateFamily = jest.fn();
 const mockInvalidatePremium = jest.fn().mockResolvedValue(undefined);
 
 jest.mock('@/contexts/AuthContext', () => ({ useAuth: () => ({ user: mockUser }) }));
+const mockFunnel = { completed: jest.fn(), back: jest.fn(), saveFailed: jest.fn(), finished: jest.fn() };
+const mockUseFunnel = jest.fn((..._args: unknown[]) => mockFunnel);
+jest.mock('@/lib/onboardingAnalytics', () => ({ useOnboardingFunnel: (...args: unknown[]) => mockUseFunnel(...args) }));
 jest.mock('@/contexts/LocaleContext', () => ({ useLocale: () => ({ locale: 'de' }) }));
 let mockConsent: { mode: string; healthAllowed: boolean; busy: boolean; decide: jest.Mock } = { mode: 'preview', healthAllowed: true, busy: false, decide: jest.fn() };
 jest.mock('@/contexts/DataConsentContext', () => ({ useDataConsents: () => mockConsent }));
@@ -295,5 +298,51 @@ describe('health consent inside onboarding', () => {
     act(() => consentStep()[0].props.onToggle());
     await next();
     expect(mockRedeem).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('funnel tracking hook-ins', () => {
+  const viewedSteps = () => [...new Set(mockUseFunnel.mock.calls.map(call => call[0]))];
+
+  it('reports only step keys and positions, and actions in order, through a partner flow', async () => {
+    await basics();
+    expect(viewedSteps()).toEqual(['welcome', 'firstName', 'role']);
+    // The hook only ever receives the step key, index and total, never an answer.
+    for (const call of mockUseFunnel.mock.calls) {
+      expect(call).toHaveLength(3);
+      expect(typeof call[1]).toBe('number');
+      expect(typeof call[2]).toBe('number');
+    }
+    expect(mockFunnel.completed.mock.calls).toEqual([['next'], ['next']]);
+    await press('Ich habe einen Einladungscode');
+    expect(mockFunnel.completed).toHaveBeenLastCalledWith('invitation_link');
+    await scan();
+    expect(mockFunnel.completed).toHaveBeenLastCalledWith('redeem');
+    expect(mockFunnel.finished).toHaveBeenCalledWith('app');
+    expect(mockFunnel.finished.mock.invocationCallOrder[0]).toBeLessThan(mockReplace.mock.invocationCallOrder[0]);
+    expect(mockFunnel.saveFailed).not.toHaveBeenCalled();
+  });
+
+  it('records back navigation, skipping the invitation and failed saves', async () => {
+    await basics();
+    const back = tree.root.findAllByType(TouchableOpacity).find(node => node.props.accessibilityLabel === translateOnboardingText('de', 'common.back'));
+    await act(async () => { back!.props.onPress(); });
+    expect(mockFunnel.back).toHaveBeenCalledTimes(1);
+    await next();
+    await press('Ich habe einen Einladungscode');
+    await press('Ohne Code weiter');
+    expect(mockFunnel.completed).toHaveBeenLastCalledWith('continue_solo');
+
+    mockProfile.mockResolvedValueOnce({ error: new Error('offline') });
+    tree.unmount();
+    await invitation(); await scan();
+    expect(mockFunnel.saveFailed).toHaveBeenCalledTimes(1);
+    expect(mockFunnel.finished).not.toHaveBeenCalled();
+  });
+
+  it('marks the onboarding as finished towards the paywall when a subscription is required', async () => {
+    mockPaywall.mockResolvedValue({ shouldShow: true, state: { subscriptionStatus: 'inactive', accessReason: 'none' } });
+    await invitation(); await scan();
+    expect(mockFunnel.finished).toHaveBeenCalledWith('paywall');
   });
 });

@@ -10,6 +10,7 @@ import { act, create, type ReactTestRenderer } from 'react-test-renderer';
 import PaywallScreen from '../../app/paywall';
 import { PaywallPlansExperience } from '../../components/paywall/PaywallPlansExperience';
 import { shouldShowPaywall, markPaywallShown } from '../paywall';
+import { trackEvent } from '../onboardingAnalytics';
 import { purchaseSubscriptionPlan, restoreRevenueCatPurchases, hasRevenueCatEntitlement, getRevenueCatPlanPricing, RevenueCatPurchaseBlockedError } from '../revenuecat';
 
 const mockReplace = jest.fn();
@@ -27,6 +28,7 @@ jest.mock('@/contexts/AuthContext', () => ({ useAuth: () => ({ user: mockUser })
 jest.mock('@/contexts/LocaleContext', () => ({ useLocale: () => ({ locale: 'de', localeTag: 'de-DE' }) }));
 jest.mock('@/components/paywall/PaywallPlansExperience', () => ({ PaywallPlansExperience: () => null }));
 jest.mock('../paywall', () => ({ shouldShowPaywall: jest.fn(), markPaywallShown: jest.fn() }));
+jest.mock('../onboardingAnalytics', () => ({ trackEvent: jest.fn() }));
 jest.mock('../appCache', () => ({ invalidatePremiumStatusCache: jest.fn().mockResolvedValue(undefined) }));
 jest.mock('../entitlements', () => ({ invalidateSubscriptionTierCache: jest.fn() }));
 jest.mock('../paywallContent', () => ({
@@ -121,6 +123,22 @@ describe('mandatory paywall', () => {
     jest.mocked(purchaseSubscriptionPlan).mockResolvedValueOnce(false);
     await act(async () => props().onPurchase('standard', 'monthly'));
     expect(mockReplace).not.toHaveBeenCalled();
+  });
+
+  it('tracks the paywall view with its origin and the purchase outcome without blocking', async () => {
+    await mount();
+    expect(trackEvent).toHaveBeenCalledWith('paywall_viewed', { origin: 'onboarding' });
+    jest.mocked(purchaseSubscriptionPlan).mockRejectedValueOnce({ userCancelled: true });
+    await act(async () => props().onPurchase('standard', 'monthly'));
+    expect(jest.mocked(trackEvent).mock.calls.slice(1)).toEqual([
+      ['paywall_purchase_started', { plan: 'standardMonthly', origin: 'onboarding' }],
+      ['paywall_purchase_cancelled', { plan: 'standardMonthly', origin: 'onboarding' }],
+    ]);
+    jest.mocked(trackEvent).mockClear();
+    jest.mocked(purchaseSubscriptionPlan).mockResolvedValueOnce(true);
+    await act(async () => props().onPurchase('standard', 'monthly'));
+    expect(jest.mocked(trackEvent).mock.calls.map(call => call[0])).toEqual(['paywall_purchase_started', 'paywall_purchase_completed']);
+    expect(mockReplace).toHaveBeenCalledWith(mockParams.next);
   });
 
   it('opens the chosen onboarding destination only after a confirmed purchase', async () => {
