@@ -51,8 +51,20 @@ export class DataConsentRequiredError extends Error {
   readonly reason: 'personal' | 'family';
   constructor(public scope: DataConsentScope) {
     super(`${scope}_consent_required`);
+    this.name = 'DataConsentRequiredError';
     this.reason = !pending.has('health') && !(scope === 'ai' && pending.has('ai')) && isDataConsentBlockedByFamily(snapshot, scope) ? 'family' : 'personal';
   }
+}
+
+/** Local consent stops and server rejections (PostgREST wraps `*_consent_required`). */
+export function isConsentRequiredError(error: unknown): boolean {
+  if (error instanceof DataConsentRequiredError) return true;
+  const detail = error && typeof error === 'object' ? error as { name?: unknown; message?: unknown } : null;
+  return detail?.name === 'DataConsentRequiredError'
+    || typeof detail?.message === 'string' && /\b(health|ai)_consent_required\b/.test(detail.message);
+}
+function callerAbortError(): Error {
+  const error = new Error('Aborted'); error.name = 'AbortError'; return error;
 }
 
 // These routes use a separate purpose and stay available during withdrawal.
@@ -86,9 +98,16 @@ export async function consentAwareFetch(input: RequestInfo | URL, init?: Request
   const abort = () => controller.abort();
   if (originalSignal?.aborted) abort();
   originalSignal?.addEventListener('abort', abort);
+  // Only the consent runtime turns an abort into a consent error; a caller's
+  // own timeout or cancel stays an AbortError so it remains retryable.
+  const failure = () => !runtimeConsentAllowed(scope) ? new DataConsentRequiredError(scope)
+    : originalSignal?.aborted ? callerAbortError()
+    : controller.signal.aborted ? new DataConsentRequiredError(scope) : null;
   try {
-    const result = await fetch(input, { ...init, signal: controller.signal });
-    if (!runtimeConsentAllowed(scope) || controller.signal.aborted) throw new DataConsentRequiredError(scope);
+    let result: Response;
+    try { result = await fetch(input, { ...init, signal: controller.signal }); }
+    catch (error) { throw failure() ?? error; }
+    const stopped = failure(); if (stopped) throw stopped;
     if (result.ok) notifyServerContact();
     return result;
   } finally { originalSignal?.removeEventListener('abort', abort); release(); }

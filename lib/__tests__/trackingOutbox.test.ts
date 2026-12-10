@@ -118,3 +118,14 @@ it('uses a refreshed partner version for a later edit after the original local e
   const request=mockRpc.mock.calls.at(-1)![1];expect(request.p_expected_updated_at).toBe(fresh.updated_at);
   expect((await readTrackingOutbox('a')).at(-1)?.dependsOn).toBeUndefined();
 });
+
+it('keeps a client-side consent abort in the retry queue instead of blocking it as forbidden',async()=>{
+  // Withdrawal clears the whole outbox; a consent abort that the runtime later
+  // lifts must not leave the entry stuck behind a manual retry.
+  const error=Object.assign(new Error('health_consent_required'),{name:'DataConsentRequiredError'});
+  mockRpc.mockRejectedValue(error);
+  await queueTrackingCreate('care',scope(),start); await drain();
+  const [op]=await readTrackingOutbox('a'); expect(op.state).toBe('sending'); expect(op.reason).toBe('connection');
+  mockRpc.mockImplementation(applied); await drain();
+  expect((await readTrackingOutbox('a'))[0].state).toBe('confirmed');
+});

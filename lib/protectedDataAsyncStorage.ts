@@ -116,6 +116,9 @@ export function createProtectedDataAsyncStorage(
   let waiters: (() => void)[] = [];
   let probeTimer: unknown = null;
   let probeInFlight = false;
+  // Die App wurde aktiv, waehrend ein Hintergrund-Probe lief: dessen Ergebnis
+  // stammt noch aus der Sperrzeit, also sofort erneut pruefen.
+  let probeAgainNow = false;
   let retryIndex = 0;
   let foregroundProbeFailures = 0;
   let appStateSubscribed = false;
@@ -127,6 +130,7 @@ export function createProtectedDataAsyncStorage(
     locked = false;
     retryIndex = 0;
     foregroundProbeFailures = 0;
+    probeAgainNow = false;
     if (probeTimer !== null) {
       clearTimer(probeTimer);
       probeTimer = null;
@@ -161,6 +165,11 @@ export function createProtectedDataAsyncStorage(
         unlock();
         return;
       }
+      if (probeAgainNow) {
+        probeAgainNow = false;
+        void probe();
+        return;
+      }
       if (isActive()) {
         foregroundProbeFailures += 1;
         if (foregroundProbeFailures >= MAX_FOREGROUND_PROBE_FAILURES) {
@@ -178,6 +187,11 @@ export function createProtectedDataAsyncStorage(
     appState.addEventListener('change', (state) => {
       // Aktiv sein geht nur mit entsperrtem Geraet - sofort neu pruefen.
       if (state === 'active' && locked) {
+        retryIndex = 0;
+        if (probeInFlight) {
+          probeAgainNow = true;
+          return;
+        }
         if (probeTimer !== null) {
           clearTimer(probeTimer);
           probeTimer = null;
